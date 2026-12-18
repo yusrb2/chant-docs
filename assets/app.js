@@ -1,7 +1,54 @@
 (function () {
   "use strict";
 
-  // 1. Mobile sidebar toggle
+  // 1. Light / Dark monochrome theme toggle
+  var THEME_KEY = "chant-docs-theme";
+  var root = document.documentElement;
+  var themeBtn = document.getElementById("theme-toggle");
+
+  function applyTheme(theme) {
+    if (theme === "dark") {
+      root.setAttribute("data-theme", "dark");
+      if (themeBtn) themeBtn.textContent = "Light";
+    } else {
+      root.removeAttribute("data-theme");
+      if (themeBtn) themeBtn.textContent = "Dark";
+    }
+  }
+
+  var savedTheme = null;
+  try { savedTheme = localStorage.getItem(THEME_KEY); } catch (_) {}
+  if (savedTheme === "dark" || savedTheme === "light") {
+    applyTheme(savedTheme);
+  } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+    applyTheme("dark");
+  } else {
+    applyTheme("light");
+  }
+
+  if (themeBtn) {
+    themeBtn.addEventListener("click", function () {
+      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+      applyTheme(next);
+      try { localStorage.setItem(THEME_KEY, next); } catch (_) {}
+    });
+  }
+
+  // 2. Reading progress bar
+  var progressEl = document.getElementById("reading-progress");
+  if (progressEl) {
+    var updateProgress = function () {
+      var doc = document.documentElement;
+      var scrollTop = window.scrollY || doc.scrollTop || 0;
+      var maxScroll = (doc.scrollHeight || 0) - window.innerHeight;
+      var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
+      progressEl.style.width = pct.toFixed(1) + "%";
+    };
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    updateProgress();
+  }
+
+  // 3. Mobile sidebar toggle
   var toggleBtn = document.getElementById("menu-toggle");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
@@ -10,14 +57,7 @@
     });
   }
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.body.classList.contains("sidebar-open")) {
-      document.body.classList.remove("sidebar-open");
-      if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
-    }
-  });
-
-  // 2. Sidebar quick filter
+  // 4. Sidebar quick filter + keyboard shortcuts ('/' to focus, 'Esc' to clear/close)
   var filterInput = document.getElementById("nav-filter");
   if (filterInput) {
     filterInput.addEventListener("input", function () {
@@ -35,16 +75,29 @@
         groups[i].style.display = visibleCount > 0 ? "" : "none";
       }
     });
-
-    filterInput.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        filterInput.value = "";
-        filterInput.dispatchEvent(new Event("input"));
-      }
-    });
   }
 
-  // 3. Copy buttons on code blocks
+  document.addEventListener("keydown", function (e) {
+    var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
+    if (e.key === "/" && tag !== "input" && tag !== "textarea" && filterInput) {
+      e.preventDefault();
+      filterInput.focus();
+      return;
+    }
+    if (e.key === "Escape") {
+      if (document.body.classList.contains("sidebar-open")) {
+        document.body.classList.remove("sidebar-open");
+        if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
+      }
+      if (filterInput && document.activeElement === filterInput) {
+        filterInput.value = "";
+        filterInput.dispatchEvent(new Event("input"));
+        filterInput.blur();
+      }
+    }
+  });
+
+  // 5. Copy buttons on code blocks
   var blocks = document.querySelectorAll(".code-block");
   for (var b = 0; b < blocks.length; b++) {
     (function (block) {
@@ -76,33 +129,53 @@
     })(blocks[b]);
   }
 
-  // 4. Auto-generate "On this page" TOC & scroll highlight
+  // 6. Wrap tables for responsive horizontal scrolling
+  var tables = document.querySelectorAll(".doc-content table");
+  for (var t = 0; t < tables.length; t++) {
+    var tbl = tables[t];
+    if (tbl.parentElement && !tbl.parentElement.classList.contains("table-wrap")) {
+      var wrap = document.createElement("div");
+      wrap.className = "table-wrap";
+      tbl.parentNode.insertBefore(wrap, tbl);
+      wrap.appendChild(tbl);
+    }
+  }
+
+  // 7. Auto-generate "On this page" TOC & scroll highlight
   var tocNav = document.getElementById("toc-nav");
   var content = document.querySelector(".doc-content");
   if (tocNav && content) {
     var headings = content.querySelectorAll("h2, h3");
-    if (headings.length === 0) {
+    var tocTargets = [];
+    for (var h = 0; h < headings.length; h++) {
+      var el = headings[h];
+      if (el.closest && (el.closest(".try-it") || el.closest(".key-takeaways"))) {
+        continue;
+      }
+      tocTargets.push(el);
+    }
+    if (tocTargets.length === 0) {
       var panel = document.querySelector(".toc-panel");
       if (panel) panel.style.display = "none";
     } else {
       var ul = document.createElement("ul");
       ul.className = "toc-list";
       var links = [];
-      for (var h = 0; h < headings.length; h++) {
-        var el = headings[h];
-        if (!el.id) {
-          el.id = "sec-" + h + "-" + el.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      for (var i2 = 0; i2 < tocTargets.length; i2++) {
+        var hel = tocTargets[i2];
+        if (!hel.id) {
+          hel.id = "sec-" + i2 + "-" + hel.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
         }
         var li = document.createElement("li");
-        if (el.tagName.toLowerCase() === "h3") {
+        if (hel.tagName.toLowerCase() === "h3") {
           li.className = "toc-h3";
         }
         var a = document.createElement("a");
-        a.href = "#" + el.id;
-        a.textContent = el.textContent;
+        a.href = "#" + hel.id;
+        a.textContent = hel.textContent;
         li.appendChild(a);
         ul.appendChild(li);
-        links.push({ id: el.id, a: a, el: el });
+        links.push({ id: hel.id, a: a, el: hel });
       }
       tocNav.appendChild(ul);
 

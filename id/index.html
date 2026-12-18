@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <a href="../en/index.html">English</a> | <strong>Bahasa Indonesia</strong>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../en/index.html">English</a> | <strong>Bahasa Indonesia</strong>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+    <input id="nav-filter" type="search" placeholder="Cari halaman ( / )..." aria-label="Cari halaman ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Ringkasan</div>
@@ -66,6 +70,7 @@
       <li><a href="04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
       <li><a href="04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
       <li><a href="04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="04-tooling-and-cli/package-management.html">Manajemen Paket (chant pkg)</a></li>
       <li><a href="04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ekosistem</div>
     <ul class="nav-list">
       <li><a href="07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">Ringkasan / Ringkasan</div>
         <h1>Ringkasan</h1>
+        <div class="doc-meta">
+          <span>~4 menit baca</span>
+          <span>Dasar</span>
+        </div>
+        
         <p class="doc-purpose">Dokumentasi ini menyajikan spesifikasi teknis lengkap, panduan bahasa, referensi CLI, dan arsitektur internal compiler untuk Chant (v1.1.0).</p>
         
 <h2>Mental Model</h2>
@@ -135,6 +146,18 @@ to number [raw_limit] -&gt; [limit] or stop "Batas harus berupa angka valid"
 stop "Batas melebihi maksimum (10000)" if [limit] &gt; 10000
 show "Menjalankan [app] dengan limit=[limit]"</code></pre></div>
 <p>Alur per baris: baris 1 mendefinisikan konstanta <code>TEXT</code> immutable; baris 2 membaca argumen CLI ke-1 dengan fallback default (tetap bertanda <code>[TAINTED]</code>); baris 3 mengonversi ke <code>NUMBER</code> yang bersih atau berhenti; baris 4 memvalidasi batas atas; baris 5 mencetak hasil interpolasi.</p>
+
+<h2>Jalur Belajar (Learning Path)</h2>
+<p>Ikuti empat tahap terstruktur berikut dari skrip pertama hingga arsitektur internal compiler:</p>
+<table>
+  <thead><tr><th>Tahap</th><th>Target Pembaca</th><th>Halaman yang Disarankan</th></tr></thead>
+  <tbody>
+    <tr><td>1. Dasar (Foundations)</td><td>Baru mengenal Chant</td><td><a href="01-getting-started/installation.html">Instalasi</a>, <a href="01-getting-started/first-program.html">Program Pertama</a>, <a href="02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a>, <a href="02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></td></tr>
+    <tr><td>2. Penggunaan Harian &amp; Keamanan</td><td>Membangun perkakas CLI</td><td><a href="02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a>, <a href="03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a>, <a href="04-tooling-and-cli/package-management.html">Manajemen Paket</a>, <a href="04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></td></tr>
+    <tr><td>3. Sistem &amp; Interop C</td><td>Performa tinggi</td><td><a href="05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a>, <a href="05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a>, <a href="07-ecosystem/chs-math.html">chs-math</a>, <a href="07-ecosystem/chs-fwww.html">chs-fwww</a></td></tr>
+    <tr><td>4. Internal Compiler</td><td>Kontributor compiler</td><td><a href="06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a>, <a href="06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a>, <a href="06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></td></tr>
+  </tbody>
+</table>
 
 <h2>Tabel Referensi</h2>
 <table>
@@ -164,6 +187,15 @@ show "Menjalankan [app] dengan limit=[limit]"</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant --version
 cargo test</code></pre></div>
 
+        
+        <section class="key-takeaways">
+  <h2>Intisari Utama</h2>
+  <ul>
+    <li>Dokumentasi ini menyajikan spesifikasi teknis lengkap, panduan bahasa, referensi CLI, dan arsitektur internal compiler untuk Chant (v1.1.0).</li>
+    <li>Verifikasi setiap perubahan secara statis dengan <code>chant check --strict</code> dan <code>chant check --audit</code> sebelum kompilasi.</li>
+    <li>Lihat penerapan nyatanya di <a href="07-ecosystem/chs-math.html">chs-math</a> (matematika murni) dan <a href="07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <span></span>
           <a href="01-getting-started/installation.html">Berikutnya: Instalasi &rarr;</a>

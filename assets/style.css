@@ -11,9 +11,24 @@
   --link: #0645ad;
   --link-hover: #0b0080;
   --accent: #202122;
+  --warn-border: #54595d;
   --header-h: 52px;
   --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Liberation Sans", Helvetica, Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+}
+
+html[data-theme="dark"] {
+  --bg: #161718;
+  --bg-subtle: #1e2022;
+  --bg-code: #1b1d1f;
+  --text: #e6e6e6;
+  --text-muted: #a3a8ad;
+  --border: #2c2f33;
+  --border-strong: #484c52;
+  --link: #7da6ff;
+  --link-hover: #a8c4ff;
+  --accent: #e6e6e6;
+  --warn-border: #a3a8ad;
 }
 
 *,
@@ -33,7 +48,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  line-height: 1.65;
+  line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -44,6 +59,18 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+/* Reading Progress Bar */
+.reading-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 0%;
+  height: 2px;
+  background: var(--accent);
+  z-index: 200;
+  pointer-events: none;
 }
 
 /* Top Header */
@@ -66,18 +93,29 @@ a:hover {
   gap: 0.75rem;
 }
 
-.menu-toggle {
-  display: none;
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.menu-toggle,
+.theme-toggle {
   background: var(--bg);
   border: 1px solid var(--border-strong);
   color: var(--text);
-  padding: 0.25rem 0.55rem;
-  font-size: 0.875rem;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.8rem;
   font-family: var(--font-sans);
   cursor: pointer;
 }
 
-.menu-toggle:hover {
+.menu-toggle {
+  display: none;
+}
+
+.menu-toggle:hover,
+.theme-toggle:hover {
   background: var(--bg-subtle);
 }
 
@@ -203,30 +241,54 @@ a:hover {
 }
 
 .doc-content {
-  max-width: 76ch;
+  max-width: 74ch;
 }
 
 .breadcrumb {
   font-size: 0.8125rem;
   color: var(--text-muted);
-  margin-bottom: 0.5rem;
+  margin-bottom: 0.45rem;
 }
 
 .doc-content h1 {
   font-size: 1.85rem;
   line-height: 1.25;
   font-weight: 700;
-  margin: 0 0 0.75rem;
+  margin: 0 0 0.55rem;
   padding-bottom: 0.4rem;
   border-bottom: 1px solid var(--border-strong);
   letter-spacing: -0.015em;
 }
 
+/* Pedagogy Header Metadata & Prerequisite Bar */
+.doc-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-bottom: 0.85rem;
+}
+
+.doc-meta span {
+  border: 1px solid var(--border-strong);
+  background: var(--bg-subtle);
+  padding: 0.1rem 0.45rem;
+}
+
+.prereq-bar {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  border-left: 3px solid var(--border-strong);
+  padding: 0.25rem 0.75rem;
+  margin: 0 0 1rem;
+}
+
 .doc-purpose {
-  font-size: 1.02rem;
+  font-size: 1.01rem;
   color: var(--text);
   background: var(--bg-subtle);
-  border-left: 3px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
   padding: 0.65rem 0.95rem;
   margin: 0 0 1.5rem;
 }
@@ -248,7 +310,8 @@ a:hover {
 }
 
 .doc-content p {
-  margin: 0 0 0.9rem;
+  margin: 0 0 0.95rem;
+  line-height: 1.68;
 }
 
 .doc-content ul,
@@ -330,6 +393,12 @@ pre code {
 }
 
 /* Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  margin: 0.9rem 0 1.3rem;
+}
+
 table {
   width: 100%;
   border-collapse: collapse;
@@ -337,9 +406,16 @@ table {
   font-size: 0.9rem;
 }
 
+.table-wrap table {
+  margin: 0;
+}
+
 th,
 td {
-  border: 1px solid var(--border-strong);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border-strong);
+  border-left: 1px solid var(--border);
+  border-right: 1px solid var(--border);
   padding: 0.45rem 0.65rem;
   text-align: left;
   vertical-align: top;
@@ -348,16 +424,31 @@ td {
 th {
   background: var(--bg-subtle);
   font-weight: 700;
+  border-top: 1px solid var(--border-strong);
 }
 
-/* Callouts */
+/* Minimalist Flat Callouts */
 .callout {
-  border: 1px solid var(--border-strong);
-  border-left: 3px solid var(--text);
+  border-top: 1px solid var(--border);
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  border-left: 3px solid var(--border-strong);
   background: var(--bg-subtle);
   padding: 0.7rem 0.95rem;
   margin: 1rem 0 1.25rem;
   font-size: 0.93rem;
+}
+
+.callout--warning {
+  border-left-color: var(--text);
+}
+
+.callout--mental {
+  border-left-color: var(--border-strong);
+}
+
+.callout--checkpoint {
+  border-left-color: var(--accent);
 }
 
 .callout-title {
@@ -365,9 +456,54 @@ th {
   margin-bottom: 0.25rem;
 }
 
+/* Pedagogy: Try It & Key Takeaways */
+.try-it {
+  border: 1px solid var(--border-strong);
+  border-left: 3px solid var(--accent);
+  background: var(--bg-subtle);
+  padding: 0.85rem 1rem;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.try-it h2 {
+  margin: 0 0 0.45rem;
+  font-size: 1.05rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.try-it details {
+  margin-top: 0.6rem;
+}
+
+.try-it summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--link);
+}
+
+.key-takeaways {
+  border-left: 3px solid var(--border-strong);
+  background: var(--bg-subtle);
+  padding: 0.75rem 1rem;
+  margin: 1.5rem 0 1.25rem;
+}
+
+.key-takeaways h2 {
+  margin: 0 0 0.4rem;
+  font-size: 1.05rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.key-takeaways ul {
+  margin: 0;
+}
+
 /* Page Footer Prev/Next */
 .page-nav {
-  margin-top: 2.5rem;
+  margin-top: 2.25rem;
   padding-top: 1rem;
   border-top: 1px solid var(--border-strong);
   display: flex;
@@ -511,7 +647,6 @@ th {
     z-index: 95;
     transform: translateX(-100%);
     transition: transform 0.15s ease;
-    box-shadow: 2px 0 8px rgba(0, 0, 0, 0.08);
   }
   body.sidebar-open .sidebar {
     transform: translateX(0);
@@ -525,6 +660,7 @@ th {
 }
 
 @media print {
+  .reading-progress,
   .site-header,
   .sidebar,
   .toc-panel,

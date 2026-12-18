@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <strong>English</strong> | <a href="../../id/01-getting-started/first-program.html">Bahasa Indonesia</a>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/01-getting-started/first-program.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">01. Getting Started / First Program</div>
         <h1>First Program</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Foundations</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../01-getting-started/installation.html">Installation</a></div>
         <p class="doc-purpose">Scaffold, type-check, execute, and compile your first standalone Chant program into a native ELF binary.</p>
         
 <h2>Mental Model</h2>
@@ -154,6 +165,24 @@ show "Hello from [app] v[version]"</code></pre></div>
 chant build hello.chs --stats -o hello
 file ./hello</code></pre></div>
 
+        <section class="try-it">
+  <h2>Try It</h2>
+  <p>Create a scratch file <code>practice.chs</code>, apply the pattern from this page, and verify it with strict checks and sanitizers.</p>
+  <details>
+    <summary>Show verification commands</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Scaffold, type-check, execute, and compile your first standalone Chant program into a native ELF binary.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../01-getting-started/installation.html">&larr; Previous: Installation</a>
           <a href="../01-getting-started/project-layout.html">Next: Project Layout &rarr;</a>

@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Package Management (chant pkg) — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/04-tooling-and-cli/package-management.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html" class="active">Package Management (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">04. Tooling &amp; CLI / Package Management (chant pkg)</div>
+        <h1>Package Management (chant pkg)</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Intermediate</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></div>
+        <p class="doc-purpose">Manage Git-native dependencies reproducibly using chant.toml, chant.lock, the centralized global cache, and optional offline vendoring.</p>
+        
+<h2>Mental Model</h2>
+<p><code>chant pkg</code> follows the Go Modules / Zig model: no <code>node_modules</code> duplication per project, no central registry server, and no automatic post-install scripts. Git repositories are fetched into <code>${XDG_CACHE_HOME:-$HOME/.cache}/chant/pkg/&lt;name&gt;@&lt;commit_short&gt;/</code>, stripped of <code>.git/</code>, verified by deterministic SHA-256 tree checksums, and pinned in <code>chant.lock</code>.</p>
+<pre><code>import "chs-math/lib/core.chs"
+   |
+   +-- 1. ./vendor/chs-math/lib/core.chs          (offline-first)
+   +-- 2. $XDG_CACHE_HOME/chant/pkg/chs-math@&lt;12&gt;/lib/core.chs (per chant.lock + SHA-256)
+   +-- 3. Local { path = "..." } in chant.toml    (development override)</code></pre>
+
+<h2>Specification &amp; Examples</h2>
+<p>Initialize a project, add a Git dependency, verify lockfile sync in CI, and vendor for air-gapped builds:</p>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant init --name my-app
+chant add chs-math https://github.com/yusrb2/chs-math --tag v0.1.0
+chant sync --frozen
+chant pkg list
+chant vendor
+chant pkg clean</code></pre></div>
+<p>Example <code>chant.toml</code> and generated alphabetical <code>chant.lock</code>:</p>
+<div class="code-block"><span class="code-lang">toml</span><pre><code>[package]
+name = "my-app"
+version = "0.1.0"
+
+[dependencies]
+chs-math = { git = "https://github.com/yusrb2/chs-math", tag = "v0.1.0" }</code></pre></div>
+<div class="code-block"><span class="code-lang">toml</span><pre><code># Generated by chant pkg. Do not edit manually.
+lock_version = 1
+
+[[package]]
+name = "chs-math"
+git = "https://github.com/yusrb2/chs-math"
+tag = "v0.1.0"
+commit = "9a7104f..."
+checksum = "sha256:..."</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Command</th><th>Behavior</th></tr></thead>
+  <tbody>
+    <tr><td><code>chant init [--name &lt;n&gt;] [--force]</code></td><td>Creates minimal <code>chant.toml</code>; refuses overwrite without <code>--force</code></td></tr>
+    <tr><td><code>chant add &lt;url&gt;@&lt;tag&gt;</code></td><td>Also supports <code>chant add &lt;name&gt; &lt;url&gt; --tag &lt;t&gt; | --rev &lt;sha&gt;</code></td></tr>
+    <tr><td><code>chant sync [--frozen]</code></td><td>Fetches missing deps; <code>--frozen</code> fails if <code>chant.lock</code> is out of sync</td></tr>
+    <tr><td><code>chant vendor</code></td><td>Copies locked packages into <code>./vendor/&lt;name&gt;/</code></td></tr>
+    <tr><td><code>chant pkg list</code> / <code>clean</code></td><td>Prints <code>NAME | VERSION/TAG | COMMIT | SOURCE | STATUS</code> or removes stale cache entries</td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>All Git invocations use <code>Command::new("git").args([...])</code> (never <code>sh -c</code>), validate URL schemes (<code>https://</code>, <code>http://</code>, <code>ssh://</code>, <code>git@</code>, <code>file://</code>), reject <code>..</code> traversal in package imports, and include <code>chant.lock</code> in the incremental build cache hash so dependency updates trigger automatic rebuilds.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Path traversal inside package imports:</strong> Imports such as <code>import "chs-math/../../etc/passwd"</code> are rejected by <code>loader.rs</code> with <code>[E011]</code>.</li>
+  <li><strong>Omitting a version pin in <code>chant.toml</code>:</strong> Every Git dependency must specify <code>tag</code> or <code>rev</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant pkg list
+chant sync --frozen</code></pre></div>
+
+        <section class="try-it">
+  <h2>Try It</h2>
+  <p>Create a scratch file <code>practice.chs</code>, apply the pattern from this page, and verify it with strict checks and sanitizers.</p>
+  <details>
+    <summary>Show verification commands</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Manage Git-native dependencies reproducibly using chant.toml, chant.lock, the centralized global cache, and optional offline vendoring.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../04-tooling-and-cli/incremental-build-cache.html">&larr; Previous: Incremental Build Cache</a>
+          <a href="../04-tooling-and-cli/testing-and-sanitizers.html">Next: Testing &amp; Sanitizers &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

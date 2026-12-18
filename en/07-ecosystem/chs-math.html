@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case Study: chs-math — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/07-ecosystem/chs-math.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html" class="active">Case Study: chs-math</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">07. Ecosystem / Case Study: chs-math</div>
+        <h1>Case Study: chs-math</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Intermediate</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></div>
+        <p class="doc-purpose">Explore chs-math as a zero-bloat, # @pure numerical and discrete mathematics library paired with a thin C99 libm reference runtime.</p>
+        
+<h2>Mental Model</h2>
+<p><code>chs-math</code> (<a href="https://github.com/yusrb2/chs-math">github.com/yusrb2/chs-math</a>) provides 11 pure Chant modules for floating-point utilities, trigonometry, exponentials/logarithms, number theory, combinatorics, Welford statistics, N-D linear algebra, 2D/3D geometry, numerical calculus, and explicit-state deterministic PRNGs—plus a thin C99 + <code>-lm</code> runtime helper (<code>runtime/chs_math.c</code>).</p>
+<pre><code>chs-math/
+├── runtime/chs_math.{h,c}  # C99 (-lm) IEEE-754 libm &amp; SplitMix64/xorshift64* helper
+├── lib/                    # 11 # @pure modules (constants, core, trig, exp_log, stats, linalg, ...)
+├── tests/                  # 7 test suites verified with chant test --sanitize
+└── benchmarks/             # Performance harness (bench_math.chs)</code></pre>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>import "chs-math/lib/constants.chs"
+import "chs-math/lib/trig.chs"
+import "chs-math/lib/stats.chs"
+
+angle: call deg_to_rad(60.0)
+c: call cos([angle])
+avg: call mean([10.0, 20.0, 30.0])
+show "cos(60)=[c] mean=[avg]"</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Module</th><th>Key Functions</th></tr></thead>
+  <tbody>
+    <tr><td><code>lib/constants.chs</code></td><td><code>PI</code>, <code>TAU</code>, <code>E</code>, <code>EPSILON</code>, <code>EPSILON_F64</code>, <code>POS_INF</code>, <code>NEG_INF</code>, <code>NAN</code></td></tr>
+    <tr><td><code>lib/core.chs</code> &amp; <code>trig.chs</code></td><td><code>clamp</code>, <code>lerp</code>, <code>fmod</code>, <code>approx_eq</code>, <code>sin</code>, <code>cos</code>, <code>atan2</code>, <code>tanh</code></td></tr>
+    <tr><td><code>lib/exp_log.chs</code> &amp; <code>stats.chs</code></td><td><code>exp</code>, <code>expm1</code>, <code>ln</code>, <code>hypot</code>, <code>erf</code>, Welford <code>variance_sample</code>, <code>percentile</code>, <code>normal_cdf</code></td></tr>
+    <tr><td><code>lib/linalg.chs</code> &amp; <code>geometry.chs</code></td><td><code>vec_dot</code>, <code>vec3_cross</code>, <code>mat_mul</code>, <code>mat2_inv</code>, <code>polygon_area_shoelace</code></td></tr>
+    <tr><td><code>lib/number_theory.chs</code>, <code>combinatorics.chs</code>, <code>numerical.chs</code>, <code>random.chs</code></td><td><code>is_prime</code>, <code>mod_pow</code>, <code>combinations</code>, <code>poly_eval</code>, <code>integrate_simpson</code>, <code>rng_next_f64</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>All <code>lib/*.chs</code> functions carry <code># @pure</code> and avoid division-by-zero traps (<code>1.0 / 0.0</code>), passing <code>chant test --sanitize</code> under AddressSanitizer and UndefinedBehaviorSanitizer. Compiled with <code>--release</code>, <code>bench_math.chs</code> compiles to an 18.02 KB ELF executing 10,000 <code>sin</code>/<code>cos</code> pairs in ~1.05 ms.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Expecting higher-order callbacks in <code>numerical.chs</code>:</strong> Chant has no function pointers; use <code>diff_central_samples(y_minus, y_plus, h)</code> or <code>diff_central_poly(coeffs, x, h)</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>make runtime
+make check audit test-sanitize</code></pre></div>
+
+        
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Explore chs-math as a zero-bloat, # @pure numerical and discrete mathematics library paired with a thin C99 libm reference runtime.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../07-ecosystem/chs-fwww.html">&larr; Previous: Case Study: chs-fwww</a>
+          <a href="../08-reference/language-grammar.html">Next: Language Grammar (EBNF) &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

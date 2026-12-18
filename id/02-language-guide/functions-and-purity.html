@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <a href="../../en/02-language-guide/functions-and-purity.html">English</a> | <strong>Bahasa Indonesia</strong>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../../en/02-language-guide/functions-and-purity.html">English</a> | <strong>Bahasa Indonesia</strong>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+    <input id="nav-filter" type="search" placeholder="Cari halaman ( / )..." aria-label="Cari halaman ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Ringkasan</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Manajemen Paket (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ekosistem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">02. Panduan Bahasa / Fungsi &amp; Kemurnian</div>
         <h1>Fungsi &amp; Kemurnian</h1>
+        <div class="doc-meta">
+          <span>~3 menit baca</span>
+          <span>Menengah</span>
+        </div>
+        <div class="prereq-bar">Prasyarat: <a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></div>
         <p class="doc-purpose">Mendefinisikan task bertipe dengan return eksplisit, isolasi lexical scope, rekursi, dan kontrak # @pure yang ditegakkan compiler.</p>
         
 <h2>Mental Model</h2>
@@ -160,6 +171,24 @@ show "score=[result] fact5=[fact5]"</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/06_functions_and_tests.chs
 chant inspect examples/06_functions_and_tests.chs</code></pre></div>
 
+        <section class="try-it">
+  <h2>Latihan Singkat</h2>
+  <p>Buat berkas latihan <code>practice.chs</code>, terapkan pola dari halaman ini, lalu uji dengan mode strict dan sanitizer.</p>
+  <details>
+    <summary>Lihat petunjuk &amp; perintah verifikasi</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Intisari Utama</h2>
+  <ul>
+    <li>Mendefinisikan task bertipe dengan return eksplisit, isolasi lexical scope, rekursi, dan kontrak # @pure yang ditegakkan compiler.</li>
+    <li>Verifikasi setiap perubahan secara statis dengan <code>chant check --strict</code> dan <code>chant check --audit</code> sebelum kompilasi.</li>
+    <li>Lihat penerapan nyatanya di <a href="../07-ecosystem/chs-math.html">chs-math</a> (matematika murni) dan <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../02-language-guide/control-flow-and-guards.html">&larr; Sebelumnya: Alur Kontrol &amp; Guard</a>
           <a href="../02-language-guide/collections-and-strings.html">Berikutnya: Koleksi &amp; String &rarr;</a>

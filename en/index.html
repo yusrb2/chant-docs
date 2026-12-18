@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <strong>English</strong> | <a href="../id/index.html">Bahasa Indonesia</a>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../id/index.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
@@ -66,6 +70,7 @@
       <li><a href="04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
       <li><a href="04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
       <li><a href="04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
       <li><a href="04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">Overview / Overview</div>
         <h1>Overview</h1>
+        <div class="doc-meta">
+          <span>~4 min read</span>
+          <span>Foundations</span>
+        </div>
+        
         <p class="doc-purpose">This documentation provides the complete technical specification, language guide, CLI reference, and compiler internals for Chant (v1.1.0).</p>
         
 <h2>Mental Model</h2>
@@ -135,6 +146,18 @@ to number [raw_limit] -&gt; [limit] or stop "Limit must be a valid number"
 stop "Limit exceeds maximum (10000)" if [limit] &gt; 10000
 show "Running [app] with limit=[limit]"</code></pre></div>
 <p>Line-by-line behavior: line 1 binds an immutable <code>TEXT</code> constant; line 2 reads CLI argument 1 with a default fallback (still marked <code>[TAINTED]</code>); line 3 parses it into a clean <code>NUMBER</code> or exits; line 4 enforces an upper bound; line 5 prints the interpolated message.</p>
+
+<h2>Learning Path</h2>
+<p>Follow this four-stage progression from first script to compiler internals:</p>
+<table>
+  <thead><tr><th>Stage</th><th>Audience</th><th>Recommended Pages</th></tr></thead>
+  <tbody>
+    <tr><td>1. Foundations</td><td>New to Chant</td><td><a href="01-getting-started/installation.html">Installation</a>, <a href="01-getting-started/first-program.html">First Program</a>, <a href="02-language-guide/variables-and-types.html">Variables &amp; Types</a>, <a href="02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></td></tr>
+    <tr><td>2. Daily CLI &amp; Safety</td><td>Building tools</td><td><a href="02-language-guide/functions-and-purity.html">Functions &amp; Purity</a>, <a href="03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a>, <a href="04-tooling-and-cli/package-management.html">Package Management</a>, <a href="04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></td></tr>
+    <tr><td>3. Systems &amp; C Interop</td><td>High throughput</td><td><a href="05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a>, <a href="05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a>, <a href="07-ecosystem/chs-math.html">chs-math</a>, <a href="07-ecosystem/chs-fwww.html">chs-fwww</a></td></tr>
+    <tr><td>4. Compiler Internals</td><td>Contributors</td><td><a href="06-compiler-internals/pipeline-overview.html">Pipeline Overview</a>, <a href="06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a>, <a href="06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></td></tr>
+  </tbody>
+</table>
 
 <h2>Reference Table</h2>
 <table>
@@ -164,6 +187,15 @@ show "Running [app] with limit=[limit]"</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant --version
 cargo test</code></pre></div>
 
+        
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>This documentation provides the complete technical specification, language guide, CLI reference, and compiler internals for Chant (v1.1.0).</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <span></span>
           <a href="01-getting-started/installation.html">Next: Installation &rarr;</a>

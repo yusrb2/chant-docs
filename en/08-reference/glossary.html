@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <strong>English</strong> | <a href="../../id/08-reference/glossary.html">Bahasa Indonesia</a>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/08-reference/glossary.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">08. Reference / Glossary</div>
         <h1>Glossary</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Reference</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../08-reference/troubleshooting.html">Troubleshooting</a></div>
         <p class="doc-purpose">Definitions of core Chant language, safety, and compiler engineering terms used across this documentation.</p>
         
 <h2>Mental Model</h2>
@@ -129,6 +140,9 @@
     <tr><td>Dead-Task Elimination</td><td>Reachability pruning in <code>ir_opt.rs</code> / <code>c_backend.rs</code> removing unused tasks from compiled binaries</td></tr>
     <tr><td>Guard Clause</td><td>Single-line exit or skip handler (<code>or stop</code>, <code>or skip</code>, <code>stop ... if</code>) keeping nesting &lt;= 3</td></tr>
     <tr><td><code>mmap</code> Fast-Path</td><td>Kernel page-mapped streaming for regular files &gt;= 64 KiB in <code>each line in file</code></td></tr>
+    <tr><td><code>chant.toml</code> / <code>chant.lock</code></td><td>Project manifest and deterministic alphabetically sorted lockfile pinning Git commits and SHA-256 checksums</td></tr>
+    <tr><td><code>vendor/</code></td><td>Optional project-local offline package directory populated by <code>chant vendor</code> (highest import priority)</td></tr>
+    <tr><td>Tree Checksum</td><td>Deterministic <code>sha256:&lt;hex&gt;</code> hash computed over sorted relative paths and file bytes (excluding <code>.git/</code>)</td></tr>
   </tbody>
 </table>
 
@@ -143,6 +157,15 @@
 <h2>Verification</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant inspect --map examples/05_safe_exec.chs</code></pre></div>
 
+        
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Definitions of core Chant language, safety, and compiler engineering terms used across this documentation.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../08-reference/troubleshooting.html">&larr; Previous: Troubleshooting</a>
           <span></span>

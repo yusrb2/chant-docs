@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <strong>English</strong> | <a href="../../id/06-compiler-internals/pipeline-overview.html">Bahasa Indonesia</a>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/06-compiler-internals/pipeline-overview.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">06. Compiler Internals / Pipeline Overview</div>
         <h1>Pipeline Overview</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Advanced</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></div>
         <p class="doc-purpose">Trace the end-to-end Chant compilation pipeline from .chs source files to native 64-bit ELF binaries.</p>
         
 <h2>Mental Model</h2>
@@ -163,6 +174,15 @@ chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>cargo test
 chant peek examples/03_lists_and_loops.chs --to ir</code></pre></div>
 
+        
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Trace the end-to-end Chant compilation pipeline from .chs source files to native 64-bit ELF binaries.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../05-c-interop-and-performance/benchmarking.html">&larr; Previous: Benchmarking</a>
           <a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Next: Frontend: Lexer, Parser &amp; AST &rarr;</a>

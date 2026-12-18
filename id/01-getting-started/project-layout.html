@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <a href="../../en/01-getting-started/project-layout.html">English</a> | <strong>Bahasa Indonesia</strong>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../../en/01-getting-started/project-layout.html">English</a> | <strong>Bahasa Indonesia</strong>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+    <input id="nav-filter" type="search" placeholder="Cari halaman ( / )..." aria-label="Cari halaman ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Ringkasan</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Manajemen Paket (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ekosistem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,11 +115,19 @@
       <article class="doc-content">
         <div class="breadcrumb">01. Memulai / Struktur Proyek</div>
         <h1>Struktur Proyek</h1>
+        <div class="doc-meta">
+          <span>~3 menit baca</span>
+          <span>Dasar</span>
+        </div>
+        <div class="prereq-bar">Prasyarat: <a href="../01-getting-started/first-program.html">Program Pertama</a></div>
         <p class="doc-purpose">Menata proyek Chant multi-berkas dengan modul pustaka murni, titik masuk eksplisit, dan pengujian tersemat.</p>
         
 <h2>Mental Model</h2>
 <p>Chant membedakan <strong>skrip utama (entry script)</strong> (yang boleh menjalankan pernyataan imperatif di tingkat atas) dan <strong>modul impor</strong> (yang dibatasi oleh <code>loader.rs</code> hanya untuk deklarasi: <code>import</code>, <code>task</code>, <code>enum</code>, konstanta immutable, dan <code>calc</code>). Aturan ini mencegah efek samping tersembunyi saat impor.</p>
 <pre><code>my-tool/
+├── chant.toml        # Manifes paket &amp; pin dependensi Git/path
+├── chant.lock        # Lockfile deterministik (commit SHA &amp; checksum SHA-256)
+├── vendor/           # Salinan offline opsional hasil `chant vendor`
 ├── main.chs          # Entry script: argumen CLI, orkestrasi I/O, alur utama
 └── lib/
     ├── pure_logic.chs # Task murni (# @pure), enum, konstanta, test
@@ -161,6 +175,24 @@ show "Hasil: [clamped]"</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict main.chs
 chant doc lib/math.chs</code></pre></div>
 
+        <section class="try-it">
+  <h2>Latihan Singkat</h2>
+  <p>Buat berkas latihan <code>practice.chs</code>, terapkan pola dari halaman ini, lalu uji dengan mode strict dan sanitizer.</p>
+  <details>
+    <summary>Lihat petunjuk &amp; perintah verifikasi</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Intisari Utama</h2>
+  <ul>
+    <li>Menata proyek Chant multi-berkas dengan modul pustaka murni, titik masuk eksplisit, dan pengujian tersemat.</li>
+    <li>Verifikasi setiap perubahan secara statis dengan <code>chant check --strict</code> dan <code>chant check --audit</code> sebelum kompilasi.</li>
+    <li>Lihat penerapan nyatanya di <a href="../07-ecosystem/chs-math.html">chs-math</a> (matematika murni) dan <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../01-getting-started/first-program.html">&larr; Sebelumnya: Program Pertama</a>
           <a href="../01-getting-started/editor-and-formatting.html">Berikutnya: Editor &amp; Pemformatan &rarr;</a>

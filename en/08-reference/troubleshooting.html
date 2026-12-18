@@ -7,21 +7,25 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="site-title" href="../index.html">Chant Documentation</a>
       <span class="site-subtitle">v1.1.0</span>
     </div>
-    <div class="lang-switch">
-      <strong>English</strong> | <a href="../../id/08-reference/troubleshooting.html">Bahasa Indonesia</a>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/08-reference/troubleshooting.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
   <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
   </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
@@ -66,6 +70,7 @@
       <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
       <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
       <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
       <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
     </ul>
   </div>
@@ -91,6 +96,7 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -109,6 +115,11 @@
       <article class="doc-content">
         <div class="breadcrumb">08. Reference / Troubleshooting</div>
         <h1>Troubleshooting</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Reference</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></div>
         <p class="doc-purpose">Diagnose common build, C compiler, static linking, cache, and editor LSP issues.</p>
         
 <h2>Mental Model</h2>
@@ -129,6 +140,9 @@ which gcc cc musl-gcc zig strip</code></pre></div>
     <tr><td><code>chant build --musl</code> fails</td><td><code>musl-gcc</code> not installed</td><td>Install <code>musl-tools</code> or use <code>--static</code> fallback</td></tr>
     <tr><td><code>chant check</code> passes, <code>build</code> fails in C</td><td>Missing C headers or strict warning</td><td>Run <code>chant build --no-cache</code> and report C compiler error</td></tr>
     <tr><td>Editor shows no diagnostics</td><td><code>chant</code> binary not in editor's <code>PATH</code></td><td>Ensure <code>chant lsp</code> launches from shell/editor environment</td></tr>
+    <tr><td><code>package 'X' not found in cache</code></td><td>Dependency locked but not fetched locally</td><td>Run <code>chant sync</code> (or <code>chant vendor</code> for offline builds)</td></tr>
+    <tr><td><code>integrity mismatch</code> on cached package</td><td>Cached package directory modified or corrupted</td><td>Run <code>chant pkg clean</code> then <code>chant sync</code> to re-fetch and verify SHA-256</td></tr>
+    <tr><td><code>chant sync --frozen</code> fails</td><td><code>chant.lock</code> is missing or out of sync with <code>chant.toml</code></td><td>Run <code>chant sync</code> locally and commit updated <code>chant.lock</code></td></tr>
   </tbody>
 </table>
 
@@ -144,6 +158,15 @@ which gcc cc musl-gcc zig strip</code></pre></div>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/01_hello_vars.chs
 chant run --no-cache examples/01_hello_vars.chs</code></pre></div>
 
+        
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Diagnose common build, C compiler, static linking, cache, and editor LSP issues.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../08-reference/diagnostics-catalog.html">&larr; Previous: Diagnostics Catalog</a>
           <a href="../08-reference/glossary.html">Next: Glossary &rarr;</a>
