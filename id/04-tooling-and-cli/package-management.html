@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/04-tooling-and-cli/package-management.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/04-tooling-and-cli/package-management.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -117,7 +119,7 @@
         <div class="breadcrumb">04. Perkakas &amp; CLI / Manajemen Paket (chant pkg)</div>
         <h1>Manajemen Paket (chant pkg)</h1>
         <div class="doc-meta">
-          <span>~3 menit baca</span>
+          <span>~4 menit baca</span>
           <span>Menengah</span>
         </div>
         <div class="prereq-bar">Prasyarat: <a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></div>
@@ -131,6 +133,8 @@
    +-- 2. $XDG_CACHE_HOME/chant/pkg/chs-math@&lt;12&gt;/lib/core.chs (sesuai chant.lock + SHA-256)
    +-- 3. Local { path = "..." } di chant.toml    (override pengembangan lokal)</code></pre>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <p>Inisialisasi proyek, tambahkan dependensi Git, verifikasi sinkronisasi lockfile di CI, dan salin ke <code>vendor/</code> untuk build tanpa jaringan:</p>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant init --name my-app
@@ -168,6 +172,8 @@ checksum = "sha256:..."</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Seluruh pemanggilan Git memakai <code>Command::new("git").args([...])</code> (tanpa <code>sh -c</code>), memvalidasi skema URL (<code>https://</code>, <code>http://</code>, <code>ssh://</code>, <code>git@</code>, <code>file://</code>), menolak traversal <code>..</code> pada impor paket, serta menyertakan <code>chant.lock</code> ke hash cache build inkremental agar pembaruan versi otomatis memicu kompilasi ulang.</p>
 
@@ -203,6 +209,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../04-tooling-and-cli/incremental-build-cache.html">&larr; Sebelumnya: Cache Build Inkremental</a>
           <a href="../04-tooling-and-cli/testing-and-sanitizers.html">Berikutnya: Pengujian &amp; Sanitizer &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

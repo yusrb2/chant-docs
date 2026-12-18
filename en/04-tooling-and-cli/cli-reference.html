@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../../id/04-tooling-and-cli/cli-reference.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../../id/04-tooling-and-cli/cli-reference.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -117,7 +119,7 @@
         <div class="breadcrumb">04. Tooling &amp; CLI / CLI Reference</div>
         <h1>CLI Reference</h1>
         <div class="doc-meta">
-          <span>~3 min read</span>
+          <span>~4 min read</span>
           <span>Intermediate</span>
         </div>
         <div class="prereq-bar">Prerequisite: <a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>The <code>chant</code> binary bundles project scaffolding, formatting, static checking, security auditing, documentation generation, IR/Rust inspection, unit testing, file watching, LSP, and native ELF building in a single executable.</p>
 
+  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
+</div>
 <h2>Specification &amp; Examples</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant new script.chs --full
 chant fmt --check script.chs
@@ -160,6 +164,8 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
+</div>
 <h2>Performance &amp; Security Implications</h2>
 <p>Direct execution (<code>chant script.chs</code> or <code>#!/usr/bin/env chant</code>) uses the content-addressed cache in <code>$XDG_CACHE_HOME/chant</code> and replaces the CLI process via Unix <code>exec</code> on cache hit.</p>
 
@@ -195,6 +201,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../03-error-handling-and-safety/safe-execution-and-io.html">&larr; Previous: Safe Execution &amp; I/O</a>
           <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Next: Diagnostics &amp; Strict Mode &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

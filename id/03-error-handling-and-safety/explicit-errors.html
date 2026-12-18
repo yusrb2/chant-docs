@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/03-error-handling-and-safety/explicit-errors.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/03-error-handling-and-safety/explicit-errors.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>Chant tidak memiliki exception maupun propagasi <code>null</code> diam-diam. Setiap operasi yang berpotensi gagal—membaca berkas, mengonversi angka, membaca argumen CLI tanpa default, menjalankan subproses, memecah kolom, atau mengakses indeks—mewajibkan penanganan <code>or</code> eksplisit di titik pemanggilan (<code>[E004]</code>).</p>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 -&gt; [path] or stop "Penggunaan: tool &lt;file&gt;"
 read text from [path] -&gt; [body] or:
@@ -146,6 +150,8 @@ show "Nilai dimuat=[val]"</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Cabang guard dikompilasi langsung menjadi pemeriksaan C <code>if (!ok)</code> tanpa tabel unwinding exception (build release memakai <code>-fno-unwind-tables -fno-asynchronous-unwind-tables</code>).</p>
 
@@ -181,6 +187,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../02-language-guide/from-oop-to-chant.html">&larr; Sebelumnya: Dari OOP ke Chant</a>
           <a href="../03-error-handling-and-safety/purity-and-side-effects.html">Berikutnya: Kemurnian &amp; Efek Samping &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

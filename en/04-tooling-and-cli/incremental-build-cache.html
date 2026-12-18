@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../../id/04-tooling-and-cli/incremental-build-cache.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../../id/04-tooling-and-cli/incremental-build-cache.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -132,6 +134,8 @@
 
 Cache key = FNV-1a-64(VERSION, [imported paths + bytes], entry path + bytes, mode_tag, flag_bits)</code></pre>
 
+  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
+</div>
 <h2>Specification &amp; Examples</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code># First build populates cache; second build copies cached ELF directly
 chant build examples/01_hello_vars.chs --stats -o app
@@ -151,6 +155,8 @@ chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
+</div>
 <h2>Performance &amp; Security Implications</h2>
 <p>Cache writes go to a unique temporary file first and are promoted with atomic <code>fs::rename</code>, avoiding partial binaries under concurrent runs. Output binaries copied from <code>build-*</code> receive <code>0755</code> permissions explicitly.</p>
 
@@ -186,6 +192,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../04-tooling-and-cli/audit-and-inspection.html">&larr; Previous: Audit &amp; Inspection</a>
           <a href="../04-tooling-and-cli/package-management.html">Next: Package Management (chant pkg) &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

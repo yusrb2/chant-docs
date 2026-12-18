@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/04-tooling-and-cli/audit-and-inspection.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/04-tooling-and-cli/audit-and-inspection.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>Chant membuka hasil analisis statisnya secara transparan melalui tiga perintah inspeksi: <code>chant check --audit</code> (inventaris batas keamanan), <code>chant inspect [--map]</code> (tabel simbol + tag <code>[pure]</code>/<code>[effect]</code> + pemetaan bahasa 1:1), dan <code>chant peek --to ir|rust</code> (IR teroptimasi dan keluaran Rust).</p>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --audit examples/05_safe_exec.chs
 chant inspect --map examples/06_functions_and_tests.chs
@@ -144,6 +148,8 @@ chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Membandingkan <code>chant peek --to ir --raw</code> dengan <code>chant peek --to ir</code> memudahkan verifikasi constant folding, dead-branch elimination, dan dead-task elimination sebelum meninjau kode C.</p>
 
@@ -178,6 +184,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">&larr; Sebelumnya: Diagnostik &amp; Mode Strict</a>
           <a href="../04-tooling-and-cli/incremental-build-cache.html">Berikutnya: Cache Build Inkremental &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

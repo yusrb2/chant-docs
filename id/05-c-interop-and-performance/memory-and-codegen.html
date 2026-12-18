@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/05-c-interop-and-performance/memory-and-codegen.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/05-c-interop-and-performance/memory-and-codegen.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -133,6 +135,8 @@
       // assignment ke mut TEXT luar -&gt; chant_arena_persist_dup() -&gt; chant_perm_arena
   }</code></pre>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <p>Ketika string persisten berukuran <code>&lt;= 64</code> byte diduplikasi ke <code>chant_perm_arena</code> di dalam loop, <code>c_backend.rs</code> mengarahkannya lewat <code>chant_intern_short(s, len)</code> (tabel hash open-addressed FNV-1a yang di-resize pada load factor 70%) sehingga kunci atau label berulang berbagi satu salinan persisten:</p>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>mut last_role: TEXT = ""
@@ -155,6 +159,8 @@ show "Shell terakhir: [last_role]"</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Selective helper emission dipadukan dengan <code>-ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--build-id=none</code> dan <code>strip</code> menjaga ukuran ELF minimal tetap sangat kecil sekaligus menghindari fragmentasi heap.</p>
 
@@ -180,6 +186,7 @@ chant build examples/04_stream_file.chs --size --stats -o stream_min</code></pre
           <a href="../05-c-interop-and-performance/zero-copy-slices.html">&larr; Sebelumnya: Slice Zero-Copy</a>
           <a href="../05-c-interop-and-performance/benchmarking.html">Berikutnya: Benchmarking &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

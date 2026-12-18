@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/03-error-handling-and-safety/safe-execution-and-io.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/03-error-handling-and-safety/safe-execution-and-io.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -131,6 +133,8 @@
    +--&gt; run exec ["cmd", [tainted]]   --&gt; Diizinkan (execvp, bebas shell)
    +--&gt; to number [tainted] -&gt; [num]  --&gt; CLEAN NUMBER (tersanitasi)</code></pre>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "-s" -&gt; [flag]
 # Aman: array argv diteruskan langsung ke execvp tanpa /bin/sh
@@ -152,6 +156,8 @@ show "Port tervalidasi=[port]"</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p><code>run exec</code> dan <code>capture exec</code> melewati <code>/bin/sh</code> sepenuhnya, menghilangkan risiko injeksi metakarakter shell sekaligus memangkas overhead proses shell. Gunakan <code>each line in file</code> alih-alih <code>read lines</code> (diingatkan oleh <code>[W002]</code>) agar berkas besar di-stream tanpa memuat seluruh baris ke memori.</p>
 
@@ -187,6 +193,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../03-error-handling-and-safety/purity-and-side-effects.html">&larr; Sebelumnya: Kemurnian &amp; Efek Samping</a>
           <a href="../04-tooling-and-cli/cli-reference.html">Berikutnya: Referensi CLI &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

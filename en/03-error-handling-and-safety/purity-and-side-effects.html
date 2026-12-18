@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../../id/03-error-handling-and-safety/purity-and-side-effects.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../../id/03-error-handling-and-safety/purity-and-side-effects.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>Chant classifies every <code>task</code> as either <code>[pure]</code> (no I/O, no external state reads, no calls to effectful tasks) or <code>[effect]</code>. Developers can opt into compile-time enforcement by placing <code># @pure</code> directly above a <code>task</code> declaration; violating that boundary triggers <code>[E014]</code>.</p>
 
+  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
+</div>
 <h2>Specification &amp; Examples</h2>
 <div class="code-block"><span class="code-lang">chant</span><pre><code># Validates port range cleanly.
 # @pure
@@ -150,6 +154,8 @@ task print_port_status(port: NUMBER):
   </tbody>
 </table>
 
+  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
+</div>
 <h2>Performance &amp; Security Implications</h2>
 <p>Isolating validation and parsing logic inside <code># @pure</code> tasks guarantees deterministic behavior in unit tests (<code>test "..."</code>) and simplifies security audits because pure functions cannot spawn processes or read environment secrets.</p>
 
@@ -185,6 +191,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../03-error-handling-and-safety/explicit-errors.html">&larr; Previous: Explicit Errors</a>
           <a href="../03-error-handling-and-safety/safe-execution-and-io.html">Next: Safe Execution &amp; I/O &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../../id/05-c-interop-and-performance/c-ffi-overview.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../../id/05-c-interop-and-performance/c-ffi-overview.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>Chant does <strong>not</strong> expose an <code>extern "C"</code> syntax inside <code>.chs</code> files. Instead, C interoperability works at two concrete layers: (1) the compiler lowers every Chant program directly to clean C99 (<code>-std=c99 -Wall -Wextra -Werror</code>) linking only against <code>libc</code>/<code>glibc</code> (or <code>musl</code> via <code>--musl</code>), and (2) Chant binaries interoperate with external C tools and helper daemons via shell-free <code>run exec</code> / <code>capture exec</code> using structured framing (<code>\x1f</code> / <code>\x1e</code>) or CGI/stdio.</p>
 
+  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
+</div>
 <h2>Specification &amp; Examples</h2>
 <p>In production systems such as <code>chs-fwww</code>, C11 runtime workers (<code>fwww_httpd</code>, <code>fwww_db</code>) handle <code>epoll</code> sockets and SQL drivers while Chant binaries execute request handlers via clean <code>capture exec</code> boundaries:</p>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "status" -&gt; [cmd]
@@ -147,6 +151,8 @@ ldd tool || true</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
+</div>
 <h2>Performance &amp; Security Implications</h2>
 <p>Because generated C passes <code>-Wall -Wextra -Werror</code>, Chant catches C-level type and signedness issues during compilation. Using <code>execvp</code> instead of <code>/bin/sh</code> keeps process-level C integration immune to shell injection.</p>
 
@@ -173,6 +179,7 @@ ldd tool || true</code></pre></div>
           <a href="../04-tooling-and-cli/testing-and-sanitizers.html">&larr; Previous: Testing &amp; Sanitizers</a>
           <a href="../05-c-interop-and-performance/zero-copy-slices.html">Next: Zero-Copy Slices &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

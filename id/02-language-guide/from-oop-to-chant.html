@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/02-language-guide/from-oop-to-chant.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/02-language-guide/from-oop-to-chant.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -117,7 +119,7 @@
         <div class="breadcrumb">02. Panduan Bahasa / Dari OOP ke Chant</div>
         <h1>Dari OOP ke Chant</h1>
         <div class="doc-meta">
-          <span>~3 menit baca</span>
+          <span>~4 menit baca</span>
           <span>Menengah</span>
         </div>
         <div class="prereq-bar">Prasyarat: <a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></div>
@@ -151,6 +153,7 @@ withdraw(deposit(acc, 500), 200)   --&gt; pemanggilan fungsi C99 biasa (bisa di-
 
 <h2>Spesifikasi &amp; Contoh</h2>
 <h3>1. Encapsulation &amp; Method Chaining (Bank Account)</h3>
+<div class="sig-header"><code>task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;</code><span class="sig-badge">[pure]</span></div>
 <div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
 task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;:
     get [acc]["balance"] or 0 -&gt; [bal]
@@ -161,6 +164,10 @@ task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NU
     return [next_acc]
 
 acct_final: acct_start.deposit(500).withdraw(200)</code></pre></div>
+<div class="callout callout--lowering">
+  <div class="callout-title">Memory &amp; C Lowering</div>
+  Karena <code>acct_start.deposit(500)</code> diturunkan menjadi <code>deposit(acct_start, 500)</code>, GCC/Clang melihat pemanggilan fungsi C statis langsung tanpa indireksi vtable sehingga task murni kecil (<code>static inline</code>) dapat di-inline sepenuhnya.
+</div>
 
 <h3>2. Polimorfisme Statis (Shapes)</h3>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>enum ShapeKind:
@@ -213,6 +220,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../02-language-guide/modules-and-imports.html">&larr; Sebelumnya: Modul &amp; Impor</a>
           <a href="../03-error-handling-and-safety/explicit-errors.html">Berikutnya: Error Eksplisit &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/04-tooling-and-cli/cli-reference.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/04-tooling-and-cli/cli-reference.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -117,7 +119,7 @@
         <div class="breadcrumb">04. Perkakas &amp; CLI / Referensi CLI</div>
         <h1>Referensi CLI</h1>
         <div class="doc-meta">
-          <span>~3 menit baca</span>
+          <span>~4 menit baca</span>
           <span>Menengah</span>
         </div>
         <div class="prereq-bar">Prasyarat: <a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></div>
@@ -126,6 +128,8 @@
 <h2>Mental Model</h2>
 <p>Binary <code>chant</code> menyatukan scaffolding proyek, pemformatan, pemeriksaan statis, audit keamanan, pembuatan dokumentasi, inspeksi IR/Rust, unit testing, file watcher, LSP, dan builder ELF native dalam satu executable.</p>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant new script.chs --full
 chant fmt --check script.chs
@@ -160,6 +164,8 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Eksekusi langsung (<code>chant script.chs</code> atau <code>#!/usr/bin/env chant</code>) memanfaatkan cache content-addressed di <code>$XDG_CACHE_HOME/chant</code> dan mengganti proses CLI lewat syscall <code>exec</code> pada cache hit.</p>
 
@@ -195,6 +201,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../03-error-handling-and-safety/safe-execution-and-io.html">&larr; Sebelumnya: Eksekusi Aman &amp; I/O</a>
           <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Berikutnya: Diagnostik &amp; Mode Strict &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

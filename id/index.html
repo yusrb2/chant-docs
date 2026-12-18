@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="02-language-guide/lexical-structure.html">Panduan</a><a href="04-tooling-and-cli/cli-reference.html">CLI</a><a href="06-compiler-internals/pipeline-overview.html">Internal</a><a href="08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../en/index.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../en/index.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -117,7 +119,7 @@
         <div class="breadcrumb">Ringkasan / Ringkasan</div>
         <h1>Ringkasan</h1>
         <div class="doc-meta">
-          <span>~4 menit baca</span>
+          <span>~5 menit baca</span>
           <span>Dasar</span>
         </div>
         
@@ -140,7 +142,10 @@ Backend C99 (c_backend.rs: Two-Tier Arena, ChantSlice, mmap)
 Compiler C Sistem (gcc / cc / musl-gcc / zig cc) -&gt; ELF Native</code></pre>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<p>Skrip Chant tipikal mendeklarasikan binding immutable bertipe, memvalidasi input eksternal dengan guard <code>or</code> eksplisit, dan memformat keluaran menggunakan interpolasi <code>[var]</code>:</p>
+<div class="callout callout--rationale">
+  <div class="callout-title">Design Rationale</div>
+  Chant dikompilasi langsung ke C99 dan hanya melakukan linking ke <code>libc</code>/<code>glibc</code> (atau <code>musl</code> via <code>--musl</code>). Imutabilitas default (<code>[E002]</code>), batas kedalaman blok 3 tingkat (<code>[E005]</code>), dan pelacakan taint statis (<code>[E006]</code>) ditegakkan sebelum emisi kode C, tanpa VM maupun garbage collector.
+</div>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
 arg 1 or "25" -&gt; [raw_limit]
 to number [raw_limit] -&gt; [limit] or stop "Batas harus berupa angka valid"
@@ -201,6 +206,7 @@ cargo test</code></pre></div>
           <span></span>
           <a href="01-getting-started/installation.html">Berikutnya: Instalasi &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

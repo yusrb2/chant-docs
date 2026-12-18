@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <a href="../../en/04-tooling-and-cli/incremental-build-cache.html">English</a> | <strong>Bahasa Indonesia</strong>
+        <a href="../../en/04-tooling-and-cli/incremental-build-cache.html">EN</a> | <strong>ID</strong>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -132,6 +134,8 @@
 
 Kunci cache = FNV-1a-64(VERSION, [path + byte impor], path + byte entry, mode_tag, bit_flag)</code></pre>
 
+  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
+</div>
 <h2>Spesifikasi &amp; Contoh</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code># Build pertama mengisi cache; build kedua menyalin ELF dari cache
 chant build examples/01_hello_vars.chs --stats -o app
@@ -151,6 +155,8 @@ chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
+</div>
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Penulisan cache dilakukan ke berkas sementara unik lalu dipromosikan secara atomik dengan <code>fs::rename</code>, mencegah binary korup saat proses berjalan bersamaan. Binary keluaran yang disalin dari <code>build-*</code> diberikan izin <code>0755</code> secara eksplisit.</p>
 
@@ -186,6 +192,7 @@ chant run --sanitize practice.chs</code></pre></div>
           <a href="../04-tooling-and-cli/audit-and-inspection.html">&larr; Sebelumnya: Audit &amp; Inspeksi</a>
           <a href="../04-tooling-and-cli/package-management.html">Berikutnya: Manajemen Paket (chant pkg) &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Manual Referensi Chant v1.1.0 &mdash; Workspace compiler (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

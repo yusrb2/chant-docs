@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="02-language-guide/lexical-structure.html">Guide</a><a href="04-tooling-and-cli/cli-reference.html">CLI</a><a href="06-compiler-internals/pipeline-overview.html">Internals</a><a href="08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../id/index.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../id/index.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -140,7 +142,10 @@ C99 Backend (c_backend.rs: Two-Tier Arena, ChantSlice, mmap)
 System C Compiler (gcc / cc / musl-gcc / zig cc) -&gt; Native ELF</code></pre>
 
 <h2>Specification &amp; Examples</h2>
-<p>A typical Chant script declares typed or inferred immutable bindings, validates external inputs with explicit <code>or</code> guards, and formats output using <code>[var]</code> interpolation:</p>
+<div class="callout callout--rationale">
+  <div class="callout-title">Design Rationale</div>
+  Chant compiles directly to C99 and links only against <code>libc</code>/<code>glibc</code> (or <code>musl</code> via <code>--musl</code>). Immutability by default (<code>[E002]</code>), a hard 3-level nesting cap (<code>[E005]</code>), and static taint tracking (<code>[E006]</code>) are enforced before C emission, eliminating runtime VM and GC overhead.
+</div>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
 arg 1 or "25" -&gt; [raw_limit]
 to number [raw_limit] -&gt; [limit] or stop "Limit must be a valid number"
@@ -201,6 +206,7 @@ cargo test</code></pre></div>
           <span></span>
           <a href="01-getting-started/installation.html">Next: Installation &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 

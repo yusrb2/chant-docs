@@ -11,12 +11,14 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="brand-mark">.chs</span>
+      <a class="site-title" href="../index.html">Chant</a>
       <span class="site-subtitle">v1.1.0</span>
+      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
     </div>
     <div class="header-right">
       <div class="lang-switch">
-        <strong>English</strong> | <a href="../../id/05-c-interop-and-performance/memory-and-codegen.html">Bahasa Indonesia</a>
+        <strong>EN</strong> | <a href="../../id/05-c-interop-and-performance/memory-and-codegen.html">ID</a>
       </div>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
@@ -133,6 +135,8 @@
       // assignment to outer mut TEXT -&gt; chant_arena_persist_dup() -&gt; chant_perm_arena
   }</code></pre>
 
+  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
+</div>
 <h2>Specification &amp; Examples</h2>
 <p>When a persistent string <code>&lt;= 64</code> bytes is duplicated into <code>chant_perm_arena</code> inside a loop, <code>c_backend.rs</code> routes it through <code>chant_intern_short(s, len)</code> (an FNV-1a open-addressed table resized at 70% load factor) so repeated keys or tags in large datasets share one persistent copy:</p>
 <div class="code-block"><span class="code-lang">chant</span><pre><code>mut last_role: TEXT = ""
@@ -155,6 +159,8 @@ show "Last shell: [last_role]"</code></pre></div>
   </tbody>
 </table>
 
+  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
+</div>
 <h2>Performance &amp; Security Implications</h2>
 <p>Selective helper emission combined with <code>-ffunction-sections -fdata-sections -Wl,--gc-sections -Wl,--build-id=none</code> and <code>strip</code> keeps minimal ELF binaries tiny while avoiding heap fragmentation.</p>
 
@@ -180,6 +186,7 @@ chant build examples/04_stream_file.chs --size --stats -o stream_min</code></pre
           <a href="../05-c-interop-and-performance/zero-copy-slices.html">&larr; Previous: Zero-Copy Slices</a>
           <a href="../05-c-interop-and-performance/benchmarking.html">Next: Benchmarking &rarr;</a>
         </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 
