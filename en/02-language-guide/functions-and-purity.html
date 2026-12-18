@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Functions &amp; Purity — Chant Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -11,12 +12,16 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <span class="brand-mark">.chs</span>
-      <a class="site-title" href="../index.html">Chant</a>
-      <span class="site-subtitle">v1.1.0</span>
-      <nav class="header-nav" aria-label="Primary"><a href="../02-language-guide/lexical-structure.html">Guide</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internals</a><a href="../08-reference/language-grammar.html">Reference</a></nav>
+      <a class="brand-link" href="../index.html">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="version-badge">v1.1.0</span>
     </div>
     <div class="header-right">
+      <div class="header-search">
+        <input id="nav-filter" type="search" placeholder="Search docs ( / )..." aria-label="Search docs ( / )...">
+      </div>
       <div class="lang-switch">
         <strong>EN</strong> | <a href="../../id/02-language-guide/functions-and-purity.html">ID</a>
       </div>
@@ -26,9 +31,6 @@
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
-  <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
-  </div>
   <div class="nav-group">
     <div class="nav-group-title">Overview</div>
     <ul class="nav-list">

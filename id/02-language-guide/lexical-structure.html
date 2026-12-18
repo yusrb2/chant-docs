@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Struktur Leksikal — Chant Documentation</title>
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -11,12 +12,16 @@
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <span class="brand-mark">.chs</span>
-      <a class="site-title" href="../index.html">Chant</a>
-      <span class="site-subtitle">v1.1.0</span>
-      <nav class="header-nav" aria-label="Utama"><a href="../02-language-guide/lexical-structure.html">Panduan</a><a href="../04-tooling-and-cli/cli-reference.html">CLI</a><a href="../06-compiler-internals/pipeline-overview.html">Internal</a><a href="../08-reference/language-grammar.html">Referensi</a></nav>
+      <a class="brand-link" href="../index.html">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="version-badge">v1.1.0</span>
     </div>
     <div class="header-right">
+      <div class="header-search">
+        <input id="nav-filter" type="search" placeholder="Cari dok ( / )..." aria-label="Cari dok ( / )...">
+      </div>
       <div class="lang-switch">
         <a href="../../en/02-language-guide/lexical-structure.html">EN</a> | <strong>ID</strong>
       </div>
@@ -26,9 +31,6 @@
 
   <div class="layout">
     <aside class="sidebar" aria-label="Navigation">
-  <div class="sidebar-search">
-    <input id="nav-filter" type="search" placeholder="Cari halaman ( / )..." aria-label="Cari halaman ( / )...">
-  </div>
   <div class="nav-group">
     <div class="nav-group-title">Ringkasan</div>
     <ul class="nav-list">
