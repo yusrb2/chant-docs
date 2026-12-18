@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dari OOP ke Chant — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <a href="../../en/02-language-guide/from-oop-to-chant.html">English</a> | <strong>Bahasa Indonesia</strong>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman ( / )..." aria-label="Cari halaman ( / )...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+      <li><a href="../02-language-guide/from-oop-to-chant.html" class="active">Dari OOP ke Chant</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Manajemen Paket (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Panduan Bahasa / Dari OOP ke Chant</div>
+        <h1>Dari OOP ke Chant</h1>
+        <div class="doc-meta">
+          <span>~3 menit baca</span>
+          <span>Menengah</span>
+        </div>
+        <div class="prereq-bar">Prasyarat: <a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></div>
+        <p class="doc-purpose">Menerjemahkan pola desain berorientasi objek (encapsulation, abstraction, composition, polymorphism) ke Chant berorientasi data dengan UFCS ringan.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant sengaja meniadakan <code>class</code>, <code>extends</code>, <code>super</code>, <code>override</code>, dan vtable runtime. Sebagai gantinya, Chant memadukan data polos immutable (<code>MAP</code>, <code>LIST</code>, <code>enum</code>), <code>match</code> yang lengkap, task <code># @pure</code> eksplisit, serta <strong>Uniform Function Call Syntax (UFCS)</strong> ringan: <code>obj.foo(a, b)</code> di-desugar secara statis di parser menjadi <code>foo(obj, a, b)</code> tanpa overhead runtime C.</p>
+<pre><code>acc.deposit(500).withdraw(200)
+   |  (desugaring di parser)
+   v
+withdraw(deposit(acc, 500), 200)   --&gt; pemanggilan fungsi C99 biasa (bisa di-inline, dapat diaudit # @pure)</code></pre>
+
+<h2>Pemetaan Konsep OOP ke Chant</h2>
+<table>
+  <thead><tr><th>Konsep OOP</th><th>Pola Idiomatik Chant</th><th>Alasan</th></tr></thead>
+  <tbody>
+    <tr><td>Encapsulation</td><td>Data immutable + <code>task</code> modul dengan guard eksplisit</td><td>Mencegah bug mutasi tersembunyi (<code>[E002]</code>)</td></tr>
+    <tr><td>Abstraction</td><td>Signature task <code># @pure</code> + batas modul</td><td>Input, output, dan efek samping eksplisit (<code>[E014]</code>)</td></tr>
+    <tr><td>Composition</td><td>State <code>MAP</code> / <code>LIST</code> datar yang diteruskan ke <code>task</code> terfokus</td><td>Menghindari kerapuhan hierarki base-class</td></tr>
+    <tr><td>Polymorphism</td><td><code>enum</code> + <code>match</code> menyeluruh (<code>[E013]</code>)</td><td>Dispatch statis terverifikasi compile-time (<code>switch</code> C)</td></tr>
+    <tr><td>Inheritance / <code>extends</code></td><td>Komposisi data + helper task bersama</td><td>Nol hierarki class bertingkat</td></tr>
+    <tr><td><code>override</code> / Dynamic Dispatch</td><td>Cabang <code>match</code> eksplisit per varian <code>enum</code></td><td>Tanpa indireksi vtable; mendukung <code>static inline</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Mengapa Chant Menghindari Class dan Vtable</h2>
+<ul>
+  <li><strong>Inlining Backend C:</strong> Karena UFCS langsung diturunkan menjadi <code>foo(obj, ...)</code>, GCC/Clang dapat meng-inline task murni kecil (<code>static inline</code>) tanpa penghalang pointer fungsi tak langsung.</li>
+  <li><strong>Audit <code># @pure</code> Deterministik:</strong> Target pemanggilan statis memungkinkan <code>chant check</code> memverifikasi kemurnian secara transitif tanpa reflection maupun ambiguitas dynamic dispatch.</li>
+</ul>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<h3>1. Encapsulation &amp; Method Chaining (Bank Account)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
+task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;:
+    get [acc]["balance"] or 0 -&gt; [bal]
+    if [amount] &lt;= 0:
+        return [acc]
+    mut next_acc: map of NUMBER
+    set next_acc["balance"] = [bal] + [amount]
+    return [next_acc]
+
+acct_final: acct_start.deposit(500).withdraw(200)</code></pre></div>
+
+<h3>2. Polimorfisme Statis (Shapes)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum ShapeKind:
+    CIRCLE
+    RECTANGLE
+
+# @pure
+task area(kind: ShapeKind, a: NUMBER, b: NUMBER) -&gt; NUMBER:
+    match [kind]:
+        ShapeKind.CIRCLE -&gt; return 3.141592653589793 * [a] * [a]
+        ShapeKind.RECTANGLE -&gt; return [a] * [b]
+
+c_area: ShapeKind.CIRCLE.area(3.0, 0.0)</code></pre></div>
+
+<h3>3. Composition Over Inheritance (Game Entity)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>hero2: hero.move_by(3, 4).take_damage(25)
+info: hero2.summary()
+show "[info]"</code></pre></div>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Mengharapkan mutasi <code>self</code> di tempat:</strong> <code>acc.deposit(500)</code> mengembalikan nilai baru; simpan hasilnya atau rangkai secara berurutan.</li>
+  <li><strong>Tipe receiver tidak cocok:</strong> Jika parameter pertama <code>foo</code> tidak sesuai tipe receiver, checker memancarkan <code>[E001]</code> pada <code>file:line:col</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/oop-patterns/bank_account.chs
+chant run examples/oop-patterns/shapes.chs
+chant run examples/oop-patterns/game_entity.chs</code></pre></div>
+
+        <section class="try-it">
+  <h2>Latihan Singkat</h2>
+  <p>Buat berkas latihan <code>practice.chs</code>, terapkan pola dari halaman ini, lalu uji dengan mode strict dan sanitizer.</p>
+  <details>
+    <summary>Lihat petunjuk &amp; perintah verifikasi</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Intisari Utama</h2>
+  <ul>
+    <li>Menerjemahkan pola desain berorientasi objek (encapsulation, abstraction, composition, polymorphism) ke Chant berorientasi data dengan UFCS ringan.</li>
+    <li>Verifikasi setiap perubahan secara statis dengan <code>chant check --strict</code> dan <code>chant check --audit</code> sebelum kompilasi.</li>
+    <li>Lihat penerapan nyatanya di <a href="../07-ecosystem/chs-math.html">chs-math</a> (matematika murni) dan <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/modules-and-imports.html">&larr; Sebelumnya: Modul &amp; Impor</a>
+          <a href="../03-error-handling-and-safety/explicit-errors.html">Berikutnya: Error Eksplisit &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

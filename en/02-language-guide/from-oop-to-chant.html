@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>From OOP to Chant — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <div class="lang-switch">
+        <strong>English</strong> | <a href="../../id/02-language-guide/from-oop-to-chant.html">Bahasa Indonesia</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages ( / )..." aria-label="Filter pages ( / )...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+      <li><a href="../02-language-guide/from-oop-to-chant.html" class="active">From OOP to Chant</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Language Guide / From OOP to Chant</div>
+        <h1>From OOP to Chant</h1>
+        <div class="doc-meta">
+          <span>~3 min read</span>
+          <span>Intermediate</span>
+        </div>
+        <div class="prereq-bar">Prerequisite: <a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></div>
+        <p class="doc-purpose">Translate object-oriented design patterns (encapsulation, abstraction, composition, polymorphism) into data-oriented Chant with lightweight UFCS.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant intentionally omits <code>class</code>, <code>extends</code>, <code>super</code>, <code>override</code>, and runtime vtables. Instead, it combines plain immutable data (<code>MAP</code>, <code>LIST</code>, <code>enum</code>), exhaustive <code>match</code>, explicit <code># @pure</code> tasks, and lightweight <strong>Uniform Function Call Syntax (UFCS)</strong>: <code>obj.foo(a, b)</code> statically desugars in the parser into <code>foo(obj, a, b)</code> with zero C runtime overhead.</p>
+<pre><code>acc.deposit(500).withdraw(200)
+   |  (parser desugaring)
+   v
+withdraw(deposit(acc, 500), 200)   --&gt; plain C99 function calls (inlineable, # @pure auditable)</code></pre>
+
+<h2>OOP to Chant Mapping</h2>
+<table>
+  <thead><tr><th>OOP Concept</th><th>Chant Idiom</th><th>Why</th></tr></thead>
+  <tbody>
+    <tr><td>Encapsulation</td><td>Immutable data + module <code>task</code>s with explicit guards</td><td>No hidden mutation bugs (<code>[E002]</code>)</td></tr>
+    <tr><td>Abstraction</td><td><code># @pure</code> task signatures + module boundaries</td><td>Explicit inputs, outputs, and side effects (<code>[E014]</code>)</td></tr>
+    <tr><td>Composition</td><td>Flat <code>MAP</code> / <code>LIST</code> state passed to focused <code>task</code>s</td><td>Avoids fragile base-class coupling</td></tr>
+    <tr><td>Polymorphism</td><td><code>enum</code> + exhaustive <code>match</code> (<code>[E013]</code>)</td><td>Compile-time verified static dispatch (C <code>switch</code>)</td></tr>
+    <tr><td>Inheritance / <code>extends</code></td><td>Data composition + shared helper tasks</td><td>Zero deep class hierarchies</td></tr>
+    <tr><td><code>override</code> / Dynamic Dispatch</td><td>Explicit <code>match</code> arms per <code>enum</code> variant</td><td>No vtable indirection; enables <code>static inline</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Why Chant Avoids Classes and Vtables</h2>
+<ul>
+  <li><strong>C Backend Inlining:</strong> Because UFCS desugars directly to <code>foo(obj, ...)</code>, GCC/Clang can inline small <code>static inline</code> pure tasks across call sites without indirect function-pointer barriers.</li>
+  <li><strong>Deterministic <code># @pure</code> Auditing:</strong> Static call targets let <code>chant check</code> verify purity transitively without runtime reflection or dynamic dispatch ambiguity.</li>
+</ul>
+
+<h2>Specification &amp; Examples</h2>
+<h3>1. Encapsulation &amp; Method Chaining (Bank Account)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
+task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;:
+    get [acc]["balance"] or 0 -&gt; [bal]
+    if [amount] &lt;= 0:
+        return [acc]
+    mut next_acc: map of NUMBER
+    set next_acc["balance"] = [bal] + [amount]
+    return [next_acc]
+
+acct_final: acct_start.deposit(500).withdraw(200)</code></pre></div>
+
+<h3>2. Static Polymorphism (Shapes)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum ShapeKind:
+    CIRCLE
+    RECTANGLE
+
+# @pure
+task area(kind: ShapeKind, a: NUMBER, b: NUMBER) -&gt; NUMBER:
+    match [kind]:
+        ShapeKind.CIRCLE -&gt; return 3.141592653589793 * [a] * [a]
+        ShapeKind.RECTANGLE -&gt; return [a] * [b]
+
+c_area: ShapeKind.CIRCLE.area(3.0, 0.0)</code></pre></div>
+
+<h3>3. Composition Over Inheritance (Game Entity)</h3>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>hero2: hero.move_by(3, 4).take_damage(25)
+info: hero2.summary()
+show "[info]"</code></pre></div>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Expecting in-place <code>self</code> mutation:</strong> <code>acc.deposit(500)</code> returns a new value; bind the result (<code>acct_final: acct_start.deposit(500)</code>) or chain it.</li>
+  <li><strong>Receiver type mismatch:</strong> If the first parameter of <code>foo</code> does not match the receiver's type, the checker emits <code>[E001]</code> at <code>file:line:col</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/oop-patterns/bank_account.chs
+chant run examples/oop-patterns/shapes.chs
+chant run examples/oop-patterns/game_entity.chs</code></pre></div>
+
+        <section class="try-it">
+  <h2>Try It</h2>
+  <p>Create a scratch file <code>practice.chs</code>, apply the pattern from this page, and verify it with strict checks and sanitizers.</p>
+  <details>
+    <summary>Show verification commands</summary>
+    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
+chant check --strict practice.chs
+chant run --sanitize practice.chs</code></pre></div>
+  </details>
+</section>
+        <section class="key-takeaways">
+  <h2>Key Takeaways</h2>
+  <ul>
+    <li>Translate object-oriented design patterns (encapsulation, abstraction, composition, polymorphism) into data-oriented Chant with lightweight UFCS.</li>
+    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
+    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
+  </ul>
+</section>
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/modules-and-imports.html">&larr; Previous: Modules &amp; Imports</a>
+          <a href="../03-error-handling-and-safety/explicit-errors.html">Next: Explicit Errors &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
