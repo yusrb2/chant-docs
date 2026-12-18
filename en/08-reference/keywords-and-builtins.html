@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Keywords &amp; Built-ins — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/08-reference/keywords-and-builtins.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html" class="active">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">08. Reference / Keywords &amp; Built-ins</div>
+        <h1>Keywords &amp; Built-ins</h1>
+        <p class="doc-purpose">Complete lookup table of reserved lexer keywords, contextual keywords, type keywords, and built-in expressions.</p>
+        
+<h2>Mental Model</h2>
+<p><code>lexer.rs</code> reserves 24 hard keywords as dedicated <code>TokenKind</code> variants, while additional structural and built-in words are recognized contextually by <code>parser.rs</code>.</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>current_os: os
+ts: timestamp
+arg_list: args
+n: count of arg_list
+show "os=[current_os] ts=[ts] argc=[n]"</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Group</th><th>Exact Identifiers</th></tr></thead>
+  <tbody>
+    <tr><td>Reserved Lexer Keywords (24)</td><td><code>mut</code>, <code>ask</code>, <code>to</code>, <code>number</code>, <code>show</code>, <code>calc</code>, <code>if</code>, <code>else</code>, <code>or</code>, <code>stop</code>, <code>skip</code>, <code>and</code>, <code>not</code>, <code>is</code>, <code>empty</code>, <code>true</code>, <code>false</code>, <code>run</code>, <code>read</code>, <code>write</code>, <code>find</code>, <code>add</code>, <code>remove</code>, <code>each</code></td></tr>
+    <tr><td>Types</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>SLICE</code>, <code>LIST&lt;T&gt;</code>, <code>MAP&lt;TEXT, V&gt;</code></td></tr>
+    <tr><td>Contextual Keywords</td><td><code>task</code>, <code>enum</code>, <code>match</code>, <code>test</code>, <code>assert</code>, <code>import</code>, <code>return</code>, <code>call</code>, <code>do</code>, <code>arg</code>, <code>env</code>, <code>capture</code>, <code>exec</code>, <code>split</code>, <code>extract</code>, <code>get</code>, <code>set</code>, <code>append</code>, <code>repeat</code>, <code>forever</code>, <code>times</code>, <code>break</code>, <code>exit</code>, <code>sleep</code>, <code>ms</code>, <code>s</code>, <code>into</code>, <code>from</code>, <code>by</code>, <code>with</code>, <code>in</code>, <code>at</code>, <code>of</code>, <code>text</code>, <code>lines</code>, <code>file</code>, <code>map</code></td></tr>
+    <tr><td>Built-in Expressions</td><td><code>args</code>, <code>count of &lt;var|args&gt;</code>, <code>now</code>, <code>timestamp</code>, <code>os</code>, <code>arch</code>, <code>files in &lt;dir&gt;</code>, <code>split &lt;t&gt; by &lt;s&gt;</code>, <code>join &lt;l&gt; with &lt;s&gt;</code>, <code>replace &lt;o&gt; with &lt;n&gt; in &lt;t&gt;</code>, <code>at &lt;i&gt; in &lt;l&gt; [or &lt;d&gt;]</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p><code>args</code>, <code>env</code>, <code>ask</code>, <code>read</code>, <code>capture</code>, and <code>files in</code> automatically taint their outputs at compile time.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using a reserved keyword as a variable name:</strong> Identifiers like <code>number</code>, <code>read</code>, or <code>run</code> are reserved lexer tokens (though <code>add</code>, <code>remove</code>, <code>find</code>, <code>read</code>, <code>write</code>, <code>run</code> are accepted as <code>task</code> names).</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant -e 'show os; show arch'</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../08-reference/language-grammar.html">&larr; Previous: Language Grammar (EBNF)</a>
+          <a href="../08-reference/diagnostics-catalog.html">Next: Diagnostics Catalog &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

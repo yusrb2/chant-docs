@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enum &amp; Pattern Matching — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/02-language-guide/enums-and-pattern-matching.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html" class="active">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Panduan Bahasa / Enum &amp; Pattern Matching</div>
+        <h1>Enum &amp; Pattern Matching</h1>
+        <p class="doc-purpose">Mengganti string ajaib dengan enum integer compile-time yang aman tipe serta percabangan match yang dijamin lengkap.</p>
+        
+<h2>Mental Model</h2>
+<p><code>enum</code> di Chant mendefinisikan himpunan status bernama tanpa payload. Pada tahap codegen, enum diturunkan ke <code>typedef enum</code> integer di C dengan nol alokasi heap, sedangkan <code>match</code> diturunkan ke <code>switch</code> C dan diperiksa kelengkapannya secara statis (<code>[E013]</code>).</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum Status:
+    IDLE
+    RUNNING
+    DONE
+
+task describe(s: Status) -&gt; TEXT:
+    match [s]:
+        Status.IDLE -&gt; return "menunggu"
+        Status.RUNNING -&gt; return "berjalan"
+        Status.DONE -&gt; return "selesai"
+
+task from_code(code: NUMBER) -&gt; Status:
+    match [code]:
+        0 -&gt; return Status.IDLE
+        1 -&gt; return Status.RUNNING
+        _ -&gt; return Status.DONE
+
+state: Status = Status.RUNNING
+label: call describe([state])
+show "state=[state] label=[label]"</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Aturan</th><th>Perilaku</th><th>Diagnostik</th></tr></thead>
+  <tbody>
+    <tr><td>Penempatan top-level</td><td><code>enum</code> wajib dideklarasikan di tingkat atas berkas</td><td><code>[E010]</code> jika bersarang</td></tr>
+    <tr><td>Varian tidak kosong</td><td>Minimal satu identifier varian</td><td><code>[P050]</code> jika kosong</td></tr>
+    <tr><td>Exhaustiveness</td><td><code>match</code> pada <code>enum</code> tanpa <code>_</code> wajib mencakup semua varian</td><td><code>[E013]</code> jika ada yang terlewat</td></tr>
+    <tr><td>Subjek <code>match</code> valid</td><td><code>Enum</code>, <code>NUMBER</code>, atau <code>TEXT</code></td><td><code>[E001]</code> selain itu</td></tr>
+    <tr><td>Cabang duplikat / mati</td><td>Pola berulang atau cabang setelah <code>_</code></td><td><code>[W004]</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Perbandingan <code>enum</code> dikompilasi menjadi kesetaraan integer satu instruksi, bukan <code>strcmp</code>. Tabel nama varian (<code>chant_enum_names_&lt;Name&gt;[]</code>) hanya di-emit di <code>.rodata</code> bila enum benar-benar diinterpolasi ke teks.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Mencampur <code>enum</code> dengan <code>NUMBER</code>:</strong> <code>enum Status</code> tidak bisa dibandingkan langsung dengan angka tanpa fungsi pemetaan eksplisit.</li>
+  <li><strong>Menambah varian baru tanpa memperbarui <code>match</code>:</strong> Penambahan varian otomatis menandai seluruh <code>match</code> non-wildcard dengan <code>[E013]</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/09_enum_match.chs
+chant run examples/09_enum_match.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/collections-and-strings.html">&larr; Sebelumnya: Koleksi &amp; String</a>
+          <a href="../02-language-guide/modules-and-imports.html">Berikutnya: Modul &amp; Impor &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

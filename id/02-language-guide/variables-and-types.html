@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variabel &amp; Tipe — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/02-language-guide/variables-and-types.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html" class="active">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Panduan Bahasa / Variabel &amp; Tipe</div>
+        <h1>Variabel &amp; Tipe</h1>
+        <p class="doc-purpose">Mendeklarasikan binding immutable dan mutable dengan sistem tipe statis ketat tanpa koersi implisit.</p>
+        
+<h2>Mental Model</h2>
+<p>Variabel di Chant bersifat <strong>immutable secara default</strong>. Mutabilitas harus dinyatakan eksplisit dengan kata kunci <code>mut</code>, dan tipe dikunci secara ketat (<code>[E001]</code>): angka tidak otomatis berubah menjadi teks saat memakai <code>+</code>, dan angka tidak pernah dianggap boolean.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
+limit: NUMBER = 100
+enabled: FLAG = true
+view: SLICE = [app]
+
+mut counter: NUMBER = 0
+counter += 1
+counter++</code></pre></div>
+<p>Anotasi tipe dapat dihilangkan apabila inisialisasi sudah menentukan tipe (<code>app: "Chant"</code>, <code>mut counter: 0</code>). List kosong (<code>mut items: []</code>) mengunci tipe elemennya pada operasi <code>add</code> atau assignment pertama.</p>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Kata Kunci Tipe</th><th>Representasi Internal</th><th>Penurunan C99</th><th>Catatan</th></tr></thead>
+  <tbody>
+    <tr><td><code>TEXT</code></td><td><code>Type::Text</code></td><td><code>const char *</code></td><td>String NUL-terminated di arena</td></tr>
+    <tr><td><code>NUMBER</code></td><td><code>Type::Number</code></td><td><code>double</code></td><td>IEEE 754 double; fast-path integer pada I/O</td></tr>
+    <tr><td><code>FLAG</code></td><td><code>Type::Flag</code></td><td><code>bool</code> (<code>&lt;stdbool.h&gt;</code>)</td><td>Literal <code>true</code> / <code>false</code>; dicetak sebagai <code>"true"</code>/<code>"false"</code></td></tr>
+    <tr><td><code>SLICE</code></td><td><code>Type::Slice</code></td><td><code>ChantSlice</code></td><td>Zero-copy <code>{ const char *ptr; size_t len; }</code></td></tr>
+    <tr><td><code>LIST&lt;T&gt;</code></td><td><code>Type::List</code></td><td><code>ChantTextList</code> / <code>ChantNumList</code> / <code>ChantFlagList</code></td><td><code>T</code> berupa <code>TEXT</code>, <code>NUMBER</code>, atau <code>FLAG</code></td></tr>
+    <tr><td><code>MAP&lt;TEXT, V&gt;</code></td><td><code>Type::MapText</code> / <code>MapNumber</code></td><td><code>ChantTextMap</code> / <code>ChantNumMap</code></td><td><code>V</code> berupa <code>TEXT</code> atau <code>NUMBER</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Imutabilitas default memungkinkan <code>ir_opt.rs</code> merambatkan konstanta lintas pernyataan dan task, serta membantu <code>c_backend.rs</code> menghindari duplikasi memori yang tidak perlu.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Mengubah binding immutable:</strong> Menulis <code>x = 2</code> pada variabel tanpa <code>mut</code> gagal dengan <code>[E002]</code>.</li>
+  <li><strong>Memakai <code>BOOL</code> alih-alih <code>FLAG</code>:</strong> Kata kunci tipe boolean di Chant adalah <code>FLAG</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant inspect examples/01_hello_vars.chs
+chant explain E002</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/lexical-structure.html">&larr; Sebelumnya: Struktur Leksikal</a>
+          <a href="../02-language-guide/operators-and-expressions.html">Berikutnya: Operator &amp; Ekspresi &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

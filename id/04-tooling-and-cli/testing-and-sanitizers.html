@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pengujian &amp; Sanitizer — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/04-tooling-and-cli/testing-and-sanitizers.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html" class="active">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">04. Perkakas &amp; CLI / Pengujian &amp; Sanitizer</div>
+        <h1>Pengujian &amp; Sanitizer</h1>
+        <p class="doc-purpose">Menulis unit test tersemat dengan blok test/assert serta memverifikasi keamanan memori di bawah AddressSanitizer dan UndefinedBehaviorSanitizer.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant menyematkan unit test langsung di dalam berkas <code>.chs</code> lewat blok top-level <code>test "nama":</code> dan pernyataan <code>assert &lt;flag&gt;</code>. Pada <code>chant build</code> normal, dead-task elimination membuang helper khusus test; pada <code>chant test</code>, <code>emit_c_tests</code> mengompilasi runner pengujian khusus.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
+task clamp_non_neg(v: NUMBER) -&gt; NUMBER:
+    if [v] &lt; 0:
+        return 0
+    return [v]
+
+test "clamp_non_neg menangani nilai negatif dan positif":
+    assert call clamp_non_neg(-5) is 0
+    assert call clamp_non_neg(12) is 12</code></pre></div>
+<p>Jalankan pengujian secara normal atau dengan AddressSanitizer + UndefinedBehaviorSanitizer:</p>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant test examples/06_functions_and_tests.chs
+chant test --sanitize examples/06_functions_and_tests.chs
+chant run --sanitize examples/04_stream_file.chs</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Opsi</th><th>Flag GCC</th><th>Lingkungan Runtime</th></tr></thead>
+  <tbody>
+    <tr><td><code>chant test</code> default</td><td><code>-Os</code> + section GC</td><td>Eksekusi native standar dengan reset arena per-test</td></tr>
+    <tr><td><code>--sanitize</code></td><td><code>-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 -Wall -Wextra -Werror</code></td><td><code>ASAN_OPTIONS=detect_leaks=1:halt_on_error=1</code><br><code>UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Menjalankan <code>--sanitize</code> di CI memastikan reset arena, promosi escape (<code>chant_arena_persist_dup</code>), slice <code>mmap</code>, dan parser angka kustom bebas dari use-after-free, buffer overflow, memory leak, maupun undefined behavior.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Memakai <code>assert</code> di luar blok <code>test</code>:</strong> <code>assert</code> hanya sah di dalam blok <code>test "..."</code> tingkat atas (<code>[E001]</code>).</li>
+  <li><strong>Menaruh <code>test</code> di dalam <code>task</code> atau <code>if</code>:</strong> Blok <code>test</code> wajib berada di top-level (<code>[E010]</code>).</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant test --sanitize examples/06_functions_and_tests.chs
+chant test --sanitize examples/09_enum_match.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../04-tooling-and-cli/incremental-build-cache.html">&larr; Sebelumnya: Cache Build Inkremental</a>
+          <a href="../05-c-interop-and-performance/c-ffi-overview.html">Berikutnya: Ikhtisar Interop C &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

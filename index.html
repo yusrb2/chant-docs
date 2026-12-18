@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chant Documentation</title>
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <a class="site-title" href="index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="en/index.html">English</a> | <a href="id/index.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <main class="landing-wrap">
+    <h1>Chant Documentation</h1>
+    <p>
+      Official technical reference for <strong>Chant</strong> (<code>.chs</code>), a compiled scripting language
+      written in Rust that lowers checked programs to C99 and builds standalone native 64-bit ELF binaries.
+      Select a language below to begin.
+    </p>
+
+    <div class="landing-links">
+      <a class="landing-card" href="en/index.html">
+        <h2>English Documentation</h2>
+        <p>Language guide, static taint safety, CLI tooling, C99 codegen internals, and reference tables.</p>
+      </a>
+      <a class="landing-card" href="id/index.html">
+        <h2>Dokumentasi Bahasa Indonesia</h2>
+        <p>Panduan bahasa, keamanan taint statis, perkakas CLI, internal codegen C99, dan tabel referensi.</p>
+      </a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Property</th>
+          <th>Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Compiler Workspace Version</td>
+          <td><code>1.1.0</code> (Rust edition 2021)</td>
+        </tr>
+        <tr>
+          <td>Compilation Target</td>
+          <td>C99 compiled via <code>gcc</code>, <code>cc</code>, <code>musl-gcc</code>, or <code>zig cc</code> to native ELF</td>
+        </tr>
+        <tr>
+          <td>Core Guarantees</td>
+          <td>Immutable bindings by default (<code>[E002]</code>), max nesting depth 3 (<code>[E005]</code>), static taint shield (<code>[E006]</code>)</td>
+        </tr>
+        <tr>
+          <td>Source Repository</td>
+          <td><a href="https://github.com/yusrb2/chant-chs">github.com/yusrb2/chant-chs</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </main>
+</body>
+</html>

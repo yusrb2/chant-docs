@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enums &amp; Pattern Matching — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/02-language-guide/enums-and-pattern-matching.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html" class="active">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Language Guide / Enums &amp; Pattern Matching</div>
+        <h1>Enums &amp; Pattern Matching</h1>
+        <p class="doc-purpose">Replace magic strings with type-safe compile-time integer enums and exhaustive match statements.</p>
+        
+<h2>Mental Model</h2>
+<p>An <code>enum</code> in Chant defines a closed set of named states without payloads. At codegen time, enums lower to C <code>typedef enum</code> integers with zero heap allocation, while <code>match</code> lowers to a C <code>switch</code> statement and is statically checked for exhaustiveness (<code>[E013]</code>).</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum Status:
+    IDLE
+    RUNNING
+    DONE
+
+task describe(s: Status) -&gt; TEXT:
+    match [s]:
+        Status.IDLE -&gt; return "waiting"
+        Status.RUNNING -&gt; return "active"
+        Status.DONE -&gt; return "finished"
+
+task from_code(code: NUMBER) -&gt; Status:
+    match [code]:
+        0 -&gt; return Status.IDLE
+        1 -&gt; return Status.RUNNING
+        _ -&gt; return Status.DONE
+
+state: Status = Status.RUNNING
+label: call describe([state])
+show "state=[state] label=[label]"</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Rule</th><th>Behavior</th><th>Diagnostic</th></tr></thead>
+  <tbody>
+    <tr><td>Top-level placement</td><td><code>enum</code> must be declared at file top level</td><td><code>[E010]</code> if nested</td></tr>
+    <tr><td>Non-empty variants</td><td>At least one variant identifier required</td><td><code>[P050]</code> if empty</td></tr>
+    <tr><td>Exhaustiveness</td><td>Matching an <code>enum</code> without <code>_</code> must cover all variants</td><td><code>[E013]</code> if missing</td></tr>
+    <tr><td>Supported match subjects</td><td><code>Enum</code>, <code>NUMBER</code>, or <code>TEXT</code></td><td><code>[E001]</code> otherwise</td></tr>
+    <tr><td>Duplicate / unreachable arm</td><td>Repeated pattern or arm after <code>_</code></td><td><code>[W004]</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p><code>enum</code> comparisons compile to single-instruction integer equality instead of <code>strcmp</code>. Variant name arrays (<code>chant_enum_names_&lt;Name&gt;[]</code>) are only emitted in `.rodata` if the enum is actually interpolated into text.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Mixing enum types with numbers:</strong> An <code>enum Status</code> cannot be compared directly to a <code>NUMBER</code> without an explicit mapping task.</li>
+  <li><strong>Forgetting a new variant in <code>match</code>:</strong> Adding a variant to <code>enum</code> immediately flags all non-wildcard <code>match</code> blocks with <code>[E013]</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/09_enum_match.chs
+chant run examples/09_enum_match.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/collections-and-strings.html">&larr; Previous: Collections &amp; Strings</a>
+          <a href="../02-language-guide/modules-and-imports.html">Next: Modules &amp; Imports &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

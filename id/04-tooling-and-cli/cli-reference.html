@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referensi CLI — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/04-tooling-and-cli/cli-reference.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html" class="active">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">04. Perkakas &amp; CLI / Referensi CLI</div>
+        <h1>Referensi CLI</h1>
+        <p class="doc-purpose">Referensi lengkap seluruh subperintah, flag, dan mode eksekusi pada crates/chant_cli/src/main.rs.</p>
+        
+<h2>Mental Model</h2>
+<p>Binary <code>chant</code> menyatukan scaffolding proyek, pemformatan, pemeriksaan statis, audit keamanan, pembuatan dokumentasi, inspeksi IR/Rust, unit testing, file watcher, LSP, dan builder ELF native dalam satu executable.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant new script.chs --full
+chant fmt --check script.chs
+chant check --strict --audit script.chs
+chant test --sanitize script.chs
+chant build script.chs --release --stats -o script
+chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Perintah</th><th>Flag</th><th>Kegunaan</th></tr></thead>
+  <tbody>
+    <tr><td><code>new &lt;file.chs&gt;</code></td><td><code>--full</code>, <code>--example</code></td><td>Membuat templat skrip minimal atau lengkap</td></tr>
+    <tr><td><code>check &lt;file.chs&gt;</code></td><td><code>--strict</code>, <code>--audit</code></td><td>Cek tipe/taint/kemurnian; <code>--strict</code> menggagalkan warning</td></tr>
+    <tr><td><code>build &lt;file.chs&gt;</code></td><td><code>-o &lt;out&gt;</code>, <code>--release</code>, <code>--size</code>, <code>--debug</code>, <code>--fast-build</code>, <code>--native</code>, <code>--musl</code>, <code>--static</code>, <code>--no-cache</code>, <code>--clean</code>, <code>--stats</code></td><td>Mengompilasi ke ELF 64-bit native</td></tr>
+    <tr><td><code>run &lt;file.chs&gt;</code></td><td><code>--dry-run</code>, <code>--no-cache</code>, <code>--sanitize</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Mengompilasi (dengan cache) lalu menjalankan</td></tr>
+    <tr><td><code>test &lt;file.chs&gt;</code></td><td><code>--sanitize</code>, <code>--no-cache</code>, <code>--clean</code></td><td>Menjalankan blok <code>test "..."</code> tersemat</td></tr>
+    <tr><td><code>inspect &lt;file.chs&gt;</code></td><td><code>--map</code></td><td>Menampilkan enum, task, simbol, dan peta bahasa 1:1</td></tr>
+    <tr><td><code>doc &lt;file.chs&gt;</code></td><td><code>--out &lt;file.md&gt;</code>, <code>-o &lt;file.md&gt;</code></td><td>Menghasilkan dokumentasi Markdown dari komentar <code>#</code></td></tr>
+    <tr><td><code>explain &lt;CODE&gt;</code></td><td>—</td><td>Menjelaskan kode diagnostik (<code>E001..E014</code>, <code>W001..W005</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>)</td></tr>
+    <tr><td><code>peek &lt;file.chs&gt;</code></td><td><code>--to rust|ir</code>, <code>--raw</code></td><td>Menampilkan IR atau padanan Rust berdampingan</td></tr>
+    <tr><td><code>fmt &lt;file.chs&gt;...</code></td><td><code>--check</code></td><td>Memformat ke gaya 4-spasi kanonik dan <code>-&gt; [var]</code></td></tr>
+    <tr><td><code>watch &lt;file.chs&gt;</code></td><td><code>--run</code>, <code>--check-only</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Memantau perubahan setiap 300ms pada entry &amp; modul impor</td></tr>
+    <tr><td><code>lsp</code></td><td>—</td><td>Menjalankan Language Server JSON-RPC 2.0 di stdio</td></tr>
+    <tr><td><code>-e</code> / <code>--eval</code></td><td><code>--dry-run</code>, <code>--no-cache</code>, <code>--verbose</code>, <code>-v</code></td><td>Menjalankan cuplikan inline dipisahkan titik koma</td></tr>
+    <tr><td><code>&lt;file.chs&gt; [ARGS...]</code></td><td>—</td><td>Mode eksekusi langsung / shebang</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Eksekusi langsung (<code>chant script.chs</code> atau <code>#!/usr/bin/env chant</code>) memanfaatkan cache content-addressed di <code>$XDG_CACHE_HOME/chant</code> dan mengganti proses CLI lewat syscall <code>exec</code> pada cache hit.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Memakai <code>--raw</code> bersama <code>--to rust</code>:</strong> <code>--raw</code> hanya berlaku untuk <code>chant peek --to ir</code>.</li>
+  <li><strong>Menaruh argumen skrip sebelum <code>--</code> pada <code>chant run</code>:</strong> Letakkan argumen skrip setelah pemisah <code>--</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant --help
+chant explain E006</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../03-error-handling-and-safety/safe-execution-and-io.html">&larr; Sebelumnya: Eksekusi Aman &amp; I/O</a>
+          <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Berikutnya: Diagnostik &amp; Mode Strict &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

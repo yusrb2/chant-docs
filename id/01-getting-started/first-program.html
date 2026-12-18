@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Program Pertama — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/01-getting-started/first-program.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html" class="active">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">01. Memulai / Program Pertama</div>
+        <h1>Program Pertama</h1>
+        <p class="doc-purpose">Membuat kerangka skrip, memeriksa tipe secara statis, menjalankan, dan mengompilasi program Chant pertama menjadi binary ELF native.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant memisahkan verifikasi statis (<code>chant check</code>) dari kompilasi native (<code>chant build</code>) dan eksekusi ber-cache (<code>chant run</code>). Anda juga dapat mengeksekusi berkas <code>.chs</code> secara langsung lewat <code>chant hello.chs</code> atau shebang <code>#!/usr/bin/env chant</code>.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<p>Buat skrip awal, periksa, lalu kompilasi menjadi binary native:</p>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant new hello.chs
+chant check --strict hello.chs
+chant run hello.chs
+chant build hello.chs --release --stats -o hello
+./hello</code></pre></div>
+<p>Contoh isi skrip <code>hello.chs</code> minimal:</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>#!/usr/bin/env chant
+app: TEXT = "Chant"
+version: NUMBER = 1.1
+show "Halo dari [app] v[version]"</code></pre></div>
+<p>Baris 1 memungkinkan eksekusi langsung setelah <code>chmod +x hello.chs</code>; baris 2–3 mendeklarasikan konstanta immutable bertipe; baris 4 menginterpolasi keduanya ke stdout.</p>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Perintah</th><th>Perilaku</th><th>Keluaran</th></tr></thead>
+  <tbody>
+    <tr><td><code>chant new &lt;file.chs&gt;</code></td><td>Membuat skrip awal minimal</td><td>Menolak menimpa berkas yang sudah ada</td></tr>
+    <tr><td><code>chant new &lt;file.chs&gt; --full</code></td><td>Membuat templat CLI lengkap</td><td>Menyertakan <code>arg</code>, <code>task</code>, dan blok <code>test</code></td></tr>
+    <tr><td><code>chant run &lt;file.chs&gt;</code></td><td>Mengompilasi ke cache lalu menjalankan</td><td>Meneruskan argumen setelah <code>--</code></td></tr>
+    <tr><td><code>chant run --dry-run &lt;file.chs&gt;</code></td><td>Simulasi AST in-process</td><td>Tanpa memanggil compiler C</td></tr>
+    <tr><td><code>chant build &lt;file.chs&gt; --stats</code></td><td>Membangun binary ELF release</td><td>Mencetak mode, ukuran byte, dan waktu build</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p><code>chant build</code> menggunakan mode <code>--release</code> secara default (<code>-O2 -flto</code> plus pemangkasan dead section), menghasilkan binary tanpa interpreter maupun shared library khusus Chant.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Menimpa berkas dengan <code>chant new</code>:</strong> <code>chant new</code> langsung berhenti jika path tujuan sudah ada.</li>
+  <li><strong>Lupa pemisah <code>--</code> untuk argumen skrip:</strong> Gunakan <code>chant run app.chs -- arg1</code> agar flag tidak ditafsirkan sebagai flag milik <code>chant</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict hello.chs
+chant build hello.chs --stats -o hello
+file ./hello</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../01-getting-started/installation.html">&larr; Sebelumnya: Instalasi</a>
+          <a href="../01-getting-started/project-layout.html">Berikutnya: Struktur Proyek &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

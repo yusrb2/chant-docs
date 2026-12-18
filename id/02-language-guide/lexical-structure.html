@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Struktur Leksikal — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/02-language-guide/lexical-structure.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html" class="active">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Panduan Bahasa / Struktur Leksikal</div>
+        <h1>Struktur Leksikal</h1>
+        <p class="doc-purpose">Memahami aturan lexer zero-copy Chant: komentar, indentasi spasi, escape string, sintaks interpolasi, dan token.</p>
+        
+<h2>Mental Model</h2>
+<p><code>lexer.rs</code> memecah sumber UTF-8 menjadi token <code>Token&lt;'src&gt;</code> yang meminjam irisan <code>&amp;'src str</code> langsung dari teks sumber tanpa menyalin string. Spasi di awal baris menggerakkan stack indentasi yang dimulai dari <code>[0]</code>, menghasilkan token <code>Indent</code> dan <code>Dedent</code> pada batas blok.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<p>Komentar, escape, dan interpolasi mengikuti aturan ketat berikut:</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># Komentar satu baris (diabaikan oleh stack indentasi)
+name: "Chant"
+show "\e[32m[OK]\e[0m name=[name] kurung_literal=\[x\]"</code></pre></div>
+<p>Saat dekoding string (<code>ir::unescape_chant_str</code>), <code>\e</code> menjadi ESC (<code>0x1b</code>), <code>\xHH</code> menjadi byte ASCII (<code>0 &lt; b &lt;= 0x7f</code>), dan <code>\[</code> / <code>\]</code> menghasilkan tanda kurung siku literal tanpa memicu interpolasi. Kurung tidak berpasangan seperti <code>[OK]</code> atau kode ANSI seperti <code>\e[32m</code> tetap menjadi teks literal.</p>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Elemen Leksikal</th><th>Aturan</th><th>Error saat Dilanggar</th></tr></thead>
+  <tbody>
+    <tr><td>Indentasi</td><td>Hanya spasi; dedent harus cocok dengan level stack terbuka</td><td><code>[L001]</code> (tab), <code>[L002]</code> (tidak konsisten)</td></tr>
+    <tr><td>Komentar</td><td><code>#</code> hingga akhir baris; baris kosong/komentar tidak mengubah indent</td><td>—</td></tr>
+    <tr><td>String</td><td>Tanda kutip ganda <code>"..."</code>, hanya satu baris</td><td><code>[L005]</code> (tidak tertutup)</td></tr>
+    <tr><td>Interpolasi</td><td><code>[ident]</code> dengan pola <code>[A-Za-z_][A-Za-z0-9_]*</code></td><td>Urutan non-ident tetap literal</td></tr>
+    <tr><td>Angka</td><td><code>[0-9]+</code> dengan opsional <code>.[0-9]+</code></td><td><code>[L006]</code> untuk karakter tak dikenal</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Karena lexer meminjam langsung dari buffer sumber dan interpolasi hanya menerima identifier valid pada waktu kompilasi, pola kurung bersarang atau tidak valid tidak dapat mengeksekusi ekspresi arbitrer di dalam string.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>String multi-baris mentah:</strong> String tidak boleh melintasi newline; gunakan urutan escape <code>\n</code>.</li>
+  <li><strong>Ekspresi di dalam <code>[...]</code>:</strong> <code>"[a + b]"</code> diperlakukan sebagai teks literal; simpan hasil ke variabel terlebih dahulu.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check examples/04_stream_file.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../01-getting-started/editor-and-formatting.html">&larr; Sebelumnya: Editor &amp; Pemformatan</a>
+          <a href="../02-language-guide/variables-and-types.html">Berikutnya: Variabel &amp; Tipe &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

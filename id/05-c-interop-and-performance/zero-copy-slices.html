@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slice Zero-Copy — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/05-c-interop-and-performance/zero-copy-slices.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html" class="active">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">05. Interop C &amp; Performa / Slice Zero-Copy</div>
+        <h1>Slice Zero-Copy</h1>
+        <p class="doc-purpose">Menggunakan semantik SLICE dan ChantSlice { const char *ptr; size_t len; } untuk memproses baris dan substring tanpa strdup().</p>
+        
+<h2>Mental Model</h2>
+<p>Pada backend C Chant, tipe <code>SLICE</code> dipetakan ke <code>ChantSlice</code>: tipe nilai 16-byte berisi pointer read-only dan panjang byte. Streaming berkas (<code>each line in file</code>), <code>trim</code>, <code>lower</code>, <code>upper</code>, destrukturisasi <code>split</code>, serta predikat awalan/akhiran/substring bekerja langsung pada tampilan <code>ChantSlice</code> tanpa memanggil <code>malloc()</code> atau <code>strdup()</code> per baris.</p>
+<div class="code-block"><span class="code-lang">c</span><pre><code>typedef struct {
+    const char *ptr;
+    size_t len;
+} ChantSlice;</code></pre></div>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<p>Di kode sumber Chant, <code>SLICE</code> adalah anotasi tipe kelas satu yang kompatibel dengan <code>TEXT</code> pada perbandingan, predikat, <code>count of</code>, serta parameter/return task:</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
+task is_comment(line: SLICE) -&gt; FLAG:
+    if [line] is empty:
+        return true
+    return [line] starts with "#"
+
+arg 1 or "/etc/passwd" -&gt; [path]
+each line in file [path] or stop "Gagal membaca berkas":
+    skip if call is_comment([line])
+    split [line] by ":" -&gt; [user, _pw, uid] or skip
+    show "[user]:[uid]"
+    break if [user] is "root"</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Helper C (Di-emit Sesuai Kebutuhan)</th><th>Signature</th><th>Perilaku</th></tr></thead>
+  <tbody>
+    <tr><td><code>chant_cstr_slice</code></td><td><code>ChantSlice (const char *s)</code></td><td>Membungkus string NUL-terminated dengan <code>strlen</code></td></tr>
+    <tr><td><code>chant_slice_eq</code></td><td><code>bool (ChantSlice a, ChantSlice b)</code></td><td>Cek panjang + <code>memcmp</code></td></tr>
+    <tr><td><code>chant_slice_cstr</code></td><td><code>const char * (ChantSlice s)</code></td><td>Salinan NUL-terminated di scratch arena hanya bila API C membutuhkan <code>const char *</code></td></tr>
+    <tr><td><code>chant_arena_persist_dup</code></td><td><code>const char * (const char *s, size_t len)</code></td><td>Mempromosikan slice yang lolos keluar ke persistent arena</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Bersama fast-path <code>mmap</code> untuk berkas <code>&gt;= 64 KiB</code>, <code>each line in file</code> memindai baris memakai <code>memchr(mp, '\n', _rem)</code> langsung pada halaman memori kernel. Menyimpan slice ke variabel <code>mut</code> luar di dalam loop otomatis memanggil <code>chant_arena_persist_dup</code> agar tidak terjadi dangling pointer.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Menganggap <code>ChantSlice.ptr</code> selalu diakhiri NUL:</strong> Slice yang menunjuk ke buffer <code>mmap</code> atau kolom hasil split dibatasi oleh <code>len</code>, tidak selalu berakhir pada <code>'\0'</code>; kode C wajib memakai <code>len</code> atau <code>chant_slice_cstr</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant test --sanitize examples/04_stream_file.chs
+chant run --sanitize examples/04_stream_file.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../05-c-interop-and-performance/c-ffi-overview.html">&larr; Sebelumnya: Ikhtisar Interop C</a>
+          <a href="../05-c-interop-and-performance/memory-and-codegen.html">Berikutnya: Memori &amp; Codegen &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

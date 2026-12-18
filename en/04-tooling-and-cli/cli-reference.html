@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CLI Reference — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/04-tooling-and-cli/cli-reference.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html" class="active">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">04. Tooling &amp; CLI / CLI Reference</div>
+        <h1>CLI Reference</h1>
+        <p class="doc-purpose">Complete reference for all subcommands, flags, and execution modes implemented in crates/chant_cli/src/main.rs.</p>
+        
+<h2>Mental Model</h2>
+<p>The <code>chant</code> binary bundles project scaffolding, formatting, static checking, security auditing, documentation generation, IR/Rust inspection, unit testing, file watching, LSP, and native ELF building in a single executable.</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant new script.chs --full
+chant fmt --check script.chs
+chant check --strict --audit script.chs
+chant test --sanitize script.chs
+chant build script.chs --release --stats -o script
+chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Command</th><th>Flags</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><code>new &lt;file.chs&gt;</code></td><td><code>--full</code>, <code>--example</code></td><td>Scaffold minimal or full script</td></tr>
+    <tr><td><code>check &lt;file.chs&gt;</code></td><td><code>--strict</code>, <code>--audit</code></td><td>Type/taint/purity check; <code>--strict</code> fails on warnings</td></tr>
+    <tr><td><code>build &lt;file.chs&gt;</code></td><td><code>-o &lt;out&gt;</code>, <code>--release</code>, <code>--size</code>, <code>--debug</code>, <code>--fast-build</code>, <code>--native</code>, <code>--musl</code>, <code>--static</code>, <code>--no-cache</code>, <code>--clean</code>, <code>--stats</code></td><td>Compile to native 64-bit ELF</td></tr>
+    <tr><td><code>run &lt;file.chs&gt;</code></td><td><code>--dry-run</code>, <code>--no-cache</code>, <code>--sanitize</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Compile (cached) and execute</td></tr>
+    <tr><td><code>test &lt;file.chs&gt;</code></td><td><code>--sanitize</code>, <code>--no-cache</code>, <code>--clean</code></td><td>Run embedded <code>test "..."</code> blocks</td></tr>
+    <tr><td><code>inspect &lt;file.chs&gt;</code></td><td><code>--map</code></td><td>Show enums, tasks, symbols, and optional 1:1 language map</td></tr>
+    <tr><td><code>doc &lt;file.chs&gt;</code></td><td><code>--out &lt;file.md&gt;</code>, <code>-o &lt;file.md&gt;</code></td><td>Generate Markdown docs from <code>#</code> comments</td></tr>
+    <tr><td><code>explain &lt;CODE&gt;</code></td><td>—</td><td>Explain diagnostic code (<code>E001..E014</code>, <code>W001..W005</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>)</td></tr>
+    <tr><td><code>peek &lt;file.chs&gt;</code></td><td><code>--to rust|ir</code>, <code>--raw</code></td><td>Print IR or side-by-side Rust equivalent</td></tr>
+    <tr><td><code>fmt &lt;file.chs&gt;...</code></td><td><code>--check</code></td><td>Format to canonical 4-space style and <code>-&gt; [var]</code></td></tr>
+    <tr><td><code>watch &lt;file.chs&gt;</code></td><td><code>--run</code>, <code>--check-only</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Poll every 300ms across entry and imports</td></tr>
+    <tr><td><code>lsp</code></td><td>—</td><td>Start JSON-RPC 2.0 Language Server on stdio</td></tr>
+    <tr><td><code>-e</code> / <code>--eval</code></td><td><code>--dry-run</code>, <code>--no-cache</code>, <code>--verbose</code>, <code>-v</code></td><td>Execute inline semicolon-separated snippet</td></tr>
+    <tr><td><code>&lt;file.chs&gt; [ARGS...]</code></td><td>—</td><td>Direct execution / shebang mode</td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>Direct execution (<code>chant script.chs</code> or <code>#!/usr/bin/env chant</code>) uses the content-addressed cache in <code>$XDG_CACHE_HOME/chant</code> and replaces the CLI process via Unix <code>exec</code> on cache hit.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Using <code>--raw</code> with <code>--to rust</code>:</strong> <code>--raw</code> is only supported with <code>chant peek --to ir</code>.</li>
+  <li><strong>Passing script flags before <code>--</code> in <code>chant run</code>:</strong> Place script flags after <code>--</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant --help
+chant explain E006</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../03-error-handling-and-safety/safe-execution-and-io.html">&larr; Previous: Safe Execution &amp; I/O</a>
+          <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Next: Diagnostics &amp; Strict Mode &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Language Grammar (EBNF) — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/08-reference/language-grammar.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html" class="active">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">08. Reference / Language Grammar (EBNF)</div>
+        <h1>Language Grammar (EBNF)</h1>
+        <p class="doc-purpose">Formal EBNF summary of Chant's syntax matching crates/chant_core/src/parser.rs.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant's grammar is line- and indent-oriented. Top-level items consist of module imports, <code>enum</code> declarations, <code>task</code> definitions, <code>test</code> blocks, and entry-file statements.</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">text</span><pre><code>program       := { top_item } EOF ;
+top_item      := import_stmt | enum_decl | task_decl | test_block | stmt ;
+
+import_stmt   := "import" STRING NEWLINE ;
+enum_decl     := "enum" IDENT ":" NEWLINE INDENT { IDENT NEWLINE }+ DEDENT ;
+task_decl     := "task" task_name [ "(" param_list ")" ] [ "-&gt;" type ] ":" block ;
+param_list    := param { "," param } ;
+param         := IDENT ( ":" | "is" ) type ;
+test_block    := "test" STRING ":" block ;
+
+type          := "TEXT" | "NUMBER" | "FLAG" | "SLICE"
+               | "LIST" "&lt;" ( "TEXT" | "NUMBER" | "FLAG" ) "&gt;"
+               | "MAP" "&lt;" "TEXT" "," ( "TEXT" | "NUMBER" ) "&gt;"
+               | IDENT ;
+
+stmt          := decl_stmt | assign_stmt | show_stmt | if_stmt | match_stmt
+               | each_stmt | repeat_stmt | guard_stmt | exec_stmt | call_stmt
+               | return_stmt | assert_stmt | collection_stmt ;
+
+block         := ":" ( NEWLINE INDENT { stmt }+ DEDENT | inline_stmt NEWLINE ) ;
+guard         := "or" ( "stop" [ expr ] | "skip" | ":" block ) ;
+
+expr          := or_expr ;
+or_expr       := and_expr { "or" and_expr } ;
+and_expr      := cmp_expr { "and" cmp_expr } ;
+cmp_expr      := add_expr [ cmp_op add_expr | postfix_pred ] ;
+add_expr      := mul_expr { ( "+" | "-" ) mul_expr } ;
+mul_expr      := pipe_expr { ( "*" | "/" | "%" ) pipe_expr } ;
+pipe_expr     := unary_expr { "|&gt;" ( "trim" | "lower" | "upper" ) } ;
+unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Category</th><th>Key Grammar Rules</th></tr></thead>
+  <tbody>
+    <tr><td>Targets</td><td><code>-&gt; [var]</code> (canonical) or <code>into [var]</code> (accepted on <code>arg</code>, <code>env</code>, <code>read</code>, <code>capture</code>, <code>get</code>, <code>split</code>, <code>extract</code>)</td></tr>
+    <tr><td>Loop headers</td><td><code>each &lt;id&gt; in &lt;expr&gt;</code>, <code>each &lt;k&gt;, &lt;v&gt; in &lt;map&gt;</code>, <code>each &lt;line&gt; in file &lt;path&gt; [guard]</code>, <code>repeat &lt;n&gt; times</code>, <code>repeat forever</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>Restricted expression forms inside <code>import</code> (<code>[P043]</code>) and <code>extract</code> templates (<code>[P041]</code>) guarantee static path dependency resolution and linear-time string extraction.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Multi-line expressions without parentheses:</strong> Statements end at <code>NEWLINE</code> unless inside <code>(...)</code> or <code>[...]</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt --check examples/09_enum_match.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../07-ecosystem/chs-fwww.html">&larr; Previous: Case Study: chs-fwww</a>
+          <a href="../08-reference/keywords-and-builtins.html">Next: Keywords &amp; Built-ins &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

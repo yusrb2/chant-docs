@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Audit &amp; Inspection — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/04-tooling-and-cli/audit-and-inspection.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html" class="active">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">04. Tooling &amp; CLI / Audit &amp; Inspection</div>
+        <h1>Audit &amp; Inspection</h1>
+        <p class="doc-purpose">Audit taint boundaries with chant check --audit and inspect inferred types, purity tags, IR, and Rust equivalents.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant exposes its static analysis results directly through three inspection commands: <code>chant check --audit</code> (security boundary inventory), <code>chant inspect [--map]</code> (symbol table + inferred <code>[pure]</code>/<code>[effect]</code> + 1:1 language mapping), and <code>chant peek --to ir|rust</code> (lowered/optimized IR and idiomatic Rust view).</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --audit examples/05_safe_exec.chs
+chant inspect --map examples/06_functions_and_tests.chs
+chant peek examples/01_hello_vars.chs --to ir
+chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Command</th><th>Output Contents</th></tr></thead>
+  <tbody>
+    <tr><td><code>chant check --audit</code></td><td>Line-indexed <code>Input Sources ([TAINTED])</code>, <code>Sanitization &amp; Safe Exec Points (CLEAN)</code>, and <code>Side Effects ([effect])</code></td></tr>
+    <tr><td><code>chant inspect</code></td><td>Declared <code>Enums</code>, <code>Tasks</code> tagged <code>[pure]</code>/<code>[effect]</code>, test count, and symbol table (<code>Scope</code>, <code>Variable</code>, <code>Type</code>, <code>Mutability</code>, <code>Safety</code>, <code>Line</code>)</td></tr>
+    <tr><td><code>chant inspect --map</code></td><td>Appends 1:1 concept table mapping Chant constructs to Rust, Python, and Go</td></tr>
+    <tr><td><code>chant peek --to ir [--raw]</code></td><td>Prints optimized IR (or unoptimized pre-<code>ir_opt</code> IR with <code>--raw</code>)</td></tr>
+    <tr><td><code>chant peek --to rust</code></td><td>Side-by-side <code>Chant (.chs) | Rust (.rs)</code> preview via <code>rust_peek.rs</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>Comparing <code>chant peek --to ir --raw</code> against <code>chant peek --to ir</code> lets developers verify constant folding, dead-branch elimination, and dead-task elimination before inspecting generated C.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Confusing <code>inspect</code> with <code># @pure</code> checking:</strong> <code>inspect</code> reports inferred purity; add <code># @pure</code> in source if you want <code>chant check</code> to enforce it with <code>[E014]</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --audit examples/04_stream_file.chs
+chant inspect --map examples/02_input_guards.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">&larr; Previous: Diagnostics &amp; Strict Mode</a>
+          <a href="../04-tooling-and-cli/incremental-build-cache.html">Next: Incremental Build Cache &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

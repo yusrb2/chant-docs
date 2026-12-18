@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Katalog Diagnostik — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/08-reference/diagnostics-catalog.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html" class="active">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">08. Referensi / Katalog Diagnostik</div>
+        <h1>Katalog Diagnostik</h1>
+        <p class="doc-purpose">Katalog rujukan kode diagnostik lexer, parser, semantic checker, dan warning beserta penyebab dan solusinya.</p>
+        
+<h2>Mental Model</h2>
+<p>Setiap diagnostik memakai awalan stabil: <code>L</code> (lexer), <code>P</code> (parser), <code>E</code> (error semantik/loader/kemurnian), dan <code>W</code> (warning best-practice yang ditingkatkan menjadi error oleh <code>chant check --strict</code>).</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain E002
+chant explain E006
+chant explain E014</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Kode</th><th>Kategori</th><th>Arti &amp; Solusi</th></tr></thead>
+  <tbody>
+    <tr><td><code>L001</code> / <code>L002</code></td><td>Lexer</td><td>Indentasi tab atau dedent tidak konsisten; gunakan 4 spasi saja</td></tr>
+    <tr><td><code>L005</code> / <code>L006</code></td><td>Lexer</td><td>Literal string tak tertutup atau karakter tak terduga</td></tr>
+    <tr><td><code>P001..P051</code></td><td>Parser</td><td>Error sintaks (<code>P041</code> templat <code>extract</code> invalid, <code>P043</code> <code>import</code> dinamis, <code>P048</code> target <code>|&gt;</code> invalid, <code>P050</code> <code>enum</code> kosong, <code>P051</code> <code>match</code> invalid)</td></tr>
+    <tr><td><code>E001</code></td><td>Checker</td><td>Pelanggaran strict type lock, signature tidak cocok, atau return hilang</td></tr>
+    <tr><td><code>E002</code></td><td>Checker</td><td>Pelanggaran imutabilitas; deklarasikan variabel dengan <code>mut</code></td></tr>
+    <tr><td><code>E003</code></td><td>Checker</td><td>Kondisi bertipe boolean (<code>FLAG</code>) wajib</td></tr>
+    <tr><td><code>E004</code></td><td>Checker</td><td>Guard <code>or</code> wajib hilang pada operasi yang dapat gagal</td></tr>
+    <tr><td><code>E005</code></td><td>Checker</td><td>Kedalaman blok &gt; 3; ratakan dengan guard clause atau ekstrak ke <code>task</code></td></tr>
+    <tr><td><code>E006</code></td><td>Checker</td><td>Input tainted masuk ke perintah shell; gunakan <code>run exec</code> / <code>capture exec</code></td></tr>
+    <tr><td><code>E007</code> / <code>E008</code></td><td>Checker</td><td>Variabel, task, enum, atau varian tidak terdefinisi atau ganda</td></tr>
+    <tr><td><code>E009</code> / <code>E010</code></td><td>Checker</td><td>Kontrol loop di luar loop / <code>task</code>, <code>enum</code>, atau <code>test</code> bukan top-level</td></tr>
+    <tr><td><code>E011</code></td><td>Loader</td><td>Modul hilang, impor melingkar, atau pernyataan imperatif di dalam modul</td></tr>
+    <tr><td><code>E012</code> / <code>E013</code></td><td>Checker</td><td>Regex POSIX ERE tidak valid / <code>match</code> pada <code>enum</code> tidak lengkap</td></tr>
+    <tr><td><code>E014</code></td><td>CLI/Kemurnian</td><td>Operasi I/O atau pemanggilan berefek samping di dalam task <code># @pure</code></td></tr>
+    <tr><td><code>E026</code></td><td>Checker</td><td>Loop <code>repeat forever</code> tanpa <code>sleep</code> atau jalan keluar</td></tr>
+    <tr><td><code>W001..W005</code></td><td>Warning</td><td>Variabel/<code>mut</code> tak terpakai, sarankan streaming, sarankan <code>exec</code>, kode tak terjangkau, shadowing</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Mengubah <code>W001</code>–<code>W005</code> menjadi error lewat <code>--strict</code> memastikan I/O streaming dan eksekusi bebas shell tetap ditegakkan di seluruh tim.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Menebak cara memperbaiki error:</strong> Baca baris <code>How to fix:</code> atau jalankan <code>chant explain &lt;KODE&gt;</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain E005
+chant explain W003</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../08-reference/keywords-and-builtins.html">&larr; Sebelumnya: Kata Kunci &amp; Bawaan</a>
+          <a href="../08-reference/troubleshooting.html">Berikutnya: Pemecahan Masalah &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

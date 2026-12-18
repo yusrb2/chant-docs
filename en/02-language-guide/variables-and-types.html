@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Variables &amp; Types — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/02-language-guide/variables-and-types.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html" class="active">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Language Guide / Variables &amp; Types</div>
+        <h1>Variables &amp; Types</h1>
+        <p class="doc-purpose">Declare immutable and mutable bindings using Chant's strict static types without implicit coercion.</p>
+        
+<h2>Mental Model</h2>
+<p>Bindings in Chant are <strong>immutable by default</strong>. Mutability requires an explicit <code>mut</code> keyword, and types are strictly locked (<code>[E001]</code>): numbers do not coerce to strings on <code>+</code>, and numbers are never treated as booleans.</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
+limit: NUMBER = 100
+enabled: FLAG = true
+view: SLICE = [app]
+
+mut counter: NUMBER = 0
+counter += 1
+counter++</code></pre></div>
+<p>Type annotations can be omitted when the initializer determines the type (<code>app: "Chant"</code>, <code>mut counter: 0</code>). Empty list literals (<code>mut items: []</code>) lock their element type on the first <code>add</code> or assignment.</p>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Type Keyword</th><th>Internal Representation</th><th>C99 Lowering</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td><code>TEXT</code></td><td><code>Type::Text</code></td><td><code>const char *</code></td><td>Arena-backed NUL-terminated string</td></tr>
+    <tr><td><code>NUMBER</code></td><td><code>Type::Number</code></td><td><code>double</code></td><td>IEEE 754 double; integer fast-path in I/O</td></tr>
+    <tr><td><code>FLAG</code></td><td><code>Type::Flag</code></td><td><code>bool</code> (<code>&lt;stdbool.h&gt;</code>)</td><td>Literals <code>true</code> / <code>false</code>; prints as <code>"true"</code>/<code>"false"</code></td></tr>
+    <tr><td><code>SLICE</code></td><td><code>Type::Slice</code></td><td><code>ChantSlice</code></td><td>Zero-copy <code>{ const char *ptr; size_t len; }</code></td></tr>
+    <tr><td><code>LIST&lt;T&gt;</code></td><td><code>Type::List</code></td><td><code>ChantTextList</code> / <code>ChantNumList</code> / <code>ChantFlagList</code></td><td><code>T</code> is <code>TEXT</code>, <code>NUMBER</code>, or <code>FLAG</code></td></tr>
+    <tr><td><code>MAP&lt;TEXT, V&gt;</code></td><td><code>Type::MapText</code> / <code>MapNumber</code></td><td><code>ChantTextMap</code> / <code>ChantNumMap</code></td><td><code>V</code> is <code>TEXT</code> or <code>NUMBER</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p>Immutability by default allows <code>ir_opt.rs</code> to propagate constants across statements and tasks, and lets <code>c_backend.rs</code> avoid defensive heap duplication for non-escaping bindings.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Reassigning an immutable binding:</strong> Writing <code>x = 2</code> when <code>x</code> was declared without <code>mut</code> fails with <code>[E002]</code>.</li>
+  <li><strong>Using <code>BOOL</code> instead of <code>FLAG</code>:</strong> Chant's boolean type keyword is <code>FLAG</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant inspect examples/01_hello_vars.chs
+chant explain E002</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/lexical-structure.html">&larr; Previous: Lexical Structure</a>
+          <a href="../02-language-guide/operators-and-expressions.html">Next: Operators &amp; Expressions &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

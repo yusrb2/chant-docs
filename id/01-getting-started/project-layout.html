@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Struktur Proyek — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/01-getting-started/project-layout.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html" class="active">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">01. Memulai / Struktur Proyek</div>
+        <h1>Struktur Proyek</h1>
+        <p class="doc-purpose">Menata proyek Chant multi-berkas dengan modul pustaka murni, titik masuk eksplisit, dan pengujian tersemat.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant membedakan <strong>skrip utama (entry script)</strong> (yang boleh menjalankan pernyataan imperatif di tingkat atas) dan <strong>modul impor</strong> (yang dibatasi oleh <code>loader.rs</code> hanya untuk deklarasi: <code>import</code>, <code>task</code>, <code>enum</code>, konstanta immutable, dan <code>calc</code>). Aturan ini mencegah efek samping tersembunyi saat impor.</p>
+<pre><code>my-tool/
+├── main.chs          # Entry script: argumen CLI, orkestrasi I/O, alur utama
+└── lib/
+    ├── pure_logic.chs # Task murni (# @pure), enum, konstanta, test
+    └── sys_exec.chs   # Pembungkus capture exec / pembacaan berkas</code></pre>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<p>Simpan logika murni yang dapat dipakai ulang di <code>lib/math.chs</code> dan impor dari <code>main.chs</code> memakai path relatif:</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># lib/math.chs
+# @pure
+task clamp_score(v: NUMBER) -&gt; NUMBER:
+    if [v] &lt; 0:
+        return 0
+    if [v] &gt; 100:
+        return 100
+    return [v]</code></pre></div>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># main.chs
+import "./lib/math.chs"
+
+arg 1 or "50" -&gt; [raw]
+to number [raw] -&gt; [n] or stop "Argumen harus berupa angka"
+clamped: call clamp_score([n])
+show "Hasil: [clamped]"</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Elemen</th><th>Boleh di Modul Impor?</th><th>Boleh di Entry File?</th></tr></thead>
+  <tbody>
+    <tr><td><code>import "..."</code></td><td>Ya (relatif terhadap berkas pemanggil)</td><td>Ya</td></tr>
+    <tr><td><code>task</code> / <code>enum</code> / konstanta immutable</td><td>Ya</td><td>Ya</td></tr>
+    <tr><td><code>test "..."</code></td><td>Ya (digabung ke binary uji)</td><td>Ya</td></tr>
+    <tr><td><code>show</code> / <code>run</code> / <code>mut</code> di top-level</td><td>Tidak (<code>[E011]</code>)</td><td>Ya</td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Dead-task elimination di <code>ir_opt.rs</code> dan <code>c_backend.rs</code> membuang task impor yang tidak dipanggil dari binary akhir, sehingga mengimpor modul utilitas besar tidak menambah ukuran ELF untuk fungsi yang menganggur.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Efek samping top-level di modul:</strong> Menulis <code>show</code> atau <code>mut</code> di tingkat atas berkas impor memicu <code>[E011] Imperative Statement in Imported Module</code>.</li>
+  <li><strong>Path impor dinamis:</strong> Menyisipkan <code>[var]</code> di dalam <code>import "..."</code> ditolak parser (<code>[P043]</code>).</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict main.chs
+chant doc lib/math.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../01-getting-started/first-program.html">&larr; Sebelumnya: Program Pertama</a>
+          <a href="../01-getting-started/editor-and-formatting.html">Berikutnya: Editor &amp; Pemformatan &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

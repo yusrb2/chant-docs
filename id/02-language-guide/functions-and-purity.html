@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Fungsi &amp; Kemurnian — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/02-language-guide/functions-and-purity.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html" class="active">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Panduan Bahasa / Fungsi &amp; Kemurnian</div>
+        <h1>Fungsi &amp; Kemurnian</h1>
+        <p class="doc-purpose">Mendefinisikan task bertipe dengan return eksplisit, isolasi lexical scope, rekursi, dan kontrak # @pure yang ditegakkan compiler.</p>
+        
+<h2>Mental Model</h2>
+<p>Fungsi di Chant dideklarasikan dengan <code>task</code>. Sebuah <code>task</code> hanya dapat membaca konstanta top-level yang immutable dan parameternya sendiri—variabel global <code>mut</code> tidak terlihat di dalam task. Memberi komentar <code># @pure</code> tepat di atas deklarasi task memerintahkan compiler menolak seluruh operasi I/O, shell, dan input eksternal (<code>[E014]</code>).</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code># Menghitung skor terikat tanpa efek samping.
+# @pure
+task score_value(weight: NUMBER) -&gt; NUMBER:
+    if [weight] &lt; 0:
+        return 0
+    if [weight] &gt; 100:
+        return 300
+    return [weight] * 3
+
+# Contoh task rekursif
+# @pure
+task factorial(n: NUMBER) -&gt; NUMBER:
+    if [n] &lt;= 1:
+        return 1
+    prev: call factorial([n] - 1)
+    return [n] * [prev]
+
+result: call score_value(20)
+fact5: call factorial(5)
+show "score=[result] fact5=[fact5]"</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Fitur</th><th>Sintaks</th><th>Aturan Checker</th></tr></thead>
+  <tbody>
+    <tr><td>Prosedur (tanpa return)</td><td><code>task log_msg(m: TEXT):</code></td><td>Dipanggil dengan <code>do log_msg(...)</code> atau <code>call</code></td></tr>
+    <tr><td>Fungsi bertipe</td><td><code>task f(x: NUMBER) -&gt; NUMBER:</code></td><td>Setiap cabang wajib mengembalikan tipe yang cocok (<code>[E001]</code>)</td></tr>
+    <tr><td>Kontrak murni</td><td>Komentar <code># @pure</code> di atas <code>task</code></td><td>Menolak I/O, <code>run</code>, <code>capture</code>, <code>ask</code>, <code>read</code>, <code>write</code>, <code>env</code>, <code>arg</code> (<code>[E014]</code>)</td></tr>
+    <tr><td>Cek shadowing</td><td>Nama lokal menimpa nama top-level</td><td>Memicu <code>[W005]</code> kecuali berawalan <code>_</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p>Jika salah satu argumen yang masuk ke task berstatus <code>[TAINTED]</code>, atau jika tubuh task membaca sumber taint, nilai kembalian otomatis ikut ditandai <code>[TAINTED]</code>. Analisis sink per-parameter juga melacak apakah parameter mengalir ke perintah shell (<code>[E006]</code>).</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Lupa <code>return</code> di salah satu cabang:</strong> Task yang mendeklarasikan <code>-&gt; TEXT</code> dan jatuh keluar blok <code>if</code> tanpa <code>return</code> gagal dengan <code>[E001]</code>.</li>
+  <li><strong>Memanggil task berefek samping dari <code># @pure</code>:</strong> Kemurnian diperiksa secara transitif; memanggil task yang memakai <code>show</code> atau <code>read</code> di dalam <code># @pure</code> memicu <code>[E014]</code>.</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict examples/06_functions_and_tests.chs
+chant inspect examples/06_functions_and_tests.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/control-flow-and-guards.html">&larr; Sebelumnya: Alur Kontrol &amp; Guard</a>
+          <a href="../02-language-guide/collections-and-strings.html">Berikutnya: Koleksi &amp; String &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

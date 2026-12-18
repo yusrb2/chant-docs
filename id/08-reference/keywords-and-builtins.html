@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kata Kunci &amp; Bawaan — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <a href="../../en/08-reference/keywords-and-builtins.html">English</a> | <strong>Bahasa Indonesia</strong>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Cari halaman..." aria-label="Cari halaman...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ikhtisar Interop C</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html" class="active">Kata Kunci &amp; Bawaan</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">08. Referensi / Kata Kunci &amp; Bawaan</div>
+        <h1>Kata Kunci &amp; Bawaan</h1>
+        <p class="doc-purpose">Tabel rujukan lengkap kata kunci cadangan lexer, kata kunci kontekstual, kata kunci tipe, dan ekspresi bawaan.</p>
+        
+<h2>Mental Model</h2>
+<p><code>lexer.rs</code> mencadangkan 24 kata kunci keras sebagai varian <code>TokenKind</code> khusus, sedangkan kata struktural dan bawaan lainnya dikenali secara kontekstual oleh <code>parser.rs</code>.</p>
+
+<h2>Spesifikasi &amp; Contoh</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>current_os: os
+ts: timestamp
+arg_list: args
+n: count of arg_list
+show "os=[current_os] ts=[ts] argc=[n]"</code></pre></div>
+
+<h2>Tabel Referensi</h2>
+<table>
+  <thead><tr><th>Kelompok</th><th>Identifier Persis</th></tr></thead>
+  <tbody>
+    <tr><td>Kata Kunci Cadangan Lexer (24)</td><td><code>mut</code>, <code>ask</code>, <code>to</code>, <code>number</code>, <code>show</code>, <code>calc</code>, <code>if</code>, <code>else</code>, <code>or</code>, <code>stop</code>, <code>skip</code>, <code>and</code>, <code>not</code>, <code>is</code>, <code>empty</code>, <code>true</code>, <code>false</code>, <code>run</code>, <code>read</code>, <code>write</code>, <code>find</code>, <code>add</code>, <code>remove</code>, <code>each</code></td></tr>
+    <tr><td>Tipe</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>SLICE</code>, <code>LIST&lt;T&gt;</code>, <code>MAP&lt;TEXT, V&gt;</code></td></tr>
+    <tr><td>Kata Kunci Kontekstual</td><td><code>task</code>, <code>enum</code>, <code>match</code>, <code>test</code>, <code>assert</code>, <code>import</code>, <code>return</code>, <code>call</code>, <code>do</code>, <code>arg</code>, <code>env</code>, <code>capture</code>, <code>exec</code>, <code>split</code>, <code>extract</code>, <code>get</code>, <code>set</code>, <code>append</code>, <code>repeat</code>, <code>forever</code>, <code>times</code>, <code>break</code>, <code>exit</code>, <code>sleep</code>, <code>ms</code>, <code>s</code>, <code>into</code>, <code>from</code>, <code>by</code>, <code>with</code>, <code>in</code>, <code>at</code>, <code>of</code>, <code>text</code>, <code>lines</code>, <code>file</code>, <code>map</code></td></tr>
+    <tr><td>Ekspresi Bawaan</td><td><code>args</code>, <code>count of &lt;var|args&gt;</code>, <code>now</code>, <code>timestamp</code>, <code>os</code>, <code>arch</code>, <code>files in &lt;dir&gt;</code>, <code>split &lt;t&gt; by &lt;s&gt;</code>, <code>join &lt;l&gt; with &lt;s&gt;</code>, <code>replace &lt;o&gt; with &lt;n&gt; in &lt;t&gt;</code>, <code>at &lt;i&gt; in &lt;l&gt; [or &lt;d&gt;]</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Implikasi Performa &amp; Keamanan</h2>
+<p><code>args</code>, <code>env</code>, <code>ask</code>, <code>read</code>, <code>capture</code>, dan <code>files in</code> otomatis menandai keluarannya sebagai <code>[TAINTED]</code> pada waktu kompilasi.</p>
+
+<h2>Kesalahan Umum</h2>
+<ul>
+  <li><strong>Memakai kata kunci cadangan sebagai nama variabel:</strong> Identifier seperti <code>number</code>, <code>read</code>, atau <code>run</code> merupakan token cadangan (meski <code>add</code>, <code>remove</code>, <code>find</code>, <code>read</code>, <code>write</code>, <code>run</code> diizinkan sebagai nama <code>task</code>).</li>
+</ul>
+
+<h2>Verifikasi</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant -e 'show os; show arch'</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../08-reference/language-grammar.html">&larr; Sebelumnya: Tata Bahasa (EBNF)</a>
+          <a href="../08-reference/diagnostics-catalog.html">Berikutnya: Katalog Diagnostik &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="Di halaman ini">
+      <div class="toc-title">Di halaman ini</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

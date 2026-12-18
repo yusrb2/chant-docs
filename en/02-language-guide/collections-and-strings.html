@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Collections &amp; Strings — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/02-language-guide/collections-and-strings.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html" class="active">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">02. Language Guide / Collections &amp; Strings</div>
+        <h1>Collections &amp; Strings</h1>
+        <p class="doc-purpose">Manipulate LIST and MAP collections, split and extract structured text, and work safely with bounds-checked lookups.</p>
+        
+<h2>Mental Model</h2>
+<p>Chant provides homogeneous lists (<code>LIST&lt;TEXT&gt;</code>, <code>LIST&lt;NUMBER&gt;</code>, <code>LIST&lt;FLAG&gt;</code>) and string-keyed maps (<code>MAP&lt;TEXT, TEXT&gt;</code>, <code>MAP&lt;TEXT, NUMBER&gt;</code>). Element access requires explicit bounds/missing-key handling via <code>or</code> guards or defaults.</p>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>mut counts: map of NUMBER
+set counts["ok"] = 1
+get [counts]["ok"] or 0 -&gt; [ok_count]
+
+line: "alice:1000:admin"
+split [line] by ":" -&gt; [user, uid_raw, role] or stop "Malformed record"
+to number [uid_raw] -&gt; [uid] or stop "Invalid UID"
+
+mut tags: LIST&lt;TEXT&gt; = ["cli"]
+add "native" to tags
+get [tags][1] -&gt; [second] or skip
+n: count of tags
+show "user=[user] uid=[uid] second=[second] tags=[n] ok=[ok_count]"</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Operation</th><th>Syntax</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Empty map</td><td><code>mut m: map of TEXT</code> / <code>map of NUMBER</code></td><td>Must be <code>mut</code> to insert via <code>set</code></td></tr>
+    <tr><td>Safe lookup</td><td><code>get [c][k] -&gt; [v] or skip</code></td><td>Works on both <code>LIST</code> (numeric index) and <code>MAP</code></td></tr>
+    <tr><td>Destructuring split</td><td><code>split [s] by "," -&gt; [a, b] or skip</code></td><td>Triggers <code>or</code> guard if fewer columns exist</td></tr>
+    <tr><td>Template extract</td><td><code>extract "{k1}:{k2}" from [s] -&gt; [m] or skip</code></td><td>O(n) linear scan into <code>MAP&lt;TEXT, TEXT&gt;</code></td></tr>
+    <tr><td>Join / Replace</td><td><code>join [list] with ","</code>, <code>replace "a" with "b" in [s]</code></td><td>Expression built-ins</td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p><code>extract</code> executes as a single linear <code>O(n)</code> scan rather than compiling a backtracking regex. Persistent string assignments into outer mutable lists or maps inside loops automatically promote scratch strings via <code>chant_arena_persist_dup</code>.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Nested lists:</strong> <code>LIST&lt;LIST&lt;TEXT&gt;&gt;</code> is not supported by the type system.</li>
+  <li><strong>Mutating an immutable list or map:</strong> Calling <code>add</code>, <code>remove</code>, or <code>set</code> on a non-<code>mut</code> variable emits <code>[E002]</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant run examples/list_ops.chs
+chant run examples/log_extract_map.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../02-language-guide/functions-and-purity.html">&larr; Previous: Functions &amp; Purity</a>
+          <a href="../02-language-guide/enums-and-pattern-matching.html">Next: Enums &amp; Pattern Matching &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

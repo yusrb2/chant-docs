@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Safe Execution &amp; I/O — Chant Documentation</title>
+  <link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="site-title" href="../index.html">Chant Documentation</a>
+      <span class="site-subtitle">v1.1.0</span>
+    </div>
+    <div class="lang-switch">
+      <strong>English</strong> | <a href="../../id/03-error-handling-and-safety/safe-execution-and-io.html">Bahasa Indonesia</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="sidebar-search">
+    <input id="nav-filter" type="search" placeholder="Filter pages..." aria-label="Filter pages...">
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html" class="active">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+    </ul>
+  </div>
+</aside>
+
+    <main class="doc-main">
+      <article class="doc-content">
+        <div class="breadcrumb">03. Error Handling &amp; Safety / Safe Execution &amp; I/O</div>
+        <h1>Safe Execution &amp; I/O</h1>
+        <p class="doc-purpose">Prevent command injection with static taint tracking ([E006]), shell-free exec arrays, and streaming file iteration.</p>
+        
+<h2>Mental Model</h2>
+<p>Every value originating from <code>arg</code>, <code>args</code>, <code>env</code>, <code>ask</code>, <code>read</code>, <code>capture</code>, <code>files in</code>, or <code>each line in file</code> is tagged <code>[TAINTED]</code> by <code>checker.rs</code>. Taint propagates through string interpolation, collections, and task returns. Passing a tainted string into a shell command (<code>run "..."</code> or <code>capture text from "..."</code>) is a compile-time error <code>[E006]</code>.</p>
+<pre><code>arg / env / read / ask  --&gt; [TAINTED] TEXT
+   |
+   +--&gt; run "cmd [tainted]"           --&gt; [E006] Blocked (uses /bin/sh)
+   +--&gt; run exec ["cmd", [tainted]]   --&gt; Allowed (execvp, no shell)
+   +--&gt; to number [tainted] -&gt; [num]  --&gt; CLEAN NUMBER (sanitized)</code></pre>
+
+<h2>Specification &amp; Examples</h2>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "-s" -&gt; [flag]
+# Safe: argv array passed directly to execvp without /bin/sh
+capture exec ["uname", [flag]] -&gt; [out] or stop "uname failed"
+show "Kernel: [out]"
+
+# Un-tainting numeric input
+arg 2 or "8080" -&gt; [raw_port]
+to number [raw_port] -&gt; [port] or stop "Port must be a number"
+show "Validated clean port=[port]"</code></pre></div>
+
+<h2>Reference Table</h2>
+<table>
+  <thead><tr><th>Pattern</th><th>Shell Invoked?</th><th>Tainted Input Allowed?</th></tr></thead>
+  <tbody>
+    <tr><td><code>run "ls -la"</code> / <code>capture text from "..."</code></td><td>Yes (<code>/bin/sh -c</code>)</td><td>No (<code>[E006]</code>)</td></tr>
+    <tr><td><code>run exec [...]</code> / <code>capture exec [...]</code></td><td>No (<code>execvp</code>)</td><td>Yes (<code>CLEAN</code> exec boundary)</td></tr>
+    <tr><td><code>each line in file [path]</code></td><td>No (<code>open</code>/<code>mmap</code>/<code>getline</code>)</td><td>Path allowed; yielded <code>line</code> is <code>[TAINTED]</code></td></tr>
+  </tbody>
+</table>
+
+<h2>Performance &amp; Security Implications</h2>
+<p><code>run exec</code> and <code>capture exec</code> bypass <code>/bin/sh</code> completely, eliminating both shell metacharacter injection and shell process startup overhead. Prefer <code>each line in file</code> over <code>read lines</code> (enforced by warning <code>[W002]</code>) to stream large files without loading all lines into memory at once.</p>
+
+<h2>Common Pitfalls</h2>
+<ul>
+  <li><strong>Wrapping tainted strings in helper tasks:</strong> <code>checker.rs</code> performs per-parameter interprocedural sink analysis, so passing <code>[TAINTED]</code> into a task that calls <code>run</code> still triggers <code>[E006]</code> at the call site.</li>
+  <li><strong>Using <code>run "echo hello"</code> when <code>exec</code> works:</strong> Literal shell-free commands trigger <code>[W003]</code> recommending <code>run exec</code>.</li>
+</ul>
+
+<h2>Verification</h2>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --audit examples/05_safe_exec.chs
+chant run examples/05_safe_exec.chs</code></pre></div>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../03-error-handling-and-safety/purity-and-side-effects.html">&larr; Previous: Purity &amp; Side Effects</a>
+          <a href="../04-tooling-and-cli/cli-reference.html">Next: CLI Reference &rarr;</a>
+        </nav>
+      </article>
+    </main>
+
+    <aside class="toc-panel" aria-label="On this page">
+      <div class="toc-title">On this page</div>
+      <nav id="toc-nav"></nav>
+    </aside>
+  </div>
+
+  <script src="../../assets/app.js"></script>
+</body>
+</html>
