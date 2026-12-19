@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tata Bahasa (EBNF) — Chant Documentation</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -21,7 +25,7 @@
       <nav class="top-nav" aria-label="Utama">
         <a href="../02-language-guide/lexical-structure.html">Panduan</a>
         <a href="../08-reference/language-grammar.html">Referensi</a>
-        <a href="../07-ecosystem/chs-math.html">Library</a>
+        <a href="../07-ecosystem/cookbook.html">&larr; Sebelumnya: Cookbook: Program Nyata</a>
       </nav>
       <div class="header-search">
         <input id="nav-filter" type="search" placeholder="Cari ( / )" aria-label="Cari topik">
@@ -105,7 +109,8 @@
     <div class="nav-group-title">07. Ekosistem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
-      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">&larr; Sebelumnya: Cookbook: Program Nyata</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">Cookbook: Program Nyata</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -124,7 +129,7 @@
       <article class="doc-content">
         <div class="breadcrumb">08. Referensi / Tata Bahasa (EBNF)</div>
         <h1>Tata Bahasa (EBNF)</h1>
-        <div class="prereq-bar">Prasyarat: <a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></div>
+        <div class="prereq-bar">Prasyarat: <a href="../07-ecosystem/cookbook.html">&larr; Sebelumnya: Cookbook: Program Nyata</a></div>
         <p class="doc-purpose">Ringkasan tata bahasa formal (EBNF) Chant sesuai implementasi crates/chant_core/src/parser.rs.</p>
         
 <h2>Mental Model</h2>
@@ -182,7 +187,7 @@ unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></
 <h2>Verifikasi</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt --check examples/09_enum_match.chs</code></pre></div>
         <nav class="page-nav" aria-label="Page navigation">
-          <a href="../07-ecosystem/chs-math.html">&larr; Sebelumnya: Studi Kasus: chs-math</a>
+          <a href="../07-ecosystem/cookbook.html">&larr; Sebelumnya: Cookbook: Program Nyata</a>
           <a href="../08-reference/keywords-and-builtins.html">Berikutnya: Kata Kunci &amp; Bawaan &rarr;</a>
         </nav>
         <footer class="site-footer"><span>Manual Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">Lisensi MIT</a> &middot; <a href="../../en/08-reference/language-grammar.html">English</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>

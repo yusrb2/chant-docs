@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Language Grammar (EBNF) — Chant Documentation</title>
   <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -21,7 +25,7 @@
       <nav class="top-nav" aria-label="Primary">
         <a href="../02-language-guide/lexical-structure.html">Guide</a>
         <a href="../08-reference/language-grammar.html">Reference</a>
-        <a href="../07-ecosystem/chs-math.html">Library</a>
+        <a href="../07-ecosystem/cookbook.html">&larr; Previous: Cookbook: Real Programs</a>
       </nav>
       <div class="header-search">
         <input id="nav-filter" type="search" placeholder="Filter ( / )" aria-label="Filter navigation">
@@ -105,7 +109,8 @@
     <div class="nav-group-title">07. Ecosystem</div>
     <ul class="nav-list">
       <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
-      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">&larr; Previous: Cookbook: Real Programs</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">Cookbook: Real Programs</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -124,7 +129,7 @@
       <article class="doc-content">
         <div class="breadcrumb">08. Reference / Language Grammar (EBNF)</div>
         <h1>Language Grammar (EBNF)</h1>
-        <div class="prereq-bar">Prerequisite: <a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></div>
+        <div class="prereq-bar">Prerequisite: <a href="../07-ecosystem/cookbook.html">&larr; Previous: Cookbook: Real Programs</a></div>
         <p class="doc-purpose">Formal EBNF summary of Chant's syntax matching crates/chant_core/src/parser.rs.</p>
         
 <h2>Mental Model</h2>
@@ -182,7 +187,7 @@ unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></
 <h2>Verification</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt --check examples/09_enum_match.chs</code></pre></div>
         <nav class="page-nav" aria-label="Page navigation">
-          <a href="../07-ecosystem/chs-math.html">&larr; Previous: Case Study: chs-math</a>
+          <a href="../07-ecosystem/cookbook.html">&larr; Previous: Cookbook: Real Programs</a>
           <a href="../08-reference/keywords-and-builtins.html">Next: Keywords &amp; Built-ins &rarr;</a>
         </nav>
         <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../../id/08-reference/language-grammar.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>

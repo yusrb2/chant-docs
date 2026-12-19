@@ -9,9 +9,9 @@
   --accent: #1241b0;
   --accent-visited: #2b437a;
   --accent-bg: #e9eef8;
-  --font-serif: Georgia, "Iowan Old Style", "Charter", "Palatino Linotype", serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-serif: "IBM Plex Serif", Charter, Georgia, serif;
+  --font-sans: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 }
 
 html[data-theme="dark"] {
@@ -41,7 +41,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-serif);
+  font-family: var(--font-sans);
   line-height: 1.68;
   -webkit-font-smoothing: antialiased;
 }
@@ -277,9 +277,10 @@ a:hover {
 
 .doc-content h1 {
   margin: 0 0 0.45rem;
+  font-family: var(--font-serif);
   font-size: 2rem;
-  font-weight: 700;
-  line-height: 1.2;
+  font-weight: 600;
+  line-height: 1.22;
   letter-spacing: -0.015em;
   color: var(--ink);
 }
@@ -314,16 +315,18 @@ a:hover {
 .doc-content h2 {
   margin: 2.1rem 0 0.65rem;
   padding-bottom: 0.25rem;
+  font-family: var(--font-serif);
   font-size: 1.35rem;
-  font-weight: 700;
+  font-weight: 600;
   border-bottom: 1px solid var(--rule);
   color: var(--ink);
 }
 
 .doc-content h3 {
   margin: 1.5rem 0 0.45rem;
+  font-family: var(--font-serif);
   font-size: 1.08rem;
-  font-weight: 700;
+  font-weight: 500;
   color: var(--ink);
 }
 
@@ -344,7 +347,7 @@ a:hover {
 /* Calm Monospace */
 code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
+  font-size: 0.9em;
   background: var(--bg-alt);
   padding: 0.08em 0.3em;
   border-radius: 2px;
@@ -523,7 +526,9 @@ thead th {
 
 .landing-wrap h1 {
   margin: 0 0 0.5rem;
+  font-family: var(--font-serif);
   font-size: 2rem;
+  font-weight: 600;
 }
 
 /* Responsive */
