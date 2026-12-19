@@ -112,6 +112,14 @@ Headings: Memory & Codegen Mental Model Specification & Examples Reference Table
 Headings: Memory Model & Performance Demand-Paged Arena & arena_trim() ASan Redzones (--sanitize vs --release) BufWriter vs Raw Syscalls Section Splitting & Static --libc=musl
 Overview / 05. C Interop & Performance / Memory Model Memory Model & Performance Chant eliminates garbage collection and glibc stdio initial...
 
+## Open Benchmarks & Footprint (en/05-c-interop-and-performance/open-benchmarks.html)
+Headings: Open Benchmarks & Binary Footprint Micro-Benchmarks (chant bench) Binary Size Comparison (chs-fwww) Reproducing Locally
+Overview / 05. C Interop & Performance / Open Benchmarks Open Benchmarks & Binary Footprint Measured results on Linux x86_64 using chant 1.1...
+
+## OS & Toolchain Compatibility Matrix (en/05-c-interop-and-performance/os-support.html)
+Headings: OS & Toolchain Compatibility Matrix Platform Matrix OS Behavior Differences
+Overview / 05. C Interop & Performance / OS Support OS & Toolchain Compatibility Matrix Verified target platforms, C compilers, and OS-speci...
+
 ## Zero-Copy Slices (en/05-c-interop-and-performance/zero-copy-slices.html)
 Headings: Zero-Copy Slices Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 05. C Interop & Performance / Zero-Copy Slices Zero-Copy Slices Prerequisite: C Interop Overview Use SLICE and ChantSlice { const char *ptr;...
@@ -119,6 +127,10 @@ Headings: Zero-Copy Slices Mental Model Specification & Examples Reference Table
 ## C Backend Codegen (en/06-compiler-internals/c-backend-codegen.html)
 Headings: C Backend Codegen Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 06. Compiler Internals / C Backend Codegen C Backend Codegen Prerequisite: Semantic Checker & IR Explore how c_backend.rs emits selective C9...
+
+## Design Rationale & Architecture FAQ (en/06-compiler-internals/design-rationale.html)
+Headings: Design Rationale & Architecture FAQ 1. Demand-Paged Arena + Static Guardrails vs GC / Borrow Checker 2. Bypassing stdio & glibc Heap + Stack BufWriter 3. Monomorphization & Static Contracts vs Vtables 4. Closed enum Middleware in chs-fwww
+Overview / 06. Compiler Internals / Design Rationale Design Rationale & Architecture FAQ Objective engineering rationale and transparent tra...
 
 ## Frontend: Lexer, Parser & AST (en/06-compiler-internals/frontend-lexer-parser-ast.html)
 Headings: Frontend: Lexer, Parser & AST Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
@@ -160,6 +172,14 @@ Headings: Cookbook: Real Programs 1. CLI Log Classifier (chs-str + SLICE + match
 Headings: Releases & Ecosystem Status Repository Matrix
 Overview / 07. Ecosystem / Releases Releases & Ecosystem Status Current release status across the Chant compiler and official ecosystem pack...
 
+## Library Authoring Guide (en/07-ecosystem/writing-libraries.html)
+Headings: Library Authoring Guide 1. Package Manifest (chant.toml) 2. API Conventions
+Overview / 07. Ecosystem / Library Authoring Guide Library Authoring Guide Standard conventions for writing idiomatic, zero-bloat chs-* pack...
+
+## One-Page Cheat Sheet (en/08-reference/cheatsheet.html)
+Headings: Chant One-Page Cheat Sheet Since v1.1.0 Syntax & Idioms Toolchain CLI Flags Verified Minimal Snippet
+Overview / 08. Reference / Cheat Sheet Chant One-Page Cheat Sheet Since v1.1.0 Print-ready quick reference for daily Chant development. Synt...
+
 ## Diagnostics Catalog (en/08-reference/diagnostics-catalog.html)
 Headings: Diagnostics Catalog Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 08. Reference / Diagnostics Catalog Diagnostics Catalog Prerequisite: Keywords & Built-ins Reference catalog of Chant lexer, parser, semanti...
@@ -172,6 +192,10 @@ Overview / 08. Reference / Error Encyclopedia Error Code Encyclopedia Every diag
 Headings: Glossary Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 08. Reference / Glossary Glossary Prerequisite: Troubleshooting Definitions of core Chant language, safety, and compiler engineering terms u...
 
+## Grammar & Operator Precedence (en/08-reference/grammar-spec.html)
+Headings: Grammar & Operator Precedence Operator Precedence Formal EBNF Summary
+Overview / 08. Reference / Grammar & Precedence Grammar & Operator Precedence Operator precedence (highest to lowest) and EBNF grammar align...
+
 ## Keywords & Built-ins (en/08-reference/keywords-and-builtins.html)
 Headings: Keywords & Built-ins Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 08. Reference / Keywords & Built-ins Keywords & Built-ins Prerequisite: Language Grammar (EBNF) Complete lookup table of reserved lexer keyw...
@@ -179,6 +203,10 @@ Headings: Keywords & Built-ins Mental Model Specification & Examples Reference T
 ## Language Grammar (EBNF) (en/08-reference/language-grammar.html)
 Headings: Language Grammar (EBNF) Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
 08. Reference / Language Grammar (EBNF) Language Grammar (EBNF) Prerequisite: ← Previous: Cookbook: Real Programs Formal EBNF summary of Cha...
+
+## Offline Documentation Bundle (en/08-reference/offline.html)
+Headings: Offline Documentation Bundle Local Static Mirror
+Overview / 08. Reference / Offline Bundle Offline Documentation Bundle The entire Chant reference is compiled into a self-contained single-f...
 
 ## Global Symbol Index (en/08-reference/symbol-index.html)
 Headings: Global Symbol Index (A–Z) Memory Layouts (chant inspect) API Symbols (A–Z)

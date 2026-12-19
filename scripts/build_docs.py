@@ -105,9 +105,24 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
                 '    <ul class="nav-list">\n'
                 '      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>\n'
                 '      <li><a href="../05-c-interop-and-performance/memory-model.html">Memory Model</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/os-support.html">OS &amp; Toolchain Matrix</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/open-benchmarks.html">Open Benchmarks</a></li>\n'
                 '      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>\n'
                 '      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C FFI Overview</a></li>\n'
                 '      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">06\. Compiler Internals</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">06. Compiler Internals</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>\n'
+                '      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend (Lexer, Parser, AST)</a></li>\n'
+                '      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>\n'
+                '      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>\n'
+                '      <li><a href="../06-compiler-internals/design-rationale.html">Design Rationale</a></li>\n'
                 '    </ul>\n'
                 '  </div>',
             ),
@@ -121,6 +136,7 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
                 '      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>\n'
                 '      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>\n'
                 '      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>\n'
+                '      <li><a href="../07-ecosystem/writing-libraries.html">Library Authoring Guide</a></li>\n'
                 '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Recipes</a></li>\n'
                 '      <li><a href="../07-ecosystem/releases.html">Releases &amp; Status</a></li>\n'
                 '    </ul>\n'
@@ -131,6 +147,8 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
                 '<div class="nav-group">\n'
                 '    <div class="nav-group-title">08. Reference</div>\n'
                 '    <ul class="nav-list">\n'
+                '      <li><a href="../08-reference/cheatsheet.html">One-Page Cheat Sheet</a></li>\n'
+                '      <li><a href="../08-reference/grammar-spec.html">Grammar &amp; Precedence</a></li>\n'
                 '      <li><a href="../08-reference/language-grammar.html">Language Grammar</a></li>\n'
                 '      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Builtins</a></li>\n'
                 '      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>\n'
@@ -138,6 +156,7 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
                 '      <li><a href="../08-reference/symbol-index.html">Global Symbol Index</a></li>\n'
                 '      <li><a href="../08-reference/glossary.html">Glossary</a></li>\n'
                 '      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>\n'
+                '      <li><a href="../08-reference/offline.html">Offline Bundle</a></li>\n'
                 '    </ul>\n'
                 '  </div>',
             ),
@@ -185,9 +204,24 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
             '    <ul class="nav-list">\n'
             '      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>\n'
             '      <li><a href="../05-c-interop-and-performance/memory-model.html">Model Memori</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/os-support.html">Dukungan OS</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/open-benchmarks.html">Benchmark Terbuka</a></li>\n'
             '      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>\n'
             '      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ringkasan FFI C</a></li>\n'
             '      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>\n'
+            '    </ul>\n'
+            '  </div>',
+        ),
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">06\. Internal Compiler</div>.*?</ul>\s*</div>',
+            '<div class="nav-group">\n'
+            '    <div class="nav-group-title">06. Internal Compiler</div>\n'
+            '    <ul class="nav-list">\n'
+            '      <li><a href="../06-compiler-internals/pipeline-overview.html">Ringkasan Pipeline</a></li>\n'
+            '      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend (Lexer, Parser, AST)</a></li>\n'
+            '      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>\n'
+            '      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>\n'
+            '      <li><a href="../06-compiler-internals/design-rationale.html">Design Rationale</a></li>\n'
             '    </ul>\n'
             '  </div>',
         ),
@@ -201,6 +235,7 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
             '      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>\n'
             '      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>\n'
             '      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>\n'
+            '      <li><a href="../07-ecosystem/writing-libraries.html">Panduan Library</a></li>\n'
             '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Resep</a></li>\n'
             '      <li><a href="../07-ecosystem/releases.html">Rilis &amp; Status</a></li>\n'
             '    </ul>\n'
@@ -211,6 +246,8 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
             '<div class="nav-group">\n'
             '    <div class="nav-group-title">08. Referensi</div>\n'
             '    <ul class="nav-list">\n'
+            '      <li><a href="../08-reference/cheatsheet.html">Cheat Sheet</a></li>\n'
+            '      <li><a href="../08-reference/grammar-spec.html">Grammar &amp; Precedence</a></li>\n'
             '      <li><a href="../08-reference/language-grammar.html">Tata Bahasa</a></li>\n'
             '      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Builtin</a></li>\n'
             '      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>\n'
@@ -218,6 +255,7 @@ def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
             '      <li><a href="../08-reference/symbol-index.html">Indeks Simbol Global</a></li>\n'
             '      <li><a href="../08-reference/glossary.html">Glosarium</a></li>\n'
             '      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>\n'
+            '      <li><a href="../08-reference/offline.html">Bundel Offline</a></li>\n'
             '    </ul>\n'
             '  </div>',
         ),
@@ -339,6 +377,36 @@ def build_index_and_validate(pages: list[Path]) -> tuple[int, list[str]]:
             llms_full_lines.append("")
     (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
     (ROOT / "llms-full.txt").write_text("\n".join(llms_full_lines) + "\n", encoding="utf-8")
+
+    # Generate single-page offline HTML bundle (chant-docs-offline.html)
+    css_inline = (ROOT / "assets/style.css").read_text(encoding="utf-8")
+    en_subpages = sorted(ROOT.glob("en/*/*.html"))
+    toc_links: list[str] = []
+    sections: list[str] = []
+    for p in en_subpages:
+        txt = p.read_text(encoding="utf-8")
+        m_art = re.search(r"<article>(.*?)</article>", txt, flags=re.DOTALL)
+        m_h1 = re.search(r"<h1[^>]*>(.*?)</h1>", txt, flags=re.DOTALL)
+        if not m_art:
+            continue
+        sec_id = p.relative_to(ROOT).as_posix().replace("/", "-").replace(".html", "")
+        title_txt = clean_ws(re.sub(r"<[^>]+>", "", m_h1.group(1))) if m_h1 else sec_id
+        toc_links.append(f'<li><a href="#{sec_id}">{title_txt}</a></li>')
+        body_clean = re.sub(r'<nav class="page-nav".*?</nav>', "", m_art.group(1), flags=re.DOTALL)
+        body_clean = re.sub(r'<footer class="site-footer".*?</footer>', "", body_clean, flags=re.DOTALL)
+        sections.append(f'<section id="{sec_id}">\n{body_clean}\n</section><hr>')
+
+    offline_html = (
+        "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n<meta charset=\"utf-8\">\n"
+        "<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n"
+        "<title>Chant v1.1.0 Offline Documentation Bundle</title>\n"
+        f"<style>\n{css_inline}\n.offline-wrap{{max-width:82ch;margin:2rem auto;padding:0 1.5rem;}}\n</style>\n"
+        "</head>\n<body>\n<div class=\"offline-wrap\">\n"
+        "<h1>Chant v1.1.0 — Offline Documentation Bundle</h1>\n"
+        f"<ul>{''.join(toc_links)}</ul><hr>\n{''.join(sections)}\n"
+        "</div>\n</body>\n</html>\n"
+    )
+    (ROOT / "chant-docs-offline.html").write_text(offline_html, encoding="utf-8")
 
     broken: list[str] = []
     for page, links in page_links.items():
