@@ -1,7 +1,7 @@
 (function () {
   "use strict";
 
-  // 1. Light / Dark monochrome theme toggle
+  // 1. Light / Dark theme toggle
   var THEME_KEY = "chant-docs-theme";
   var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
@@ -97,35 +97,54 @@
     }
   });
 
-  // 5. Copy buttons on code blocks
+  // 5. Code block header bar + Copy buttons
   var blocks = document.querySelectorAll(".code-block");
   for (var b = 0; b < blocks.length; b++) {
     (function (block) {
       var codeEl = block.querySelector("pre code");
       if (!codeEl) return;
-      var btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "copy-btn";
-      btn.textContent = "Copy";
-      btn.addEventListener("click", function () {
-        var text = codeEl.textContent || "";
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(function () {
+
+      var headerEl = block.querySelector(".code-header");
+      var langEl = block.querySelector(".code-lang");
+      if (!headerEl) {
+        headerEl = document.createElement("div");
+        headerEl.className = "code-header";
+        if (langEl && langEl.parentNode === block) {
+          headerEl.appendChild(langEl);
+        } else {
+          var fallbackLang = document.createElement("span");
+          fallbackLang.className = "code-lang";
+          fallbackLang.textContent = "code";
+          headerEl.appendChild(fallbackLang);
+        }
+        block.insertBefore(headerEl, block.firstChild);
+      }
+
+      if (!headerEl.querySelector(".copy-btn")) {
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "copy-btn";
+        btn.textContent = "Copy";
+        btn.addEventListener("click", function () {
+          var text = codeEl.textContent || "";
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              btn.textContent = "Copied";
+              setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+            });
+          } else {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand("copy"); } catch (_) {}
+            document.body.removeChild(ta);
             btn.textContent = "Copied";
             setTimeout(function () { btn.textContent = "Copy"; }, 1500);
-          });
-        } else {
-          var ta = document.createElement("textarea");
-          ta.value = text;
-          document.body.appendChild(ta);
-          ta.select();
-          try { document.execCommand("copy"); } catch (_) {}
-          document.body.removeChild(ta);
-          btn.textContent = "Copied";
-          setTimeout(function () { btn.textContent = "Copy"; }, 1500);
-        }
-      });
-      block.appendChild(btn);
+          }
+        });
+        headerEl.appendChild(btn);
+      }
     })(blocks[b]);
   }
 
@@ -148,11 +167,7 @@
     var headings = content.querySelectorAll("h2, h3");
     var tocTargets = [];
     for (var h = 0; h < headings.length; h++) {
-      var el = headings[h];
-      if (el.closest && (el.closest(".try-it") || el.closest(".key-takeaways"))) {
-        continue;
-      }
-      tocTargets.push(el);
+      tocTargets.push(headings[h]);
     }
     if (tocTargets.length === 0) {
       var panel = document.querySelector(".toc-panel");

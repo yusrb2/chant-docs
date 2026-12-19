@@ -17,6 +17,12 @@
         <span>Chant</span>
       </a>
       <span class="version-badge">v1.1.0</span>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../02-language-guide/lexical-structure.html">Guide</a>
+        <a href="../08-reference/language-grammar.html">Reference</a>
+        <a href="../07-ecosystem/chs-math.html">Stdlib</a>
+        <a href="../04-tooling-and-cli/cli-reference.html">Tooling</a>
+      </nav>
     </div>
     <div class="header-right">
       <div class="header-search">
@@ -166,30 +172,11 @@ counter++</code></pre></div>
 <h2>Verification</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant inspect examples/01_hello_vars.chs
 chant explain E002</code></pre></div>
-
-        <section class="try-it">
-  <h2>Try It</h2>
-  <p>Create a scratch file <code>practice.chs</code>, apply the pattern from this page, and verify it with strict checks and sanitizers.</p>
-  <details>
-    <summary>Show verification commands</summary>
-    <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt practice.chs
-chant check --strict practice.chs
-chant run --sanitize practice.chs</code></pre></div>
-  </details>
-</section>
-        <section class="key-takeaways">
-  <h2>Key Takeaways</h2>
-  <ul>
-    <li>Declare immutable and mutable bindings using Chant's strict static types without implicit coercion.</li>
-    <li>Verify every change statically with <code>chant check --strict</code> and <code>chant check --audit</code> before compiling.</li>
-    <li>Explore real-world usage in <a href="../07-ecosystem/chs-math.html">chs-math</a> (pure math) and <a href="../07-ecosystem/chs-fwww.html">chs-fwww</a> (web/epoll).</li>
-  </ul>
-</section>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../02-language-guide/lexical-structure.html">&larr; Previous: Lexical Structure</a>
           <a href="../02-language-guide/operators-and-expressions.html">Next: Operators &amp; Expressions &rarr;</a>
         </nav>
-        <footer class="site-footer"><span>Chant v1.1.0 Language Reference &mdash; Compiler workspace (Rust edition 2021)</span><span><a href="https://github.com/yusrb2/chant-chs">chant-chs</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
+        <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../../id/02-language-guide/variables-and-types.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
 
