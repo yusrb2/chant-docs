@@ -8,25 +8,23 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="../index.html">
-        <img class="brand-icon" src="../../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-badge">v1.1.0</span>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
         <a href="../02-language-guide/lexical-structure.html">Guide</a>
         <a href="../08-reference/language-grammar.html">Reference</a>
-        <a href="../07-ecosystem/chs-math.html">Stdlib</a>
-        <a href="../04-tooling-and-cli/cli-reference.html">Tooling</a>
+        <a href="../07-ecosystem/chs-math.html">Library</a>
       </nav>
-    </div>
-    <div class="header-right">
       <div class="header-search">
-        <input id="nav-filter" type="search" placeholder="Search docs ( / )..." aria-label="Search docs ( / )...">
+        <input id="nav-filter" type="search" placeholder="Filter ( / )" aria-label="Filter navigation">
       </div>
       <div class="lang-switch">
         <strong>EN</strong> | <a href="../../id/02-language-guide/functions-and-purity.html">ID</a>
@@ -126,10 +124,6 @@
       <article class="doc-content">
         <div class="breadcrumb">02. Language Guide / Functions &amp; Purity</div>
         <h1>Functions &amp; Purity</h1>
-        <div class="doc-meta">
-          <span>~3 min read</span>
-          <span>Intermediate</span>
-        </div>
         <div class="prereq-bar">Prerequisite: <a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></div>
         <p class="doc-purpose">Define typed tasks with explicit return values, lexical scope isolation, recursion, and enforceable # @pure contracts.</p>
         
@@ -137,8 +131,7 @@
 <p>Functions in Chant are declared with <code>task</code>. Tasks can only read immutable top-level constants and their own parameters—mutable globals are invisible inside tasks. Annotating a task with <code># @pure</code> immediately above its signature instructs the compiler to forbid all I/O, shell calls, and external input reads (<code>[E014]</code>).</p>
 
 <div class="sig-box">
-  <span>task score_value(weight: NUMBER) -&gt; NUMBER</span>
-  <span class="badge-pure">[pure]</span>
+  <span>task score_value(weight: NUMBER) -&gt; NUMBER</span> <span class="sig-note">[pure]</span>
 </div>
 
 <div class="callout callout--rationale">
@@ -198,11 +191,6 @@ chant inspect examples/06_functions_and_tests.chs</code></pre></div>
         <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../../id/02-language-guide/functions-and-purity.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
-
-    <aside class="toc-panel" aria-label="On this page">
-      <div class="toc-title">On this page</div>
-      <nav id="toc-nav"></nav>
-    </aside>
   </div>
 
   <script src="../../assets/app.js"></script>

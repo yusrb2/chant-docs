@@ -8,30 +8,28 @@
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="../index.html">
-        <img class="brand-icon" src="../../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-badge">v1.1.0</span>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
       <nav class="top-nav" aria-label="Utama">
         <a href="../02-language-guide/lexical-structure.html">Panduan</a>
         <a href="../08-reference/language-grammar.html">Referensi</a>
-        <a href="../07-ecosystem/chs-math.html">Stdlib</a>
-        <a href="../04-tooling-and-cli/cli-reference.html">Perkakas</a>
+        <a href="../07-ecosystem/chs-math.html">Library</a>
       </nav>
-    </div>
-    <div class="header-right">
       <div class="header-search">
-        <input id="nav-filter" type="search" placeholder="Cari dok ( / )..." aria-label="Cari dok ( / )...">
+        <input id="nav-filter" type="search" placeholder="Cari ( / )" aria-label="Cari topik">
       </div>
       <div class="lang-switch">
         <a href="../../en/02-language-guide/from-oop-to-chant.html">EN</a> | <strong>ID</strong>
       </div>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema warna">Dark</button>
     </div>
   </header>
 
@@ -126,10 +124,6 @@
       <article class="doc-content">
         <div class="breadcrumb">02. Panduan Bahasa / Dari OOP ke Chant</div>
         <h1>Dari OOP ke Chant</h1>
-        <div class="doc-meta">
-          <span>~4 menit baca</span>
-          <span>Menengah</span>
-        </div>
         <div class="prereq-bar">Prasyarat: <a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></div>
         <p class="doc-purpose">Menerjemahkan pola desain berorientasi objek (encapsulation, abstraction, composition, polymorphism) ke Chant berorientasi data dengan UFCS ringan.</p>
         
@@ -159,9 +153,14 @@ withdraw(deposit(acc, 500), 200)   --&gt; pemanggilan fungsi C99 biasa (bisa di-
   <li><strong>Audit <code># @pure</code> Deterministik:</strong> Target pemanggilan statis memungkinkan <code>chant check</code> memverifikasi kemurnian secara transitif tanpa reflection maupun ambiguitas dynamic dispatch.</li>
 </ul>
 
+<blockquote>
+  <div class="callout-title">Trade-off yang jujur</div>
+  Enaknya: nol alokasi tersembunyi, tidak ada rantai pewarisan yang membingungkan, dan <code>match</code> otomatis menegur kita saat ada varian <code>enum</code> baru yang terlewat. Yang perlu dibiasakan: kita meneruskan data secara eksplisit lewat <code>MAP</code> atau <code>LIST</code>, bukan mengubah <code>this</code> atau <code>self</code> di tempat.
+</blockquote>
+
 <h2>Spesifikasi &amp; Contoh</h2>
 <h3>1. Encapsulation &amp; Method Chaining (Bank Account)</h3>
-<div class="sig-header"><code>task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;</code><span class="sig-badge">[pure]</span></div>
+<div class="sig-box"><span>task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;</span> <span class="sig-note">[pure]</span></div>
 <div class="code-block"><span class="code-lang">chant</span><pre><code># @pure
 task deposit(acc: MAP&lt;TEXT, NUMBER&gt;, amount: NUMBER) -&gt; MAP&lt;TEXT, NUMBER&gt;:
     get [acc]["balance"] or 0 -&gt; [bal]
@@ -212,11 +211,6 @@ chant run examples/oop-patterns/game_entity.chs</code></pre></div>
         <footer class="site-footer"><span>Manual Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">Lisensi MIT</a> &middot; <a href="../../en/02-language-guide/from-oop-to-chant.html">English</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
-
-    <aside class="toc-panel" aria-label="Di halaman ini">
-      <div class="toc-title">Di halaman ini</div>
-      <nav id="toc-nav"></nav>
-    </aside>
   </div>
 
   <script src="../../assets/app.js"></script>

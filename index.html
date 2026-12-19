@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chant Documentation</title>
+  <title>Chant</title>
   <link rel="icon" type="image/svg+xml" href="assets/chs-icon.svg">
   <link rel="stylesheet" href="assets/style.css">
 </head>
@@ -11,70 +11,63 @@
   <header class="site-header">
     <div class="header-left">
       <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="assets/chs-icon.svg" width="26" height="26" alt="chs">
+        <img class="brand-icon" src="assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-badge">v1.1.0</span>
-      <nav class="top-nav" aria-label="Primary">
-        <a href="en/01-getting-started/installation.html">Quick Start</a>
-        <a href="en/02-language-guide/lexical-structure.html">Guide</a>
-        <a href="en/08-reference/language-grammar.html">Reference</a>
-        <a href="en/04-tooling-and-cli/cli-reference.html">Tooling</a>
-      </nav>
+      <span class="version-note">v1.1.0</span>
     </div>
     <div class="header-right">
-      <div class="lang-switch">
-        <a href="en/index.html">EN</a> | <a href="id/index.html">ID</a>
-      </div>
+      <nav class="top-nav" aria-label="Primary">
+        <a href="en/index.html">English</a>
+        <a href="id/index.html">Bahasa Indonesia</a>
+      </nav>
       <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
     </div>
   </header>
 
   <main class="landing-wrap">
-    <h1>Chant Documentation</h1>
+    <h1>Chant</h1>
     <p>
-      Official technical reference for <strong>Chant</strong> (<code>.chs</code>), a compiled scripting language
-      written in Rust that lowers checked programs to C99 and builds standalone native 64-bit ELF binaries.
-      Select a language below to begin.
+      Chant (<code>.chs</code>) is a small compiled scripting language written in Rust. It checks your
+      script statically—enforcing immutable bindings, shallow control flow, and shell injection safety—and
+      compiles it to C99 and a standalone 64-bit ELF binary linked only against <code>libc</code>.
+    </p>
+    <p>
+      Read the manual in <a href="en/index.html"><strong>English</strong></a> or
+      <a href="id/index.html"><strong>Bahasa Indonesia</strong></a>.
     </p>
 
-    <div class="landing-links">
-      <a class="landing-card" href="en/index.html">
-        <h2>English Documentation</h2>
-        <p>Language guide, static taint safety, CLI tooling, C99 codegen internals, and reference tables.</p>
-      </a>
-      <a class="landing-card" href="id/index.html">
-        <h2>Dokumentasi Bahasa Indonesia</h2>
-        <p>Panduan bahasa, keamanan taint statis, perkakas CLI, internal codegen C99, dan tabel referensi.</p>
-      </a>
-    </div>
+    <div class="code-block"><span class="code-lang">chant</span><pre><code>enum Mode:
+    FAST
+    STRICT
 
-    <table>
-      <thead>
-        <tr>
-          <th>Property</th>
-          <th>Value</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>Compiler Workspace Version</td>
-          <td><code>1.1.0</code> (Rust edition 2021)</td>
-        </tr>
-        <tr>
-          <td>Compilation Target</td>
-          <td>C99 compiled via <code>gcc</code>, <code>cc</code>, <code>musl-gcc</code>, or <code>zig cc</code> to native ELF</td>
-        </tr>
-        <tr>
-          <td>Core Guarantees</td>
-          <td>Immutable bindings by default (<code>[E002]</code>), max nesting depth 3 (<code>[E005]</code>), static taint shield (<code>[E006]</code>)</td>
-        </tr>
-        <tr>
-          <td>Source Repository</td>
-          <td><a href="https://github.com/yusrb2/chant-chs">github.com/yusrb2/chant-chs</a></td>
-        </tr>
-      </tbody>
-    </table>
+# @pure
+task label(m: Mode) -&gt; TEXT:
+    match [m]:
+        Mode.FAST -&gt; return "fast"
+        Mode.STRICT -&gt; return "strict"
+
+mode: Mode = Mode.STRICT
+show "Running in [call label([mode])] mode"</code></pre></div>
+
+    <h2>Where to start</h2>
+    <ul>
+      <li><a href="en/01-getting-started/installation.html">Quick start</a> &mdash; build <code>chant</code> and compile your first binary (<a href="id/01-getting-started/installation.html">ID</a>)</li>
+      <li><a href="en/02-language-guide/lexical-structure.html">Language guide</a> &mdash; types, <code># @pure</code>, <code>enum</code>, and exhaustive <code>match</code> (<a href="id/02-language-guide/lexical-structure.html">ID</a>)</li>
+      <li><a href="en/07-ecosystem/chs-math.html">Standard libraries (chs-*)</a> &mdash; <code>chs-math</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, <code>chs-fwww</code> (<a href="id/07-ecosystem/chs-math.html">ID</a>)</li>
+      <li><a href="en/04-tooling-and-cli/cli-reference.html">CLI tooling</a> &mdash; <code>chant check --strict</code>, <code>pkg</code>, <code>lsp</code>, <code>doc</code> (<a href="id/04-tooling-and-cli/cli-reference.html">ID</a>)</li>
+    </ul>
+
+    <h2>Release notes</h2>
+    <ul>
+      <li><strong>2026-12-18 (v1.1.0)</strong> &mdash; Added <code>chs-str</code>, <code>chs-json</code>, and <code>chs-fs</code> standard libraries; completed <code>chant pkg</code>, <code>chant lsp</code>, and <code>chant doc --format html</code>.</li>
+      <li><strong>2026-12-17 (v1.0.0)</strong> &mdash; Added <code>enum</code>, exhaustive <code>match</code>, <code># @pure</code> enforcement (<code>[E014]</code>), and incremental build caching.</li>
+    </ul>
+
+    <footer class="site-footer">
+      <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a></span>
+      <span><a href="https://github.com/yusrb2/chant-lang">GitHub</a></span>
+    </footer>
   </main>
   <script src="assets/app.js"></script>
 </body>

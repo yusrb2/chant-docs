@@ -8,30 +8,28 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <img class="brand-icon" src="../assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-badge">v1.1.0</span>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
       <nav class="top-nav" aria-label="Utama">
         <a href="02-language-guide/lexical-structure.html">Panduan</a>
         <a href="08-reference/language-grammar.html">Referensi</a>
-        <a href="07-ecosystem/chs-math.html">Stdlib</a>
-        <a href="04-tooling-and-cli/cli-reference.html">Perkakas</a>
+        <a href="07-ecosystem/chs-math.html">Library</a>
       </nav>
-    </div>
-    <div class="header-right">
       <div class="header-search">
-        <input id="nav-filter" type="search" placeholder="Cari dok ( / )..." aria-label="Cari dok ( / )...">
+        <input id="nav-filter" type="search" placeholder="Cari ( / )" aria-label="Cari topik">
       </div>
       <div class="lang-switch">
         <a href="../en/index.html">EN</a> | <strong>ID</strong>
       </div>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ganti tema warna">Dark</button>
     </div>
   </header>
 
@@ -124,82 +122,50 @@
 
     <main class="doc-main">
       <article class="doc-content">
-        <div class="breadcrumb">Ringkasan</div>
-        <h1>Manual Bahasa Chant</h1>
-        <div class="doc-meta">
-          <span>v1.1.0</span>
-          <span>C99 / ELF Native</span>
-          <span>Hanya libc</span>
-        </div>
+        <div class="breadcrumb">Manual</div>
+        <h1>Chant</h1>
+        <p class="doc-purpose">Bahasa skrip terkompilasi untuk perkakas CLI dan layanan ringan, dikompilasi ke C99 tanpa VM maupun garbage collector.</p>
 
-        <p class="doc-purpose">Chant (<code>.chs</code>) mengompilasi skrip terverifikasi menjadi kode C99 dan binary ELF 64-bit native. Gunakan manual ini untuk mempelajari sintaks, aturan keamanan statis, library standar, dan CLI compiler.</p>
+<p>Chant dibuat karena skrip shell cepat rapuh saat melewati ratusan baris, sementara bahasa sistem penuh sering terasa terlalu berat untuk skrip harian. Di Chant, alur kode dijaga tetap datar, tipe dan input luar diperiksa sebelum kompilasi, dan hasilnya adalah binary native yang hanya bergantung pada <code>libc</code>.</p>
 
-<h2>Program Pertama</h2>
-<p>Simpan kode di bawah sebagai <code>hello.chs</code> lalu jalankan dengan <code>chant run hello.chs -- 42</code>. Chant menandai input CLI sebagai <code>[TAINTED]</code>, mengonversinya secara eksplisit, dan menghentikan program jika angka tidak valid.</p>
-<div class="code-block"><span class="code-lang">hello.chs</span><pre><code>app: TEXT = "Chant"
-arg 1 or "25" -&gt; [raw_limit]
-to number [raw_limit] -&gt; [limit] or stop "Batas harus berupa angka valid"
-stop "Batas melebihi maksimum (10000)" if [limit] &gt; 10000
-show "Menjalankan [app] dengan limit=[limit]"</code></pre></div>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum Mode:
+    FAST
+    STRICT
 
-<div class="sig-box">
-  <span>chant check --strict hello.chs &amp;&amp; chant build hello.chs -o hello</span>
-  <span class="badge-pure">[statis]</span>
-</div>
+# @pure
+task label(m: Mode) -&gt; TEXT:
+    match [m]:
+        Mode.FAST -&gt; return "fast"
+        Mode.STRICT -&gt; return "strict"
 
-<h2>Peta Jalur Belajar</h2>
-<p>Pilih jalur yang sesuai dengan kebutuhan proyekmu:</p>
-<div class="path-grid">
-  <a class="path-card" href="01-getting-started/installation.html">
-    <div class="path-card-title">1. Mulai Cepat</div>
-    <p class="path-card-desc">Pasang <code>chant</code>, jalankan binary pertama, rapikan kode dengan <code>chant fmt</code>, dan aktifkan LSP.</p>
-  </a>
-  <a class="path-card" href="02-language-guide/lexical-structure.html">
-    <div class="path-card-title">2. Panduan Bahasa</div>
-    <p class="path-card-desc">Tipe data (<code>TEXT</code>, <code>NUMBER</code>, <code>SLICE</code>), imutabilitas default, <code>task</code>, <code>enum</code>, dan exhaustive <code>match</code>.</p>
-  </a>
-  <a class="path-card" href="07-ecosystem/chs-math.html">
-    <div class="path-card-title">3. Library Standar (chs-*)</div>
-    <p class="path-card-desc">Matematika murni (<code>chs-math</code>), string/UTF-8 (<code>chs-str</code>), JSON (<code>chs-json</code>), path/FS (<code>chs-fs</code>), dan web SSR (<code>chs-fwww</code>).</p>
-  </a>
-  <a class="path-card" href="04-tooling-and-cli/cli-reference.html">
-    <div class="path-card-title">4. Referensi Tooling</div>
-    <p class="path-card-desc">Perintah CLI, manifest/lockfile <code>chant pkg</code>, <code>chant lsp</code>, <code>chant doc</code>, dan uji sanitizer.</p>
-  </a>
-</div>
+arg 1 or "strict" -&gt; [raw]
+mut mode: Mode = Mode.STRICT
+if [raw] == "fast":
+    mode = Mode.FAST
+show "Berjalan dalam mode [call label([mode])]"</code></pre></div>
 
-<h2>Mengapa Chant Dirancang Seperti Ini</h2>
-<div class="callout callout--rationale">
-  <div class="callout-title">Why Chant Does This</div>
-  Variabel bersifat immutable kecuali diberi <code>mut</code> (<code>[E002]</code>), kedalaman indentasi dibatasi maksimal 3 tingkat (<code>[E005]</code>), dan input luar dari <code>arg</code>, <code>env</code>, atau <code>read</code> dilarang diinterpolasi ke perintah shell (<code>[E006]</code>). Menegakkan aturan ini sebelum emisi kode C mencegah bug state tersembunyi tanpa membebani runtime dengan VM atau GC.
-</div>
+<blockquote>
+  <div class="callout-title">Kenapa begini?</div>
+  Variabel di Chant bersifat immutable kecuali kita tulis <code>mut</code> (<code>[E002]</code>), indentasi dibatasi maksimal 3 tingkat (<code>[E005]</code>), dan semua input dari <code>arg</code>, <code>env</code>, atau <code>read</code> otomatis ditandai <code>[TAINTED]</code> supaya tidak bisa masuk ke perintah shell secara tidak sengaja (<code>[E006]</code>). Lebih baik ketahuan di laptop saat kompilasi daripada jadi bug di produksi.
+</blockquote>
 
-<h2>Alur Kompilasi</h2>
-<div class="code-block"><span class="code-lang">pipeline</span><pre><code>Sumber (.chs)
-  --&gt; Frontend (lexer.rs -&gt; parser.rs -&gt; loader.rs -&gt; checker.rs)
-  --&gt; Typed IR &amp; Optimizer (ir.rs -&gt; ir_opt.rs)
-  --&gt; Backend C99 (c_backend.rs: Two-Tier Arena, ChantSlice, mmap)
-  --&gt; Compiler C Sistem (gcc / cc / musl-gcc / zig cc) -&gt; ELF Native</code></pre></div>
+<h2>Daftar Bagian</h2>
+<ul>
+  <li><a href="01-getting-started/installation.html">Mulai cepat</a> &mdash; pasang compiler, jalankan binary pertama, dan siapkan <code>chant fmt</code> serta LSP.</li>
+  <li><a href="02-language-guide/lexical-structure.html">Mengenal bahasa</a> &mdash; tipe data (<code>TEXT</code>, <code>NUMBER</code>, <code>SLICE</code>), fungsi <code># @pure</code>, <code>enum</code>, <code>match</code>, dan gaya data-oriented tanpa <code>class</code>.</li>
+  <li><a href="03-error-handling-and-safety/explicit-errors.html">Penanganan error &amp; keamanan</a> &mdash; guard <code>or</code>, batas kemurnian, dan <code>exec</code> bebas shell.</li>
+  <li><a href="07-ecosystem/chs-math.html">Library <code>chs-*</code></a> &mdash; <code>chs-math</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, serta framework web <code>chs-fwww</code>.</li>
+  <li><a href="04-tooling-and-cli/cli-reference.html">Tooling CLI</a> &mdash; <code>chant check --strict</code>, <code>chant pkg</code>, <code>chant lsp</code>, <code>chant doc</code>, dan <code>chant test --sanitize</code>.</li>
+  <li><a href="05-c-interop-and-performance/c-ffi-overview.html">Interop C &amp; internal compiler</a> &mdash; <code>ChantSlice</code>, alokator arena dua lapis, <code>ir_opt.rs</code>, dan <code>c_backend.rs</code>.</li>
+</ul>
 
-<h2>Daftar Bagian Manual</h2>
-<table>
-  <thead><tr><th>Bagian</th><th>Fokus</th><th>Topik Utama</th></tr></thead>
-  <tbody>
-    <tr><td><a href="01-getting-started/installation.html">01. Memulai</a></td><td>Instalasi &amp; alur kerja</td><td>Instalasi, binary pertama, struktur proyek, <code>chant fmt</code>, LSP</td></tr>
-    <tr><td><a href="02-language-guide/lexical-structure.html">02. Panduan Bahasa</a></td><td>Sintaks &amp; tipe inti</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>SLICE</code>, <code>LIST</code>, <code>MAP</code>, <code>enum</code>, <code>match</code></td></tr>
-    <tr><td><a href="03-error-handling-and-safety/explicit-errors.html">03. Penanganan Error &amp; Keamanan</a></td><td>Jaminan statis</td><td>Guard <code>or</code>, <code># @pure</code>, pelacakan taint (<code>[E006]</code>)</td></tr>
-    <tr><td><a href="04-tooling-and-cli/cli-reference.html">04. Perkakas &amp; CLI</a></td><td>Perkakas pengembang</td><td><code>check --strict</code>, <code>--audit</code>, <code>pkg</code>, <code>lsp</code>, <code>doc</code>, <code>test --sanitize</code></td></tr>
-    <tr><td><a href="05-c-interop-and-performance/c-ffi-overview.html">05. Interop C &amp; Performa</a></td><td>Efisiensi runtime</td><td><code>ChantSlice</code>, two-tier arena, <code>mmap</code>, <code>bench.sh</code></td></tr>
-    <tr><td><a href="06-compiler-internals/pipeline-overview.html">06. Internal Compiler</a></td><td>Implementasi Rust</td><td><code>chant_core</code>, <code>ir_opt</code>, <code>c_backend.rs</code>, <code>rust_peek.rs</code></td></tr>
-    <tr><td><a href="07-ecosystem/chs-fwww.html">07. Ekosistem</a></td><td>Library &amp; web</td><td><code>chs-math</code>, <code>chs-fwww</code> SSR/<code>epoll</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code></td></tr>
-    <tr><td><a href="08-reference/language-grammar.html">08. Referensi</a></td><td>Rujukan formal</td><td>Tata bahasa EBNF, kata kunci, katalog diagnostik, glosarium</td></tr>
-  </tbody>
-</table>
+<h2>Catatan rilis &amp; status saat ini</h2>
+<ul>
+  <li><strong>2026-12-18 (v1.1.0)</strong> &mdash; Library standar <code>chs-str</code>, <code>chs-json</code>, dan <code>chs-fs</code> selesai; dukungan penuh <code>chant pkg</code>, <code>chant lsp</code>, dan <code>chant doc --format html</code>.</li>
+  <li><strong>2026-12-17 (v1.0.0)</strong> &mdash; Penambahan <code>enum</code>, exhaustive <code>match</code>, penegakan <code># @pure</code> (<code>[E014]</code>), dan cache build inkremental di <code>$XDG_CACHE_HOME/chant</code>.</li>
+  <li><strong>Feature freeze sintaks</strong> &mdash; Tidak ada <code>class</code>, <code>extends</code>, atau <code>vtable</code>; method call sugar (UFCS) sudah cukup untuk merangkai fungsi tanpa beban runtime.</li>
+</ul>
 
-<div class="callout callout--tip">
-  <div class="callout-title">Tips</div>
-  Tekan <code>/</code> di halaman mana saja untuk menyaring topik pada sidebar berdasarkan kata kunci, lalu tekan <code>Esc</code> untuk menghapus filter.
-</div>
         <nav class="page-nav" aria-label="Page navigation">
           <span></span>
           <a href="01-getting-started/installation.html">Berikutnya: Instalasi &rarr;</a>
@@ -207,11 +173,6 @@ show "Menjalankan [app] dengan limit=[limit]"</code></pre></div>
         <footer class="site-footer"><span>Manual Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">Lisensi MIT</a> &middot; <a href="../en/index.html">English</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
-
-    <aside class="toc-panel" aria-label="Di halaman ini">
-      <div class="toc-title">Di halaman ini</div>
-      <nav id="toc-nav"></nav>
-    </aside>
   </div>
 
   <script src="../assets/app.js"></script>

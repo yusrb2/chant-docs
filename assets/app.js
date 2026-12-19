@@ -34,21 +34,7 @@
     });
   }
 
-  // 2. Reading progress bar
-  var progressEl = document.getElementById("reading-progress");
-  if (progressEl) {
-    var updateProgress = function () {
-      var doc = document.documentElement;
-      var scrollTop = window.scrollY || doc.scrollTop || 0;
-      var maxScroll = (doc.scrollHeight || 0) - window.innerHeight;
-      var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (scrollTop / maxScroll) * 100)) : 0;
-      progressEl.style.width = pct.toFixed(1) + "%";
-    };
-    window.addEventListener("scroll", updateProgress, { passive: true });
-    updateProgress();
-  }
-
-  // 3. Mobile sidebar toggle
+  // 2. Mobile sidebar toggle
   var toggleBtn = document.getElementById("menu-toggle");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
@@ -57,7 +43,7 @@
     });
   }
 
-  // 4. Sidebar quick filter + keyboard shortcuts ('/' to focus, 'Esc' to clear/close)
+  // 3. Sidebar quick filter + keyboard shortcuts ('/' to focus, 'Esc' to clear/close)
   var filterInput = document.getElementById("nav-filter");
   if (filterInput) {
     filterInput.addEventListener("input", function () {
@@ -97,40 +83,26 @@
     }
   });
 
-  // 5. Code block header bar + Copy buttons
+  // 4. Subtle Copy / Salin button on code blocks
+  var isId = document.documentElement.lang === "id";
+  var copyLabel = isId ? "salin" : "copy";
+  var copiedLabel = isId ? "tersalin" : "copied";
   var blocks = document.querySelectorAll(".code-block");
   for (var b = 0; b < blocks.length; b++) {
     (function (block) {
       var codeEl = block.querySelector("pre code");
       if (!codeEl) return;
-
-      var headerEl = block.querySelector(".code-header");
-      var langEl = block.querySelector(".code-lang");
-      if (!headerEl) {
-        headerEl = document.createElement("div");
-        headerEl.className = "code-header";
-        if (langEl && langEl.parentNode === block) {
-          headerEl.appendChild(langEl);
-        } else {
-          var fallbackLang = document.createElement("span");
-          fallbackLang.className = "code-lang";
-          fallbackLang.textContent = "code";
-          headerEl.appendChild(fallbackLang);
-        }
-        block.insertBefore(headerEl, block.firstChild);
-      }
-
-      if (!headerEl.querySelector(".copy-btn")) {
+      if (!block.querySelector(".copy-btn")) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "copy-btn";
-        btn.textContent = "Copy";
+        btn.textContent = copyLabel;
         btn.addEventListener("click", function () {
           var text = codeEl.textContent || "";
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = "Copied";
-              setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+              btn.textContent = copiedLabel;
+              setTimeout(function () { btn.textContent = copyLabel; }, 1500);
             });
           } else {
             var ta = document.createElement("textarea");
@@ -139,16 +111,16 @@
             ta.select();
             try { document.execCommand("copy"); } catch (_) {}
             document.body.removeChild(ta);
-            btn.textContent = "Copied";
-            setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+            btn.textContent = copiedLabel;
+            setTimeout(function () { btn.textContent = copyLabel; }, 1500);
           }
         });
-        headerEl.appendChild(btn);
+        block.appendChild(btn);
       }
     })(blocks[b]);
   }
 
-  // 6. Wrap tables for responsive horizontal scrolling
+  // 5. Wrap tables for horizontal scroll on narrow screens
   var tables = document.querySelectorAll(".doc-content table");
   for (var t = 0; t < tables.length; t++) {
     var tbl = tables[t];
@@ -160,61 +132,29 @@
     }
   }
 
-  // 7. Auto-generate "On this page" TOC & scroll highlight
-  var tocNav = document.getElementById("toc-nav");
+  // 6. Compact inline "Contents: ..." bar at top of long pages (>= 3 h2 headings)
   var content = document.querySelector(".doc-content");
-  if (tocNav && content) {
-    var headings = content.querySelectorAll("h2, h3");
-    var tocTargets = [];
-    for (var h = 0; h < headings.length; h++) {
-      tocTargets.push(headings[h]);
-    }
-    if (tocTargets.length === 0) {
-      var panel = document.querySelector(".toc-panel");
-      if (panel) panel.style.display = "none";
-    } else {
-      var ul = document.createElement("ul");
-      ul.className = "toc-list";
-      var links = [];
-      for (var i2 = 0; i2 < tocTargets.length; i2++) {
-        var hel = tocTargets[i2];
+  if (content) {
+    var h2s = content.querySelectorAll("h2");
+    if (h2s.length >= 3 && !content.querySelector(".inline-toc")) {
+      var bar = document.createElement("nav");
+      bar.className = "inline-toc";
+      bar.setAttribute("aria-label", isId ? "Daftar isi" : "Contents");
+      var strong = document.createElement("strong");
+      strong.textContent = isId ? "Daftar isi:" : "Contents:";
+      bar.appendChild(strong);
+      for (var i2 = 0; i2 < h2s.length; i2++) {
+        var hel = h2s[i2];
         if (!hel.id) {
           hel.id = "sec-" + i2 + "-" + hel.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-        }
-        var li = document.createElement("li");
-        if (hel.tagName.toLowerCase() === "h3") {
-          li.className = "toc-h3";
         }
         var a = document.createElement("a");
         a.href = "#" + hel.id;
         a.textContent = hel.textContent;
-        li.appendChild(a);
-        ul.appendChild(li);
-        links.push({ id: hel.id, a: a, el: hel });
+        bar.appendChild(a);
       }
-      tocNav.appendChild(ul);
-
-      if ("IntersectionObserver" in window) {
-        var observer = new IntersectionObserver(function (entries) {
-          for (var e = 0; e < entries.length; e++) {
-            if (entries[e].isIntersecting) {
-              var id = entries[e].target.id;
-              for (var k = 0; k < links.length; k++) {
-                if (links[k].id === id) {
-                  links[k].a.classList.add("active");
-                } else {
-                  links[k].a.classList.remove("active");
-                }
-              }
-              break;
-            }
-          }
-        }, { rootMargin: "-60px 0px -70% 0px", threshold: 0 });
-
-        for (var m = 0; m < links.length; m++) {
-          observer.observe(links[m].el);
-        }
-      }
+      var firstH2 = h2s[0];
+      firstH2.parentNode.insertBefore(bar, firstH2);
     }
   }
 })();

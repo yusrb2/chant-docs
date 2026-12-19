@@ -8,25 +8,23 @@
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="../assets/chs-icon.svg" width="25" height="25" alt="chs">
+        <img class="brand-icon" src="../assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-badge">v1.1.0</span>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
         <a href="02-language-guide/lexical-structure.html">Guide</a>
         <a href="08-reference/language-grammar.html">Reference</a>
-        <a href="07-ecosystem/chs-math.html">Stdlib</a>
-        <a href="04-tooling-and-cli/cli-reference.html">Tooling</a>
+        <a href="07-ecosystem/chs-math.html">Library</a>
       </nav>
-    </div>
-    <div class="header-right">
       <div class="header-search">
-        <input id="nav-filter" type="search" placeholder="Search docs ( / )..." aria-label="Search docs ( / )...">
+        <input id="nav-filter" type="search" placeholder="Filter ( / )" aria-label="Filter navigation">
       </div>
       <div class="lang-switch">
         <strong>EN</strong> | <a href="../id/index.html">ID</a>
@@ -124,82 +122,50 @@
 
     <main class="doc-main">
       <article class="doc-content">
-        <div class="breadcrumb">Overview</div>
-        <h1>Chant Language Manual</h1>
-        <div class="doc-meta">
-          <span>v1.1.0</span>
-          <span>C99 / Native ELF</span>
-          <span>libc-only</span>
-        </div>
+        <div class="breadcrumb">Manual</div>
+        <h1>Chant</h1>
+        <p class="doc-purpose">A small compiled scripting language for CLI tools and lightweight services, compiled to C99 with zero VM or GC overhead.</p>
 
-        <p class="doc-purpose">Chant (<code>.chs</code>) compiles checked scripts to C99 and standalone 64-bit ELF binaries. Use this manual to learn the syntax, static safety rules, standard libraries, and compiler CLI.</p>
+<p>We built Chant because shell scripts get fragile once they pass a hundred lines, while full systems languages often feel heavy for everyday tooling. Chant keeps scripts flat and readable, checks types and untrusted inputs upfront, and outputs a native binary that links only against <code>libc</code>.</p>
 
-<h2>First Program</h2>
-<p>Save this as <code>hello.chs</code> and run it with <code>chant run hello.chs -- 42</code>. Chant reads CLI arguments as <code>[TAINTED]</code> text, converts them explicitly, and rejects invalid input before continuing.</p>
-<div class="code-block"><span class="code-lang">hello.chs</span><pre><code>app: TEXT = "Chant"
-arg 1 or "25" -&gt; [raw_limit]
-to number [raw_limit] -&gt; [limit] or stop "Limit must be a valid number"
-stop "Limit exceeds maximum (10000)" if [limit] &gt; 10000
-show "Running [app] with limit=[limit]"</code></pre></div>
+<div class="code-block"><span class="code-lang">chant</span><pre><code>enum Mode:
+    FAST
+    STRICT
 
-<div class="sig-box">
-  <span>chant check --strict hello.chs &amp;&amp; chant build hello.chs -o hello</span>
-  <span class="badge-pure">[static]</span>
-</div>
+# @pure
+task label(m: Mode) -&gt; TEXT:
+    match [m]:
+        Mode.FAST -&gt; return "fast"
+        Mode.STRICT -&gt; return "strict"
 
-<h2>Learning Paths</h2>
-<p>Pick the track that matches what you are building:</p>
-<div class="path-grid">
-  <a class="path-card" href="01-getting-started/installation.html">
-    <div class="path-card-title">1. Quick Start</div>
-    <p class="path-card-desc">Install <code>chant</code>, run your first binary, format code with <code>chant fmt</code>, and set up LSP.</p>
-  </a>
-  <a class="path-card" href="02-language-guide/lexical-structure.html">
-    <div class="path-card-title">2. Language Guide</div>
-    <p class="path-card-desc">Types (<code>TEXT</code>, <code>NUMBER</code>, <code>SLICE</code>), immutable bindings, <code>task</code>, <code>enum</code>, and exhaustive <code>match</code>.</p>
-  </a>
-  <a class="path-card" href="07-ecosystem/chs-math.html">
-    <div class="path-card-title">3. Standard Libraries (chs-*)</div>
-    <p class="path-card-desc">Pure math (<code>chs-math</code>), string/UTF-8 (<code>chs-str</code>), JSON (<code>chs-json</code>), path/FS (<code>chs-fs</code>), and web SSR (<code>chs-fwww</code>).</p>
-  </a>
-  <a class="path-card" href="04-tooling-and-cli/cli-reference.html">
-    <div class="path-card-title">4. Tooling Reference</div>
-    <p class="path-card-desc">CLI commands, <code>chant pkg</code> manifests/lockfiles, <code>chant lsp</code>, <code>chant doc</code>, and ASan/UBSan tests.</p>
-  </a>
-</div>
+arg 1 or "strict" -&gt; [raw]
+mut mode: Mode = Mode.STRICT
+if [raw] == "fast":
+    mode = Mode.FAST
+show "Running in [call label([mode])] mode"</code></pre></div>
 
-<h2>Why Chant Does This</h2>
-<div class="callout callout--rationale">
-  <div class="callout-title">Why Chant Does This</div>
-  Variables are immutable unless marked <code>mut</code> (<code>[E002]</code>), indentation is capped at 3 levels (<code>[E005]</code>), and untrusted input from <code>arg</code>, <code>env</code>, or <code>read</code> cannot be interpolated into shell commands (<code>[E006]</code>). Enforcing these rules before C emission keeps binaries small and removes VM/GC overhead.
-</div>
+<blockquote>
+  <div class="callout-title">Why Chant works this way</div>
+  Variables are immutable unless you write <code>mut</code> (<code>[E002]</code>), nesting stops at 3 levels (<code>[E005]</code>), and anything coming from <code>arg</code>, <code>env</code>, or <code>read</code> is marked <code>[TAINTED]</code> so you cannot accidentally interpolate it into a shell command (<code>[E006]</code>). You pay those checks once at compile time instead of debugging them in production.
+</blockquote>
 
-<h2>Compilation Pipeline</h2>
-<div class="code-block"><span class="code-lang">pipeline</span><pre><code>Source (.chs)
-  --&gt; Frontend (lexer.rs -&gt; parser.rs -&gt; loader.rs -&gt; checker.rs)
-  --&gt; Typed IR &amp; Optimizer (ir.rs -&gt; ir_opt.rs)
-  --&gt; C99 Backend (c_backend.rs: Two-Tier Arena, ChantSlice, mmap)
-  --&gt; System C Compiler (gcc / cc / musl-gcc / zig cc) -&gt; Native ELF</code></pre></div>
+<h2>Sections</h2>
+<ul>
+  <li><a href="01-getting-started/installation.html">Quick start</a> &mdash; install the compiler, run your first script, and set up <code>chant fmt</code> and LSP.</li>
+  <li><a href="02-language-guide/lexical-structure.html">Language guide</a> &mdash; types (<code>TEXT</code>, <code>NUMBER</code>, <code>SLICE</code>), <code># @pure</code> functions, <code>enum</code>, <code>match</code>, and data-oriented patterns without classes.</li>
+  <li><a href="03-error-handling-and-safety/explicit-errors.html">Error handling &amp; safety</a> &mdash; <code>or</code> guards, purity boundaries, and shell-free <code>exec</code>.</li>
+  <li><a href="07-ecosystem/chs-math.html">Libraries (<code>chs-*</code>)</a> &mdash; <code>chs-math</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, and the <code>chs-fwww</code> web framework.</li>
+  <li><a href="04-tooling-and-cli/cli-reference.html">CLI tooling</a> &mdash; <code>chant check --strict</code>, <code>chant pkg</code>, <code>chant lsp</code>, <code>chant doc</code>, and <code>chant test --sanitize</code>.</li>
+  <li><a href="05-c-interop-and-performance/c-ffi-overview.html">C interop &amp; internals</a> &mdash; <code>ChantSlice</code>, two-tier arenas, <code>ir_opt.rs</code>, and <code>c_backend.rs</code>.</li>
+</ul>
 
-<h2>Manual Sections</h2>
-<table>
-  <thead><tr><th>Section</th><th>Focus</th><th>Key Topics</th></tr></thead>
-  <tbody>
-    <tr><td><a href="01-getting-started/installation.html">01. Getting Started</a></td><td>Setup and workflow</td><td>Installation, first binary, project layout, <code>chant fmt</code>, LSP</td></tr>
-    <tr><td><a href="02-language-guide/lexical-structure.html">02. Language Guide</a></td><td>Core syntax and types</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>SLICE</code>, <code>LIST</code>, <code>MAP</code>, <code>enum</code>, <code>match</code></td></tr>
-    <tr><td><a href="03-error-handling-and-safety/explicit-errors.html">03. Error Handling &amp; Safety</a></td><td>Static guarantees</td><td><code>or</code> guards, <code># @pure</code>, taint tracking (<code>[E006]</code>)</td></tr>
-    <tr><td><a href="04-tooling-and-cli/cli-reference.html">04. Tooling &amp; CLI</a></td><td>Developer tooling</td><td><code>check --strict</code>, <code>--audit</code>, <code>pkg</code>, <code>lsp</code>, <code>doc</code>, <code>test --sanitize</code></td></tr>
-    <tr><td><a href="05-c-interop-and-performance/c-ffi-overview.html">05. C Interop &amp; Performance</a></td><td>Runtime efficiency</td><td><code>ChantSlice</code>, two-tier arenas, <code>mmap</code>, <code>bench.sh</code></td></tr>
-    <tr><td><a href="06-compiler-internals/pipeline-overview.html">06. Compiler Internals</a></td><td>Rust implementation</td><td><code>chant_core</code>, <code>ir_opt</code>, <code>c_backend.rs</code>, <code>rust_peek.rs</code></td></tr>
-    <tr><td><a href="07-ecosystem/chs-fwww.html">07. Ecosystem</a></td><td>Libraries &amp; web</td><td><code>chs-math</code>, <code>chs-fwww</code> SSR/<code>epoll</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code></td></tr>
-    <tr><td><a href="08-reference/language-grammar.html">08. Reference</a></td><td>Formal lookup</td><td>EBNF grammar, keywords, diagnostics catalog, glossary</td></tr>
-  </tbody>
-</table>
+<h2>Release notes &amp; current status</h2>
+<ul>
+  <li><strong>2026-12-18 (v1.1.0)</strong> &mdash; Completed <code>chs-str</code>, <code>chs-json</code>, and <code>chs-fs</code> libraries; added <code>chant pkg</code>, <code>chant lsp</code>, and <code>chant doc --format html</code>.</li>
+  <li><strong>2026-12-17 (v1.0.0)</strong> &mdash; Added <code>enum</code>, exhaustive <code>match</code>, <code># @pure</code> checks (<code>[E014]</code>), and incremental build cache in <code>$XDG_CACHE_HOME/chant</code>.</li>
+  <li><strong>Language freeze</strong> &mdash; No <code>class</code>, <code>extends</code>, or <code>vtable</code>; UFCS method sugar covers data-oriented chaining without runtime overhead.</li>
+</ul>
 
-<div class="callout callout--tip">
-  <div class="callout-title">Tip</div>
-  Press <code>/</code> anywhere in the manual to filter sidebar topics by keyword, or press <code>Esc</code> to clear.
-</div>
         <nav class="page-nav" aria-label="Page navigation">
           <span></span>
           <a href="01-getting-started/installation.html">Next: Installation &rarr;</a>
@@ -207,11 +173,6 @@ show "Running [app] with limit=[limit]"</code></pre></div>
         <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../id/index.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
-
-    <aside class="toc-panel" aria-label="On this page">
-      <div class="toc-title">On this page</div>
-      <nav id="toc-nav"></nav>
-    </aside>
   </div>
 
   <script src="../assets/app.js"></script>
