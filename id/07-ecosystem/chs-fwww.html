@@ -4,11 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Studi Kasus: chs-fwww — Chant Documentation</title>
+  <meta name="description" content="Studi Kasus: chs-fwww — Chant Documentation">
   <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@500;600&display=swap" rel="stylesheet">
-
+  
+  
   <link rel="stylesheet" href="../../assets/style.css">
 </head>
 <body>
@@ -108,9 +107,12 @@
   <div class="nav-group">
     <div class="nav-group-title">07. Ekosistem</div>
     <ul class="nav-list">
-      <li><a href="../07-ecosystem/chs-fwww.html" class="active">Studi Kasus: chs-fwww</a></li>
+      <li><a class="active" href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>
+      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>
+      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>
       <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
-      <li><a href="../07-ecosystem/cookbook.html">Cookbook: Program Nyata</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Resep</a></li>
     </ul>
   </div>
   <div class="nav-group">
@@ -143,20 +145,31 @@
 ├── lib/            # fwww.chs, session, auth, api_auth, rate_limit, upload, export, i18n, metrics
 └── runtime/        # C11: fwww_arena.c, fwww_net.c (epoll + writev), fwww_sqlite/pg/mysql.c</code></pre>
 
-<h2>Spesifikasi &amp; Contoh</h2>
-<p>Setiap handler fitur mengikuti alur 5 langkah linear (<code>INPUT -&gt; VALIDATION -&gt; PARAMS -&gt; SQL -&gt; RENDER</code>) memakai guard clause eksplisit Chant:</p>
-<div class="code-block"><span class="code-lang">chant</span><pre><code># Alur konseptual handler di chs-fwww
-# 1. Input -&gt; 2. Validasi murni (core/validate.chs)
-# 3. Parameterized query (?) -&gt; 4. html_escape() -&gt; 5. Render view</code></pre></div>
+<h2>Spesifikasi &amp; Komponen Produksi</h2>
+<p>Setiap handler fitur mengikuti alur 5 langkah linear (<code>INPUT -&gt; VALIDATION -&gt; PARAMS -&gt; SQL -&gt; RENDER</code>) yang didukung <code>lib/fwww.chs</code> dan <code>lib/prod.chs</code>:</p>
+<div class="code-block"><pre><code class="language-chant">import "./lib/fwww.chs"
+import "./lib/prod.chs"
+
+# 1. Batas max_body_bytes (413 Payload Too Large) &amp; parse form/multipart
+form_res: call parse_urlencoded_checked([body], 1048576)
+
+# 2. Dynamic route matching &amp; 404 vs 405 (Allow header)
+disp: call dispatch_404_or_405("GET", "/users/42", ["GET /users/:id", "POST /users"])
+
+# 3. Streaming HTML anti-XSS lewat BufWriter di stack (std/io)
+_w: call html_write_text([writer], "&lt;script&gt;alert(1)&lt;/script&gt;")
+
+# 4. Content-aware error (JSON vs HTML) dengan X-Request-Id
+err_body: call format_content_aware_error(FwwwErr.NOT_FOUND, "application/json", [rid], false, "")</code></pre></div>
 
 <h2>Tabel Referensi</h2>
 <table>
   <thead><tr><th>Lapisan</th><th>Komponen</th><th>Peran</th></tr></thead>
   <tbody>
     <tr><td>Inti Murni</td><td><code>core/validate.chs</code></td><td>Helper validasi nol-I/O + unit test</td></tr>
-    <tr><td>Micro-ORM</td><td><code>models/*.chs</code></td><td>Pembungkus SQL terparameter hasil generasi (tanpa reflection runtime)</td></tr>
-    <tr><td>Runtime Jaringan C11</td><td><code>runtime/fwww_net.c</code>, <code>fwww_arena.c</code></td><td>Loop keep-alive <code>epoll</code>, <code>fwww_slice_t</code>, <code>writev()</code>, arena 128 KB per-worker</td></tr>
-    <tr><td>Runtime DB C11</td><td><code>runtime/fwww_sqlite.c</code>, <code>fwww_pg.c</code>, <code>fwww_mysql.c</code></td><td>Driver pluggable + thread pool asinkron dengan wakeup <code>eventfd</code></td></tr>
+    <tr><td>HTTP Produksi</td><td><code>lib/prod.chs</code>, <code>lib/fwww.chs</code></td><td><code>parse_urlencoded_checked</code>, <code>parse_multipart_checked</code>, cookie/CSRF/CORS, <code>dispatch_404_or_405</code>, static <code>ETag</code>/<code>304</code>, <code>html_write_text</code>, <code>format_content_aware_error</code></td></tr>
+    <tr><td>Micro-ORM &amp; Tx</td><td><code>models/*.chs</code>, <code>sql_param</code></td><td>Pembungkus SQL terparameter + <code>DbTransaction</code> / guard rollback <code>defer</code></td></tr>
+    <tr><td>Runtime Jaringan C11</td><td><code>runtime/fwww_net.c</code>, <code>fwww_arena.c</code></td><td>Loop keep-alive <code>epoll</code>, <code>fwww_slice_t</code>, <code>writev()</code>, arena 128 KB + <code>arena_trim()</code></td></tr>
   </tbody>
 </table>
 
@@ -179,6 +192,7 @@ chant test --sanitize main.chs</code></pre></div>
         <footer class="site-footer"><span>Manual Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">Lisensi MIT</a> &middot; <a href="../../en/07-ecosystem/chs-fwww.html">English</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
       </article>
     </main>
+    <aside class="toc-panel"><div class="toc-title">Pada Halaman Ini</div><ul id="toc-list" class="toc-list"></ul></aside>
   </div>
 
   <script src="../../assets/app.js"></script>

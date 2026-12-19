@@ -1,9 +1,11 @@
 (function () {
   "use strict";
 
+  var root = document.documentElement;
+  var isId = root.lang === "id";
+
   // 1. Light / Dark theme toggle
   var THEME_KEY = "chant-docs-theme";
-  var root = document.documentElement;
   var themeBtn = document.getElementById("theme-toggle");
 
   function applyTheme(theme) {
@@ -34,7 +36,7 @@
     });
   }
 
-  // 2. Mobile sidebar toggle
+  // 2. Mobile sidebar toggle & collapsible nav groups
   var toggleBtn = document.getElementById("menu-toggle");
   if (toggleBtn) {
     toggleBtn.addEventListener("click", function () {
@@ -43,118 +45,238 @@
     });
   }
 
-  // 3. Sidebar quick filter + keyboard shortcuts ('/' to focus, 'Esc' to clear/close)
+  var groupTitles = document.querySelectorAll(".nav-group-title");
+  for (var g = 0; g < groupTitles.length; g++) {
+    groupTitles[g].addEventListener("click", function () {
+      if (this.parentElement) {
+        this.parentElement.classList.toggle("collapsed");
+      }
+    });
+  }
+
+  // 3. Instant full-text search via search-index.json ('/' or Ctrl+K)
   var filterInput = document.getElementById("nav-filter");
+  var searchBox = filterInput ? filterInput.parentElement : null;
+  var resultsEl = null;
+  var searchIndex = null;
+  var activeIdx = -1;
+
+  function getRootPrefix() {
+    var path = window.location.pathname;
+    if (path.indexOf("/en/") !== -1 || path.indexOf("/id/") !== -1) {
+      var parts = path.split("/");
+      var langIdx = Math.max(parts.indexOf("en"), parts.indexOf("id"));
+      var depth = parts.length - langIdx - 1;
+      if (depth >= 2) return "../../";
+      return "../";
+    }
+    return "./";
+  }
+
+  if (searchBox) {
+    resultsEl = document.createElement("div");
+    resultsEl.className = "search-results";
+    resultsEl.setAttribute("role", "listbox");
+    searchBox.appendChild(resultsEl);
+  }
+
+  function loadIndex(cb) {
+    if (searchIndex) { cb(searchIndex); return; }
+    var prefix = getRootPrefix();
+    fetch(prefix + "search-index.json")
+      .then(function (r) { return r.ok ? r.json() : []; })
+      .then(function (data) { searchIndex = data || []; cb(searchIndex); })
+      .catch(function () { searchIndex = []; cb([]); });
+  }
+
+  function renderSearch(q) {
+    if (!resultsEl) return;
+    if (!q) {
+      resultsEl.classList.remove("open");
+      resultsEl.innerHTML = "";
+      activeIdx = -1;
+      return;
+    }
+    loadIndex(function (items) {
+      var prefix = getRootPrefix();
+      var langPrefix = isId ? "id/" : "en/";
+      var matches = [];
+      for (var i = 0; i < items.length; i++) {
+        var it = items[i];
+        if (it.url.indexOf(langPrefix) !== 0) continue;
+        var hay = (it.title + " " + it.headings + " " + it.snippet).toLowerCase();
+        if (hay.indexOf(q) !== -1) matches.push(it);
+        if (matches.length >= 10) break;
+      }
+      if (matches.length === 0) {
+        resultsEl.innerHTML = "<div class=\"search-item\"><div class=\"search-item-snippet\">" +
+          (isId ? "Tidak ada hasil." : "No matching pages.") + "</div></div>";
+      } else {
+        var html = "";
+        for (var j = 0; j < matches.length; j++) {
+          var m = matches[j];
+          html += "<a class=\"search-item\" href=\"" + prefix + m.url + "\">" +
+            "<div class=\"search-item-title\">" + m.title + "</div>" +
+            "<div class=\"search-item-snippet\">" + m.snippet + "</div></a>";
+        }
+        resultsEl.innerHTML = html;
+      }
+      activeIdx = -1;
+      resultsEl.classList.add("open");
+    });
+  }
+
   if (filterInput) {
     filterInput.addEventListener("input", function () {
       var q = filterInput.value.trim().toLowerCase();
-      var groups = document.querySelectorAll(".nav-group");
-      for (var i = 0; i < groups.length; i++) {
-        var items = groups[i].querySelectorAll(".nav-list li");
-        var visibleCount = 0;
-        for (var j = 0; j < items.length; j++) {
-          var text = items[j].textContent.toLowerCase();
-          var match = q === "" || text.indexOf(q) !== -1;
-          items[j].style.display = match ? "" : "none";
-          if (match) visibleCount++;
-        }
-        groups[i].style.display = visibleCount > 0 ? "" : "none";
+      renderSearch(q);
+    });
+    filterInput.addEventListener("keydown", function (e) {
+      if (!resultsEl || !resultsEl.classList.contains("open")) return;
+      var items = resultsEl.querySelectorAll("a.search-item");
+      if (items.length === 0) return;
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        activeIdx = (activeIdx + 1) % items.length;
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        activeIdx = (activeIdx - 1 + items.length) % items.length;
+      } else if (e.key === "Enter" && activeIdx >= 0) {
+        e.preventDefault();
+        items[activeIdx].click();
+        return;
+      } else {
+        return;
+      }
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.toggle("active", i === activeIdx);
       }
     });
   }
 
   document.addEventListener("keydown", function (e) {
     var tag = e.target && e.target.tagName ? e.target.tagName.toLowerCase() : "";
-    if (e.key === "/" && tag !== "input" && tag !== "textarea" && filterInput) {
+    if (((e.key === "/" && tag !== "input" && tag !== "textarea") || ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k")) && filterInput) {
       e.preventDefault();
       filterInput.focus();
       return;
     }
     if (e.key === "Escape") {
+      if (resultsEl) resultsEl.classList.remove("open");
       if (document.body.classList.contains("sidebar-open")) {
         document.body.classList.remove("sidebar-open");
         if (toggleBtn) toggleBtn.setAttribute("aria-expanded", "false");
       }
       if (filterInput && document.activeElement === filterInput) {
-        filterInput.value = "";
-        filterInput.dispatchEvent(new Event("input"));
         filterInput.blur();
       }
     }
   });
 
-  // 4. Subtle Copy / Salin button on code blocks
-  var isId = document.documentElement.lang === "id";
-  var copyLabel = isId ? "salin" : "copy";
-  var copiedLabel = isId ? "tersalin" : "copied";
-  var blocks = document.querySelectorAll(".code-block");
-  for (var b = 0; b < blocks.length; b++) {
-    (function (block) {
-      var codeEl = block.querySelector("pre code");
-      if (!codeEl) return;
-      if (!block.querySelector(".copy-btn")) {
-        var btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "copy-btn";
-        btn.textContent = copyLabel;
-        btn.addEventListener("click", function () {
-          var text = codeEl.textContent || "";
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(text).then(function () {
-              btn.textContent = copiedLabel;
-              setTimeout(function () { btn.textContent = copyLabel; }, 1500);
-            });
-          } else {
-            var ta = document.createElement("textarea");
-            ta.value = text;
-            document.body.appendChild(ta);
-            ta.select();
-            try { document.execCommand("copy"); } catch (_) {}
-            document.body.removeChild(ta);
-            btn.textContent = copiedLabel;
-            setTimeout(function () { btn.textContent = copyLabel; }, 1500);
-          }
-        });
-        block.appendChild(btn);
+  document.addEventListener("click", function (e) {
+    if (resultsEl && searchBox && !searchBox.contains(e.target)) {
+      resultsEl.classList.remove("open");
+    }
+  });
+
+  // 4. Lightweight Chant (.chs) Syntax Highlighter
+  function highlightChant(raw) {
+    var esc = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    var lines = esc.split("\n");
+    var kwRe = /\b(task|enum|contract|match|if|else|each|in|repeat|times|return|defer|import|test|bench|call|show|assert|mut|skip|break|and|or|not|is|empty|starts|ends|with|contains|split|by|join|get|set|add|to|env|run|exec|count|of|let)\b/g;
+    var tyRe = /\b(NUMBER|TEXT|FLAG|SLICE|LIST|MAP|UNIT|Result|Option|Ok|Err|Some|None)\b/g;
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i];
+      if (/^\s*#/.test(ln)) {
+        lines[i] = "<span class=\"tok-com\">" + ln + "</span>";
+        continue;
       }
-    })(blocks[b]);
+      ln = ln.replace(/(&quot;|")([^"\\]|\\.)*(&quot;|")/g, function (m) {
+        return "<span class=\"tok-str\">" + m + "</span>";
+      });
+      ln = ln.replace(kwRe, "<span class=\"tok-kw\">$1</span>");
+      ln = ln.replace(tyRe, "<span class=\"tok-ty\">$1</span>");
+      lines[i] = ln;
+    }
+    return lines.join("\n");
   }
 
-  // 5. Wrap tables for horizontal scroll on narrow screens
-  var tables = document.querySelectorAll(".doc-content table");
-  for (var t = 0; t < tables.length; t++) {
-    var tbl = tables[t];
-    if (tbl.parentElement && !tbl.parentElement.classList.contains("table-wrap")) {
-      var wrap = document.createElement("div");
-      wrap.className = "table-wrap";
-      tbl.parentNode.insertBefore(wrap, tbl);
-      wrap.appendChild(tbl);
+  var codeEls = document.querySelectorAll(".code-block pre code");
+  for (var c = 0; c < codeEls.length; c++) {
+    var cls = codeEls[c].className || "";
+    if (cls.indexOf("language-chant") !== -1 || cls.indexOf("language-chs") !== -1 || cls === "") {
+      var txt = codeEls[c].textContent || "";
+      if (txt.indexOf("task ") !== -1 || txt.indexOf("import ") !== -1 || txt.indexOf("enum ") !== -1 || txt.indexOf("call ") !== -1) {
+        codeEls[c].innerHTML = highlightChant(txt);
+      }
     }
   }
 
-  // 6. Compact inline "Contents: ..." bar at top of long pages (>= 3 h2 headings)
-  var content = document.querySelector(".doc-content");
-  if (content) {
-    var h2s = content.querySelectorAll("h2");
-    if (h2s.length >= 3 && !content.querySelector(".inline-toc")) {
-      var bar = document.createElement("nav");
-      bar.className = "inline-toc";
-      bar.setAttribute("aria-label", isId ? "Daftar isi" : "Contents");
-      var strong = document.createElement("strong");
-      strong.textContent = isId ? "Daftar isi:" : "Contents:";
-      bar.appendChild(strong);
-      for (var i2 = 0; i2 < h2s.length; i2++) {
-        var hel = h2s[i2];
-        if (!hel.id) {
-          hel.id = "sec-" + i2 + "-" + hel.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  // 5. Copy / Copied button on code blocks
+  var copyLabel = isId ? "Salin" : "Copy";
+  var copiedLabel = isId ? "Tersalin" : "Copied";
+  var blocks = document.querySelectorAll(".code-block");
+  for (var b = 0; b < blocks.length; b++) {
+    (function (blk) {
+      if (blk.querySelector(".copy-btn")) return;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "copy-btn";
+      btn.textContent = copyLabel;
+      btn.addEventListener("click", function () {
+        var code = blk.querySelector("code");
+        var text = code ? code.textContent : "";
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
         }
-        var a = document.createElement("a");
-        a.href = "#" + hel.id;
-        a.textContent = hel.textContent;
-        bar.appendChild(a);
+        btn.textContent = copiedLabel;
+        setTimeout(function () { btn.textContent = copyLabel; }, 1500);
+      });
+      blk.appendChild(btn);
+    })(blocks[b]);
+  }
+
+  // 6. Heading Anchors (#) + Right "On This Page" TOC & Scroll-Spy
+  var mainEl = document.querySelector(".content");
+  var tocList = document.getElementById("toc-list");
+  if (mainEl) {
+    var headings = mainEl.querySelectorAll("h2, h3");
+    var tocLinks = [];
+    for (var h = 0; h < headings.length; h++) {
+      var hd = headings[h];
+      if (!hd.id) {
+        hd.id = hd.textContent.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       }
-      var firstH2 = h2s[0];
-      firstH2.parentNode.insertBefore(bar, firstH2);
+      if (!hd.querySelector(".heading-anchor")) {
+        var anc = document.createElement("a");
+        anc.className = "heading-anchor";
+        anc.href = "#" + hd.id;
+        anc.textContent = "#";
+        anc.setAttribute("aria-label", "Link to section");
+        hd.appendChild(anc);
+      }
+      if (tocList) {
+        var li = document.createElement("li");
+        li.className = hd.tagName.toLowerCase() === "h3" ? "toc-h3" : "toc-h2";
+        var a = document.createElement("a");
+        a.href = "#" + hd.id;
+        a.textContent = hd.textContent.replace(/#$/, "").trim();
+        li.appendChild(a);
+        tocList.appendChild(li);
+        tocLinks.push({ el: hd, link: a });
+      }
+    }
+    if (tocLinks.length > 0) {
+      window.addEventListener("scroll", function () {
+        var pos = window.scrollY + 90;
+        var current = tocLinks[0];
+        for (var i = 0; i < tocLinks.length; i++) {
+          if (tocLinks[i].el.offsetTop <= pos) current = tocLinks[i];
+        }
+        for (var j = 0; j < tocLinks.length; j++) {
+          tocLinks[j].link.classList.toggle("active", tocLinks[j] === current);
+        }
+      }, { passive: true });
     }
   }
 })();
