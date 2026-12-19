@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yusrb2.github.io/chant-docs/sitemap.xml

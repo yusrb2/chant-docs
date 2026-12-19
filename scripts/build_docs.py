@@ -66,44 +66,165 @@ def clean_ws(text: str) -> str:
 
 def update_ecosystem_nav(sidebar_html: str, lang: str) -> str:
     if lang == "en":
-        new_eco = (
+        replacements = [
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">01\. Getting Started</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">01. Getting Started</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../01-getting-started/installation.html">Installation</a></li>\n'
+                '      <li><a href="../01-getting-started/first-program.html">First Program</a></li>\n'
+                '      <li><a href="../01-getting-started/chant-by-example.html">Chant by Example</a></li>\n'
+                '      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>\n'
+                '      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">02\. Language Guide</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">02. Language Guide</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>\n'
+                '      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>\n'
+                '      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>\n'
+                '      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>\n'
+                '      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>\n'
+                '      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>\n'
+                '      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>\n'
+                '      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>\n'
+                '      <li><a href="../02-language-guide/from-oop-to-chant.html">From OOP to Chant</a></li>\n'
+                '      <li><a href="../02-language-guide/migration-guides.html">Migration Guides</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">05\. C Interop &amp; Performance</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">05. C Interop &amp; Performance</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/memory-model.html">Memory Model</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C FFI Overview</a></li>\n'
+                '      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">07\. Ecosystem</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">07. Ecosystem</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>\n'
+                '      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>\n'
+                '      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>\n'
+                '      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>\n'
+                '      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>\n'
+                '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Recipes</a></li>\n'
+                '      <li><a href="../07-ecosystem/releases.html">Releases &amp; Status</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+            (
+                r'<div class="nav-group">\s*<div class="nav-group-title">08\. Reference</div>.*?</ul>\s*</div>',
+                '<div class="nav-group">\n'
+                '    <div class="nav-group-title">08. Reference</div>\n'
+                '    <ul class="nav-list">\n'
+                '      <li><a href="../08-reference/language-grammar.html">Language Grammar</a></li>\n'
+                '      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Builtins</a></li>\n'
+                '      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>\n'
+                '      <li><a href="../08-reference/error-encyclopedia.html">Error Encyclopedia</a></li>\n'
+                '      <li><a href="../08-reference/symbol-index.html">Global Symbol Index</a></li>\n'
+                '      <li><a href="../08-reference/glossary.html">Glossary</a></li>\n'
+                '      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>\n'
+                '    </ul>\n'
+                '  </div>',
+            ),
+        ]
+        for pat, rep in replacements:
+            sidebar_html = re.sub(pat, rep, sidebar_html, flags=re.DOTALL)
+        return sidebar_html
+
+    replacements_id = [
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">01\. Mulai Cepat</div>.*?</ul>\s*</div>',
             '<div class="nav-group">\n'
-            '    <div class="nav-group-title">07. Ecosystem</div>\n'
+            '    <div class="nav-group-title">01. Mulai Cepat</div>\n'
             '    <ul class="nav-list">\n'
-            '      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>\n'
+            '      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>\n'
+            '      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>\n'
+            '      <li><a href="../01-getting-started/chant-by-example.html">Chant by Example</a></li>\n'
+            '      <li><a href="../01-getting-started/project-layout.html">Tata Letak Proyek</a></li>\n'
+            '      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>\n'
+            '    </ul>\n'
+            '  </div>',
+        ),
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">02\. Panduan Bahasa</div>.*?</ul>\s*</div>',
+            '<div class="nav-group">\n'
+            '    <div class="nav-group-title">02. Panduan Bahasa</div>\n'
+            '    <ul class="nav-list">\n'
+            '      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>\n'
+            '      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>\n'
+            '      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>\n'
+            '      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>\n'
+            '      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>\n'
+            '      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>\n'
+            '      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>\n'
+            '      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>\n'
+            '      <li><a href="../02-language-guide/from-oop-to-chant.html">Dari OOP ke Chant</a></li>\n'
+            '      <li><a href="../02-language-guide/migration-guides.html">Panduan Migrasi</a></li>\n'
+            '    </ul>\n'
+            '  </div>',
+        ),
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">05\. Interop C &amp; Performa</div>.*?</ul>\s*</div>',
+            '<div class="nav-group">\n'
+            '    <div class="nav-group-title">05. Interop C &amp; Performa</div>\n'
+            '    <ul class="nav-list">\n'
+            '      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/memory-model.html">Model Memori</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ringkasan FFI C</a></li>\n'
+            '      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>\n'
+            '    </ul>\n'
+            '  </div>',
+        ),
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">07\. Ekosistem</div>.*?</ul>\s*</div>',
+            '<div class="nav-group">\n'
+            '    <div class="nav-group-title">07. Ekosistem</div>\n'
+            '    <ul class="nav-list">\n'
+            '      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>\n'
             '      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>\n'
             '      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>\n'
             '      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>\n'
-            '      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>\n'
-            '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Recipes</a></li>\n'
+            '      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>\n'
+            '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Resep</a></li>\n'
+            '      <li><a href="../07-ecosystem/releases.html">Rilis &amp; Status</a></li>\n'
             '    </ul>\n'
-            '  </div>'
-        )
-        return re.sub(
-            r'<div class="nav-group">\s*<div class="nav-group-title">07\. Ecosystem</div>.*?</ul>\s*</div>',
-            new_eco,
-            sidebar_html,
-            flags=re.DOTALL,
-        )
-    new_eco = (
-        '<div class="nav-group">\n'
-        '    <div class="nav-group-title">07. Ekosistem</div>\n'
-        '    <ul class="nav-list">\n'
-        '      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>\n'
-        '      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>\n'
-        '      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>\n'
-        '      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>\n'
-        '      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>\n'
-        '      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Resep</a></li>\n'
-        '    </ul>\n'
-        '  </div>'
-    )
-    return re.sub(
-        r'<div class="nav-group">\s*<div class="nav-group-title">07\. Ekosistem</div>.*?</ul>\s*</div>',
-        new_eco,
-        sidebar_html,
-        flags=re.DOTALL,
-    )
+            '  </div>',
+        ),
+        (
+            r'<div class="nav-group">\s*<div class="nav-group-title">08\. Referensi</div>.*?</ul>\s*</div>',
+            '<div class="nav-group">\n'
+            '    <div class="nav-group-title">08. Referensi</div>\n'
+            '    <ul class="nav-list">\n'
+            '      <li><a href="../08-reference/language-grammar.html">Tata Bahasa</a></li>\n'
+            '      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Builtin</a></li>\n'
+            '      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>\n'
+            '      <li><a href="../08-reference/error-encyclopedia.html">Ensiklopedia Error</a></li>\n'
+            '      <li><a href="../08-reference/symbol-index.html">Indeks Simbol Global</a></li>\n'
+            '      <li><a href="../08-reference/glossary.html">Glosarium</a></li>\n'
+            '      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>\n'
+            '    </ul>\n'
+            '  </div>',
+        ),
+    ]
+    for pat, rep in replacements_id:
+        sidebar_html = re.sub(pat, rep, sidebar_html, flags=re.DOTALL)
+    return sidebar_html
 
 
 def extract_sidebar(html_path: Path) -> str:
@@ -155,6 +276,11 @@ def normalize_pages() -> list[Path]:
                 "</title>", f'</title>\n  <meta name="description" content="{desc}">', 1
             )
 
+        if 'rel="canonical"' not in updated:
+            updated = updated.replace(
+                "</head>", f'  <link rel="canonical" href="{BASE_URL}/{rel}">\n</head>', 1
+            )
+
         if updated != raw:
             page.write_text(updated, encoding="utf-8")
     return all_pages
@@ -196,6 +322,23 @@ def build_index_and_validate(pages: list[Path]) -> tuple[int, list[str]]:
         sitemap_lines.append(f"  <url><loc>{BASE_URL}/{rel}</loc></url>")
     sitemap_lines.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(sitemap_lines), encoding="utf-8")
+
+    # Generate robots.txt, llms.txt, and llms-full.txt
+    (ROOT / "robots.txt").write_text(
+        f"User-agent: *\nAllow: /\nSitemap: {BASE_URL}/sitemap.xml\n",
+        encoding="utf-8",
+    )
+    llms_lines = ["# Chant Documentation (llms.txt)", "", "Official bilingual reference for chant-lang v1.1.0 and chs-* ecosystem packages.", ""]
+    llms_full_lines = ["# Chant Documentation — Full Plaintext Reference", ""]
+    for item in search_items:
+        llms_lines.append(f"- [{item['title']}]({BASE_URL}/{item['url']}): {item['snippet']}")
+        if item["url"].startswith("en/"):
+            llms_full_lines.append(f"## {item['title']} ({item['url']})")
+            llms_full_lines.append(f"Headings: {item['headings']}")
+            llms_full_lines.append(item["snippet"])
+            llms_full_lines.append("")
+    (ROOT / "llms.txt").write_text("\n".join(llms_lines) + "\n", encoding="utf-8")
+    (ROOT / "llms-full.txt").write_text("\n".join(llms_full_lines) + "\n", encoding="utf-8")
 
     broken: list[str] = []
     for page, links in page_links.items():

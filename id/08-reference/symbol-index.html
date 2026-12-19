@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Indeks Simbol Global — Dokumentasi Chant</title>
+  <meta name="description" content="Indeks simbol API global alfabetis (A-Z) dan tabel layout memori chant inspect untuk stdlib serta ekosistem chs-*.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/08-reference/symbol-index.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../02-language-guide/lexical-structure.html">Panduan</a>
+        <a href="../08-reference/language-grammar.html">Referensi</a>
+        <a href="../07-ecosystem/chs-math.html">Pustaka</a>
+      </nav>
+      <div class="header-search">
+        <input id="nav-filter" type="search" placeholder="Cari ( / atau Ctrl+K )" aria-label="Cari dokumentasi">
+      </div>
+      <div class="lang-switch">
+        <a href="../../en/08-reference/symbol-index.html">EN</a> | <strong>ID</strong>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Ubah tema warna">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="nav-group">
+    <div class="nav-group-title">Ringkasan</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Ringkasan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Memulai</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Instalasi</a></li>
+      <li><a href="../01-getting-started/first-program.html">Program Pertama</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Struktur Proyek</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Pemformatan</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Panduan Bahasa</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Struktur Leksikal</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variabel &amp; Tipe</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operator &amp; Ekspresi</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Alur Kontrol &amp; Guard</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Fungsi &amp; Kemurnian</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Koleksi &amp; String</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enum &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modul &amp; Impor</a></li>
+      <li><a href="../02-language-guide/from-oop-to-chant.html">Dari OOP ke Chant</a></li>
+      <li><a href="../02-language-guide/migration-guides.html">Panduan Migrasi</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Penanganan Error &amp; Keamanan</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Error Eksplisit</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Kemurnian &amp; Efek Samping</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Eksekusi Aman &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Perkakas &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">Referensi CLI</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostik &amp; Mode Strict</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspeksi</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Cache Build Inkremental</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Manajemen Paket (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Pengujian &amp; Sanitizer</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. Interop C &amp; Performa</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Slice Zero-Copy</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-model.html">Model Memori</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memori &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">Ringkasan FFI C</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Internal Compiler</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Ikhtisar Pipeline</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Pemeriksa Semantik &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">Codegen Backend C</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ekosistem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Studi Kasus: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>
+      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>
+      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Studi Kasus: chs-math</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Resep</a></li>
+      <li><a href="../07-ecosystem/releases.html">Rilis &amp; Status</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Referensi</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Tata Bahasa</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Kata Kunci &amp; Builtin</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Katalog Diagnostik</a></li>
+      <li><a href="../08-reference/error-encyclopedia.html">Ensiklopedia Error</a></li>
+      <li><a class="active" href="../08-reference/symbol-index.html">Indeks Simbol Global</a></li>
+      <li><a href="../08-reference/glossary.html">Glosarium</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Pemecahan Masalah</a></li>
+    </ul>
+  </div>
+</aside>
+    <main class="content">
+      <article>
+        <div class="breadcrumbs"><a href="../index.html">Ringkasan</a> / <a href="../08-reference/language-grammar.html">08. Referensi</a> / Indeks Simbol Global</div>
+        <h1>Indeks Simbol Global (A–Z)</h1>
+        <p>Referensi terstruktur simbol inti <code>stdlib</code> dan ekosistem <code>chs-*</code> lengkap dengan tag kemurnian/alokasi serta tabel layout byte <code>chant inspect</code>.</p>
+
+        <h2>Layout Memori (<code>chant inspect</code>)</h2>
+        <table>
+          <thead><tr><th>Tipe</th><th>Paket</th><th>Ukuran / Align</th><th>Representasi C</th></tr></thead>
+          <tbody>
+            <tr><td><code>CliErr</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>FlagKind</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>FwwwErr</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>JsonErr</code></td><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>JsonKind</code></td><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>JsonToken</code></td><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>MathErr</code></td><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>ParseStatus</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>SameSite</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>Shell</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>SqlParamKind</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+            <tr><td><code>StrErr</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
+          </tbody>
+        </table>
+
+        <h2>Daftar Simbol API (A–Z)</h2>
+        <table>
+          <thead><tr><th>Simbol</th><th>Modul</th><th>Tag</th><th>Deskripsi</th></tr></thead>
+          <tbody>
+            <tr><td><code>arena_trim</code></td><td>runtime</td><td><span class="badge">arena</span></td><td>Kembalikan halaman Arena idle via <code>madvise(MADV_DONTNEED)</code></td></tr>
+            <tr><td><code>check_content_length_limit</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Tolak payload melebihi batas dengan <code>413</code></td></tr>
+            <tr><td><code>dispatch_404_or_405</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td><span class="badge">[pure]</span></td><td>Router dinamis yang membedakan 404 vs 405 <code>Allow</code></td></tr>
+            <tr><td><code>exit_code</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Pemetaan exit code POSIX CLI (<code>0</code> atau <code>2</code>)</td></tr>
+            <tr><td><code>find_byte_fast</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Pencarian 1 byte 4-byte chunked di atas <code>SLICE</code></td></tr>
+            <tr><td><code>format_completion</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td><span class="badge">[pure]</span></td><td>Generator skrip completion Bash, Zsh, dan Fish</td></tr>
+            <tr><td><code>html_write_text</code></td><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td><span class="badge">0-alloc</span></td><td>Stream-escape entitas HTML langsung ke <code>BufWriter</code></td></tr>
+            <tr><td><code>io_stdout_writer</code></td><td><code>std/io</code></td><td><span class="badge">#[must_close]</span></td><td>Buka writer stdout ber-buffer 4096B di stack</td></tr>
+            <tr><td><code>levenshtein_bounded</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td><span class="badge">[pure]</span></td><td>Jarak edit terbatas 64 byte untuk saran typo</td></tr>
+            <tr><td><code>parse_args</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td><span class="badge">0-alloc</span></td><td>Parser argumen &amp; subcommand POSIX/GNU</td></tr>
+            <tr><td><code>parse_checked</code></td><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td><span class="badge">[pure]</span></td><td>Parser JSON RFC 8259 dengan validasi <code>std/utf8</code></td></tr>
+            <tr><td><code>scan_plain_string</code></td><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Pemindai string JSON zero-copy 4-byte chunked</td></tr>
+            <tr><td><code>slice_utf8</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Pemotongan slice aman batas codepoint UTF-8</td></tr>
+            <tr><td><code>trim_view</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Trim spasi ASCII zero-copy mengembalikan <code>SLICE</code></td></tr>
+            <tr><td><code>utf8_is_valid</code></td><td><code>std/utf8</code></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Validasi urutan byte UTF-8</td></tr>
+            <tr><td><code>vec_dot_checked</code></td><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Dot product vektor dengan <code>Result&lt;NUMBER, MathErr&gt;</code></td></tr>
+          </tbody>
+        </table>
+
+        <nav class="page-nav" aria-label="Navigasi halaman">
+          <a href="../08-reference/error-encyclopedia.html">&larr; Sebelumnya: Ensiklopedia Error</a>
+          <a href="../08-reference/glossary.html">Berikutnya: Glosarium &rarr;</a>
+        </nav>
+        <footer class="site-footer"><span>Manual Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">Lisensi MIT</a> &middot; <a href="../../en/08-reference/symbol-index.html">English</a></span><span><a href="https://github.com/yusrTix/chant-lang">chant-lang</a></span></footer>
+      </article>
+    </main>
+    <aside class="toc-panel"><div class="toc-title">Pada Halaman Ini</div><ul id="toc-list" class="toc-list"></ul></aside>
+  </div>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

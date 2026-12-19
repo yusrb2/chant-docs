@@ -21,12 +21,12 @@
 }
 
 html[data-theme="dark"] {
-  --bg: #121417;
-  --bg-alt: #181b20;
-  --bg-code: #16191e;
-  --ink: #e6e8eb;
-  --ink-muted: #9aa1ac;
-  --rule: #2a2f37;
+  --bg: #111111;
+  --bg-alt: #181818;
+  --bg-code: #161616;
+  --ink: #e5e5e5;
+  --ink-muted: #9a9a9a;
+  --rule: #262626;
   --accent: #7da2f7;
   --accent-visited: #a5b8e8;
   --accent-bg: #1e2738;
@@ -577,5 +577,48 @@ th {
   }
   .search-results {
     width: 280px;
+  }
+}
+
+/* Flat Monochrome API Badges */
+.badge {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.05rem 0.35rem;
+  border: 1px solid var(--rule);
+  background: var(--bg-alt);
+  color: var(--ink-muted);
+  vertical-align: middle;
+}
+
+/* Print Readiness */
+@media print {
+  .site-header,
+  .sidebar,
+  .toc-panel,
+  .page-nav,
+  .copy-btn,
+  .heading-anchor,
+  .site-footer {
+    display: none !important;
+  }
+  .layout {
+    display: block;
+    padding: 0;
+    max-width: 100%;
+  }
+  .content {
+    max-width: 100%;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+  }
+  .code-block,
+  table,
+  th,
+  td {
+    border-color: #cccccc;
   }
 }

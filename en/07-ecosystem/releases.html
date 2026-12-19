@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Releases &amp; Ecosystem Status — Chant Documentation</title>
+  <meta name="description" content="Official version matrix, stability status, and roadmap for chant-lang and chs-* ecosystem packages.">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <link rel="stylesheet" href="../../assets/style.css">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/07-ecosystem/releases.html">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img class="brand-icon" src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="version-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../02-language-guide/lexical-structure.html">Guide</a>
+        <a href="../08-reference/language-grammar.html">Reference</a>
+        <a href="../07-ecosystem/chs-math.html">Library</a>
+      </nav>
+      <div class="header-search">
+        <input id="nav-filter" type="search" placeholder="Search ( / or Ctrl+K )" aria-label="Search documentation">
+      </div>
+      <div class="lang-switch">
+        <strong>EN</strong> | <a href="../../id/07-ecosystem/releases.html">ID</a>
+      </div>
+      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="Navigation">
+  <div class="nav-group">
+    <div class="nav-group-title">Overview</div>
+    <ul class="nav-list">
+      <li><a href="../index.html">Overview</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">01. Getting Started</div>
+    <ul class="nav-list">
+      <li><a href="../01-getting-started/installation.html">Installation</a></li>
+      <li><a href="../01-getting-started/first-program.html">First Program</a></li>
+      <li><a href="../01-getting-started/chant-by-example.html">Chant by Example</a></li>
+      <li><a href="../01-getting-started/project-layout.html">Project Layout</a></li>
+      <li><a href="../01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">02. Language Guide</div>
+    <ul class="nav-list">
+      <li><a href="../02-language-guide/lexical-structure.html">Lexical Structure</a></li>
+      <li><a href="../02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
+      <li><a href="../02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
+      <li><a href="../02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
+      <li><a href="../02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
+      <li><a href="../02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
+      <li><a href="../02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
+      <li><a href="../02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
+      <li><a href="../02-language-guide/from-oop-to-chant.html">From OOP to Chant</a></li>
+      <li><a href="../02-language-guide/migration-guides.html">Migration Guides</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
+    <ul class="nav-list">
+      <li><a href="../03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
+      <li><a href="../03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
+      <li><a href="../03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">04. Tooling &amp; CLI</div>
+    <ul class="nav-list">
+      <li><a href="../04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
+      <li><a href="../04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
+      <li><a href="../04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
+      <li><a href="../04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
+      <li><a href="../04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
+      <li><a href="../04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">05. C Interop &amp; Performance</div>
+    <ul class="nav-list">
+      <li><a href="../05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-model.html">Memory Model</a></li>
+      <li><a href="../05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
+      <li><a href="../05-c-interop-and-performance/c-ffi-overview.html">C FFI Overview</a></li>
+      <li><a href="../05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">06. Compiler Internals</div>
+    <ul class="nav-list">
+      <li><a href="../06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
+      <li><a href="../06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
+      <li><a href="../06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
+      <li><a href="../06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">07. Ecosystem</div>
+    <ul class="nav-list">
+      <li><a href="../07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
+      <li><a href="../07-ecosystem/chs-cli.html">Library: chs-cli</a></li>
+      <li><a href="../07-ecosystem/chs-json.html">Library: chs-json</a></li>
+      <li><a href="../07-ecosystem/chs-str.html">Library: chs-str</a></li>
+      <li><a href="../07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
+      <li><a href="../07-ecosystem/cookbook.html">Cookbook &amp; Recipes</a></li>
+      <li><a class="active" href="../07-ecosystem/releases.html">Releases &amp; Status</a></li>
+    </ul>
+  </div>
+  <div class="nav-group">
+    <div class="nav-group-title">08. Reference</div>
+    <ul class="nav-list">
+      <li><a href="../08-reference/language-grammar.html">Language Grammar</a></li>
+      <li><a href="../08-reference/keywords-and-builtins.html">Keywords &amp; Builtins</a></li>
+      <li><a href="../08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
+      <li><a href="../08-reference/error-encyclopedia.html">Error Encyclopedia</a></li>
+      <li><a href="../08-reference/symbol-index.html">Global Symbol Index</a></li>
+      <li><a href="../08-reference/glossary.html">Glossary</a></li>
+      <li><a href="../08-reference/troubleshooting.html">Troubleshooting</a></li>
+    </ul>
+  </div>
+</aside>
+    <main class="content">
+      <article>
+        <div class="breadcrumbs"><a href="../index.html">Overview</a> / <a href="../07-ecosystem/chs-fwww.html">07. Ecosystem</a> / Releases</div>
+        <h1>Releases &amp; Ecosystem Status</h1>
+        <p>Current release status across the Chant compiler and official ecosystem packages.</p>
+
+        <h2>Repository Matrix</h2>
+        <table>
+          <thead><tr><th>Package</th><th>Version</th><th>Status</th><th>Highlights</th></tr></thead>
+          <tbody>
+            <tr><td><code>chant-lang</code></td><td><code>1.1.0</code></td><td>Production</td><td>Demand-paged <code>Arena</code>, ASan redzones, <code>BufWriter</code>, <code>--libc=musl</code>, <code>--split-debuginfo</code>, <code>chant test</code>, <code>chant bench</code></td></tr>
+            <tr><td><a href="../07-ecosystem/chs-fwww.html">chs-fwww</a></td><td><code>1.0.0</code></td><td>Production</td><td>CGI/epoll SSR, <code>urlencoded</code>/<code>multipart</code> + <code>413</code>, Cookie/CSRF/CORS, 404/405, static <code>ETag</code>/<code>304</code>, <code>HtmlWriter</code></td></tr>
+            <tr><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td><code>0.1.0</code></td><td>Production</td><td>POSIX/GNU parser, variadic globs, constraints, <code>--no-</code> negation, Bash/Zsh/Fish completions</td></tr>
+            <tr><td><a href="../07-ecosystem/chs-json.html">chs-json</a></td><td><code>0.2.0</code></td><td>Production</td><td>RFC 8259 parser, 4-byte chunked zero-copy <code>scan_plain_string</code>, <code>std/utf8</code>, <code>BufWriter</code></td></tr>
+            <tr><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td><code>0.2.0</code></td><td>Production</td><td><code>trim_view</code>, <code>find_byte_fast</code> (0 allocs/op), <code>slice_utf8</code>, <code>*_into</code></td></tr>
+            <tr><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td><code>0.2.0</code></td><td>Production</td><td>100% <code># @pure</code> math, <code>MathErr</code>, <code>FiniteCheck</code> contract, checked vector/matrix ops</td></tr>
+          </tbody>
+        </table>
+
+        <nav class="page-nav" aria-label="Page navigation">
+          <a href="../07-ecosystem/cookbook.html">&larr; Previous: Cookbook &amp; Recipes</a>
+          <a href="../08-reference/diagnostics-catalog.html">Next: Diagnostics Catalog &rarr;</a>
+        </nav>
+        <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../../id/07-ecosystem/releases.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a></span></footer>
+      </article>
+    </main>
+    <aside class="toc-panel"><div class="toc-title">On This Page</div><ul id="toc-list" class="toc-list"></ul></aside>
+  </div>
+  <script src="../../assets/app.js"></script>
+</body>
+</html>

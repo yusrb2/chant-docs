@@ -170,6 +170,17 @@
       if (filterInput && document.activeElement === filterInput) {
         filterInput.blur();
       }
+      return;
+    }
+    if ((e.key === "[" || e.key === "]") && tag !== "input" && tag !== "textarea") {
+      var navLinks = document.querySelectorAll(".page-nav a");
+      if (e.key === "[" && navLinks.length >= 1) {
+        navLinks[0].click();
+      } else if (e.key === "]" && navLinks.length >= 2) {
+        navLinks[navLinks.length - 1].click();
+      } else if (e.key === "]" && navLinks.length === 1 && navLinks[0].textContent.indexOf("Next") !== -1) {
+        navLinks[0].click();
+      }
     }
   });
 
