@@ -153,7 +153,7 @@
 
         <h2>Ringkasan EBNF Formal</h2>
         <div class="code-block"><span class="code-lang">ebnf</span><pre><code>program      := { import_stmt | enum_decl | contract_decl | task_decl | test_blk | bench_blk | stmt } ;
-task_decl    := { attr } "task" ident "(" [ param_list ] ")" [ "->" type ] ":" NEWLINE block ;
+task_decl    := { attr } "task" ident "(" [ param_list ] ")" [ "-&gt;" type ] ":" NEWLINE block ;
 enum_decl    := { attr } "enum" ident ":" NEWLINE INDENT { ident NEWLINE } DEDENT ;
 contract_decl:= "contract" ident ":" NEWLINE INDENT { task_sig NEWLINE } DEDENT ;
 stmt         := decl_stmt | assign_stmt | if_stmt | match_stmt | loop_stmt | defer_stmt | return_stmt | expr_stmt ;

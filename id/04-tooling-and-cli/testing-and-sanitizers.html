@@ -168,6 +168,7 @@ chant test --sanitize examples/06_functions_and_tests.chs
 chant run --sanitize examples/04_stream_file.chs</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Opsi</th><th>Flag GCC</th><th>Lingkungan Runtime</th></tr></thead>
   <tbody>
@@ -175,6 +176,7 @@ chant run --sanitize examples/04_stream_file.chs</code></pre></div>
     <tr><td><code>--sanitize</code></td><td><code>-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 -Wall -Wextra -Werror</code></td><td><code>ASAN_OPTIONS=detect_leaks=1:halt_on_error=1</code><br><code>UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1</code></td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

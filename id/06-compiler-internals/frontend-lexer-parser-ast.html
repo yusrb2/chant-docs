@@ -156,10 +156,11 @@
 if [x] &gt; 0:
     show "positif"
 
-# Bentuk satu baris (umum dipakai bersama chant -e)
+# Bentuk satu baris
 if [x] &gt; 0: show "positif"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Berkas Frontend</th><th>Baris</th><th>Struktur Data Utama</th></tr></thead>
   <tbody>
@@ -169,6 +170,7 @@ if [x] &gt; 0: show "positif"</code></pre></div>
     <tr><td><code>loader.rs</code></td><td>801</td><td><code>LoadedSources</code>, detektor siklus DFS post-order, rebasing ID AST</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Penyimpanan AST berbasis indeks (<code>Vec&lt;Expr&gt;</code>, <code>Vec&lt;Stmt&gt;</code>) menghindari pohon pointer <code>Box</code> dan membuat pelacakan span deterministik bagi <code>diagnostics.rs</code>.</p>
@@ -180,7 +182,7 @@ if [x] &gt; 0: show "positif"</code></pre></div>
 
 <h2>Verifikasi</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt --check examples/01_hello_vars.chs
-chant -e 'if 1 &lt; 2: show "ok"'</code></pre></div>
+chant check --strict examples/01_hello_vars.chs</code></pre></div>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../06-compiler-internals/pipeline-overview.html">&larr; Sebelumnya: Ikhtisar Pipeline</a>
           <a href="../06-compiler-internals/semantic-checker-and-ir.html">Berikutnya: Pemeriksa Semantik &amp; IR &rarr;</a>

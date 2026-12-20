@@ -382,6 +382,7 @@ code {
   background: var(--bg-code);
   padding: 0.1rem 0.3rem;
   border: 1px solid var(--rule);
+  overflow-wrap: break-word;
 }
 
 /* Code Blocks */
@@ -390,15 +391,21 @@ code {
   margin: 1rem 0 1.25rem;
   background: var(--bg-code);
   border: 1px solid var(--rule);
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .code-block pre {
   margin: 0;
   padding: 0.9rem 1rem;
+  max-width: 100%;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.52;
+  white-space: pre;
+  word-break: normal;
 }
 
 .code-block code {
@@ -445,7 +452,9 @@ code {
 
 /* Tables */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 1rem 0 1.3rem;
 }
 
@@ -691,7 +700,7 @@ th {
         <h2>1. Stack-Buffered Output Without stdio</h2>
         <div class="code-block"><pre><code class="language-chant">import "std/io"
 
-task write_greeting() -> Result&lt;(), IoErr&gt;:
+task write_greeting() -&gt; Result&lt;(), IoErr&gt;:
     w: NUMBER = call io_stdout_writer()
     defer call io_close([w])
     _w1: UNIT = call io_write_str([w], "Hello from Chant!\n")?
@@ -707,10 +716,10 @@ enum ParseErr:
     Negative
 
 # @pure
-task parse_pos(s: TEXT) -> Result&lt;NUMBER, ParseErr&gt;:
+task parse_pos(s: TEXT) -&gt; Result&lt;NUMBER, ParseErr&gt;:
     if [s] is empty:
         return Err(ParseErr.Empty)
-    to number [s] -> [n] or:
+    to number [s] -&gt; [n] or:
         return Err(ParseErr.Negative)
     if [n] &lt;= 0:
         return Err(ParseErr.Negative)
@@ -743,7 +752,8 @@ test "utf8_slice_checked guards multi-byte boundaries":
         <p>Direct concept mappings from C, Go, and PHP/Python into idiomatic, zero-bloat Chant.</p>
 
         <h2>From C</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>C Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>char *s</code> (null-terminated)</td><td><code>SLICE</code> (<code>ptr + len</code>)</td><td>O(1) length, bounds-checked, zero-copy views</td></tr>
@@ -751,9 +761,11 @@ test "utf8_slice_checked guards multi-byte boundaries":
             <tr><td><code>goto cleanup;</code></td><td><code>defer call io_close([w])</code></td><td>Deterministic cleanup on all return paths</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>From Go</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Go Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>if err != nil { return err }</code></td><td><code>call fn()?</code> and <code>.map_err(...)</code></td><td>Explicit propagation with 0 GC overhead</td></tr>
@@ -761,9 +773,11 @@ test "utf8_slice_checked guards multi-byte boundaries":
             <tr><td><code>bufio.NewWriter(os.Stdout)</code></td><td><code>io_stdout_writer()</code> (<code>std/io</code>)</td><td>4096B stack buffer, <code>#[must_close]</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>From PHP / Python</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>PHP / Python Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>null</code> / <code>None</code> everywhere</td><td><code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code></td><td>Compiler rejects unhandled empty or error states</td></tr>
@@ -771,6 +785,7 @@ test "utf8_slice_checked guards multi-byte boundaries":
             <tr><td><code>class</code> + inheritance</td><td>Data + pure <code>task</code> + UFCS + <code>enum</code></td><td>Data-oriented, zero vtable bloat</td></tr>
           </tbody>
         </table>
+</div>
 
         
         
@@ -898,7 +913,8 @@ size ./main</code></pre></div>
         <p><code>chs-cli</code> is a zero-bloat POSIX/GNU command-line argument and subcommand parser for Chant. It supports short flag bundling, long flags, variadic glob arguments, inter-flag constraints, <code>--no-</code> negation, Levenshtein typo hints, and shell completion generation.</p>
 
         <h2>Core Data Types</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Type</th><th>Variants / Role</th><th>Layout</th></tr></thead>
           <tbody>
             <tr><td><code>FlagKind</code></td><td><code>Bool</code>, <code>Value</code>, <code>MultiValue</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
@@ -906,6 +922,7 @@ size ./main</code></pre></div>
             <tr><td><code>Shell</code></td><td><code>Bash</code>, <code>Zsh</code>, <code>Fish</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Declaring Flags &amp; Subcommands</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/cli.chs"
@@ -939,7 +956,8 @@ code: NUMBER = call handle_cli_err([spec], CliErr.UnknownFlag, "--outpt")</code>
         <p><code>chs-json</code> is a pure RFC 8259 JSON parser and serializer for Chant. Unescaped strings are scanned in 4-byte chunks and returned as zero-copy <code>SLICE</code> views directly into the input buffer, while UTF-8 validation uses <code>std/utf8</code> and streaming serialization writes via <code>BufWriter</code>.</p>
 
         <h2>Core Types &amp; Memory Layout</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Type</th><th>Variants</th><th>Layout</th></tr></thead>
           <tbody>
             <tr><td><code>JsonKind</code></td><td><code>NULL</code>, <code>BOOL</code>, <code>NUMBER</code>, <code>STRING</code>, <code>ARRAY</code>, <code>OBJECT</code>, <code>ERROR</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
@@ -947,6 +965,7 @@ code: NUMBER = call handle_cli_err([spec], CliErr.UnknownFlag, "--outpt")</code>
             <tr><td><code>JsonErr</code></td><td><code>UnexpectedToken</code>, <code>UnexpectedEof</code>, <code>InvalidUtf8</code>, <code>InvalidEscape</code>, <code>InvalidNumber</code>, <code>MaxDepthExceeded</code>, <code>TrailingData</code>, <code>BufferTooSmall</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Zero-Copy Scanning &amp; Checked Parsing</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/json.chs"
@@ -969,7 +988,8 @@ _w: call write_json_stdout([doc])</code></pre></div>
         <p><code>chs-str</code> provides strictly pure (<code># @pure</code>), zero-allocation string inspection, UTF-8 boundary slicing, 4-byte chunked search, and <code>*_into</code> / <code>BufWriter</code> transformation utilities.</p>
 
         <h2>Zero-Copy &amp; UTF-8 APIs</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Function</th><th>Signature</th><th>Allocations</th></tr></thead>
           <tbody>
             <tr><td><code>trim_view</code></td><td><code>(s: SLICE) -&gt; SLICE</code></td><td>0 allocs/op</td></tr>
@@ -979,6 +999,7 @@ _w: call write_json_stdout([doc])</code></pre></div>
             <tr><td><code>write_replaced</code></td><td><code>(w: NUMBER, src: SLICE, from_s: SLICE, to_s: SLICE) -&gt; Result&lt;(), StrErr&gt;</code></td><td>Streaming <code>BufWriter</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Example</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/str.chs"
@@ -997,7 +1018,8 @@ sub: call slice_utf8("Aé🚀", 0, 3)</code></pre></div>
         <p>Current release status across the Chant compiler and official ecosystem packages.</p>
 
         <h2>Repository Matrix</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Package</th><th>Version</th><th>Status</th><th>Highlights</th></tr></thead>
           <tbody>
             <tr><td><code>chant-lang</code></td><td><code>1.1.0</code></td><td>Production</td><td>Demand-paged <code>Arena</code>, ASan redzones, <code>BufWriter</code>, <code>--libc=musl</code>, <code>--split-debuginfo</code>, <code>chant test</code>, <code>chant bench</code></td></tr>
@@ -1008,6 +1030,7 @@ sub: call slice_utf8("Aé🚀", 0, 3)</code></pre></div>
             <tr><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td><code>0.2.0</code></td><td>Production</td><td>100% <code># @pure</code> math, <code>MathErr</code>, <code>FiniteCheck</code> contract, checked vector/matrix ops</td></tr>
           </tbody>
         </table>
+</div>
 
         
         
@@ -1039,7 +1062,7 @@ enum LibErr:
     EmptyInput
 
 # @pure
-task first_byte(s: SLICE) -> Result&lt;SLICE, LibErr&gt;:
+task first_byte(s: SLICE) -&gt; Result&lt;SLICE, LibErr&gt;:
     if [s] is empty:
         return Err(LibErr.EmptyInput)
     return Ok([s][0..1])
@@ -1093,7 +1116,7 @@ enum Status:
     Fail
 
 # @pure
-task status_code(s: Status) -> NUMBER:
+task status_code(s: Status) -&gt; NUMBER:
     match [s]:
         Status.Ok -&gt; return 0
         Status.Fail -&gt; return 2
@@ -1118,7 +1141,7 @@ test "cheatsheet enum match and derive":
         <p><strong>Why:</strong> Implicit coercions hide allocation and precision bugs at runtime.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail">x: NUMBER = "42"</code></pre></div>
         <div class="code-block"><pre><code class="language-chant">raw: TEXT = "42"
-to number [raw] -> [x] or:
+to number [raw] -&gt; [x] or:
     stop "invalid number"
 show "[x]"</code></pre></div>
 
@@ -1135,11 +1158,11 @@ show "[count]"</code></pre></div>
         <p><strong>What:</strong> Calling I/O (<code>show</code>, <code>env</code>, <code>run</code>, <code>read</code>) inside a task marked <code># @pure</code>.</p>
         <p><strong>Why:</strong> Pure tasks are deterministic and eligible for constant folding, CSE, and safe C <code>restrict</code> optimization.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail"># @pure
-task bad_pure() -> TEXT:
-    env "USER" or "anon" -> [u]
+task bad_pure() -&gt; TEXT:
+    env "USER" or "anon" -&gt; [u]
     return [u]</code></pre></div>
         <div class="code-block"><pre><code class="language-chant"># @pure
-task good_pure(name: TEXT) -> TEXT:
+task good_pure(name: TEXT) -&gt; TEXT:
     return "hello [name]"</code></pre></div>
 
         <h2>W006 — Dangling Stack Slice</h2>
@@ -1180,7 +1203,7 @@ task good_pure(name: TEXT) -> TEXT:
 
         <h2>Formal EBNF Summary</h2>
         <div class="code-block"><span class="code-lang">ebnf</span><pre><code>program      := { import_stmt | enum_decl | contract_decl | task_decl | test_blk | bench_blk | stmt } ;
-task_decl    := { attr } "task" ident "(" [ param_list ] ")" [ "->" type ] ":" NEWLINE block ;
+task_decl    := { attr } "task" ident "(" [ param_list ] ")" [ "-&gt;" type ] ":" NEWLINE block ;
 enum_decl    := { attr } "enum" ident ":" NEWLINE INDENT { ident NEWLINE } DEDENT ;
 contract_decl:= "contract" ident ":" NEWLINE INDENT { task_sig NEWLINE } DEDENT ;
 stmt         := decl_stmt | assign_stmt | if_stmt | match_stmt | loop_stmt | defer_stmt | return_stmt | expr_stmt ;
@@ -1211,7 +1234,8 @@ python3 -m http.server 8080</code></pre></div>
         <p>Structured reference of core <code>stdlib</code> and <code>chs-*</code> ecosystem symbols, purity/allocation tags, and verified <code>chant inspect</code> memory layouts.</p>
 
         <h2>Memory Layouts (<code>chant inspect</code>)</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Type</th><th>Package</th><th>Size / Align</th><th>C Representation</th></tr></thead>
           <tbody>
             <tr><td><code>CliErr</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
@@ -1228,9 +1252,11 @@ python3 -m http.server 8080</code></pre></div>
             <tr><td><code>StrErr</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>API Symbols (A–Z)</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Symbol</th><th>Module</th><th>Tags</th><th>Description</th></tr></thead>
           <tbody>
             <tr><td><code>arena_trim</code></td><td>runtime</td><td><span class="badge">arena</span></td><td>Release unused Arena pages via <code>madvise(MADV_DONTNEED)</code></td></tr>
@@ -1251,6 +1277,7 @@ python3 -m http.server 8080</code></pre></div>
             <tr><td><code>vec_dot_checked</code></td><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Checked vector dot product returning <code>Result&lt;NUMBER, MathErr&gt;</code></td></tr>
           </tbody>
         </table>
+</div>
 
         
         

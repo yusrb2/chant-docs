@@ -152,35 +152,31 @@
 <p>Every diagnostic has a stable code prefix: <code>L</code> (lexer), <code>P</code> (parser), <code>E</code> (semantic/loader/purity error), and <code>W</code> (best-practice warning, promoted to error by <code>chant check --strict</code>).</p>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain E002
-chant explain E006
-chant explain E014</code></pre></div>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain --list
+chant explain E002
+chant explain E014
+chant explain W008</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Code</th><th>Category</th><th>Meaning &amp; Resolution</th></tr></thead>
   <tbody>
-    <tr><td><code>L001</code> / <code>L002</code></td><td>Lexer</td><td>Tab indentation or inconsistent dedent level; use 4 spaces only</td></tr>
-    <tr><td><code>L005</code> / <code>L006</code></td><td>Lexer</td><td>Unterminated string literal or unexpected character</td></tr>
-    <tr><td><code>P001..P051</code></td><td>Parser</td><td>Syntax errors (<code>P041</code> invalid <code>extract</code> template, <code>P043</code> dynamic <code>import</code>, <code>P048</code> invalid <code>|&gt;</code> target, <code>P050</code> empty <code>enum</code>, <code>P051</code> invalid <code>match</code>)</td></tr>
-    <tr><td><code>E001</code></td><td>Checker</td><td>Strict type lock violation, signature mismatch, or missing return</td></tr>
-    <tr><td><code>E002</code></td><td>Checker</td><td>Immutability violation; declare variable with <code>mut</code></td></tr>
-    <tr><td><code>E003</code></td><td>Checker</td><td>Boolean (<code>FLAG</code>) condition required</td></tr>
-    <tr><td><code>E004</code></td><td>Checker</td><td>Missing mandatory <code>or</code> guard on fallible operation</td></tr>
-    <tr><td><code>E005</code></td><td>Checker</td><td>Nesting depth &gt; 3; flatten with guard clauses or extract a <code>task</code></td></tr>
-    <tr><td><code>E006</code></td><td>Checker</td><td>Tainted input passed to shell command; use <code>run exec</code> / <code>capture exec</code></td></tr>
-    <tr><td><code>E007</code> / <code>E008</code></td><td>Checker</td><td>Undefined or duplicate variable, task, enum, or variant</td></tr>
-    <tr><td><code>E009</code> / <code>E010</code></td><td>Checker</td><td>Loop control outside loop / <code>task</code>, <code>enum</code>, or <code>test</code> not top-level</td></tr>
-    <tr><td><code>E011</code></td><td>Loader</td><td>Missing module, circular import, or imperative statement in module</td></tr>
-    <tr><td><code>E012</code> / <code>E013</code></td><td>Checker</td><td>Invalid POSIX ERE regex / non-exhaustive <code>match</code> on <code>enum</code></td></tr>
-    <tr><td><code>E014</code></td><td>CLI/Purity</td><td>I/O or effectful call inside <code># @pure</code> task</td></tr>
+    <tr><td><code>L001</code>, <code>L002</code></td><td>Lexer</td><td>Tab indentation not allowed / inconsistent indentation; use 4 spaces only</td></tr>
+    <tr><td><code>L005</code>..<code>L007</code></td><td>Lexer</td><td>Unterminated string literal, unexpected character, or invalid f-string interpolation</td></tr>
+    <tr><td><code>P001..P061</code></td><td>Parser</td><td>Syntax errors (including <code>P045</code> <code>repeat</code>, <code>P048</code> pipe <code>|&gt;</code>, <code>P050</code> <code>enum</code>, <code>P051</code> <code>match</code>, <code>P054..P055</code> <code>bench</code>/<code>assert_eq</code>/slice range, <code>P056..P057</code> <code>contract</code>/<code>if let</code>/<code>let ... else</code>, <code>P058..P060</code> <code>@embed</code>/<code>#[...]</code>/<code>#[allow(...)]</code>, <code>P061</code> unsupported foreign operator or <code>class</code>)</td></tr>
+    <tr><td><code>E001</code>..<code>E006</code></td><td>Checker</td><td><code>E001</code> strict type lock, <code>E002</code> immutability, <code>E003</code> boolean <code>FLAG</code> condition, <code>E004</code> missing <code>or</code> guard, <code>E005</code> nesting depth &gt; 3, <code>E006</code> tainted shell input</td></tr>
+    <tr><td><code>E007</code>..<code>E012</code></td><td>Checker/Loader</td><td><code>E007</code> undefined symbol, <code>E008</code> duplicate definition, <code>E009</code> invalid loop control/label, <code>E010</code> top-level only, <code>E011</code> import/resolution error, <code>E012</code> non-exhaustive <code>match</code> or invalid compile-time regex</td></tr>
+    <tr><td><code>E013</code>..<code>E020</code></td><td>Checker/Safety</td><td><code>E013</code> unresolved <code>Result&lt;T, E&gt;</code>, <code>E014</code> purity violation in <code>[pure]</code> or <code>|&gt;</code>, <code>E015</code> <code>#[must_close]</code> leak, <code>E016</code> <code>const</code>/<code>static_assert</code> error, <code>E017</code> dangling escape, <code>E018</code> use after move, <code>E019</code> definite assignment/<code>defer</code> control-flow error, <code>E020</code> infinite generic instantiation</td></tr>
     <tr><td><code>E026</code></td><td>Checker</td><td>Unthrottled <code>repeat forever</code> loop lacking <code>sleep</code> or exit</td></tr>
-    <tr><td><code>W001..W005</code></td><td>Warning</td><td>Unused/dead <code>mut</code>, prefer streaming, prefer <code>exec</code>, unreachable code, shadowing</td></tr>
+    <tr><td><code>W001..W014</code></td><td>Warning</td><td><code>W001</code> unused var/dead <code>mut</code>, <code>W002</code> unused task/unreachable, <code>W003</code> self-assign, <code>W004</code> shadowing, <code>W005</code> unbounded recursion, <code>W006</code> potential dangling slice, <code>W007</code> suboptimal struct layout, <code>W008</code> loop-invariant alloc, <code>W009</code> dead store, <code>W010</code> dead pure call, <code>W011</code> large stack buffer, <code>W012</code> empty branch, <code>W013</code> constant condition, <code>W014</code> direct float equality</td></tr>
+    <tr><td><code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code></td><td>Topics</td><td>Reference topics in <code>chant explain</code> for task return propagation, inline <code>test "..."</code> blocks, and <code>assert</code>/<code>assert_eq</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
-<p>Treating <code>W001</code>–<code>W005</code> as errors via <code>--strict</code> keeps streaming I/O and shell-free execution enforced across teams.</p>
+<p>Treating <code>W001</code>–<code>W014</code> as errors via <code>--strict</code> keeps streaming I/O, purity, and memory safety rules enforced across teams. Use <code>chant explain --list</code> to inspect every active code in your installed compiler.</p>
 
 <h2>Common Pitfalls</h2>
 <ul>

@@ -158,7 +158,7 @@ enum LibErr:
     EmptyInput
 
 # @pure
-task first_byte(s: SLICE) -> Result&lt;SLICE, LibErr&gt;:
+task first_byte(s: SLICE) -&gt; Result&lt;SLICE, LibErr&gt;:
     if [s] is empty:
         return Err(LibErr.EmptyInput)
     return Ok([s][0..1])

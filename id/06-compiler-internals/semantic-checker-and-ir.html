@@ -156,6 +156,7 @@
 chant peek examples/ir_opt_demo.chs --to ir</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Pass</th><th>Modul</th><th>Dampak</th></tr></thead>
   <tbody>
@@ -166,6 +167,7 @@ chant peek examples/ir_opt_demo.chs --to ir</code></pre></div>
     <tr><td>Dead-task elimination</td><td><code>ir_opt.rs</code>, <code>c_backend.rs</code></td><td>BFS dari <code>main</code> (dan <code>tests</code> pada mode test) memangkas task mati</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Modulo pemotongan integer dan normalisasi <code>-0.0</code> di <code>ir_opt.rs</code> disamakan dengan semantik C99 (<code>format_chant_num</code> cocok dengan <code>%.15g</code>), memastikan constant folding tidak mengubah keluaran runtime.</p>

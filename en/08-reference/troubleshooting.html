@@ -159,6 +159,7 @@ chant build app.chs --no-cache --stats -o app
 which gcc cc musl-gcc zig strip</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Symptom</th><th>Likely Cause</th><th>Fix</th></tr></thead>
   <tbody>
@@ -175,6 +176,7 @@ which gcc cc musl-gcc zig strip</code></pre></div>
     <tr><td>ASan <code>use-after-poison</code> in <code>--sanitize</code></td><td>Accessing Arena memory after <code>arena_trim()</code> or OOB read into 16B redzone</td><td>Fix the OOB slice/pointer access; redzones trap bugs that would silently corrupt in <code>--release</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Avoid disabling <code>--sanitize</code> checks when investigating memory or UB symptoms; ASan/UBSan pinpoint exact lines immediately.</p>

@@ -162,6 +162,7 @@ show "[reply]"</code></pre></div>
 ldd tool || true</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Flag Build</th><th>Compiler / Linker</th><th>Target ABI</th></tr></thead>
   <tbody>
@@ -172,6 +173,7 @@ ldd tool || true</code></pre></div>
     <tr><td><code>--native</code></td><td>Menambahkan <code>-march=native</code></td><td>Optimasi khusus arsitektur CPU lokal</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

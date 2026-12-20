@@ -156,6 +156,7 @@
 withdraw(deposit(acc, 500), 200)   --&gt; plain C99 function calls (inlineable, # @pure auditable)</code></pre>
 
 <h2>OOP to Chant Mapping</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>OOP Concept</th><th>Chant Idiom</th><th>Why</th></tr></thead>
   <tbody>
@@ -167,6 +168,7 @@ withdraw(deposit(acc, 500), 200)   --&gt; plain C99 function calls (inlineable, 
     <tr><td><code>override</code> / Dynamic Dispatch</td><td>Explicit <code>match</code> arms per <code>enum</code> variant</td><td>No vtable indirection; enables <code>static inline</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Why Chant Avoids Classes and Vtables</h2>
 <ul>

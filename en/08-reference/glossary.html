@@ -155,6 +155,7 @@
 <p>Use <code>chant inspect --map &lt;file.chs&gt;</code> to view how Chant concepts map 1:1 to Rust, Python, and Go.</p>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Term</th><th>Definition</th></tr></thead>
   <tbody>
@@ -171,6 +172,7 @@
     <tr><td>Tree Checksum</td><td>Deterministic <code>sha256:&lt;hex&gt;</code> hash computed over sorted relative paths and file bytes (excluding <code>.git/</code>)</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Understanding the boundary between scratch and persistent arenas, and between <code>[TAINTED]</code> and <code>CLEAN</code> values, is essential for writing fast, auditable Chant tools.</p>

@@ -155,6 +155,7 @@
 withdraw(deposit(acc, 500), 200)   --&gt; pemanggilan fungsi C99 biasa (bisa di-inline, dapat diaudit # @pure)</code></pre>
 
 <h2>Pemetaan Konsep OOP ke Chant</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Konsep OOP</th><th>Pola Idiomatik Chant</th><th>Alasan</th></tr></thead>
   <tbody>
@@ -166,6 +167,7 @@ withdraw(deposit(acc, 500), 200)   --&gt; pemanggilan fungsi C99 biasa (bisa di-
     <tr><td><code>override</code> / Dynamic Dispatch</td><td>Cabang <code>match</code> eksplisit per varian <code>enum</code></td><td>Tanpa indireksi vtable; mendukung <code>static inline</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Mengapa Chant Menghindari Class dan Vtable</h2>
 <ul>

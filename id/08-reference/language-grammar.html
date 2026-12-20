@@ -183,6 +183,7 @@ pipe_expr     := unary_expr { "|&gt;" ( "trim" | "lower" | "upper" ) } ;
 unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Kategori</th><th>Aturan Tata Bahasa Utama</th></tr></thead>
   <tbody>
@@ -190,6 +191,7 @@ unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></
     <tr><td>Header loop</td><td><code>each &lt;id&gt; in &lt;expr&gt;</code>, <code>each &lt;k&gt;, &lt;v&gt; in &lt;map&gt;</code>, <code>each &lt;line&gt; in file &lt;path&gt; [guard]</code>, <code>repeat &lt;n&gt; times</code>, <code>repeat forever</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Pembatasan bentuk ekspresi pada <code>import</code> (<code>[P043]</code>) dan templat <code>extract</code> (<code>[P041]</code>) menjamin resolusi dependensi path statis dan ekstraksi string berwaktu linear.</p>

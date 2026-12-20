@@ -160,6 +160,7 @@ cd chant-chs
 ./target/release/chant --version</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Prasyarat</th><th>Versi / Peran</th><th>Catatan</th></tr></thead>
   <tbody>
@@ -170,6 +171,7 @@ cd chant-chs
     <tr><td>Sistem Operasi</td><td>POSIX (Linux x86_64/arm64)</td><td><code>mmap</code> dan <code>execvp</code> bergantung pada header POSIX</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Profil release di <code>Cargo.toml</code> memakai <code>opt-level = "z"</code>, <code>lto = "thin"</code>, <code>panic = "abort"</code>, dan <code>strip = true</code> agar ukuran binary compiler tetap kecil tanpa mengorbankan kecepatan kompilasi.</p>

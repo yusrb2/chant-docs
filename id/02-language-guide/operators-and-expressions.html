@@ -151,7 +151,7 @@
 <p>Chant menghindari kejutan overloading operator: aritmatika (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) hanya bekerja pada <code>NUMBER</code>, operator logika (<code>and</code>, <code>or</code>, <code>not</code>) hanya pada <code>FLAG</code>, dan transformasi teks murni disusun kiri-ke-kanan memakai <code>|&gt;</code>.</p>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>raw: "  Hello_World  "
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">raw: "  Hello_World  "
 clean: trim [raw] |&gt; lower
 ok: [clean] is not empty and [clean] starts with "hello" and [clean] does not contain "err"
 
@@ -161,19 +161,33 @@ rem: [a] % [b]
 show "clean=[clean] ok=[ok] rem=[rem]"</code></pre></div>
 
 <h2>Tabel Referensi (Presedensi Terendah ke Tertinggi)</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Presedensi</th><th>Operator</th><th>Tipe Operan</th></tr></thead>
   <tbody>
     <tr><td>1 (terendah)</td><td><code>or</code></td><td><code>FLAG</code> -&gt; <code>FLAG</code></td></tr>
     <tr><td>2</td><td><code>and</code></td><td><code>FLAG</code> -&gt; <code>FLAG</code></td></tr>
     <tr><td>3</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>is</code>, <code>is not</code>, <code>is empty</code>, <code>is not empty</code>, <code>has</code>, <code>contains</code>, <code>does not contain</code>, <code>starts with</code>, <code>does not start with</code>, <code>ends with</code>, <code>does not end with</code>, <code>matches</code>, <code>does not match</code>, <code>exists</code>, <code>does not exist</code></td><td>Perbandingan bertipe / predikat teks / cek berkas -&gt; <code>FLAG</code></td></tr>
-    <tr><td>4</td><td><code>+</code>, <code>-</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
-    <tr><td>5</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
-    <tr><td>6</td><td><code>|&gt;</code> (<code>trim</code>, <code>lower</code>, <code>upper</code>)</td><td><code>TEXT</code> / <code>SLICE</code> -&gt; <code>TEXT</code></td></tr>
-    <tr><td>7</td><td>Unary <code>-</code>, <code>not</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td><td>Unary bertipe</td></tr>
-    <tr><td>8 (tertinggi)</td><td>Literal, <code>(expr)</code>, <code>[var]</code>, built-in, pemanggilan task, <code>Enum.VARIANT</code></td><td>Primer</td></tr>
+    <tr><td>4</td><td><code>|</code> (bitwise OR)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code> (mask integer 64-bit)</td></tr>
+    <tr><td>5</td><td><code>^</code> (bitwise XOR)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>6</td><td><code>&amp;</code> (bitwise AND)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>7</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code> (bitwise shift)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>8</td><td><code>+</code>, <code>-</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>9</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>10</td><td><code>|&gt;</code> (<code>trim</code>, <code>lower</code>, <code>upper</code>, atau task <code>[pure]</code>)</td><td>Nilai teralir -&gt; tipe return task</td></tr>
+    <tr><td>11</td><td>Unary <code>-</code>, <code>~</code> (bitwise NOT), <code>not</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td><td>Unary bertipe</td></tr>
+    <tr><td>12 (tertinggi)</td><td>Literal, <code>(expr)</code>, <code>[var]</code>, postfix <code>?</code> / <code>[start..end]</code> / <code>.field</code> / <code>.method(...)</code>, <code>call ...</code>, <code>Enum.VARIANT</code></td><td>Primer &amp; Postfix</td></tr>
   </tbody>
 </table>
+</div>
+
+<h2>Operator Bitwise</h2>
+<p>Chant mendukung operasi bitwise eksplisit (<code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, serta unary <code>~</code>) pada nilai <code>NUMBER</code>, yang diturunkan ke operasi integer 64-bit di C (<code>int64_t</code> / <code>uint64_t</code>).</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">flags: (1 &lt;&lt; 2) | (1 &lt;&lt; 0)
+masked: [flags] &amp; 4
+toggled: [flags] ^ 1
+inv: ~0
+show "flags=[flags] masked=[masked] toggled=[toggled] inv=[inv]"</code></pre></div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Pola regex di sisi kanan <code>matches</code> / <code>does not match</code> divalidasi sebagai POSIX ERE pada waktu kompilasi (<code>[E012]</code>). Predikat sederhana (<code>starts with</code>, <code>ends with</code>, <code>contains</code>) dikompilasi ke pemeriksaan <code>memcmp</code>/<code>strstr</code> langsung tanpa memanggil <code>regcomp</code>.</p>
@@ -181,7 +195,7 @@ show "clean=[clean] ok=[ok] rem=[rem]"</code></pre></div>
 <h2>Kesalahan Umum</h2>
 <ul>
   <li><strong>Menggabungkan string dengan <code>+</code>:</strong> <code>"a" + "b"</code> gagal dengan <code>[E001]</code>; gunakan interpolasi <code>"[a][b]"</code>.</li>
-  <li><strong>Mengalirkan <code>|&gt;</code> ke task sembarang:</strong> <code>|&gt;</code> hanya menerima <code>trim</code>, <code>lower</code>, dan <code>upper</code> (<code>[P048]</code>).</li>
+  <li><strong>Mengalirkan <code>|&gt;</code> ke task tak murni:</strong> <code>|&gt;</code> menerima <code>trim</code>, <code>lower</code>, <code>upper</code>, dan task murni tanpa efek samping (task berefek samping memicu <code>[E014]</code>).</li>
 </ul>
 
 <h2>Verifikasi</h2>

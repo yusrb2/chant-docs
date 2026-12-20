@@ -160,6 +160,7 @@ ok_msg: call fmt_ok("ready")
 show "[ok_msg]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Loader Check</th><th>Behavior</th><th>Diagnostic</th></tr></thead>
   <tbody>
@@ -169,6 +170,7 @@ show "[ok_msg]"</code></pre></div>
     <tr><td>Module purity</td><td>Only declarations (<code>import</code>, <code>task</code>, <code>enum</code>, immutable binding, <code>calc</code>) allowed</td><td><code>[E011] Imperative Statement in Imported Module</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>All imported file paths and byte contents are included in the FNV-1a cache hash (<code>fnv1a_64_loaded</code>), so editing an imported library automatically invalidates cached builds of the entry script.</p>

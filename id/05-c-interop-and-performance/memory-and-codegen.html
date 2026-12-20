@@ -169,6 +169,7 @@ each line in file "/etc/passwd" or stop "gagal buka":
 show "Shell terakhir: [last_role]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Mekanisme Runtime</th><th>Tujuan</th></tr></thead>
   <tbody>
@@ -180,6 +181,7 @@ show "Shell terakhir: [last_role]"</code></pre></div>
     <tr><td>Selective emission <code>UsageFlags</code></td><td>Menghilangkan helper tak terpakai (regex, list, map, exec, arena) dari kode C</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

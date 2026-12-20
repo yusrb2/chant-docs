@@ -144,7 +144,8 @@
         <p><code>chs-json</code> adalah parser dan serializer JSON RFC 8259 murni untuk Chant. String polos tanpa escape dipindai dalam potongan 4 byte dan dikembalikan sebagai slice <code>SLICE</code> *zero-copy* ke buffer input, sementara validasi UTF-8 memakai <code>std/utf8</code> dan output mengalir lewat <code>BufWriter</code>.</p>
 
         <h2>Tipe Inti &amp; Layout Memori</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Tipe</th><th>Varian</th><th>Layout</th></tr></thead>
           <tbody>
             <tr><td><code>JsonKind</code></td><td><code>NULL</code>, <code>BOOL</code>, <code>NUMBER</code>, <code>STRING</code>, <code>ARRAY</code>, <code>OBJECT</code>, <code>ERROR</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
@@ -152,6 +153,7 @@
             <tr><td><code>JsonErr</code></td><td><code>UnexpectedToken</code>, <code>UnexpectedEof</code>, <code>InvalidUtf8</code>, <code>InvalidEscape</code>, <code>InvalidNumber</code>, <code>MaxDepthExceeded</code>, <code>TrailingData</code>, <code>BufferTooSmall</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Pemindaian Zero-Copy &amp; Parsing Tervalidasi</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/json.chs"

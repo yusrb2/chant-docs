@@ -159,7 +159,7 @@
   <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
 </div>
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "-s" -&gt; [flag]
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 or "-s" -&gt; [flag]
 # Safe: argv array passed directly to execvp without /bin/sh
 capture exec ["uname", [flag]] -&gt; [out] or stop "uname failed"
 show "Kernel: [out]"
@@ -170,6 +170,7 @@ to number [raw_port] -&gt; [port] or stop "Port must be a number"
 show "Validated clean port=[port]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Pattern</th><th>Shell Invoked?</th><th>Tainted Input Allowed?</th></tr></thead>
   <tbody>
@@ -178,9 +179,45 @@ show "Validated clean port=[port]"</code></pre></div>
     <tr><td><code>each line in file [path]</code></td><td>No (<code>open</code>/<code>mmap</code>/<code>getline</code>)</td><td>Path allowed; yielded <code>line</code> is <code>[TAINTED]</code></td></tr>
   </tbody>
 </table>
-
-  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>
+
+<h2>Built-in Scripting &amp; Automation Primitives</h2>
+<p>Chant includes zero-bloat built-ins for shell-free subprocesses, filesystem/path/glob operations, POSIX ERE regex capture/replace, environment variables, line-by-line <code>stdin</code> streaming, and graceful signal handling:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Category</th><th>Built-ins &amp; Signatures</th><th>Notes</th></tr></thead>
+  <tbody>
+    <tr><td>Subprocess</td><td><code>cmd_run(argv, cwd, timeout_ms) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>cmd_stream(argv, cwd) -&gt; Result&lt;NUMBER, TEXT&gt;</code>, <code>cmd_last_exit() -&gt; NUMBER</code>, <code>cmd_last_stderr() -&gt; TEXT</code>, <code>which(name) -&gt; Result&lt;TEXT, TEXT&gt;</code></td><td>Executes directly via <code>fork</code> + <code>execvp</code> without <code>/bin/sh -c</code>; non-blocking <code>pipe</code> + <code>poll</code> prevents stdout/stderr deadlocks and sends <code>SIGKILL</code> on timeout</td></tr>
+    <tr><td>Pure Path (<code>[pure]</code>)</td><td><code>path_join(base, child)</code>, <code>path_parent(p)</code>, <code>path_filename(p)</code>, <code>path_stem(p)</code>, <code>path_ext(p) -&gt; TEXT</code></td><td>Pure string path manipulation; usable directly inside <code>|&gt;</code> chains</td></tr>
+    <tr><td>Filesystem &amp; Glob</td><td><code>fs_mkdir_all(p)</code>, <code>fs_remove(p)</code>, <code>fs_remove_all(p)</code>, <code>fs_rename(src, dst) -&gt; Result&lt;(), TEXT&gt;</code>, <code>fs_stat(p) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>fs_size(p)</code>, <code>fs_mtime(p) -&gt; Result&lt;NUMBER, TEXT&gt;</code>, <code>fs_is_dir(p)</code>, <code>fs_is_file(p) -&gt; FLAG</code>, <code>fs_glob(pattern) -&gt; LIST&lt;TEXT&gt;</code></td><td><code>fs_glob</code> supports <code>*</code>, <code>?</code>, and recursive <code>**</code> with deterministic sorted output</td></tr>
+    <tr><td>Regex (POSIX ERE, <code>[pure]</code>)</td><td><code>regex_captures(text, pat) -&gt; LIST&lt;TEXT&gt;</code>, <code>regex_replace(text, pat, repl) -&gt; TEXT</code>, <code>regex_replace_all(text, pat, repl) -&gt; TEXT</code></td><td>Literal patterns are validated at compile time (<code>[E012]</code>); <code>regex_captures</code> returns <code>[full, g1, ...]</code> or <code>[]</code></td></tr>
+    <tr><td>Env, Stdin &amp; Signals</td><td><code>env_get(k) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>env_set(k, v) -&gt; Result&lt;(), TEXT&gt;</code>, <code>read_stdin_line() -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>each line in stdin:</code>, <code>signal_trap()</code>, <code>signal_interrupted() -&gt; FLAG</code>, <code>on_signal_check()</code></td><td><code>each line in stdin:</code> streams with <code>getline</code> and per-line arena reset; <code>signal_trap()</code> catches <code>SIGINT</code>/<code>SIGTERM</code> and <code>on_signal_check()</code> runs active <code>defer</code> blocks before exiting</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">call signal_trap()
+
+task scan_dir(root: TEXT) -&gt; Result&lt;NUMBER, TEXT&gt;:
+    _mk: call fs_mkdir_all([root])?
+    defer call fs_remove_all([root])
+    f: call path_join([root], "app_01.log")
+    write "INFO ready\n" to [f] or stop "write failed"
+    pat: call path_join([root], "**/*.log")
+    files: call fs_glob([pat])
+    each item in [files]:
+        stem: [item] |&gt; path_stem
+        caps: call regex_captures([stem], "^([a-z]+)_([0-9]+)$")
+        if (count of [caps]) &gt;= 3:
+            get [caps][1] -&gt; [kind] or ""
+            show "matched=[kind]"
+    _out: call cmd_run(["echo", "done"], "", 1000)?
+    call on_signal_check()
+    return Ok(0)
+
+res: call scan_dir("/tmp/chant_docs_demo")
+if not [res].is_ok():
+    stop "scan_dir failed"</code></pre></div>
+
 <h2>Performance &amp; Security Implications</h2>
 <p><code>run exec</code> and <code>capture exec</code> bypass <code>/bin/sh</code> completely, eliminating both shell metacharacter injection and shell process startup overhead. Prefer <code>each line in file</code> over <code>read lines</code> (enforced by warning <code>[W002]</code>) to stream large files without loading all lines into memory at once.</p>
 

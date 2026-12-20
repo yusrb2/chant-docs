@@ -145,7 +145,8 @@
         <p>Direct concept mappings from C, Go, and PHP/Python into idiomatic, zero-bloat Chant.</p>
 
         <h2>From C</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>C Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>char *s</code> (null-terminated)</td><td><code>SLICE</code> (<code>ptr + len</code>)</td><td>O(1) length, bounds-checked, zero-copy views</td></tr>
@@ -153,9 +154,11 @@
             <tr><td><code>goto cleanup;</code></td><td><code>defer call io_close([w])</code></td><td>Deterministic cleanup on all return paths</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>From Go</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Go Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>if err != nil { return err }</code></td><td><code>call fn()?</code> and <code>.map_err(...)</code></td><td>Explicit propagation with 0 GC overhead</td></tr>
@@ -163,9 +166,11 @@
             <tr><td><code>bufio.NewWriter(os.Stdout)</code></td><td><code>io_stdout_writer()</code> (<code>std/io</code>)</td><td>4096B stack buffer, <code>#[must_close]</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>From PHP / Python</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>PHP / Python Pattern</th><th>Chant Equivalent</th><th>Why</th></tr></thead>
           <tbody>
             <tr><td><code>null</code> / <code>None</code> everywhere</td><td><code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code></td><td>Compiler rejects unhandled empty or error states</td></tr>
@@ -173,6 +178,7 @@
             <tr><td><code>class</code> + inheritance</td><td>Data + pure <code>task</code> + UFCS + <code>enum</code></td><td>Data-oriented, zero vtable bloat</td></tr>
           </tbody>
         </table>
+</div>
 
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../02-language-guide/from-oop-to-chant.html">&larr; Previous: From OOP to Chant</a>

@@ -184,6 +184,7 @@ commit = "9a7104f..."
 checksum = "sha256:..."</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Command</th><th>Behavior</th></tr></thead>
   <tbody>
@@ -194,6 +195,7 @@ checksum = "sha256:..."</code></pre></div>
     <tr><td><code>chant pkg list</code> / <code>clean</code></td><td>Prints <code>NAME | VERSION/TAG | COMMIT | SOURCE | STATUS</code> or removes stale cache entries</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

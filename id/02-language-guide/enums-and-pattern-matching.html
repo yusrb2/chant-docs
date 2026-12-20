@@ -173,6 +173,7 @@ label: call describe([state])
 show "state=[state] label=[label]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Aturan</th><th>Perilaku</th><th>Diagnostik</th></tr></thead>
   <tbody>
@@ -183,6 +184,7 @@ show "state=[state] label=[label]"</code></pre></div>
     <tr><td>Cabang duplikat / mati</td><td>Pola berulang atau cabang setelah <code>_</code></td><td><code>[W004]</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Perbandingan <code>enum</code> dikompilasi menjadi kesetaraan integer satu instruksi, bukan <code>strcmp</code>. Tabel nama varian (<code>chant_enum_names_&lt;Name&gt;[]</code>) hanya di-emit di <code>.rodata</code> bila enum benar-benar diinterpolasi ke teks.</p>

@@ -191,35 +191,51 @@
   });
 
   // 4. Lightweight Chant (.chs) Syntax Highlighter
+  function escHtml(s) {
+    return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  }
+
   function highlightChant(raw) {
-    var esc = raw.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-    var lines = esc.split("\n");
-    var kwRe = /\b(task|enum|contract|match|if|else|each|in|repeat|times|return|defer|import|test|bench|call|show|assert|mut|skip|break|and|or|not|is|empty|starts|ends|with|contains|split|by|join|get|set|add|to|env|run|exec|count|of|let)\b/g;
-    var tyRe = /\b(NUMBER|TEXT|FLAG|SLICE|LIST|MAP|UNIT|Result|Option|Ok|Err|Some|None)\b/g;
-    for (var i = 0; i < lines.length; i++) {
-      var ln = lines[i];
-      if (/^\s*#/.test(ln)) {
-        lines[i] = "<span class=\"tok-com\">" + ln + "</span>";
-        continue;
-      }
-      ln = ln.replace(/(&quot;|")([^"\\]|\\.)*(&quot;|")/g, function (m) {
-        return "<span class=\"tok-str\">" + m + "</span>";
-      });
-      ln = ln.replace(kwRe, "<span class=\"tok-kw\">$1</span>");
-      ln = ln.replace(tyRe, "<span class=\"tok-ty\">$1</span>");
-      lines[i] = ln;
+    var tokens = [];
+    function stash(html) {
+      var id = "\u0000TOK" + tokens.length + "\u0000";
+      tokens.push(html);
+      return id;
     }
-    return lines.join("\n");
+
+    // 1. Stash triple-quoted raw strings, double-quoted strings, and comments first
+    var src = raw.replace(/"""[\s\S]*?"""|"(?:[^"\\]|\\.)*"|#.*/g, function (m) {
+      if (m.charAt(0) === "#") {
+        return stash("<span class=\"tok-com\">" + escHtml(m) + "</span>");
+      }
+      return stash("<span class=\"tok-str\">" + escHtml(m) + "</span>");
+    });
+
+    // 2. Escape remaining code text
+    src = escHtml(src);
+
+    // 3. Highlight keywords, types, and numeric literals
+    var kwRe = /\b(task|enum|contract|match|if|else|each|in|repeat|while|forever|times|return|defer|errdefer|const|static_assert|import|test|bench|call|show|stop|exit|sleep|assert|assert_eq|mut|skip|break|and|or|not|is|empty|starts|ends|with|contains|matches|does|exist|exists|split|by|join|get|set|add|remove|from|to|into|env|arg|run|exec|capture|read|write|ask|extract|replace|count|of|let|stdin|file|default)\b/g;
+    var tyRe = /\b(NUMBER|TEXT|FLAG|SLICE|LIST|MAP|UNIT|Result|Option|Ok|Err|Some|None)\b/g;
+    var numRe = /\b(\d+(?:\.\d+)?)\b/g;
+
+    src = src.replace(kwRe, "<span class=\"tok-kw\">$1</span>");
+    src = src.replace(tyRe, "<span class=\"tok-ty\">$1</span>");
+    src = src.replace(numRe, "<span class=\"tok-num\">$1</span>");
+
+    // 4. Restore stashed string/comment spans
+    src = src.replace(/\u0000TOK(\d+)\u0000/g, function (_, idx) {
+      return tokens[Number(idx)] || "";
+    });
+    return src;
   }
 
   var codeEls = document.querySelectorAll(".code-block pre code");
   for (var c = 0; c < codeEls.length; c++) {
     var cls = codeEls[c].className || "";
-    if (cls.indexOf("language-chant") !== -1 || cls.indexOf("language-chs") !== -1 || cls === "") {
+    if (cls.indexOf("language-chant") !== -1 || cls.indexOf("language-chs") !== -1) {
       var txt = codeEls[c].textContent || "";
-      if (txt.indexOf("task ") !== -1 || txt.indexOf("import ") !== -1 || txt.indexOf("enum ") !== -1 || txt.indexOf("call ") !== -1) {
-        codeEls[c].innerHTML = highlightChant(txt);
-      }
+      codeEls[c].innerHTML = highlightChant(txt);
     }
   }
 

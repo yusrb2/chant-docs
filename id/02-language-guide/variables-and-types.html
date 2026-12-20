@@ -151,17 +151,18 @@
 <p>Variabel di Chant bersifat <strong>immutable secara default</strong>. Mutabilitas harus dinyatakan eksplisit dengan kata kunci <code>mut</code>, dan tipe dikunci secara ketat (<code>[E001]</code>): angka tidak otomatis berubah menjadi teks saat memakai <code>+</code>, dan angka tidak pernah dianggap boolean.</p>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">app: TEXT = "Chant"
 limit: NUMBER = 100
 enabled: FLAG = true
 view: SLICE = [app]
 
 mut counter: NUMBER = 0
 counter += 1
-counter++</code></pre></div>
+show "[limit] [enabled] [view] [counter]"</code></pre></div>
 <p>Anotasi tipe dapat dihilangkan apabila inisialisasi sudah menentukan tipe (<code>app: "Chant"</code>, <code>mut counter: 0</code>). List kosong (<code>mut items: []</code>) mengunci tipe elemennya pada operasi <code>add</code> atau assignment pertama.</p>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Kata Kunci Tipe</th><th>Representasi Internal</th><th>Penurunan C99</th><th>Catatan</th></tr></thead>
   <tbody>
@@ -173,6 +174,17 @@ counter++</code></pre></div>
     <tr><td><code>MAP&lt;TEXT, V&gt;</code></td><td><code>Type::MapText</code> / <code>MapNumber</code></td><td><code>ChantTextMap</code> / <code>ChantNumMap</code></td><td><code>V</code> berupa <code>TEXT</code> atau <code>NUMBER</code></td></tr>
   </tbody>
 </table>
+</div>
+
+<h2><code>const</code> Compile-Time vs Binding Immutable Runtime</h2>
+<p>Binding biasa seperti <code>name: "Chant"</code> adalah <strong>variabel immutable runtime</strong>: nilainya tidak bisa diubah ulang, tetapi ekspresi awalnya boleh berasal dari nilai runtime (seperti <code>arg</code>, <code>env</code>, atau I/O). Sebaliknya, <code>const</code> mendeklarasikan <strong>konstanta waktu kompilasi</strong> yang dievaluasi penuh oleh compiler (dan dapat diuji memakai <code>static_assert</code> sebelum kode C dihasilkan). Memakai variabel runtime di dalam <code>const</code> atau <code>static_assert</code> memicu error <code>[E016]</code>.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">const MAX_POOL: 16
+const PAGE_SIZE: 4096
+const TOTAL_BUF: [MAX_POOL] * [PAGE_SIZE]
+static_assert [TOTAL_BUF] &lt;= 1048576, "Buffer melebihi batas 1MB"
+
+runtime_label: "pool-[MAX_POOL]"
+show "[runtime_label]"</code></pre></div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Imutabilitas default memungkinkan <code>ir_opt.rs</code> merambatkan konstanta lintas pernyataan dan task, serta membantu <code>c_backend.rs</code> menghindari duplikasi memori yang tidak perlu.</p>

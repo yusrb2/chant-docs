@@ -161,7 +161,7 @@
 </div>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code># Computes bounded score without side effects.
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant"># Computes bounded score without side effects.
 # @pure
 task score_value(weight: NUMBER) -&gt; NUMBER:
     if [weight] &lt; 0:
@@ -183,6 +183,7 @@ fact5: call factorial(5)
 show "score=[result] fact5=[fact5]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Feature</th><th>Syntax</th><th>Checker Rule</th></tr></thead>
   <tbody>
@@ -192,6 +193,20 @@ show "score=[result] fact5=[fact5]"</code></pre></div>
     <tr><td>Shadowing check</td><td>Local name matches top-level binding</td><td>Emits <code>[W005]</code> unless prefixed with <code>_</code></td></tr>
   </tbody>
 </table>
+</div>
+
+<h2>Pure Pipe Chains (<code>|&gt;</code>) and Named Arguments</h2>
+<p>The pipe operator (<code>|&gt;</code>) forwards a value into built-in transforms (<code>trim</code>, <code>lower</code>, <code>upper</code>, <code>path_parent</code>, <code>path_filename</code>, <code>path_stem</code>, <code>path_ext</code>) or any <strong>pure task</strong> (1-argument <code>x |&gt; f</code> or multi-argument <code>x |&gt; f(arg2, ...)</code>). Piping into a task with side effects is rejected with <code>[E014]</code>. Task calls also support <strong>named arguments</strong> in full-named or mixed positional-then-named form; positional arguments after a named argument are rejected.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">task tag_prefix(s: TEXT, prefix: TEXT) -&gt; TEXT:
+    return "[prefix]:[s]"
+
+task connect(host: TEXT, port: NUMBER, tls: FLAG) -&gt; TEXT:
+    return "[host]:[port]:[tls]"
+
+labeled: "  hello  " |&gt; trim |&gt; upper |&gt; tag_prefix("GREET")
+ep1: call connect(host: "api.local", port: 8443, tls: true)
+ep2: call connect("db.local", tls: false, port: 5432)
+show "[labeled] | [ep1] | [ep2]"</code></pre></div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>If any argument passed to a task is <code>[TAINTED]</code>, or if the task body reads a taint source, the return value is automatically marked <code>[TAINTED]</code>. Furthermore, per-parameter sink analysis tracks whether a parameter flows into a shell command (<code>[E006]</code>).</p>

@@ -145,7 +145,8 @@
         <p><code>chs-cli</code> is a zero-bloat POSIX/GNU command-line argument and subcommand parser for Chant. It supports short flag bundling, long flags, variadic glob arguments, inter-flag constraints, <code>--no-</code> negation, Levenshtein typo hints, and shell completion generation.</p>
 
         <h2>Core Data Types</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Type</th><th>Variants / Role</th><th>Layout</th></tr></thead>
           <tbody>
             <tr><td><code>FlagKind</code></td><td><code>Bool</code>, <code>Value</code>, <code>MultiValue</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
@@ -153,6 +154,7 @@
             <tr><td><code>Shell</code></td><td><code>Bash</code>, <code>Zsh</code>, <code>Fish</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Declaring Flags &amp; Subcommands</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/cli.chs"

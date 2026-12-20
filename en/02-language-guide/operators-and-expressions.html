@@ -152,7 +152,7 @@
 <p>Chant avoids operator overloading surprises: arithmetic operators (<code>+</code>, <code>-</code>, <code>*</code>, <code>/</code>, <code>%</code>) operate exclusively on <code>NUMBER</code>, logical operators (<code>and</code>, <code>or</code>, <code>not</code>) operate exclusively on <code>FLAG</code>, and text transformations compose cleanly left-to-right with <code>|&gt;</code>.</p>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>raw: "  Hello_World  "
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">raw: "  Hello_World  "
 clean: trim [raw] |&gt; lower
 ok: [clean] is not empty and [clean] starts with "hello" and [clean] does not contain "err"
 
@@ -162,19 +162,33 @@ rem: [a] % [b]
 show "clean=[clean] ok=[ok] rem=[rem]"</code></pre></div>
 
 <h2>Reference Table (Lowest to Highest Precedence)</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Precedence</th><th>Operators</th><th>Operand Types</th></tr></thead>
   <tbody>
     <tr><td>1 (lowest)</td><td><code>or</code></td><td><code>FLAG</code> -&gt; <code>FLAG</code></td></tr>
     <tr><td>2</td><td><code>and</code></td><td><code>FLAG</code> -&gt; <code>FLAG</code></td></tr>
     <tr><td>3</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>is</code>, <code>is not</code>, <code>is empty</code>, <code>is not empty</code>, <code>has</code>, <code>contains</code>, <code>does not contain</code>, <code>starts with</code>, <code>does not start with</code>, <code>ends with</code>, <code>does not end with</code>, <code>matches</code>, <code>does not match</code>, <code>exists</code>, <code>does not exist</code></td><td>Typed comparisons / text predicates / path checks -&gt; <code>FLAG</code></td></tr>
-    <tr><td>4</td><td><code>+</code>, <code>-</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
-    <tr><td>5</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
-    <tr><td>6</td><td><code>|&gt;</code> (<code>trim</code>, <code>lower</code>, <code>upper</code>)</td><td><code>TEXT</code> / <code>SLICE</code> -&gt; <code>TEXT</code></td></tr>
-    <tr><td>7</td><td>Unary <code>-</code>, <code>not</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td><td>Typed unary</td></tr>
-    <tr><td>8 (highest)</td><td>Literals, <code>(expr)</code>, <code>[var]</code>, built-ins, calls, <code>Enum.VARIANT</code></td><td>Primary</td></tr>
+    <tr><td>4</td><td><code>|</code> (bitwise OR)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code> (64-bit integer mask)</td></tr>
+    <tr><td>5</td><td><code>^</code> (bitwise XOR)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>6</td><td><code>&amp;</code> (bitwise AND)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>7</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code> (bitwise shifts)</td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>8</td><td><code>+</code>, <code>-</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>9</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td><code>NUMBER</code> -&gt; <code>NUMBER</code></td></tr>
+    <tr><td>10</td><td><code>|&gt;</code> (<code>trim</code>, <code>lower</code>, <code>upper</code>, or <code>[pure]</code> task)</td><td>Piped value -&gt; task return type</td></tr>
+    <tr><td>11</td><td>Unary <code>-</code>, <code>~</code> (bitwise NOT), <code>not</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td><td>Typed unary</td></tr>
+    <tr><td>12 (highest)</td><td>Literals, <code>(expr)</code>, <code>[var]</code>, postfix <code>?</code> / <code>[start..end]</code> / <code>.field</code> / <code>.method(...)</code>, <code>call ...</code>, <code>Enum.VARIANT</code></td><td>Primary &amp; Postfix</td></tr>
   </tbody>
 </table>
+</div>
+
+<h2>Bitwise Operators</h2>
+<p>Chant supports explicit bitwise operations (<code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, and unary <code>~</code>) on <code>NUMBER</code> values, lowering to 64-bit integer operations in C (<code>int64_t</code> / <code>uint64_t</code>).</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">flags: (1 &lt;&lt; 2) | (1 &lt;&lt; 0)
+masked: [flags] &amp; 4
+toggled: [flags] ^ 1
+inv: ~0
+show "flags=[flags] masked=[masked] toggled=[toggled] inv=[inv]"</code></pre></div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Regex patterns on the right-hand side of <code>matches</code> / <code>does not match</code> are validated as POSIX ERE at compile time (<code>[E012]</code>). Simple predicates (<code>starts with</code>, <code>ends with</code>, <code>contains</code>) compile to direct <code>memcmp</code>/<code>strstr</code> checks without invoking <code>regcomp</code>.</p>
@@ -182,7 +196,7 @@ show "clean=[clean] ok=[ok] rem=[rem]"</code></pre></div>
 <h2>Common Pitfalls</h2>
 <ul>
   <li><strong>String concatenation with <code>+</code>:</strong> <code>"a" + "b"</code> fails with <code>[E001]</code>; use interpolation <code>"[a][b]"</code>.</li>
-  <li><strong>Piping into arbitrary tasks with <code>|&gt;</code>:</strong> <code>|&gt;</code> only accepts <code>trim</code>, <code>lower</code>, and <code>upper</code> (<code>[P048]</code>).</li>
+  <li><strong>Piping into an impure task with <code>|&gt;</code>:</strong> <code>|&gt;</code> accepts <code>trim</code>, <code>lower</code>, <code>upper</code>, and pure tasks without side effects (impure tasks trigger <code>[E014]</code>).</li>
 </ul>
 
 <h2>Verification</h2>

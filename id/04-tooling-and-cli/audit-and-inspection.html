@@ -159,6 +159,7 @@ chant peek examples/01_hello_vars.chs --to ir
 chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Perintah</th><th>Isi Keluaran</th></tr></thead>
   <tbody>
@@ -169,6 +170,7 @@ chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
     <tr><td><code>chant peek --to rust</code></td><td>Pratinjau berdampingan <code>Chant (.chs) | Rust (.rs)</code> lewat <code>rust_peek.rs</code></td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

@@ -166,6 +166,7 @@ task print_port_status(port: NUMBER):
     show "port=[port] valid=[ok]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Mekanisme</th><th>Arah</th><th>Penegakan</th></tr></thead>
   <tbody>
@@ -175,6 +176,7 @@ task print_port_status(port: NUMBER):
     <tr><td><code>chant check --audit</code></td><td>Ringkasan keamanan</td><td>Mencatat seluruh titik <code>[effect]</code> dan <code>[TAINTED]</code> per baris</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

@@ -149,7 +149,7 @@
         <p><strong>Why:</strong> Implicit coercions hide allocation and precision bugs at runtime.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail">x: NUMBER = "42"</code></pre></div>
         <div class="code-block"><pre><code class="language-chant">raw: TEXT = "42"
-to number [raw] -> [x] or:
+to number [raw] -&gt; [x] or:
     stop "invalid number"
 show "[x]"</code></pre></div>
 
@@ -166,11 +166,11 @@ show "[count]"</code></pre></div>
         <p><strong>What:</strong> Calling I/O (<code>show</code>, <code>env</code>, <code>run</code>, <code>read</code>) inside a task marked <code># @pure</code>.</p>
         <p><strong>Why:</strong> Pure tasks are deterministic and eligible for constant folding, CSE, and safe C <code>restrict</code> optimization.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail"># @pure
-task bad_pure() -> TEXT:
-    env "USER" or "anon" -> [u]
+task bad_pure() -&gt; TEXT:
+    env "USER" or "anon" -&gt; [u]
     return [u]</code></pre></div>
         <div class="code-block"><pre><code class="language-chant"># @pure
-task good_pure(name: TEXT) -> TEXT:
+task good_pure(name: TEXT) -&gt; TEXT:
     return "hello [name]"</code></pre></div>
 
         <h2>W006 — Dangling Stack Slice</h2>

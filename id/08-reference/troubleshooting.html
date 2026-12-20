@@ -158,6 +158,7 @@ chant build app.chs --no-cache --stats -o app
 which gcc cc musl-gcc zig strip</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Gejala</th><th>Kemungkinan Penyebab</th><th>Solusi</th></tr></thead>
   <tbody>
@@ -174,6 +175,7 @@ which gcc cc musl-gcc zig strip</code></pre></div>
     <tr><td>ASan <code>use-after-poison</code> di <code>--sanitize</code></td><td>Akses memori Arena setelah <code>arena_trim()</code> atau baca OOB ke redzone 16B</td><td>Perbaiki akses slice/pointer yang keluar batas; redzone menangkap bug sebelum masuk <code>--release</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Jangan menonaktifkan pemeriksaan <code>--sanitize</code> saat melacak gejala memori atau UB; ASan/UBSan langsung menunjukkan baris sumber yang bermasalah.</p>

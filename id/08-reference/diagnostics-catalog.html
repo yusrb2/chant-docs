@@ -151,35 +151,31 @@
 <p>Setiap diagnostik memakai awalan stabil: <code>L</code> (lexer), <code>P</code> (parser), <code>E</code> (error semantik/loader/kemurnian), dan <code>W</code> (warning best-practice yang ditingkatkan menjadi error oleh <code>chant check --strict</code>).</p>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain E002
-chant explain E006
-chant explain E014</code></pre></div>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant explain --list
+chant explain E002
+chant explain E014
+chant explain W008</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Kode</th><th>Kategori</th><th>Arti &amp; Solusi</th></tr></thead>
   <tbody>
-    <tr><td><code>L001</code> / <code>L002</code></td><td>Lexer</td><td>Indentasi tab atau dedent tidak konsisten; gunakan 4 spasi saja</td></tr>
-    <tr><td><code>L005</code> / <code>L006</code></td><td>Lexer</td><td>Literal string tak tertutup atau karakter tak terduga</td></tr>
-    <tr><td><code>P001..P051</code></td><td>Parser</td><td>Error sintaks (<code>P041</code> templat <code>extract</code> invalid, <code>P043</code> <code>import</code> dinamis, <code>P048</code> target <code>|&gt;</code> invalid, <code>P050</code> <code>enum</code> kosong, <code>P051</code> <code>match</code> invalid)</td></tr>
-    <tr><td><code>E001</code></td><td>Checker</td><td>Pelanggaran strict type lock, signature tidak cocok, atau return hilang</td></tr>
-    <tr><td><code>E002</code></td><td>Checker</td><td>Pelanggaran imutabilitas; deklarasikan variabel dengan <code>mut</code></td></tr>
-    <tr><td><code>E003</code></td><td>Checker</td><td>Kondisi bertipe boolean (<code>FLAG</code>) wajib</td></tr>
-    <tr><td><code>E004</code></td><td>Checker</td><td>Guard <code>or</code> wajib hilang pada operasi yang dapat gagal</td></tr>
-    <tr><td><code>E005</code></td><td>Checker</td><td>Kedalaman blok &gt; 3; ratakan dengan guard clause atau ekstrak ke <code>task</code></td></tr>
-    <tr><td><code>E006</code></td><td>Checker</td><td>Input tainted masuk ke perintah shell; gunakan <code>run exec</code> / <code>capture exec</code></td></tr>
-    <tr><td><code>E007</code> / <code>E008</code></td><td>Checker</td><td>Variabel, task, enum, atau varian tidak terdefinisi atau ganda</td></tr>
-    <tr><td><code>E009</code> / <code>E010</code></td><td>Checker</td><td>Kontrol loop di luar loop / <code>task</code>, <code>enum</code>, atau <code>test</code> bukan top-level</td></tr>
-    <tr><td><code>E011</code></td><td>Loader</td><td>Modul hilang, impor melingkar, atau pernyataan imperatif di dalam modul</td></tr>
-    <tr><td><code>E012</code> / <code>E013</code></td><td>Checker</td><td>Regex POSIX ERE tidak valid / <code>match</code> pada <code>enum</code> tidak lengkap</td></tr>
-    <tr><td><code>E014</code></td><td>CLI/Kemurnian</td><td>Operasi I/O atau pemanggilan berefek samping di dalam task <code># @pure</code></td></tr>
+    <tr><td><code>L001</code>, <code>L002</code></td><td>Lexer</td><td>Indentasi tab dilarang / indentasi tidak konsisten; gunakan 4 spasi saja</td></tr>
+    <tr><td><code>L005</code>..<code>L007</code></td><td>Lexer</td><td>Literal string tak tertutup, karakter tak terduga, atau interpolasi f-string invalid</td></tr>
+    <tr><td><code>P001..P061</code></td><td>Parser</td><td>Error sintaks (termasuk <code>P045</code> <code>repeat</code>, <code>P048</code> pipe <code>|&gt;</code>, <code>P050</code> <code>enum</code>, <code>P051</code> <code>match</code>, <code>P054..P055</code> <code>bench</code>/<code>assert_eq</code>/slice range, <code>P056..P057</code> <code>contract</code>/<code>if let</code>/<code>let ... else</code>, <code>P058..P060</code> <code>@embed</code>/<code>#[...]</code>/<code>#[allow(...)]</code>, <code>P061</code> operator asing atau <code>class</code>)</td></tr>
+    <tr><td><code>E001</code>..<code>E006</code></td><td>Checker</td><td><code>E001</code> strict type lock, <code>E002</code> imutabilitas, <code>E003</code> kondisi <code>FLAG</code>, <code>E004</code> guard <code>or</code> wajib, <code>E005</code> kedalaman &gt; 3, <code>E006</code> input tainted ke shell</td></tr>
+    <tr><td><code>E007</code>..<code>E012</code></td><td>Checker/Loader</td><td><code>E007</code> simbol tak terdefinisi, <code>E008</code> definisi ganda, <code>E009</code> kontrol/label loop invalid, <code>E010</code> wajib top-level, <code>E011</code> error impor/resolusi, <code>E012</code> <code>match</code> tidak lengkap atau regex compile-time invalid</td></tr>
+    <tr><td><code>E013</code>..<code>E020</code></td><td>Checker/Safety</td><td><code>E013</code> <code>Result&lt;T, E&gt;</code> tak ditangani, <code>E014</code> pelanggaran kemurnian di <code>[pure]</code>/<code>|&gt;</code>, <code>E015</code> kebocoran <code>#[must_close]</code>, <code>E016</code> error <code>const</code>/<code>static_assert</code>, <code>E017</code> dangling escape, <code>E018</code> use after move, <code>E019</code> definite assignment/error kontrol alur <code>defer</code>, <code>E020</code> instansiasi generik tak hingga</td></tr>
     <tr><td><code>E026</code></td><td>Checker</td><td>Loop <code>repeat forever</code> tanpa <code>sleep</code> atau jalan keluar</td></tr>
-    <tr><td><code>W001..W005</code></td><td>Warning</td><td>Variabel/<code>mut</code> tak terpakai, sarankan streaming, sarankan <code>exec</code>, kode tak terjangkau, shadowing</td></tr>
+    <tr><td><code>W001..W014</code></td><td>Warning</td><td><code>W001</code> var tak terpakai/<code>mut</code> mati, <code>W002</code> task tak terpakai/kode mati, <code>W003</code> self-assign, <code>W004</code> shadowing, <code>W005</code> rekursi tak terbatas, <code>W006</code> potensi dangling slice, <code>W007</code> layout struct kurang optimal, <code>W008</code> alokasi di dalam loop, <code>W009</code> dead store, <code>W010</code> pemanggilan pure mati, <code>W011</code> buffer stack besar, <code>W012</code> cabang kosong, <code>W013</code> kondisi konstan, <code>W014</code> kesetaraan float langsung</td></tr>
+    <tr><td><code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code></td><td>Topik</td><td>Topik rujukan di <code>chant explain</code> untuk propagasi return task, blok <code>test "..."</code> inline, serta <code>assert</code>/<code>assert_eq</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
-<p>Mengubah <code>W001</code>–<code>W005</code> menjadi error lewat <code>--strict</code> memastikan I/O streaming dan eksekusi bebas shell tetap ditegakkan di seluruh tim.</p>
+<p>Mengubah <code>W001</code>–<code>W014</code> menjadi error lewat <code>--strict</code> memastikan I/O streaming, kemurnian, dan keamanan memori tetap ditegakkan di seluruh tim. Gunakan <code>chant explain --list</code> untuk melihat seluruh kode aktif pada compiler yang terpasang.</p>
 
 <h2>Kesalahan Umum</h2>
 <ul>

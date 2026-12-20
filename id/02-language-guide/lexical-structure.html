@@ -158,6 +158,7 @@ show "\e[32m[OK]\e[0m name=[name] kurung_literal=\[x\]"</code></pre></div>
 <p>Saat dekoding string (<code>ir::unescape_chant_str</code>), <code>\e</code> menjadi ESC (<code>0x1b</code>), <code>\xHH</code> menjadi byte ASCII (<code>0 &lt; b &lt;= 0x7f</code>), dan <code>\[</code> / <code>\]</code> menghasilkan tanda kurung siku literal tanpa memicu interpolasi. Kurung tidak berpasangan seperti <code>[OK]</code> atau kode ANSI seperti <code>\e[32m</code> tetap menjadi teks literal.</p>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Elemen Leksikal</th><th>Aturan</th><th>Error saat Dilanggar</th></tr></thead>
   <tbody>
@@ -168,6 +169,7 @@ show "\e[32m[OK]\e[0m name=[name] kurung_literal=\[x\]"</code></pre></div>
     <tr><td>Angka</td><td><code>[0-9]+</code> dengan opsional <code>.[0-9]+</code></td><td><code>[L006]</code> untuk karakter tak dikenal</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Karena lexer meminjam langsung dari buffer sumber dan interpolasi hanya menerima identifier valid pada waktu kompilasi, pola kurung bersarang atau tidak valid tidak dapat mengeksekusi ekspresi arbitrer di dalam string.</p>

@@ -170,6 +170,7 @@ each line in file "/etc/passwd" or stop "open failed":
 show "Last shell: [last_role]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Runtime Mechanism</th><th>Purpose</th></tr></thead>
   <tbody>
@@ -181,6 +182,7 @@ show "Last shell: [last_role]"</code></pre></div>
     <tr><td><code>UsageFlags</code> selective emission</td><td>Omits unused helpers (regex, lists, maps, exec, arena) from C output</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

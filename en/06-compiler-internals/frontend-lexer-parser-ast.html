@@ -157,10 +157,11 @@
 if [x] &gt; 0:
     show "positive"
 
-# Single-line form (commonly used with chant -e)
+# Single-line form
 if [x] &gt; 0: show "positive"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Frontend File</th><th>Lines</th><th>Key Data Structures</th></tr></thead>
   <tbody>
@@ -170,6 +171,7 @@ if [x] &gt; 0: show "positive"</code></pre></div>
     <tr><td><code>loader.rs</code></td><td>801</td><td><code>LoadedSources</code>, post-order DFS cycle detector, AST ID rebasing</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Index-based AST storage (<code>Vec&lt;Expr&gt;</code>, <code>Vec&lt;Stmt&gt;</code>) avoids pointer-chasing <code>Box</code> trees and makes span tracking deterministic for <code>diagnostics.rs</code>.</p>
@@ -181,7 +183,7 @@ if [x] &gt; 0: show "positive"</code></pre></div>
 
 <h2>Verification</h2>
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant fmt --check examples/01_hello_vars.chs
-chant -e 'if 1 &lt; 2: show "ok"'</code></pre></div>
+chant check --strict examples/01_hello_vars.chs</code></pre></div>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../06-compiler-internals/pipeline-overview.html">&larr; Previous: Pipeline Overview</a>
           <a href="../06-compiler-internals/semantic-checker-and-ir.html">Next: Semantic Checker &amp; IR &rarr;</a>

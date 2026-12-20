@@ -144,7 +144,8 @@
         <p>Pemetaan konsep langsung dari C, Go, dan PHP/Python menuju Chant yang eksplisit dan zero-bloat.</p>
 
         <h2>Dari C</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Pola di C</th><th>Padanan di Chant</th><th>Alasan</th></tr></thead>
           <tbody>
             <tr><td><code>char *s</code> (null-terminated)</td><td><code>SLICE</code> (<code>ptr + len</code>)</td><td>Panjang O(1), terproteksi bounds, zero-copy</td></tr>
@@ -152,9 +153,11 @@
             <tr><td><code>goto cleanup;</code></td><td><code>defer call io_close([w])</code></td><td>Pembersihan deterministik di semua jalur return</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Dari Go</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Pola di Go</th><th>Padanan di Chant</th><th>Alasan</th></tr></thead>
           <tbody>
             <tr><td><code>if err != nil { return err }</code></td><td><code>call fn()?</code> dan <code>.map_err(...)</code></td><td>Propagasi eksplisit tanpa GC</td></tr>
@@ -162,9 +165,11 @@
             <tr><td><code>bufio.NewWriter(os.Stdout)</code></td><td><code>io_stdout_writer()</code> (<code>std/io</code>)</td><td>Buffer stack 4096B, bertanda <code>#[must_close]</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Dari PHP / Python</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Pola di PHP / Python</th><th>Padanan di Chant</th><th>Alasan</th></tr></thead>
           <tbody>
             <tr><td><code>null</code> / <code>None</code> implisit</td><td><code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code></td><td>Compiler menolak state kosong/error yang belum ditangani</td></tr>
@@ -172,6 +177,7 @@
             <tr><td><code>class</code> + inheritance</td><td>Data + <code>task</code> murni + UFCS + <code>enum</code></td><td>Data-oriented tanpa bloat vtable</td></tr>
           </tbody>
         </table>
+</div>
 
         <nav class="page-nav" aria-label="Navigasi halaman">
           <a href="../02-language-guide/from-oop-to-chant.html">&larr; Sebelumnya: Dari OOP ke Chant</a>

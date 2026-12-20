@@ -158,9 +158,11 @@ chant fmt --check script.chs
 chant check --strict --audit script.chs
 chant test --sanitize script.chs
 chant build script.chs --release --stats -o script
-chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
+chant explain --list
+chant explain E014</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Perintah</th><th>Flag</th><th>Kegunaan</th></tr></thead>
   <tbody>
@@ -171,7 +173,7 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
     <tr><td><code>test &lt;file.chs&gt;</code></td><td><code>--sanitize</code>, <code>--no-cache</code>, <code>--clean</code></td><td>Menjalankan blok <code>test "..."</code> tersemat</td></tr>
     <tr><td><code>inspect &lt;file.chs&gt;</code></td><td><code>--map</code></td><td>Menampilkan enum, task, simbol, dan peta bahasa 1:1</td></tr>
     <tr><td><code>doc &lt;file.chs&gt;</code></td><td><code>--out &lt;file.md&gt;</code>, <code>-o &lt;file.md&gt;</code></td><td>Menghasilkan dokumentasi Markdown dari komentar <code>#</code></td></tr>
-    <tr><td><code>explain &lt;CODE&gt;</code></td><td>—</td><td>Menjelaskan kode diagnostik (<code>E001..E014</code>, <code>W001..W005</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>)</td></tr>
+    <tr><td><code>explain &lt;CODE&gt; | --list</code></td><td><code>--list</code></td><td>Menjelaskan kode diagnostik (<code>L001..L007</code>, <code>P001..P061</code>, <code>E001..E026</code>, <code>W001..W014</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>) atau mendaftar semua kode</td></tr>
     <tr><td><code>peek &lt;file.chs&gt;</code></td><td><code>--to rust|ir</code>, <code>--raw</code></td><td>Menampilkan IR atau padanan Rust berdampingan</td></tr>
     <tr><td><code>fmt &lt;file.chs&gt;...</code></td><td><code>--check</code></td><td>Memformat ke gaya 4-spasi kanonik dan <code>-&gt; [var]</code></td></tr>
     <tr><td><code>watch &lt;file.chs&gt;</code></td><td><code>--run</code>, <code>--check-only</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Memantau perubahan setiap 300ms pada entry &amp; modul impor</td></tr>
@@ -181,10 +183,10 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
     <tr><td><code>sync</code></td><td><code>--frozen</code></td><td>Mengunduh dependensi yang belum ada di cache global sesuai <code>chant.lock</code></td></tr>
     <tr><td><code>vendor</code></td><td>—</td><td>Menyalin dependensi aktif ke <code>./vendor/</code> untuk build offline</td></tr>
     <tr><td><code>pkg &lt;list|clean&gt;</code></td><td>—</td><td>Menampilkan tabel status dependensi atau membersihkan cache usang</td></tr>
-    <tr><td><code>-e</code> / <code>--eval</code></td><td><code>--dry-run</code>, <code>--no-cache</code>, <code>--verbose</code>, <code>-v</code></td><td>Menjalankan cuplikan inline dipisahkan titik koma</td></tr>
     <tr><td><code>&lt;file.chs&gt; [ARGS...]</code></td><td>—</td><td>Mode eksekusi langsung / shebang</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

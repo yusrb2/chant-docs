@@ -168,6 +168,7 @@ chant build examples/01_hello_vars.chs --no-cache --stats -o app
 chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Mode</th><th>Awalan Berkas Cache</th><th>Flag Bypass</th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@ chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
     <tr><td><code>chant test</code></td><td><code>test-{key:016x}</code></td><td><code>--no-cache</code>, <code>--clean</code></td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

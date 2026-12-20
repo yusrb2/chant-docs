@@ -375,6 +375,7 @@ code {
   background: var(--bg-code);
   padding: 0.1rem 0.3rem;
   border: 1px solid var(--rule);
+  overflow-wrap: break-word;
 }
 
 /* Code Blocks */
@@ -383,15 +384,21 @@ code {
   margin: 1rem 0 1.25rem;
   background: var(--bg-code);
   border: 1px solid var(--rule);
+  max-width: 100%;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .code-block pre {
   margin: 0;
   padding: 0.9rem 1rem;
+  max-width: 100%;
   overflow-x: auto;
   font-family: var(--font-mono);
   font-size: 0.85rem;
   line-height: 1.52;
+  white-space: pre;
+  word-break: normal;
 }
 
 .code-block code {
@@ -438,7 +445,9 @@ code {
 
 /* Tables */
 .table-wrap {
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   margin: 1rem 0 1.3rem;
 }
 

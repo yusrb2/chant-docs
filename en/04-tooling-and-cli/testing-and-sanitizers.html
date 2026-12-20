@@ -169,6 +169,7 @@ chant test --sanitize examples/06_functions_and_tests.chs
 chant run --sanitize examples/04_stream_file.chs</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Option</th><th>GCC Flags</th><th>Runtime Environment</th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@ chant run --sanitize examples/04_stream_file.chs</code></pre></div>
     <tr><td><code>--sanitize</code></td><td><code>-fsanitize=address,undefined -fno-omit-frame-pointer -g -O1 -Wall -Wextra -Werror</code></td><td><code>ASAN_OPTIONS=detect_leaks=1:halt_on_error=1</code><br><code>UBSAN_OPTIONS=print_stacktrace=1:halt_on_error=1</code></td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

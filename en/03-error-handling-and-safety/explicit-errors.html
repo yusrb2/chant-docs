@@ -149,12 +149,9 @@
         <p class="doc-purpose">Handle every fallible I/O, parsing, and lookup operation explicitly with or guards and deterministic exit codes.</p>
         
 <h2>Mental Model</h2>
-<p>Chant has no exceptions and no silent <code>null</code> propagation. Operations that can fail—reading files, parsing numbers, reading CLI args without defaults, running subprocesses, splitting rows, or indexing collections—require an explicit <code>or</code> handler at the call site (<code>[E004]</code>).</p>
-
-  <code>SLICE</code> lowers directly to <code>ChantSlice { const char *ptr; size_t len; }</code>. During <code>each line in file</code> over regular files &gt;= 64 KiB, <code>ptr</code> points straight into kernel <code>mmap</code> pages scanned with <code>memchr</code>—zero per-line heap allocation.
-</div>
+<p>Chant has no exceptions and no silent <code>null</code> propagation. Operations that can fail—reading files, parsing numbers, reading CLI args without defaults, running subprocesses, splitting rows, or indexing collections—require an explicit <code>or</code> handler at the call site (<code>[E004]</code>), or return a typed <code>Result&lt;T, E&gt;</code> that must be checked or propagated with <code>?</code> (<code>[E013]</code>).</p>
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 -&gt; [path] or stop "Usage: tool &lt;file&gt;"
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 -&gt; [path] or stop "Usage: tool &lt;file&gt;"
 read text from [path] -&gt; [body] or:
     show "Fallback: empty configuration"
     exit 2
@@ -163,18 +160,41 @@ to number [body] -&gt; [val] or stop "Configuration must be numeric"
 show "Loaded value=[val]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Guard Form</th><th>Behavior</th><th>Use Case</th></tr></thead>
   <tbody>
     <tr><td><code>or stop "msg"</code></td><td>Prints message to stderr and exits <code>1</code></td><td>Fatal CLI/validation errors</td></tr>
     <tr><td><code>or skip</code></td><td>Skips current loop iteration (<code>continue</code>)</td><td>Filtering malformed rows inside <code>each</code></td></tr>
-    <tr><td><code>or &lt;default&gt;</code></td><td>Substitutes fallback value (on <code>arg</code>, <code>env</code>, <code>get</code>, <code>at</code>)</td><td>Optional configuration</td></tr>
+    <tr><td><code>or &lt;default&gt;</code></td><td>Substitutes fallback expression (on <code>arg</code>, <code>env</code>, <code>get</code>, <code>at</code>, <code>to number</code>, <code>read</code>)</td><td>Inline fallback values (e.g. <code>or 0</code>, <code>or "default"</code>)</td></tr>
     <tr><td><code>or: &lt;block&gt;</code></td><td>Executes custom recovery block (depth +1)</td><td>Custom exit code or cleanup</td></tr>
+    <tr><td><code>?</code> (postfix)</td><td>Propagates <code>Err(e)</code> from a <code>Result&lt;T, E&gt;</code> task early, running active <code>defer</code> and <code>errdefer</code> blocks</td><td>Composing fallible tasks cleanly</td></tr>
   </tbody>
 </table>
-
-  <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>
+
+<h2><code>?</code> Propagation, <code>defer:</code>, <code>errdefer:</code>, and <code>#[must_close]</code></h2>
+<p>Inside a task returning <code>Result&lt;T, E&gt;</code>, appending <code>?</code> to a <code>Result</code> call unwraps <code>Ok(v)</code> or returns <code>Err(e)</code> immediately. Cleanup handlers registered with single-line <code>defer &lt;stmt&gt;</code> or multi-line <code>defer:</code> / <code>errdefer:</code> run in <strong>LIFO order across blocks</strong> (most recently registered block first) and <strong>sequentially inside each block</strong>. <code>errdefer:</code> runs only when the task exits via an <code>Err(...)</code> return or <code>?</code> propagation, and <code>#[must_close]</code> handles are verified closed on every exit path (<code>[E015]</code>).</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">enum StepErr:
+    FAILED
+
+task fail_step() -&gt; Result&lt;NUMBER, StepErr&gt;:
+    return Err(StepErr.FAILED)
+
+task run_tx(should_fail: FLAG) -&gt; Result&lt;NUMBER, StepErr&gt;:
+    defer:
+        show "cleanup-outer-1"
+        show "cleanup-outer-2"
+    errdefer:
+        show "rollback-on-error"
+    if [should_fail]:
+        _v: call fail_step()?
+    return Ok(1)
+
+res: call run_tx(true)
+if not [res].is_ok():
+    show "handled error"</code></pre></div>
+
 <h2>Performance &amp; Security Implications</h2>
 <p>Guard branches compile directly to C <code>if (!ok)</code> checks with zero exception-table unwinding overhead (release builds pass <code>-fno-unwind-tables -fno-asynchronous-unwind-tables</code>).</p>
 

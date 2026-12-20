@@ -178,6 +178,7 @@ clamped: call clamp_score([n])
 show "Clamped: [clamped]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Item</th><th>Allowed in Imported Module?</th><th>Allowed in Entry File?</th></tr></thead>
   <tbody>
@@ -187,6 +188,7 @@ show "Clamped: [clamped]"</code></pre></div>
     <tr><td>Top-level <code>show</code> / <code>run</code> / <code>mut</code></td><td>No (<code>[E011]</code>)</td><td>Yes</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Dead-task elimination in <code>ir_opt.rs</code> and <code>c_backend.rs</code> removes unreachable imported tasks from the final binary. Importing a large utility module adds zero bytes to the compiled ELF for unused functions.</p>

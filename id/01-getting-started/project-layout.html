@@ -177,6 +177,7 @@ clamped: call clamp_score([n])
 show "Hasil: [clamped]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Elemen</th><th>Boleh di Modul Impor?</th><th>Boleh di Entry File?</th></tr></thead>
   <tbody>
@@ -186,6 +187,7 @@ show "Hasil: [clamped]"</code></pre></div>
     <tr><td><code>show</code> / <code>run</code> / <code>mut</code> di top-level</td><td>Tidak (<code>[E011]</code>)</td><td>Ya</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Dead-task elimination di <code>ir_opt.rs</code> dan <code>c_backend.rs</code> membuang task impor yang tidak dipanggil dari binary akhir, sehingga mengimpor modul utilitas besar tidak menambah ukuran ELF untuk fungsi yang menganggur.</p>

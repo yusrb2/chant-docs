@@ -173,6 +173,7 @@ each line in file [path] or stop "Cannot read file":
     break if [user] is "root"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>C Helper (Emitted On Demand)</th><th>Signature</th><th>Behavior</th></tr></thead>
   <tbody>
@@ -182,6 +183,7 @@ each line in file [path] or stop "Cannot read file":
     <tr><td><code>chant_arena_persist_dup</code></td><td><code>const char * (const char *s, size_t len)</code></td><td>Promotes escaping slice into persistent arena</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

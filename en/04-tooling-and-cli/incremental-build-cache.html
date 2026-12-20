@@ -169,6 +169,7 @@ chant build examples/01_hello_vars.chs --no-cache --stats -o app
 chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Mode</th><th>Cache File Prefix</th><th>Bypass Flags</th></tr></thead>
   <tbody>
@@ -177,6 +178,7 @@ chant test --clean examples/06_functions_and_tests.chs</code></pre></div>
     <tr><td><code>chant test</code></td><td><code>test-{key:016x}</code></td><td><code>--no-cache</code>, <code>--clean</code></td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

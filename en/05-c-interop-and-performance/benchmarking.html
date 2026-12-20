@@ -166,6 +166,7 @@
 5. Sanitizer verification: chant test --sanitize &amp;&amp; chant run --sanitize</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Metric</th><th>Measurement Method</th><th>What It Evaluates</th></tr></thead>
   <tbody>
@@ -174,6 +175,7 @@
     <tr><td><code>VmHWM</code> (KB/MB)</td><td><code>rusage.ru_maxrss</code> from <code>wait4</code></td><td>Peak physical RSS (lazy arena &amp; <code>mmap</code> discipline)</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

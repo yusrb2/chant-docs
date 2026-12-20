@@ -159,9 +159,11 @@ chant fmt --check script.chs
 chant check --strict --audit script.chs
 chant test --sanitize script.chs
 chant build script.chs --release --stats -o script
-chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
+chant explain --list
+chant explain E014</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Command</th><th>Flags</th><th>Purpose</th></tr></thead>
   <tbody>
@@ -172,7 +174,7 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
     <tr><td><code>test &lt;file.chs&gt;</code></td><td><code>--sanitize</code>, <code>--no-cache</code>, <code>--clean</code></td><td>Run embedded <code>test "..."</code> blocks</td></tr>
     <tr><td><code>inspect &lt;file.chs&gt;</code></td><td><code>--map</code></td><td>Show enums, tasks, symbols, and optional 1:1 language map</td></tr>
     <tr><td><code>doc &lt;file.chs&gt;</code></td><td><code>--out &lt;file.md&gt;</code>, <code>-o &lt;file.md&gt;</code></td><td>Generate Markdown docs from <code>#</code> comments</td></tr>
-    <tr><td><code>explain &lt;CODE&gt;</code></td><td>—</td><td>Explain diagnostic code (<code>E001..E014</code>, <code>W001..W005</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>)</td></tr>
+    <tr><td><code>explain &lt;CODE&gt; | --list</code></td><td><code>--list</code></td><td>Explain diagnostic code (<code>L001..L007</code>, <code>P001..P061</code>, <code>E001..E026</code>, <code>W001..W014</code>, <code>RETURN</code>, <code>TEST</code>, <code>ASSERT</code>) or list all codes</td></tr>
     <tr><td><code>peek &lt;file.chs&gt;</code></td><td><code>--to rust|ir</code>, <code>--raw</code></td><td>Print IR or side-by-side Rust equivalent</td></tr>
     <tr><td><code>fmt &lt;file.chs&gt;...</code></td><td><code>--check</code></td><td>Format to canonical 4-space style and <code>-&gt; [var]</code></td></tr>
     <tr><td><code>watch &lt;file.chs&gt;</code></td><td><code>--run</code>, <code>--check-only</code>, <code>--verbose</code>, <code>-v</code>, <code>-- args...</code></td><td>Poll every 300ms across entry and imports</td></tr>
@@ -186,6 +188,7 @@ chant -e 'x: 2 + 3; show "sum=[x]"'</code></pre></div>
     <tr><td><code>&lt;file.chs&gt; [ARGS...]</code></td><td>—</td><td>Direct execution / shebang mode</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

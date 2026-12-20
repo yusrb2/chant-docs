@@ -151,12 +151,12 @@
 <p>Chant menyediakan list homogen (<code>LIST&lt;TEXT&gt;</code>, <code>LIST&lt;NUMBER&gt;</code>, <code>LIST&lt;FLAG&gt;</code>) dan map berkunci teks (<code>MAP&lt;TEXT, TEXT&gt;</code>, <code>MAP&lt;TEXT, NUMBER&gt;</code>). Pengambilan elemen mewajibkan penanganan batas/kunci hilang melalui guard <code>or</code> atau nilai default.</p>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>mut counts: map of NUMBER
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">mut counts: map of NUMBER
 set counts["ok"] = 1
 get [counts]["ok"] or 0 -&gt; [ok_count]
 
 line: "alice:1000:admin"
-split [line] by ":" -&gt; [user, uid_raw, role] or stop "Baris tidak valid"
+split [line] by ":" -&gt; [user, uid_raw, _role] or stop "Baris tidak valid"
 to number [uid_raw] -&gt; [uid] or stop "UID bukan angka"
 
 mut tags: LIST&lt;TEXT&gt; = ["cli"]
@@ -166,6 +166,7 @@ n: count of tags
 show "user=[user] uid=[uid] second=[second] tags=[n] ok=[ok_count]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Operasi</th><th>Sintaks</th><th>Catatan</th></tr></thead>
   <tbody>
@@ -176,9 +177,19 @@ show "user=[user] uid=[uid] second=[second] tags=[n] ok=[ok_count]"</code></pre>
     <tr><td>Join / Replace</td><td><code>join [list] with ","</code>, <code>replace "a" with "b" in [s]</code></td><td>Ekspresi bawaan</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p><code>extract</code> berjalan sebagai pemindaian linear <code>O(n)</code> tanpa kompilasi regex backtracking. Penambahan string persisten ke list atau map luar di dalam loop otomatis mempromosikan string scratch lewat <code>chant_arena_persist_dup</code>.</p>
+
+<h2>String Mentah Multi-Baris (<code>""" ... """</code>) dan Auto-Dedent</h2>
+<p>String kutip tiga (<code>""" ... """</code>) mempertahankan baris baru dan tanda kutip secara literal tanpa escape backslash maupun interpolasi <code>[var]</code>. Apabila pembuka <code>"""</code> langsung diikuti baris baru, lexer otomatis memangkas indentasi awal bersama dari seluruh baris tak kosong (<em>auto-dedent</em>) agar teks SQL, JSON, atau templat tetap sejajar dengan kode.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">query: """
+    SELECT id, name
+    FROM users
+    WHERE status = 'active'
+    """
+show "[query]"</code></pre></div>
 
 <h2>Kesalahan Umum</h2>
 <ul>

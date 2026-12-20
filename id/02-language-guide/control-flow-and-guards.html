@@ -151,7 +151,7 @@
 <p>Chant membatasi kedalaman bersarang maksimal <strong>3 tingkat</strong> (<code>[E005]</code>). Alih-alih menumpuk <code>if</code> bersarang, Chant menyediakan guard satu baris (<code>stop ... if</code>, <code>skip if</code>, <code>break if</code>, <code>if ... -&gt; stop</code>) dan loop datar (<code>each</code>, <code>each line in file</code>, <code>repeat</code>).</p>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "/etc/passwd" -&gt; [path]
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 or "/etc/passwd" -&gt; [path]
 mut count: 0
 
 each line in file [path] or stop "Gagal membuka berkas":
@@ -165,24 +165,43 @@ repeat 3 times:
 <p>Blok <code>task</code> dan <code>test</code> mereset penghitung kedalaman indentasi kembali ke <code>1</code>, mendorong pemecahan logika ke fungsi kecil yang jelas.</p>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Konstruksi</th><th>Sintaks</th><th>Catatan</th></tr></thead>
   <tbody>
     <tr><td>Percabangan</td><td><code>if &lt;flag&gt;: ... else if ... else: ...</code></td><td>Kondisi wajib bertipe <code>FLAG</code> (<code>[E003]</code>)</td></tr>
     <tr><td>Inline guard</td><td><code>if &lt;flag&gt; -&gt; stop ["msg"]</code> / <code>skip</code></td><td>Tidak menambah kedalaman blok</td></tr>
     <tr><td>Postfix guard</td><td><code>stop "msg" if &lt;flag&gt;</code> / <code>skip if &lt;flag&gt;</code> / <code>break if &lt;flag&gt;</code></td><td>Pola keluar dini yang disarankan</td></tr>
-    <tr><td>Loop koleksi</td><td><code>each item in [list]:</code> / <code>each k, v in [map]:</code></td><td>Variabel loop bersifat immutable</td></tr>
-    <tr><td>Streaming berkas</td><td><code>each line in file [path] or stop "...":</code></td><td>Jalur cepat <code>mmap</code> untuk berkas &gt;= 64 KiB</td></tr>
-    <tr><td>Loop berulang</td><td><code>repeat N times:</code> / <code>repeat forever:</code></td><td><code>repeat forever</code> wajib memiliki jeda/keluar (<code>[E026]</code>)</td></tr>
+    <tr><td>Loop koleksi &amp; berindeks</td><td><code>each item in [list]:</code> / <code>each i, item in [list]:</code> / <code>each k, v in [map]:</code></td><td>Variabel loop bersifat immutable; <code>i</code> adalah <code>NUMBER</code> mulai dari 0</td></tr>
+    <tr><td>Loop rentang</td><td><code>each i in 0..N:</code> / <code>each i in start..=end:</code></td><td>Rentang bilangan bulat tanpa alokasi (eksklusif <code>..</code> atau inklusif <code>..=</code>)</td></tr>
+    <tr><td>Streaming berkas &amp; stdin</td><td><code>each line in file [path] or stop "...":</code> / <code>each line in stdin:</code></td><td>Jalur cepat <code>mmap</code> untuk berkas &gt;= 64 KiB; <code>getline</code> per baris untuk stdin</td></tr>
+    <tr><td>Loop kondisi / berulang / daemon</td><td><code>repeat while &lt;flag&gt;:</code> / <code>repeat N times:</code> / <code>repeat forever:</code></td><td>Mendukung label opsional (<code>outer: repeat while ...:</code>); <code>repeat forever</code> wajib jeda/keluar (<code>[E026]</code>)</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Ketika isi loop mengalokasikan string sementara di scratch arena tanpa memutasi variabel teks luar, <code>c_backend.rs</code> menyisipkan <code>chant_arena_reset(_mark)</code> per iterasi sehingga pemakaian RAM tetap datar saat membaca jutaan baris.</p>
 
+<h2><code>repeat while</code>, Rentang, Loop Berindeks, dan Label</h2>
+<p>Chant menyediakan <code>repeat while &lt;kondisi&gt;:</code> (dengan syarat kondisi bertipe <code>FLAG</code>), loop rentang tanpa alokasi <code>each i in 0..N:</code>, serta iterasi berindeks <code>each i, item in [list]:</code>. Berbeda dengan <code>repeat forever:</code> yang mewajibkan <code>sleep</code> atau jalan keluar agar tidak memicu <code>[E026]</code>, <code>repeat while</code> mengevaluasi kondisi di awal setiap iterasi dan mendukung label <code>break</code>/<code>skip</code>.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">mut n: 0
+repeat while [n] &lt; 3:
+    show "n=[n]"
+    n += 1
+
+items: ["alpha", "beta", "gamma"]
+each i, item in [items]:
+    show "[i]:[item]"
+
+outer: each x in 0..3:
+    each y in 0..3:
+        break outer if [x] == 1 and [y] == 1
+        show "[x],[y]"</code></pre></div>
+
 <h2>Kesalahan Umum</h2>
 <ul>
-  <li><strong>Memakai kata kunci <code>while</code>:</strong> <code>while</code> tidak ada di Chant; gunakan <code>repeat forever:</code> disertai <code>break if &lt;kondisi&gt;</code>.</li>
+  <li><strong>Memakai <code>while</code> berdiri sendiri:</strong> Gunakan <code>repeat while &lt;kondisi&gt;:</code> (bukan <code>while &lt;kondisi&gt;:</code> saja).</li>
   <li><strong><code>repeat forever:</code> tanpa rem:</strong> Tidak adanya <code>sleep</code>, <code>break</code>, <code>stop</code>, <code>exit</code>, atau <code>return</code> memicu <code>[E026]</code>.</li>
 </ul>
 

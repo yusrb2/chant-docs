@@ -177,6 +177,7 @@ _w: call html_write_text([writer], "&lt;script&gt;alert(1)&lt;/script&gt;")
 err_body: call format_content_aware_error(FwwwErr.NOT_FOUND, "application/json", [rid], false, "")</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Layer</th><th>Components</th><th>Role</th></tr></thead>
   <tbody>
@@ -186,6 +187,7 @@ err_body: call format_content_aware_error(FwwwErr.NOT_FOUND, "application/json",
     <tr><td>C11 Net Runtime</td><td><code>runtime/fwww_net.c</code>, <code>fwww_arena.c</code></td><td><code>epoll</code> keep-alive loop, <code>fwww_slice_t</code>, <code>writev()</code>, 128 KB worker arena + <code>arena_trim()</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p><code>chs-fwww</code> demonstrates how Chant's taint safety, <code># @pure</code> separation, and native compilation pair cleanly with C11 system primitives without introducing a VM or garbage collector.</p>

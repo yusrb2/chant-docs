@@ -157,6 +157,7 @@
 chant peek examples/ir_opt_demo.chs --to ir</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Pass</th><th>Module</th><th>Effect</th></tr></thead>
   <tbody>
@@ -167,6 +168,7 @@ chant peek examples/ir_opt_demo.chs --to ir</code></pre></div>
     <tr><td>Dead-task elimination</td><td><code>ir_opt.rs</code>, <code>c_backend.rs</code></td><td>BFS from <code>main</code> (and <code>tests</code> in test mode) strips unused tasks</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Integer-truncation modulo and `-0.0` normalization in `ir_opt.rs` match C99 semantics (`format_chant_num` matches `%.15g`), ensuring constant folding never alters observable runtime output.</p>

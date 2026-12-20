@@ -165,6 +165,7 @@ show "Halo dari [app] v[version]"</code></pre></div>
 <p>Baris 1 memungkinkan eksekusi langsung setelah <code>chmod +x hello.chs</code>; baris 2–3 mendeklarasikan konstanta immutable bertipe; baris 4 menginterpolasi keduanya ke stdout.</p>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Perintah</th><th>Perilaku</th><th>Keluaran</th></tr></thead>
   <tbody>
@@ -175,6 +176,7 @@ show "Halo dari [app] v[version]"</code></pre></div>
     <tr><td><code>chant build &lt;file.chs&gt; --stats</code></td><td>Membangun binary ELF release</td><td>Mencetak mode, ukuran byte, dan waktu build</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p><code>chant build</code> menggunakan mode <code>--release</code> secara default (<code>-O2 -flto</code> plus pemangkasan dead section), menghasilkan binary tanpa interpreter maupun shared library khusus Chant.</p>

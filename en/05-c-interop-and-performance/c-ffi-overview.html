@@ -163,6 +163,7 @@ show "[reply]"</code></pre></div>
 ldd tool || true</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Build Flag</th><th>Compiler / Linker</th><th>Target ABI</th></tr></thead>
   <tbody>
@@ -173,6 +174,7 @@ ldd tool || true</code></pre></div>
     <tr><td><code>--native</code></td><td>Adds <code>-march=native</code></td><td>CPU-tuned binary</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

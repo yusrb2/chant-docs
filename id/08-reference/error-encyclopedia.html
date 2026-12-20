@@ -148,7 +148,7 @@
         <p><strong>Why:</strong> Coercion implisit menyembunyikan alokasi tersembunyi dan bug presisi saat runtime.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail">x: NUMBER = "42"</code></pre></div>
         <div class="code-block"><pre><code class="language-chant">raw: TEXT = "42"
-to number [raw] -> [x] or:
+to number [raw] -&gt; [x] or:
     stop "angka tidak valid"
 show "[x]"</code></pre></div>
 
@@ -165,11 +165,11 @@ show "[count]"</code></pre></div>
         <p><strong>What:</strong> Memanggil I/O (<code>show</code>, <code>env</code>, <code>run</code>, <code>read</code>) di dalam fungsi bertanda <code># @pure</code>.</p>
         <p><strong>Why:</strong> Fungsi murni bersifat deterministik dan aman untuk constant folding serta optimasi C <code>restrict</code>.</p>
         <div class="code-block"><pre><code class="language-chant doctest-compile-fail"># @pure
-task bad_pure() -> TEXT:
-    env "USER" or "anon" -> [u]
+task bad_pure() -&gt; TEXT:
+    env "USER" or "anon" -&gt; [u]
     return [u]</code></pre></div>
         <div class="code-block"><pre><code class="language-chant"># @pure
-task good_pure(name: TEXT) -> TEXT:
+task good_pure(name: TEXT) -&gt; TEXT:
     return "hello [name]"</code></pre></div>
 
         <h2>W006 — Dangling Stack Slice</h2>

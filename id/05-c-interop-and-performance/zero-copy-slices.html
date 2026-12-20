@@ -172,6 +172,7 @@ each line in file [path] or stop "Gagal membaca berkas":
     break if [user] is "root"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Helper C (Di-emit Sesuai Kebutuhan)</th><th>Signature</th><th>Perilaku</th></tr></thead>
   <tbody>
@@ -181,6 +182,7 @@ each line in file [path] or stop "Gagal membaca berkas":
     <tr><td><code>chant_arena_persist_dup</code></td><td><code>const char * (const char *s, size_t len)</code></td><td>Mempromosikan slice yang lolos keluar ke persistent arena</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

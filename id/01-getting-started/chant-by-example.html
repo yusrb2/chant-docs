@@ -146,7 +146,7 @@
         <h2>1. Output Stack-Buffered Tanpa stdio</h2>
         <div class="code-block"><pre><code class="language-chant">import "std/io"
 
-task write_greeting() -> Result&lt;(), IoErr&gt;:
+task write_greeting() -&gt; Result&lt;(), IoErr&gt;:
     w: NUMBER = call io_stdout_writer()
     defer call io_close([w])
     _w1: UNIT = call io_write_str([w], "Hello from Chant!\n")?
@@ -162,10 +162,10 @@ enum ParseErr:
     Negative
 
 # @pure
-task parse_pos(s: TEXT) -> Result&lt;NUMBER, ParseErr&gt;:
+task parse_pos(s: TEXT) -&gt; Result&lt;NUMBER, ParseErr&gt;:
     if [s] is empty:
         return Err(ParseErr.Empty)
-    to number [s] -> [n] or:
+    to number [s] -&gt; [n] or:
         return Err(ParseErr.Negative)
     if [n] &lt;= 0:
         return Err(ParseErr.Negative)

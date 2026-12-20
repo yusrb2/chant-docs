@@ -152,17 +152,18 @@
 <p>Bindings in Chant are <strong>immutable by default</strong>. Mutability requires an explicit <code>mut</code> keyword, and types are strictly locked (<code>[E001]</code>): numbers do not coerce to strings on <code>+</code>, and numbers are never treated as booleans.</p>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>app: TEXT = "Chant"
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">app: TEXT = "Chant"
 limit: NUMBER = 100
 enabled: FLAG = true
 view: SLICE = [app]
 
 mut counter: NUMBER = 0
 counter += 1
-counter++</code></pre></div>
+show "[limit] [enabled] [view] [counter]"</code></pre></div>
 <p>Type annotations can be omitted when the initializer determines the type (<code>app: "Chant"</code>, <code>mut counter: 0</code>). Empty list literals (<code>mut items: []</code>) lock their element type on the first <code>add</code> or assignment.</p>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Type Keyword</th><th>Internal Representation</th><th>C99 Lowering</th><th>Notes</th></tr></thead>
   <tbody>
@@ -174,6 +175,17 @@ counter++</code></pre></div>
     <tr><td><code>MAP&lt;TEXT, V&gt;</code></td><td><code>Type::MapText</code> / <code>MapNumber</code></td><td><code>ChantTextMap</code> / <code>ChantNumMap</code></td><td><code>V</code> is <code>TEXT</code> or <code>NUMBER</code></td></tr>
   </tbody>
 </table>
+</div>
+
+<h2>Compile-Time <code>const</code> vs Runtime Immutable Bindings</h2>
+<p>A normal binding like <code>name: "Chant"</code> is a <strong>runtime immutable variable</strong>: its initializer may depend on runtime values (such as <code>arg</code>, <code>env</code>, or I/O). By contrast, <code>const</code> declares a <strong>compile-time constant</strong> evaluated completely by the compiler (and verified with <code>static_assert</code> before any C code is emitted). Referencing a runtime variable inside <code>const</code> or <code>static_assert</code> fails with <code>[E016]</code>.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">const MAX_POOL: 16
+const PAGE_SIZE: 4096
+const TOTAL_BUF: [MAX_POOL] * [PAGE_SIZE]
+static_assert [TOTAL_BUF] &lt;= 1048576, "Buffer exceeds 1MB limit"
+
+runtime_label: "pool-[MAX_POOL]"
+show "[runtime_label]"</code></pre></div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Immutability by default allows <code>ir_opt.rs</code> to propagate constants across statements and tasks, and lets <code>c_backend.rs</code> avoid defensive heap duplication for non-escaping bindings.</p>

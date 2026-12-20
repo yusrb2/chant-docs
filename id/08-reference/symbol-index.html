@@ -144,7 +144,8 @@
         <p>Referensi terstruktur simbol inti <code>stdlib</code> dan ekosistem <code>chs-*</code> lengkap dengan tag kemurnian/alokasi serta tabel layout byte <code>chant inspect</code>.</p>
 
         <h2>Layout Memori (<code>chant inspect</code>)</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Tipe</th><th>Paket</th><th>Ukuran / Align</th><th>Representasi C</th></tr></thead>
           <tbody>
             <tr><td><code>CliErr</code></td><td><a href="../07-ecosystem/chs-cli.html">chs-cli</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
@@ -161,9 +162,11 @@
             <tr><td><code>StrErr</code></td><td><a href="../07-ecosystem/chs-str.html">chs-str</a></td><td>1 B / 1 B (0 pad)</td><td><code>uint8_t</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Daftar Simbol API (A–Z)</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Simbol</th><th>Modul</th><th>Tag</th><th>Deskripsi</th></tr></thead>
           <tbody>
             <tr><td><code>arena_trim</code></td><td>runtime</td><td><span class="badge">arena</span></td><td>Kembalikan halaman Arena idle via <code>madvise(MADV_DONTNEED)</code></td></tr>
@@ -184,6 +187,7 @@
             <tr><td><code>vec_dot_checked</code></td><td><a href="../07-ecosystem/chs-math.html">chs-math</a></td><td><span class="badge">[pure]</span> <span class="badge">0-alloc</span></td><td>Dot product vektor dengan <code>Result&lt;NUMBER, MathErr&gt;</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <nav class="page-nav" aria-label="Navigasi halaman">
           <a href="../08-reference/error-encyclopedia.html">&larr; Sebelumnya: Ensiklopedia Error</a>

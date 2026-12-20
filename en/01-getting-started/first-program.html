@@ -166,6 +166,7 @@ show "Hello from [app] v[version]"</code></pre></div>
 <p>Line 1 allows direct execution after <code>chmod +x hello.chs</code>; lines 2–3 declare typed immutable constants; line 4 interpolates both into stdout.</p>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Command</th><th>Behavior</th><th>Output</th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@ show "Hello from [app] v[version]"</code></pre></div>
     <tr><td><code>chant build &lt;file.chs&gt; --stats</code></td><td>Builds release ELF binary</td><td>Prints mode, byte size, and build time</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Running <code>chant build</code> defaults to <code>--release</code> (<code>-O2 -flto</code> plus dead-section stripping), producing a binary with no runtime interpreter or dynamic Chant shared library.</p>

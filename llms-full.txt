@@ -21,11 +21,11 @@ Headings: Project Layout Mental Model Specification & Examples Reference Table P
 01. Getting Started / Project Layout Project Layout Prerequisite: First Program Organize multi-file Chant projects using pure library module...
 
 ## Collections & Strings (en/02-language-guide/collections-and-strings.html)
-Headings: Collections & Strings Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Collections & Strings Mental Model Specification & Examples Reference Table Performance & Security Implications Multi-Line Raw Strings (""" ... """) and Auto-Dedent Common Pitfalls Verification
 02. Language Guide / Collections & Strings Collections & Strings Prerequisite: Functions & Purity Manipulate LIST and MAP collections, split...
 
 ## Control Flow & Guards (en/02-language-guide/control-flow-and-guards.html)
-Headings: Control Flow & Guards Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Control Flow & Guards Mental Model Specification & Examples Reference Table Performance & Security Implications repeat while, Ranges, Indexed Loops, and Labels Common Pitfalls Verification
 02. Language Guide / Control Flow & Guards Control Flow & Guards Prerequisite: Operators & Expressions Write flat, readable control flow usi...
 
 ## Enums & Pattern Matching (en/02-language-guide/enums-and-pattern-matching.html)
@@ -37,7 +37,7 @@ Headings: From OOP to Chant Mental Model OOP to Chant Mapping Why Chant Avoids C
 02. Language Guide / From OOP to Chant From OOP to Chant Prerequisite: Modules & Imports Translate object-oriented design patterns (encapsul...
 
 ## Functions & Purity (en/02-language-guide/functions-and-purity.html)
-Headings: Functions & Purity Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Functions & Purity Mental Model Specification & Examples Reference Table Pure Pipe Chains (|>) and Named Arguments Performance & Security Implications Common Pitfalls Verification
 02. Language Guide / Functions & Purity Functions & Purity Prerequisite: Control Flow & Guards Define typed tasks with explicit return value...
 
 ## Lexical Structure (en/02-language-guide/lexical-structure.html)
@@ -53,15 +53,15 @@ Headings: Modules & Imports Mental Model Specification & Examples Reference Tabl
 02. Language Guide / Modules & Imports Modules & Imports Prerequisite: Enums & Pattern Matching Split Chant applications into reusable modul...
 
 ## Operators & Expressions (en/02-language-guide/operators-and-expressions.html)
-Headings: Operators & Expressions Mental Model Specification & Examples Reference Table (Lowest to Highest Precedence) Performance & Security Implications Common Pitfalls Verification
+Headings: Operators & Expressions Mental Model Specification & Examples Reference Table (Lowest to Highest Precedence) Bitwise Operators Performance & Security Implications Common Pitfalls Verification
 02. Language Guide / Operators & Expressions Operators & Expressions Prerequisite: Variables & Types Use arithmetic, comparison, string-pred...
 
 ## Variables & Types (en/02-language-guide/variables-and-types.html)
-Headings: Variables & Types Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Variables & Types Mental Model Specification & Examples Reference Table Compile-Time const vs Runtime Immutable Bindings Performance & Security Implications Common Pitfalls Verification
 02. Language Guide / Variables & Types Variables & Types Prerequisite: Lexical Structure Declare immutable and mutable bindings using Chant'...
 
 ## Explicit Errors (en/03-error-handling-and-safety/explicit-errors.html)
-Headings: Explicit Errors Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Explicit Errors Mental Model Specification & Examples Reference Table ? Propagation, defer:, errdefer:, and #[must_close] Performance & Security Implications Common Pitfalls Verification
 03. Error Handling & Safety / Explicit Errors Explicit Errors Prerequisite: From OOP to Chant Handle every fallible I/O, parsing, and lookup...
 
 ## Purity & Side Effects (en/03-error-handling-and-safety/purity-and-side-effects.html)
@@ -69,7 +69,7 @@ Headings: Purity & Side Effects Mental Model Specification & Examples Reference 
 03. Error Handling & Safety / Purity & Side Effects Purity & Side Effects Prerequisite: Explicit Errors Enforce side-effect boundaries with ...
 
 ## Safe Execution & I/O (en/03-error-handling-and-safety/safe-execution-and-io.html)
-Headings: Safe Execution & I/O Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification
+Headings: Safe Execution & I/O Mental Model Specification & Examples Reference Table Built-in Scripting & Automation Primitives Performance & Security Implications Common Pitfalls Verification
 03. Error Handling & Safety / Safe Execution & I/O Safe Execution & I/O Prerequisite: Purity & Side Effects Prevent command injection with s...
 
 ## Audit & Inspection (en/04-tooling-and-cli/audit-and-inspection.html)

@@ -178,6 +178,7 @@ chant peek examples/01_hello_vars.chs --to ir
 chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Crate</th><th>Modul Utama</th><th>Tanggung Jawab</th></tr></thead>
   <tbody>
@@ -186,6 +187,7 @@ chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
     <tr><td><code>chant_cli</code></td><td><code>main.rs</code>, <code>lsp.rs</code></td><td>Subperintah, cache FNV-1a, pipeline GCC/strip, LSP JSON-RPC</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Karena pemeriksaan statis (<code>[E001]</code>–<code>[E026]</code>) berjalan sebelum lowering IR dan emisi C, program yang tidak valid atau tainted tidak pernah mencapai GCC.</p>

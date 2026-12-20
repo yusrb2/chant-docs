@@ -184,6 +184,7 @@ pipe_expr     := unary_expr { "|&gt;" ( "trim" | "lower" | "upper" ) } ;
 unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Category</th><th>Key Grammar Rules</th></tr></thead>
   <tbody>
@@ -191,6 +192,7 @@ unary_expr    := [ "-" | "not" | "trim" | "lower" | "upper" ] primary ;</code></
     <tr><td>Loop headers</td><td><code>each &lt;id&gt; in &lt;expr&gt;</code>, <code>each &lt;k&gt;, &lt;v&gt; in &lt;map&gt;</code>, <code>each &lt;line&gt; in file &lt;path&gt; [guard]</code>, <code>repeat &lt;n&gt; times</code>, <code>repeat forever</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Restricted expression forms inside <code>import</code> (<code>[P043]</code>) and <code>extract</code> templates (<code>[P041]</code>) guarantee static path dependency resolution and linear-time string extraction.</p>

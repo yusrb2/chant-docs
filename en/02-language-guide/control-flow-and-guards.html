@@ -152,7 +152,7 @@
 <p>Chant enforces a maximum block nesting depth of <strong>3</strong> (<code>[E005]</code>). Instead of deeply nested <code>if</code> trees, Chant provides single-line guard clauses (<code>stop ... if</code>, <code>skip if</code>, <code>break if</code>, <code>if ... -&gt; stop</code>) and flat loop constructs (<code>each</code>, <code>each line in file</code>, <code>repeat</code>).</p>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "/etc/passwd" -&gt; [path]
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 or "/etc/passwd" -&gt; [path]
 mut count: 0
 
 each line in file [path] or stop "Cannot open file":
@@ -166,24 +166,43 @@ repeat 3 times:
 <p>Note that <code>task</code> and <code>test</code> blocks reset the indentation depth counter back to <code>1</code>, encouraging extraction of helper tasks when logic grows.</p>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Construct</th><th>Syntax</th><th>Notes</th></tr></thead>
   <tbody>
     <tr><td>Conditional</td><td><code>if &lt;flag&gt;: ... else if ... else: ...</code></td><td>Condition must have type <code>FLAG</code> (<code>[E003]</code>)</td></tr>
     <tr><td>Inline guard</td><td><code>if &lt;flag&gt; -&gt; stop ["msg"]</code> / <code>skip</code></td><td>Does not consume nesting depth</td></tr>
     <tr><td>Postfix guard</td><td><code>stop "msg" if &lt;flag&gt;</code> / <code>skip if &lt;flag&gt;</code> / <code>break if &lt;flag&gt;</code></td><td>Preferred flat exit pattern</td></tr>
-    <tr><td>Collection loop</td><td><code>each item in [list]:</code> / <code>each k, v in [map]:</code></td><td>Loop variable is immutable</td></tr>
-    <tr><td>File streaming loop</td><td><code>each line in file [path] or stop "...":</code></td><td><code>mmap</code> fast-path for files &gt;= 64 KiB</td></tr>
-    <tr><td>Counted / daemon loop</td><td><code>repeat N times:</code> / <code>repeat forever:</code></td><td><code>repeat forever</code> requires pacing (<code>[E026]</code>)</td></tr>
+    <tr><td>Collection &amp; indexed loop</td><td><code>each item in [list]:</code> / <code>each i, item in [list]:</code> / <code>each k, v in [map]:</code></td><td>Loop variables are immutable; <code>i</code> is 0-based <code>NUMBER</code></td></tr>
+    <tr><td>Range loop</td><td><code>each i in 0..N:</code> / <code>each i in start..=end:</code></td><td>Zero-allocation integer range (exclusive <code>..</code> or inclusive <code>..=</code>)</td></tr>
+    <tr><td>File &amp; stdin streaming</td><td><code>each line in file [path] or stop "...":</code> / <code>each line in stdin:</code></td><td><code>mmap</code> fast-path for files &gt;= 64 KiB; <code>getline</code> per-line for stdin</td></tr>
+    <tr><td>Conditional / counted / daemon loop</td><td><code>repeat while &lt;flag&gt;:</code> / <code>repeat N times:</code> / <code>repeat forever:</code></td><td>Supports optional labels (<code>outer: repeat while ...:</code>); <code>repeat forever</code> requires pacing (<code>[E026]</code>)</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>When a loop body allocates temporary strings in the scratch arena without mutating outer text variables, <code>c_backend.rs</code> automatically inserts a per-iteration <code>chant_arena_reset(_mark)</code> so streaming millions of lines keeps resident memory flat.</p>
 
+<h2><code>repeat while</code>, Ranges, Indexed Loops, and Labels</h2>
+<p>Chant provides explicit <code>repeat while &lt;cond&gt;:</code> loops (where <code>&lt;cond&gt;</code> must have type <code>FLAG</code>), zero-allocation range loops <code>each i in 0..N:</code>, and indexed collection iteration <code>each i, item in [list]:</code>. Unlike <code>repeat forever:</code> (which requires explicit pacing via <code>sleep</code> or a <code>break</code>/<code>return</code> to avoid <code>[E026]</code>), <code>repeat while</code> checks its condition at the top of every iteration.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">mut n: 0
+repeat while [n] &lt; 3:
+    show "n=[n]"
+    n += 1
+
+items: ["alpha", "beta", "gamma"]
+each i, item in [items]:
+    show "[i]:[item]"
+
+outer: each x in 0..3:
+    each y in 0..3:
+        break outer if [x] == 1 and [y] == 1
+        show "[x],[y]"</code></pre></div>
+
 <h2>Common Pitfalls</h2>
 <ul>
-  <li><strong>Using <code>while</code>:</strong> <code>while</code> is not a Chant keyword; use <code>repeat forever:</code> with <code>break if &lt;cond&gt;</code>.</li>
+  <li><strong>Standalone <code>while</code>:</strong> Use <code>repeat while &lt;cond&gt;:</code> (not bare <code>while &lt;cond&gt;:</code>).</li>
   <li><strong>Unthrottled <code>repeat forever:</code>:</strong> Omitting <code>sleep</code>, <code>break</code>, <code>stop</code>, <code>exit</code>, or <code>return</code> inside <code>repeat forever:</code> triggers <code>[E026]</code>.</li>
 </ul>
 

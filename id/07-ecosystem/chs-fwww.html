@@ -176,6 +176,7 @@ _w: call html_write_text([writer], "&lt;script&gt;alert(1)&lt;/script&gt;")
 err_body: call format_content_aware_error(FwwwErr.NOT_FOUND, "application/json", [rid], false, "")</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Lapisan</th><th>Komponen</th><th>Peran</th></tr></thead>
   <tbody>
@@ -185,6 +186,7 @@ err_body: call format_content_aware_error(FwwwErr.NOT_FOUND, "application/json",
     <tr><td>Runtime Jaringan C11</td><td><code>runtime/fwww_net.c</code>, <code>fwww_arena.c</code></td><td>Loop keep-alive <code>epoll</code>, <code>fwww_slice_t</code>, <code>writev()</code>, arena 128 KB + <code>arena_trim()</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p><code>chs-fwww</code> membuktikan bahwa keamanan taint Chant, pemisahan <code># @pure</code>, dan kompilasi native dapat dipadukan mulus dengan primitif sistem C11 tanpa VM maupun garbage collector.</p>

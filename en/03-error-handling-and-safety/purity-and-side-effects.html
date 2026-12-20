@@ -167,6 +167,7 @@ task print_port_status(port: NUMBER):
     show "port=[port] valid=[ok]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Mechanism</th><th>Direction</th><th>Enforcement</th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@ task print_port_status(port: NUMBER):
     <tr><td><code>chant check --audit</code></td><td>Security summary</td><td>Lists all <code>[effect]</code> and <code>[TAINTED]</code> points by line</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> never invokes <code>/bin/sh -c</code> and never runs post-install hooks. Every Git command executes via <code>Command::new("git").args([...])</code>, URL schemes are validated upfront, and <code>..</code> traversal inside package imports is rejected with <code>[E011]</code>.
 </div>

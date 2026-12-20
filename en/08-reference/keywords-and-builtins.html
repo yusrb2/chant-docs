@@ -159,6 +159,7 @@ n: count of arg_list
 show "os=[current_os] ts=[ts] argc=[n]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Group</th><th>Exact Identifiers</th></tr></thead>
   <tbody>
@@ -168,6 +169,7 @@ show "os=[current_os] ts=[ts] argc=[n]"</code></pre></div>
     <tr><td>Built-in Expressions</td><td><code>args</code>, <code>count of &lt;var|args&gt;</code>, <code>now</code>, <code>timestamp</code>, <code>os</code>, <code>arch</code>, <code>files in &lt;dir&gt;</code>, <code>split &lt;t&gt; by &lt;s&gt;</code>, <code>join &lt;l&gt; with &lt;s&gt;</code>, <code>replace &lt;o&gt; with &lt;n&gt; in &lt;t&gt;</code>, <code>at &lt;i&gt; in &lt;l&gt; [or &lt;d&gt;]</code>, <code>trim</code>, <code>lower</code>, <code>upper</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p><code>args</code>, <code>env</code>, <code>ask</code>, <code>read</code>, <code>capture</code>, and <code>files in</code> automatically taint their outputs at compile time.</p>
@@ -178,7 +180,8 @@ show "os=[current_os] ts=[ts] argc=[n]"</code></pre></div>
 </ul>
 
 <h2>Verification</h2>
-<div class="code-block"><span class="code-lang">bash</span><pre><code>chant -e 'show os; show arch'</code></pre></div>
+<div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict script.chs
+chant explain --list</code></pre></div>
         <nav class="page-nav" aria-label="Page navigation">
           <a href="../08-reference/language-grammar.html">&larr; Previous: Language Grammar (EBNF)</a>
           <a href="../08-reference/diagnostics-catalog.html">Next: Diagnostics Catalog &rarr;</a>

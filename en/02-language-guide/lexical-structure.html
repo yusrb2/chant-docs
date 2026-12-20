@@ -160,6 +160,7 @@ show "\e[32m[OK]\e[0m name=[name] literal_bracket=\[x\]"</code></pre></div>
 <p>During string decoding (<code>ir::unescape_chant_str</code>), <code>\e</code> becomes ESC (<code>0x1b</code>), <code>\xHH</code> becomes an ASCII byte (<code>0 &lt; b &lt;= 0x7f</code>), and <code>\[</code> / <code>\]</code> emit literal brackets without triggering variable interpolation. Unpaired brackets such as <code>[OK]</code> or ANSI sequences such as <code>\e[32m</code> are preserved as literal text.</p>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Lexical Element</th><th>Rule</th><th>Error on Violation</th></tr></thead>
   <tbody>
@@ -170,6 +171,7 @@ show "\e[32m[OK]\e[0m name=[name] literal_bracket=\[x\]"</code></pre></div>
     <tr><td>Numbers</td><td><code>[0-9]+</code> with optional <code>.[0-9]+</code></td><td><code>[L006]</code> for stray characters</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Because the lexer borrows directly from the source buffer and interpolation validates identifiers strictly at compile time, invalid or nested bracket patterns cannot execute arbitrary expressions inside strings.</p>

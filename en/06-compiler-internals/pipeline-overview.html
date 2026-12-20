@@ -179,6 +179,7 @@ chant peek examples/01_hello_vars.chs --to ir
 chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Crate</th><th>Primary Modules</th><th>Responsibility</th></tr></thead>
   <tbody>
@@ -187,6 +188,7 @@ chant peek examples/01_hello_vars.chs --to rust</code></pre></div>
     <tr><td><code>chant_cli</code></td><td><code>main.rs</code>, <code>lsp.rs</code></td><td>Subcommands, FNV-1a cache, GCC/strip pipeline, JSON-RPC LSP</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>Because static checks (<code>[E001]</code>–<code>[E026]</code>) run before IR lowering and C emission, invalid or tainted programs never reach GCC or produce runnable binaries.</p>

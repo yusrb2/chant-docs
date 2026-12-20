@@ -166,6 +166,7 @@
 <div class="code-block"><span class="code-lang">bash</span><pre><code>chant check --strict main.chs</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Kode Warning</th><th>Judul</th><th>Exit Code Default vs <code>--strict</code></th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@
     <tr><td><code>W005</code></td><td>Local Variable Shadows Outer Binding Inside <code>task</code></td><td>0 / 1</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

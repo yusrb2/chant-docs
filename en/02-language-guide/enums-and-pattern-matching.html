@@ -174,6 +174,7 @@ label: call describe([state])
 show "state=[state] label=[label]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Rule</th><th>Behavior</th><th>Diagnostic</th></tr></thead>
   <tbody>
@@ -184,6 +185,7 @@ show "state=[state] label=[label]"</code></pre></div>
     <tr><td>Duplicate / unreachable arm</td><td>Repeated pattern or arm after <code>_</code></td><td><code>[W004]</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p><code>enum</code> comparisons compile to single-instruction integer equality instead of <code>strcmp</code>. Variant name arrays (<code>chant_enum_names_&lt;Name&gt;[]</code>) are only emitted in `.rodata` if the enum is actually interpolated into text.</p>

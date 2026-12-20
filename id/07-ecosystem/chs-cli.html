@@ -144,7 +144,8 @@
         <p><code>chs-cli</code> adalah parser argumen POSIX/GNU dan subcommand untuk Chant. Library ini mendukung bundling short flag, long flag, argumen variadic glob, validasi relasi antar-flag, negasi <code>--no-</code>, saran typo Levenshtein, dan generator shell completion.</p>
 
         <h2>Tipe Data Inti</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Tipe</th><th>Varian / Peran</th><th>Layout</th></tr></thead>
           <tbody>
             <tr><td><code>FlagKind</code></td><td><code>Bool</code>, <code>Value</code>, <code>MultiValue</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
@@ -152,6 +153,7 @@
             <tr><td><code>Shell</code></td><td><code>Bash</code>, <code>Zsh</code>, <code>Fish</code></td><td>1 byte (<code>uint8_t</code>)</td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Mendeklarasikan Flag &amp; Subcommand</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/cli.chs"

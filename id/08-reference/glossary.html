@@ -154,6 +154,7 @@
 <p>Gunakan <code>chant inspect --map &lt;file.chs&gt;</code> untuk melihat pemetaan 1:1 konsep Chant ke Rust, Python, dan Go.</p>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Istilah</th><th>Definisi</th></tr></thead>
   <tbody>
@@ -170,6 +171,7 @@
     <tr><td>Tree Checksum</td><td>Hash deterministik <code>sha256:&lt;hex&gt;</code> yang dihitung dari path relatif terurut dan byte berkas (kecuali <code>.git/</code>)</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Memahami batas antara scratch arena dan persistent arena, serta antara nilai <code>[TAINTED]</code> dan <code>CLEAN</code>, sangat penting untuk menulis perkakas Chant yang cepat dan mudah diaudit.</p>

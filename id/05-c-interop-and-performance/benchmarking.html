@@ -165,6 +165,7 @@
 5. Verifikasi sanitizer: chant test --sanitize &amp;&amp; chant run --sanitize</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Metrik</th><th>Metode Pengukuran</th><th>Aspek yang Diuji</th></tr></thead>
   <tbody>
@@ -173,6 +174,7 @@
     <tr><td><code>VmHWM</code> (KB/MB)</td><td><code>rusage.ru_maxrss</code> dari <code>wait4</code></td><td>Jejak RSS puncak (disiplin lazy arena &amp; <code>mmap</code>)</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

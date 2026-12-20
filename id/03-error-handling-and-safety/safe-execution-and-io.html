@@ -158,7 +158,7 @@
   <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
 </div>
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 or "-s" -&gt; [flag]
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 or "-s" -&gt; [flag]
 # Aman: array argv diteruskan langsung ke execvp tanpa /bin/sh
 capture exec ["uname", [flag]] -&gt; [out] or stop "uname gagal"
 show "Kernel: [out]"
@@ -169,6 +169,7 @@ to number [raw_port] -&gt; [port] or stop "Port harus berupa angka"
 show "Port tervalidasi=[port]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Pola</th><th>Memakai Shell?</th><th>Input Tainted Diizinkan?</th></tr></thead>
   <tbody>
@@ -177,9 +178,45 @@ show "Port tervalidasi=[port]"</code></pre></div>
     <tr><td><code>each line in file [path]</code></td><td>Tidak (<code>open</code>/<code>mmap</code>/<code>getline</code>)</td><td>Path diizinkan; <code>line</code> berstatus <code>[TAINTED]</code></td></tr>
   </tbody>
 </table>
-
-  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>
+
+<h2>Primitif Bawaan untuk Skrip &amp; Otomasi</h2>
+<p>Chant menyediakan built-in zero-bloat untuk subproses bebas shell, operasi filesystem/path/glob, regex capture/replace POSIX ERE, environment variable, streaming <code>stdin</code> per baris, dan penanganan sinyal aman:</p>
+<div class="table-wrap">
+<table>
+  <thead><tr><th>Kategori</th><th>Built-in &amp; Signature</th><th>Catatan</th></tr></thead>
+  <tbody>
+    <tr><td>Subproses</td><td><code>cmd_run(argv, cwd, timeout_ms) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>cmd_stream(argv, cwd) -&gt; Result&lt;NUMBER, TEXT&gt;</code>, <code>cmd_last_exit() -&gt; NUMBER</code>, <code>cmd_last_stderr() -&gt; TEXT</code>, <code>which(name) -&gt; Result&lt;TEXT, TEXT&gt;</code></td><td>Dieksekusi langsung lewat <code>fork</code> + <code>execvp</code> tanpa <code>/bin/sh -c</code>; <code>pipe</code> + <code>poll</code> non-blocking mencegah deadlock dan mengirim <code>SIGKILL</code> saat timeout</td></tr>
+    <tr><td>Path Murni (<code>[pure]</code>)</td><td><code>path_join(base, child)</code>, <code>path_parent(p)</code>, <code>path_filename(p)</code>, <code>path_stem(p)</code>, <code>path_ext(p) -&gt; TEXT</code></td><td>Manipulasi path murni tanpa I/O; bisa dipakai langsung di rantai <code>|&gt;</code></td></tr>
+    <tr><td>Filesystem &amp; Glob</td><td><code>fs_mkdir_all(p)</code>, <code>fs_remove(p)</code>, <code>fs_remove_all(p)</code>, <code>fs_rename(src, dst) -&gt; Result&lt;(), TEXT&gt;</code>, <code>fs_stat(p) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>fs_size(p)</code>, <code>fs_mtime(p) -&gt; Result&lt;NUMBER, TEXT&gt;</code>, <code>fs_is_dir(p)</code>, <code>fs_is_file(p) -&gt; FLAG</code>, <code>fs_glob(pattern) -&gt; LIST&lt;TEXT&gt;</code></td><td><code>fs_glob</code> mendukung <code>*</code>, <code>?</code>, dan <code>**</code> rekursif dengan urutan hasil deterministik</td></tr>
+    <tr><td>Regex (POSIX ERE, <code>[pure]</code>)</td><td><code>regex_captures(text, pat) -&gt; LIST&lt;TEXT&gt;</code>, <code>regex_replace(text, pat, repl) -&gt; TEXT</code>, <code>regex_replace_all(text, pat, repl) -&gt; TEXT</code></td><td>Pola literal divalidasi saat kompilasi (<code>[E012]</code>); <code>regex_captures</code> mengembalikan <code>[full, g1, ...]</code> atau <code>[]</code></td></tr>
+    <tr><td>Env, Stdin &amp; Sinyal</td><td><code>env_get(k) -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>env_set(k, v) -&gt; Result&lt;(), TEXT&gt;</code>, <code>read_stdin_line() -&gt; Result&lt;TEXT, TEXT&gt;</code>, <code>each line in stdin:</code>, <code>signal_trap()</code>, <code>signal_interrupted() -&gt; FLAG</code>, <code>on_signal_check()</code></td><td><code>each line in stdin:</code> membaca baris per baris lewat <code>getline</code> dengan reset arena; <code>signal_trap()</code> menangkap <code>SIGINT</code>/<code>SIGTERM</code> dan <code>on_signal_check()</code> menjalankan <code>defer</code> sebelum keluar</td></tr>
+  </tbody>
+</table>
+</div>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">call signal_trap()
+
+task scan_dir(root: TEXT) -&gt; Result&lt;NUMBER, TEXT&gt;:
+    _mk: call fs_mkdir_all([root])?
+    defer call fs_remove_all([root])
+    f: call path_join([root], "app_01.log")
+    write "INFO ready\n" to [f] or stop "gagal menulis"
+    pat: call path_join([root], "**/*.log")
+    files: call fs_glob([pat])
+    each item in [files]:
+        stem: [item] |&gt; path_stem
+        caps: call regex_captures([stem], "^([a-z]+)_([0-9]+)$")
+        if (count of [caps]) &gt;= 3:
+            get [caps][1] -&gt; [kind] or ""
+            show "cocok=[kind]"
+    _out: call cmd_run(["echo", "selesai"], "", 1000)?
+    call on_signal_check()
+    return Ok(0)
+
+res: call scan_dir("/tmp/chant_docs_demo")
+if not [res].is_ok():
+    stop "scan_dir gagal"</code></pre></div>
+
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p><code>run exec</code> dan <code>capture exec</code> melewati <code>/bin/sh</code> sepenuhnya, menghilangkan risiko injeksi metakarakter shell sekaligus memangkas overhead proses shell. Gunakan <code>each line in file</code> alih-alih <code>read lines</code> (diingatkan oleh <code>[W002]</code>) agar berkas besar di-stream tanpa memuat seluruh baris ke memori.</p>
 

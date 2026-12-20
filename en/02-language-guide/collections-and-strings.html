@@ -152,12 +152,12 @@
 <p>Chant provides homogeneous lists (<code>LIST&lt;TEXT&gt;</code>, <code>LIST&lt;NUMBER&gt;</code>, <code>LIST&lt;FLAG&gt;</code>) and string-keyed maps (<code>MAP&lt;TEXT, TEXT&gt;</code>, <code>MAP&lt;TEXT, NUMBER&gt;</code>). Element access requires explicit bounds/missing-key handling via <code>or</code> guards or defaults.</p>
 
 <h2>Specification &amp; Examples</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>mut counts: map of NUMBER
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">mut counts: map of NUMBER
 set counts["ok"] = 1
 get [counts]["ok"] or 0 -&gt; [ok_count]
 
 line: "alice:1000:admin"
-split [line] by ":" -&gt; [user, uid_raw, role] or stop "Malformed record"
+split [line] by ":" -&gt; [user, uid_raw, _role] or stop "Malformed record"
 to number [uid_raw] -&gt; [uid] or stop "Invalid UID"
 
 mut tags: LIST&lt;TEXT&gt; = ["cli"]
@@ -167,6 +167,7 @@ n: count of tags
 show "user=[user] uid=[uid] second=[second] tags=[n] ok=[ok_count]"</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Operation</th><th>Syntax</th><th>Notes</th></tr></thead>
   <tbody>
@@ -177,9 +178,19 @@ show "user=[user] uid=[uid] second=[second] tags=[n] ok=[ok_count]"</code></pre>
     <tr><td>Join / Replace</td><td><code>join [list] with ","</code>, <code>replace "a" with "b" in [s]</code></td><td>Expression built-ins</td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p><code>extract</code> executes as a single linear <code>O(n)</code> scan rather than compiling a backtracking regex. Persistent string assignments into outer mutable lists or maps inside loops automatically promote scratch strings via <code>chant_arena_persist_dup</code>.</p>
+
+<h2>Multi-Line Raw Strings (<code>""" ... """</code>) and Auto-Dedent</h2>
+<p>Triple-quoted strings (<code>""" ... """</code>) preserve newlines and quotes literally without backslash-escaping or <code>[var]</code> interpolation. When the opening <code>"""</code> is followed by a newline, the lexer strips the common leading indentation shared by all non-empty lines (<em>auto-dedent</em>) so embedded SQL, JSON, or templates stay aligned with surrounding code.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">query: """
+    SELECT id, name
+    FROM users
+    WHERE status = 'active'
+    """
+show "[query]"</code></pre></div>
 
 <h2>Common Pitfalls</h2>
 <ul>

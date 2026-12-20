@@ -183,6 +183,7 @@ commit = "9a7104f..."
 checksum = "sha256:..."</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Perintah</th><th>Perilaku</th></tr></thead>
   <tbody>
@@ -193,6 +194,7 @@ checksum = "sha256:..."</code></pre></div>
     <tr><td><code>chant pkg list</code> / <code>clean</code></td><td>Mencetak <code>NAME | VERSION/TAG | COMMIT | SOURCE | STATUS</code> atau membersihkan cache usang</td></tr>
   </tbody>
 </table>
+</div>
 
   <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>

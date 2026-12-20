@@ -167,6 +167,7 @@ typedef struct {
 } ChantSlice;</code></pre></div>
 
 <h2>Reference Table</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>IR Construct</th><th>C99 Lowering</th></tr></thead>
   <tbody>
@@ -177,6 +178,7 @@ typedef struct {
     <tr><td><code>rust_peek.rs</code></td><td>Alternative backend emitting idiomatic Rust for <code>chant peek --to rust</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Performance &amp; Security Implications</h2>
 <p>All generated C compiles cleanly under <code>-std=c99 -Wall -Wextra -Werror</code>, and loop-scoped scratch resets eliminate unbounded memory growth on streaming workloads.</p>

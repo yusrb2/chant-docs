@@ -160,7 +160,7 @@
 </div>
 
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code># Menghitung skor terikat tanpa efek samping.
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant"># Menghitung skor terikat tanpa efek samping.
 # @pure
 task score_value(weight: NUMBER) -&gt; NUMBER:
     if [weight] &lt; 0:
@@ -182,6 +182,7 @@ fact5: call factorial(5)
 show "score=[result] fact5=[fact5]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Fitur</th><th>Sintaks</th><th>Aturan Checker</th></tr></thead>
   <tbody>
@@ -191,6 +192,20 @@ show "score=[result] fact5=[fact5]"</code></pre></div>
     <tr><td>Cek shadowing</td><td>Nama lokal menimpa nama top-level</td><td>Memicu <code>[W005]</code> kecuali berawalan <code>_</code></td></tr>
   </tbody>
 </table>
+</div>
+
+<h2>Pipeline Murni (<code>|&gt;</code>) dan Named Arguments</h2>
+<p>Operator pipe (<code>|&gt;</code>) mengalirkan nilai ke transformasi bawaan (<code>trim</code>, <code>lower</code>, <code>upper</code>, <code>path_parent</code>, <code>path_filename</code>, <code>path_stem</code>, <code>path_ext</code>) maupun <strong>task murni</strong> mana pun (1 argumen <code>x |&gt; f</code> atau multi-argumen <code>x |&gt; f(arg2, ...)</code>). Mengalirkan ke task yang memiliki efek samping ditolak dengan <code>[E014]</code>. Pemanggilan task juga mendukung <strong>named arguments</strong> penuh maupun campuran positional lalu named; argumen positional setelah named argument dilarang.</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">task tag_prefix(s: TEXT, prefix: TEXT) -&gt; TEXT:
+    return "[prefix]:[s]"
+
+task connect(host: TEXT, port: NUMBER, tls: FLAG) -&gt; TEXT:
+    return "[host]:[port]:[tls]"
+
+labeled: "  halo  " |&gt; trim |&gt; upper |&gt; tag_prefix("SAP")
+ep1: call connect(host: "api.local", port: 8443, tls: true)
+ep2: call connect("db.local", tls: false, port: 5432)
+show "[labeled] | [ep1] | [ep2]"</code></pre></div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Jika salah satu argumen yang masuk ke task berstatus <code>[TAINTED]</code>, atau jika tubuh task membaca sumber taint, nilai kembalian otomatis ikut ditandai <code>[TAINTED]</code>. Analisis sink per-parameter juga melacak apakah parameter mengalir ke perintah shell (<code>[E006]</code>).</p>

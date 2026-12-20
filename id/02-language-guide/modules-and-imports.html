@@ -159,6 +159,7 @@ ok_msg: call fmt_ok("siap")
 show "[ok_msg]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Pemeriksaan Loader</th><th>Perilaku</th><th>Diagnostik</th></tr></thead>
   <tbody>
@@ -168,6 +169,7 @@ show "[ok_msg]"</code></pre></div>
     <tr><td>Kemurnian modul</td><td>Hanya deklarasi (<code>import</code>, <code>task</code>, <code>enum</code>, binding immutable, <code>calc</code>)</td><td><code>[E011] Imperative Statement in Imported Module</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Seluruh path berkas impor beserta isi byte-nya ikut di-hash ke kunci cache FNV-1a (<code>fnv1a_64_loaded</code>), sehingga perubahan pada pustaka impor otomatis membatalkan cache skrip utama.</p>

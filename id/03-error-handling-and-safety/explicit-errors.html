@@ -148,12 +148,9 @@
         <p class="doc-purpose">Menangani setiap operasi I/O, parsing, dan pencarian yang dapat gagal secara eksplisit dengan guard or dan exit code deterministik.</p>
         
 <h2>Mental Model</h2>
-<p>Chant tidak memiliki exception maupun propagasi <code>null</code> diam-diam. Setiap operasi yang berpotensi gagal—membaca berkas, mengonversi angka, membaca argumen CLI tanpa default, menjalankan subproses, memecah kolom, atau mengakses indeks—mewajibkan penanganan <code>or</code> eksplisit di titik pemanggilan (<code>[E004]</code>).</p>
-
-  <code>SLICE</code> diturunkan langsung ke <code>ChantSlice { const char *ptr; size_t len; }</code>. Pada <code>each line in file</code> untuk berkas reguler &gt;= 64 KiB, <code>ptr</code> menunjuk langsung ke halaman <code>mmap</code> kernel yang dipindai dengan <code>memchr</code>—nol alokasi heap per baris.
-</div>
+<p>Chant tidak memiliki exception maupun propagasi <code>null</code> diam-diam. Setiap operasi yang berpotensi gagal—membaca berkas, mengonversi angka, membaca argumen CLI tanpa default, menjalankan subproses, memecah kolom, atau mengakses indeks—mewajibkan penanganan <code>or</code> eksplisit di titik pemanggilan (<code>[E004]</code>), atau mengembalikan <code>Result&lt;T, E&gt;</code> yang wajib diperiksa atau dipropagasikan dengan <code>?</code> (<code>[E013]</code>).</p>
 <h2>Spesifikasi &amp; Contoh</h2>
-<div class="code-block"><span class="code-lang">chant</span><pre><code>arg 1 -&gt; [path] or stop "Penggunaan: tool &lt;file&gt;"
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">arg 1 -&gt; [path] or stop "Penggunaan: tool &lt;file&gt;"
 read text from [path] -&gt; [body] or:
     show "Fallback: konfigurasi kosong"
     exit 2
@@ -162,18 +159,41 @@ to number [body] -&gt; [val] or stop "Konfigurasi harus berupa angka"
 show "Nilai dimuat=[val]"</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Bentuk Guard</th><th>Perilaku</th><th>Kegunaan</th></tr></thead>
   <tbody>
     <tr><td><code>or stop "msg"</code></td><td>Mencetak pesan ke stderr lalu keluar dengan kode <code>1</code></td><td>Error CLI/validasi fatal</td></tr>
     <tr><td><code>or skip</code></td><td>Melewati iterasi loop saat ini (<code>continue</code>)</td><td>Menyaring baris cacat di dalam <code>each</code></td></tr>
-    <tr><td><code>or &lt;default&gt;</code></td><td>Mengisi nilai fallback (pada <code>arg</code>, <code>env</code>, <code>get</code>, <code>at</code>)</td><td>Konfigurasi opsional</td></tr>
+    <tr><td><code>or &lt;default&gt;</code></td><td>Mengisi ekspresi fallback inline (pada <code>arg</code>, <code>env</code>, <code>get</code>, <code>at</code>, <code>to number</code>, <code>read</code>)</td><td>Nilai cadangan inline (mis. <code>or 0</code>, <code>or "default"</code>)</td></tr>
     <tr><td><code>or: &lt;block&gt;</code></td><td>Menjalankan blok pemulihan kustom (kedalaman +1)</td><td>Exit code kustom atau pembersihan</td></tr>
+    <tr><td><code>?</code> (postfix)</td><td>Mempropagasikan <code>Err(e)</code> dari <code>Result&lt;T, E&gt;</code> lebih awal sembari mengeksekusi blok <code>defer</code> dan <code>errdefer</code> aktif</td><td>Komposisi task yang dapat gagal</td></tr>
   </tbody>
 </table>
-
-  <code>chant pkg</code> tidak pernah memanggil <code>/bin/sh -c</code> maupun menjalankan skrip pasca-instalasi. Seluruh perintah Git dijalankan lewat <code>Command::new("git").args([...])</code>, skema URL divalidasi di awal, dan traversal <code>..</code> pada impor paket ditolak dengan <code>[E011]</code>.
 </div>
+
+<h2>Propagasi <code>?</code>, <code>defer:</code>, <code>errdefer:</code>, dan <code>#[must_close]</code></h2>
+<p>Di dalam task yang mengembalikan <code>Result&lt;T, E&gt;</code>, akhiran <code>?</code> mengekstrak <code>Ok(v)</code> atau langsung mengembalikan <code>Err(e)</code>. Penanganan pembersihan melalui <code>defer &lt;stmt&gt;</code> satu baris atau blok multi-baris <code>defer:</code> / <code>errdefer:</code> dieksekusi dalam urutan <strong>LIFO antar-blok</strong> (blok terakhir dieksekusi pertama) dan <strong>sekuensial di dalam blok</strong>. <code>errdefer:</code> hanya berjalan bila task keluar lewat <code>Err(...)</code> atau propagasi <code>?</code>, sementara handle <code>#[must_close]</code> dipastikan tertutup di semua jalur keluar (<code>[E015]</code>).</p>
+<div class="code-block"><span class="code-lang">chant</span><pre><code class="language-chant">enum StepErr:
+    FAILED
+
+task fail_step() -&gt; Result&lt;NUMBER, StepErr&gt;:
+    return Err(StepErr.FAILED)
+
+task run_tx(should_fail: FLAG) -&gt; Result&lt;NUMBER, StepErr&gt;:
+    defer:
+        show "cleanup-outer-1"
+        show "cleanup-outer-2"
+    errdefer:
+        show "rollback-on-error"
+    if [should_fail]:
+        _v: call fail_step()?
+    return Ok(1)
+
+res: call run_tx(true)
+if not [res].is_ok():
+    show "error tertangani"</code></pre></div>
+
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Cabang guard dikompilasi langsung menjadi pemeriksaan C <code>if (!ok)</code> tanpa tabel unwinding exception (build release memakai <code>-fno-unwind-tables -fno-asynchronous-unwind-tables</code>).</p>
 

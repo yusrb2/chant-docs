@@ -173,7 +173,7 @@ enum Status:
     Fail
 
 # @pure
-task status_code(s: Status) -> NUMBER:
+task status_code(s: Status) -&gt; NUMBER:
     match [s]:
         Status.Ok -&gt; return 0
         Status.Fail -&gt; return 2

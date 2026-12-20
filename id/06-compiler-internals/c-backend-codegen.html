@@ -166,6 +166,7 @@ typedef struct {
 } ChantSlice;</code></pre></div>
 
 <h2>Tabel Referensi</h2>
+<div class="table-wrap">
 <table>
   <thead><tr><th>Konstruksi IR</th><th>Penurunan C99</th></tr></thead>
   <tbody>
@@ -176,6 +177,7 @@ typedef struct {
     <tr><td><code>rust_peek.rs</code></td><td>Backend alternatif penghasil Rust idiomatis untuk <code>chant peek --to rust</code></td></tr>
   </tbody>
 </table>
+</div>
 
 <h2>Implikasi Performa &amp; Keamanan</h2>
 <p>Seluruh kode C hasil generasi lolos kompilasi ketat <code>-std=c99 -Wall -Wextra -Werror</code>, dan reset scratch per-iterasi mencegah pertumbuhan memori tak terbatas pada beban kerja streaming.</p>

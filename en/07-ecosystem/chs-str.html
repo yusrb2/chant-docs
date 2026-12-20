@@ -145,7 +145,8 @@
         <p><code>chs-str</code> provides strictly pure (<code># @pure</code>), zero-allocation string inspection, UTF-8 boundary slicing, 4-byte chunked search, and <code>*_into</code> / <code>BufWriter</code> transformation utilities.</p>
 
         <h2>Zero-Copy &amp; UTF-8 APIs</h2>
-        <table>
+        <div class="table-wrap">
+<table>
           <thead><tr><th>Function</th><th>Signature</th><th>Allocations</th></tr></thead>
           <tbody>
             <tr><td><code>trim_view</code></td><td><code>(s: SLICE) -&gt; SLICE</code></td><td>0 allocs/op</td></tr>
@@ -155,6 +156,7 @@
             <tr><td><code>write_replaced</code></td><td><code>(w: NUMBER, src: SLICE, from_s: SLICE, to_s: SLICE) -&gt; Result&lt;(), StrErr&gt;</code></td><td>Streaming <code>BufWriter</code></td></tr>
           </tbody>
         </table>
+</div>
 
         <h2>Example</h2>
         <div class="code-block"><pre><code class="language-chant doctest-ignore">import "./lib/str.chs"
