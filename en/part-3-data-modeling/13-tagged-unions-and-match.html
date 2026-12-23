@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>13. Enums &amp; match — Chant Documentation</title>
-  <meta name="description" content="Algebraic enums let you make illegal states unrepresentable by tying payloads strictly to specific state variants and verifying exhaustiveness at compile time.">
+  <meta name="description" content="Chant enumerations enforce exhaustive branch coverage at compile time and lower cleanly to compact C99 integers and jump tables, extending in Phase 13 to stack-">
   <meta property="og:title" content="13. Enums &amp; match — Chant Documentation">
-  <meta property="og:description" content="Algebraic enums let you make illegal states unrepresentable by tying payloads strictly to specific state variants and verifying exhaustiveness at compile time.">
+  <meta property="og:description" content="Chant enumerations enforce exhaustive branch coverage at compile time and lower cleanly to compact C99 integers and jump tables, extending in Phase 13 to stack-">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/13-tagged-unions-and-match.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/13-tagged-unions-and-match.html">
@@ -73,30 +73,17 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>13. Tagged Unions (<code>enum</code> with Payload) &amp; Exhaustive <code>match</code></h1>
-<p class="lead">Algebraic enums let you make illegal states unrepresentable by tying payloads strictly to specific state variants and verifying exhaustiveness at compile time.</p>
+        <h1>13. Enums &amp; Exhaustive <code>match</code></h1>
+<p class="lead">Chant enumerations enforce exhaustive branch coverage at compile time and lower cleanly to compact C99 integers and jump tables, extending in Phase 13 to stack-resident tagged unions.</p>
 
-<h2 id="unitless-enum-exhaustive-match">Unitless <code>enum</code> &amp; Exhaustive <code>match</code></h2>
-<p>In the active compiler (<code>chant 1.1.0</code>), unitless <code>enum</code> types compile to compact integer enums (auto-shrunk to <code>uint8_t</code> when fewer than 256 variants exist) and require every variant or a wildcard <code>_</code> branch to be handled in <code>match</code> (<code>[E013]</code>).</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">enum_decl    = [ "#[derive(" derive_list ")]" ] [ "pub" ] "enum" IDENT ":" INDENT { variant } DEDENT ;
+variant      = IDENT [ "(" param_list ")" ] ;  (* payload form: Phase 13 [Spec] *)
+match_stmt   = "match" expr ":" INDENT { pattern "-&gt;" ( stmt | ":" block ) } DEDENT ;</code></pre></div>
 
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant">enum ConnState:
-    IDLE
-    OPEN
-    CLOSED
-
-# @pure
-task state_code(s: ConnState) -&gt; NUMBER:
-    match [s]:
-        ConnState.IDLE -&gt; return 0
-        ConnState.OPEN -&gt; return 1
-        ConnState.CLOSED -&gt; return 2
-
-code: call state_code(ConnState.OPEN)
-show "state_code=[code]"</code></pre></div>
-
-<h2 id="tagged-unions-c99-memory-layout">Tagged Unions &amp; C99 Memory Layout</h2>
-<p>Payload-carrying <code>enum</code> variants associate typed fields with each tag. Rather than allocating separate heap objects per variant, Chant lowers a tagged union to a flat C99 <code>struct { int tag; union { ... } data; }</code> stored directly on the stack.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Unitless enums automatically shrink their C99 representation tag to <code>uint8_t</code> (&le; 255 variants) or <code>uint16_t</code>, and dense enum/integer <code>match</code> statements compile directly to O(1) C <code>switch</code> jump tables. Payload-carrying enums (tagged unions) compile to a stack struct pairing an integer discriminant <code>tag</code> with an inline <code>union</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="C99 tagged union struct layout">
@@ -111,11 +98,48 @@ show "state_code=[code]"</code></pre></div>
     <text x="220" y="94" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *url; double code; } Redirect;</text>
     <text x="220" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *mime; double len; } Body;</text>
   </svg>
-  <figcaption>Figure 13.1 &mdash; C99 lowering for payload-carrying <code>enum</code>: a compact discriminant <code>tag</code> paired with an inline <code>union</code>.</figcaption>
+  <figcaption>Figure 13.1 &mdash; C99 layout for payload-carrying <code>enum</code>: compact discriminant <code>tag</code> + overlaid <code>union</code>.</figcaption>
 </figure>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="unitless-enum-state-machine-with-derive-traits">Unitless Enum State Machine With Derive Traits</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">#[derive(Debug, Eq, Clone)]
+enum ConnState:
+    IDLE
+    OPEN
+    CLOSED
+
+# @pure
+task state_code(s: ConnState) -&gt; NUMBER:
+    match [s]:
+        ConnState.IDLE -&gt; return 0
+        ConnState.OPEN -&gt; return 1
+        ConnState.CLOSED -&gt; return 2
+
+st: ConnState.OPEN
+code: call state_code([st])
+name: [st].debug()
+show "[name]=[code]"</code></pre></div>
+
+<h3 id="closed-dispatch-without-vtables-explicit-enum-strategy">Closed Dispatch Without Vtables (Explicit Enum Strategy)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum Codec:
+    JSON
+    CSV
+
+# @pure
+task content_type(c: Codec) -&gt; TEXT:
+    match [c]:
+        Codec.JSON -&gt; return "application/json"
+        Codec.CSV -&gt; return "text/csv"
+
+mime: call content_type(Codec.JSON)
+show "mime=[mime]"</code></pre></div>
+
+<h3 id="tagged-union-with-variant-payloads-spec">Tagged Union With Variant Payloads <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-13 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 13 specification: tagged unions
 enum HttpEvent:
     Redirect(url: TEXT, code: NUMBER)
@@ -126,12 +150,23 @@ match ev:
     HttpEvent.Redirect(url, code) -&gt; show "Redirect [[code]] -&gt; [url]"
     HttpEvent.Body(mime, bytes) -&gt; show "Body [mime] ([bytes] bytes)"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E013] &mdash; Non-Exhaustive Match</strong>
-  Adding a new variant to an <code>enum</code> automatically highlights every <code>match</code> statement across your codebase that forgets to handle it.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Wildcard <code>_</code> vs. explicit arms:</strong> Explicitly listing every variant causes new enum variants to trigger compile errors wherever callers forget to update a <code>match</code>, whereas <code>_</code> silently absorbs new variants.</li>
+  <li><strong>Derive constraints:</strong> Built-in <code>#[derive(Debug, Eq, Clone)]</code> is closed; unknown trait names are rejected statically.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E013</code></td><td>Missing enum variant in <code>match</code></td><td>Non-exhaustive match arms</td><td>Add missing variant or <code>_</code> arm</td></tr>
+      <tr><td><code>P051</code></td><td>Empty <code>match</code> block</td><td>At least one arm required</td><td>Add indented <code>pattern -&gt; action</code> arms</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">enum State:
     READY
     BUSY
@@ -139,6 +174,19 @@ match ev:
 s: State.READY
 match [s]:
     State.READY -&gt; show "ready"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Feature</th><th>Syntax</th><th>C99 Output</th></tr></thead>
+    <tbody>
+      <tr><td>Unitless enum</td><td><code>enum Kind: A B</code></td><td><code>uint8_t</code> / <code>uint16_t</code> typedef enum</td></tr>
+      <tr><td>Derive helpers</td><td><code>#[derive(Debug, Eq, Clone)]</code></td><td><code>.debug()</code>, <code>.eq()</code>, <code>.clone()</code></td></tr>
+      <tr><td>Exhaustive match</td><td><code>match [v]: Enum.A -&gt; ...</code></td><td>C99 <code>switch</code> jump table</td></tr>
+      <tr><td>Tagged union</td><td><code>enum Ev: Ok(x: TEXT)</code> <span class="spec-tag">[Spec]</span></td><td><code>struct { int tag; union { ... } data; }</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/12-error-handling-and-optionality.html">&larr; Prev: 12. Errors, Option &amp; defer</a>
@@ -151,9 +199,15 @@ match [s]:
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#unitless-enum-exhaustive-match">Unitless enum &amp; Exhaustive match</a></li>
-<li class="toc-h2"><a href="#tagged-unions-c99-memory-layout">Tagged Unions &amp; C99 Memory Layout</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#unitless-enum-state-machine-with-derive-traits">Unitless Enum State Machine With Derive Traits</a></li>
+<li class="toc-h3"><a href="#closed-dispatch-without-vtables-explicit-enum-strategy">Closed Dispatch Without Vtables (Explicit Enum Strategy)</a></li>
+<li class="toc-h3"><a href="#tagged-union-with-variant-payloads-spec">Tagged Union With Variant Payloads [Spec]</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

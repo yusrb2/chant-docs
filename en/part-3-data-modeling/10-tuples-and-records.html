@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>10. Tuples &amp; Records — Chant Documentation</title>
-  <meta name="description" content="Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both lowered directly to flat C99 struct types on the sta">
+  <meta name="description" content="Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both compiled directly to flat stack-allocated C99 struct">
   <meta property="og:title" content="10. Tuples &amp; Records — Chant Documentation">
-  <meta property="og:description" content="Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both lowered directly to flat C99 struct types on the sta">
+  <meta property="og:description" content="Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both compiled directly to flat stack-allocated C99 struct">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/10-tuples-and-records.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/10-tuples-and-records.html">
@@ -74,14 +74,26 @@
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>10. Tuples &amp; Records (Pure Data DTOs)</h1>
-<p class="lead">Chant models composite value data through fixed positional tuples <code>(T1, T2)</code> and nominal <code>record</code> structs, both lowered directly to flat C99 <code>struct</code> types on the stack.</p>
+<p class="lead">Chant models composite value data through fixed positional tuples <code>(T1, T2)</code> and nominal <code>record</code> structs, both compiled directly to flat stack-allocated C99 <code>struct</code> types.</p>
 
-<h2 id="tuples-positional-destructuring">Tuples &amp; Positional Destructuring</h2>
-<p>Tuples return multiple values from a <code>task</code> without heap allocation or custom boilerplate structs. Bind elements positionally via <code>(a, b): expr</code> or ignore unwanted fields with <code>_</code> (<code>(host, _): expr</code>), and access elements by index (<code>pair.0</code>).</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">tuple_type    = "(" type_expr "," type_list ")" ;
+tuple_bind    = "(" ( IDENT | "_" ) { "," ( IDENT | "_" ) } ")" ":" expr ;
+record_decl   = [ "pub" ] "record" IDENT ":" INDENT { IDENT ":" type_expr } DEDENT ;
+record_init   = IDENT "(" IDENT ":" expr { "," IDENT ":" expr } ")" ;
+alias_decl    = [ "pub" ] "type" IDENT "=" type_expr ;                (* Phase 9 [Spec] *)
+rec_destruct  = "{" IDENT { "," IDENT } "}" ":" expr ;                (* Phase 9 [Spec] *)</code></pre></div>
 
-<h2 id="nominal-record-definitions">Nominal <code>record</code> Definitions</h2>
-<p>A <code>record</code> defines a named product type with typed fields. Binding an instance with <code>mut</code> allows field mutation, whereas an immutable binding prevents field writes. Construct instances with named field syntax (<code>Item(name: "cable", price: 12)</code>) so field order mistakes are impossible.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Tuples are structural C99 structs named canonically by field types (<code>chs_tup_str_num</code>) so matching signatures across tasks share one ABI layout. A <code>record</code> defines a nominal C99 <code>typedef struct</code> instantiated via mandatory named fields (<code>Item(name: "sensor", price: 45)</code>). Field mutability follows the binding's <code>mut</code> modifier rather than per-field annotations.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Zero Heap Allocation &amp; Padding Diagnostics</strong>
+  Both tuples and records live inline on the C99 stack. Under <code>chant check --strict</code>, suboptimal field ordering in records emits <code>[W007]</code> (Suboptimal Struct Memory Layout) showing exact padding bytes saved by reordering largest fields first.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="multi-return-tuple-destructuring-nominal-records">Multi-Return Tuple Destructuring &amp; Nominal Records</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">record Product:
     name: TEXT
@@ -94,11 +106,26 @@ task split_endpoint(raw: TEXT) -&gt; (TEXT, NUMBER):
 (host, port): call split_endpoint("db.internal")
 (first_only, _): call split_endpoint("cache.internal")
 item: Product(name: "sensor", price: 45)
-show "[host]:[port] ([first_only]) -&gt; [item.name] ($[item.price])"</code></pre></div>
+pair: ("health", 200)
+show "[host]:[port] ([first_only]) -&gt; [item.name] ($[item.price]) | [pair.0]:[pair.1]"</code></pre></div>
 
-<h2 id="record-destructuring-type-aliases">Record Destructuring &amp; <code>type</code> Aliases</h2>
+<h3 id="service-configuration-record-with-pure-formatting">Service Configuration Record With Pure Formatting</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record DbConfig:
+    driver: TEXT
+    target: TEXT
+    pool_size: NUMBER
+
+# @pure
+task dsn_summary(cfg: DbConfig) -&gt; TEXT:
+    return "[cfg.driver]://[cfg.target] (pool=[cfg.pool_size])"
+
+db_cfg: DbConfig(driver: "sqlite", target: "app.db", pool_size: 4)
+show call dsn_summary([db_cfg])</code></pre></div>
+
+<h3 id="record-destructuring-type-aliases-spec">Record Destructuring &amp; Type Aliases <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-9 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 9 specification: record destructuring &amp; type aliases
 type UserId = NUMBER
 
@@ -110,12 +137,42 @@ row: Item(name: "switch", price: 120)
 { name, price }: row
 uid: UserId = 42
 show "[uid]: [name] = [price]"</code></pre></div>
-<p>Brace record destructuring (<code>{ name, price }: item</code>) and <code>type</code> aliases are part of the Phase 9 specification; active <code>chant 1.1.0</code> uses field access (<code>item.name</code>, <code>item.price</code>) and tuple destructuring <code>(a, b): expr</code>.</p>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] &amp; [E012] &mdash; Immutable Record Fields and Incomplete Destructuring</strong>
-  Mutating a non-<code>mut</code> record field raises <code>[E002]</code>, and a tuple pattern with the wrong arity fails type checking cleanly before codegen.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Field order safety:</strong> Omitting a required field or inventing an unknown field name in <code>Product(...)</code> fails type checking before C generation.</li>
+  <li><strong>Tuple arity and indexing:</strong> Indexing past a tuple's length (<code>pair.9</code>) or destructuring with the wrong element count is rejected at compile time.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td><code>p.price = 10</code> on immutable <code>p</code></td><td>Binding lacks <code>mut</code></td><td>Declare <code>mut p: Product(...)</code></td></tr>
+      <tr><td><code>P062</code></td><td><code>mut field: NUMBER</code> inside <code>record</code></td><td>Field declaration takes <code>name: TYPE</code></td><td>Put <code>mut</code> on the variable or parameter</td></tr>
+      <tr><td><code>W007</code></td><td><code>FLAG</code> before <code>NUMBER</code> in record</td><td>Alignment padding waste</td><td>Declare largest fields first</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">record Item:
+    stock: NUMBER
+
+it: Item(stock: 5)
+it.stock = 6</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Construct</th><th>Syntax</th><th>C99 Lowering</th></tr></thead>
+    <tbody>
+      <tr><td>Tuple type / value</td><td><code>(TEXT, NUMBER)</code> / <code>("a", 1)</code></td><td><code>typedef struct { ... } chs_tup_...</code></td></tr>
+      <tr><td>Tuple destructure / index</td><td><code>(a, _): expr</code> / <code>pair.0</code></td><td>Direct struct member access</td></tr>
+      <tr><td>Nominal record</td><td><code>record Item: ...</code> / <code>Item(f: v)</code></td><td><code>typedef struct { ... } chant_rec_Item</code></td></tr>
+      <tr><td>Type alias / brace match</td><td><code>type Id = NUMBER</code> <span class="spec-tag">[Spec]</span></td><td>Transparent C99 typedef</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -129,10 +186,15 @@ show "[uid]: [name] = [price]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#tuples-positional-destructuring">Tuples &amp; Positional Destructuring</a></li>
-<li class="toc-h2"><a href="#nominal-record-definitions">Nominal record Definitions</a></li>
-<li class="toc-h2"><a href="#record-destructuring-type-aliases">Record Destructuring &amp; type Aliases</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#multi-return-tuple-destructuring-nominal-records">Multi-Return Tuple Destructuring &amp; Nominal Records</a></li>
+<li class="toc-h3"><a href="#service-configuration-record-with-pure-formatting">Service Configuration Record With Pure Formatting</a></li>
+<li class="toc-h3"><a href="#record-destructuring-type-aliases-spec">Record Destructuring &amp; Type Aliases [Spec]</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

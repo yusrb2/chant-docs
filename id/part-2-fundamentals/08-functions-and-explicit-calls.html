@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>08. Task &amp; call — Chant Documentation</title>
-  <meta name="description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs">
+  <meta name="description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan call pada titik pemanggilan, dengan dukungan parameter default, argumen bernama, audit # @pure, dan opti">
   <meta property="og:title" content="08. Task &amp; call — Chant Documentation">
-  <meta property="og:description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs">
+  <meta property="og:description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan call pada titik pemanggilan, dengan dukungan parameter default, argumen bernama, audit # @pure, dan opti">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/08-functions-and-explicit-calls.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/08-functions-and-explicit-calls.html">
@@ -73,18 +73,24 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>8. Fungsi (<code>task</code>) &amp; Pemanggilan Eksplisit (<code>call</code>)</h1>
-<p class="lead">Chant mendeklarasikan fungsi dengan <code>task</code> dan mewajibkan kata kunci <code>call</code> pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekursi aman.</p>
+        <h1>08. Fungsi (<code>task</code>) &amp; Pemanggilan Eksplisit (<code>call</code>)</h1>
+<p class="lead">Chant mendeklarasikan fungsi dengan <code>task</code> dan mewajibkan <code>call</code> pada titik pemanggilan, dengan dukungan parameter default, argumen bernama, audit <code># @pure</code>, dan optimasi tail-call.</p>
 
-<h2 id="mengapa-call-wajib">Mengapa <code>call</code> Wajib</h2>
-<p>Memisahkan pembacaan data dari eksekusi fungsi mencegah ambiguitas saat meninjau kode. Kata kunci <code>call fn(...)</code> memastikan setiap lompatan kontrol terlihat jelas baik pada statement maupun ekspresi.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">task_decl = [ "# @pure" ] [ "pub" ] "task" IDENT "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;
+param     = [ "mut" ] IDENT ":" type_expr [ "=" default_expr ] ;
+call_site = "call" call_target "(" [ named_or_pos_args ] ")" ;</code></pre></div>
 
-<h2 id="parameter-default-argumen-bernama">Parameter Default &amp; Argumen Bernama</h2>
-<p>Parameter ber nilai default (<code>param: TYPE = &lt;default&gt;</code>) wajib ditempatkan setelah parameter wajib. Pemanggil dapat mengirim argumen secara posisional maupun berdasarkan nama (misalnya <code>call render_page(status: 200, title: "Home")</code>); compiler menyusun ulang argumen dan mengisi nilai default secara statis saat kompilasi.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Parameter default wajib ditempatkan setelah seluruh parameter wajib. Saat kompilasi, argumen bernama disusun ulang ke urutan parameter kanonis dan nilai default diisi secara statis tanpa overhead runtime. Setiap task memiliki deklarasi maju C99 sehingga mendukung rekursi langsung maupun saling memanggil.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Tail-Call &amp; Penjaga Kedalaman</strong>
+  Pemanggilan rekursif diri di posisi ekor (tanpa <code>defer</code>) diturunkan menjadi <code>goto __chant_tail_start;</code>. Pada mode debug Fase 7, penghitung <code>chant_recursion_enter</code> menghentikan rekursi berlebih secara bersih sebelum terjadi segfault.
+</div>
 
-<h2 id="anotasi-kemurnian-rekursi">Anotasi Kemurnian &amp; Rekursi</h2>
-<p>Fungsi deterministik tanpa I/O atau mutasi global ditandai <code># @pure</code> (diverifikasi oleh <code>chant check --audit</code> dan aturan <code>[E014]</code>). Semua <code>task</code> memiliki deklarasi maju di C99 sehingga mendukung rekursi langsung maupun saling memanggil (<em>mutual recursion</em>); rekursi ekor (<em>tail recursion</em>) diturunkan menjadi loop tanpa pertumbuhan stack.</p>
-
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="parameter-default-argumen-bernama-rekursi-ekor">Parameter Default, Argumen Bernama &amp; Rekursi Ekor</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task render_page(
@@ -103,19 +109,61 @@ task sum_down(n: NUMBER, acc: NUMBER = 0) -&gt; NUMBER:
 
 p1: call render_page("Dashboard")
 p2: call render_page(status: 404, title: "Missing")
-s: call sum_down(5)
-show "[p1] | [p2] | [s]"</code></pre></div>
+s: call sum_down(10)
+show "[p1] | [p2] | sum=[s]"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Peringatan [W011] &mdash; Rekursi Tanpa Kasus Dasar</strong>
-  Jika <code>task</code> rekursif memanggil dirinya sendiri tanpa percabangan penghenti (<code>if</code>/<code>match</code>/<code>return</code>) sebelumnya, compiler mengeluarkan peringatan <code>[W011]</code>.
+<h3 id="rekursi-saling-memanggil-mutual-recursion">Rekursi Saling Memanggil (Mutual Recursion)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task is_even(n: NUMBER) -&gt; FLAG:
+    if [n] == 0:
+        return true
+    return call is_odd([n] - 1)
+
+# @pure
+task is_odd(n: NUMBER) -&gt; FLAG:
+    if [n] == 0:
+        return false
+    return call is_even([n] - 1)
+
+ev: call is_even(8)
+show "is_even(8)=[ev]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Transitivitas kemurnian (<code>[E014]</code>):</strong> Task <code># @pure</code> dilarang memanggil task tak-murni, menulis stdout, atau mengubah variabel luar.</li>
+  <li><strong>Return kosong:</strong> Task tanpa <code>-&gt; TYPE</code> diturunkan menjadi fungsi C <code>void</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E014</code></td><td><code>show</code> dalam <code># @pure</code></td><td>Efek samping di task murni</td><td>Hapus I/O atau hapus <code># @pure</code></td></tr>
+      <tr><td><code>W011</code></td><td>Rekursi tanpa guard</td><td>Tidak ada kasus dasar</td><td>Tambahkan <code>if ... return</code> di awal</td></tr>
+      <tr><td><code>P013</code></td><td><code>fn()</code> mandiri</td><td>Tanpa prefiks <code>call</code></td><td>Tulis <code>call fn()</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E014)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail"># @pure
 task bad_pure() -&gt; TEXT:
     show "side effect inside pure task"
     return "err"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fitur</th><th>Sintaks</th><th>Jaminan Kompilasi</th></tr></thead>
+    <tbody>
+      <tr><td>Task murni</td><td><code># @pure</code> di atas <code>task</code></td><td>Menolak I/O dan mutasi global</td></tr>
+      <tr><td>Parameter default</td><td><code>port: NUMBER = 8080</code></td><td>Diisi statis saat kompilasi</td></tr>
+      <tr><td>Argumen bernama</td><td><code>call f(status: 200, title: "X")</code></td><td>Disusun ulang ke urutan C99</td></tr>
+      <tr><td>Rekursi ekor</td><td><code>return call self(...)</code></td><td>Diturunkan menjadi loop tanpa stack baru</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/07-control-flow-and-loops.html">&larr; Sebelumnya: 07. Alur Kontrol &amp; Loop</a>
@@ -128,10 +176,14 @@ task bad_pure() -&gt; TEXT:
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#mengapa-call-wajib">Mengapa call Wajib</a></li>
-<li class="toc-h2"><a href="#parameter-default-argumen-bernama">Parameter Default &amp; Argumen Bernama</a></li>
-<li class="toc-h2"><a href="#anotasi-kemurnian-rekursi">Anotasi Kemurnian &amp; Rekursi</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#parameter-default-argumen-bernama-rekursi-ekor">Parameter Default, Argumen Bernama &amp; Rekursi Ekor</a></li>
+<li class="toc-h3"><a href="#rekursi-saling-memanggil-mutual-recursion">Rekursi Saling Memanggil (Mutual Recursion)</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>08. Tasks &amp; call — Chant Documentation</title>
-  <meta name="description" content="Chant declares functions with task and requires every call site to begin with call, keeping control transfers explicit while supporting default parameters, name">
+  <meta name="description" content="Chant declares functions using task and enforces explicit call invocations on call sites, supporting default parameters, named arguments, # @pure checking, and ">
   <meta property="og:title" content="08. Tasks &amp; call — Chant Documentation">
-  <meta property="og:description" content="Chant declares functions with task and requires every call site to begin with call, keeping control transfers explicit while supporting default parameters, name">
+  <meta property="og:description" content="Chant declares functions using task and enforces explicit call invocations on call sites, supporting default parameters, named arguments, # @pure checking, and ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/08-functions-and-explicit-calls.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/08-functions-and-explicit-calls.html">
@@ -73,18 +73,24 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>8. Functions (<code>task</code>) &amp; Explicit Invocation (<code>call</code>)</h1>
-<p class="lead">Chant declares functions with <code>task</code> and requires every call site to begin with <code>call</code>, keeping control transfers explicit while supporting default parameters, named arguments, and recursion.</p>
+        <h1>08. Functions (<code>task</code>) &amp; Explicit Invocation (<code>call</code>)</h1>
+<p class="lead">Chant declares functions using <code>task</code> and enforces explicit <code>call</code> invocations on call sites, supporting default parameters, named arguments, <code># @pure</code> checking, and tail-optimized recursion.</p>
 
-<h2 id="why-call-is-mandatory">Why <code>call</code> Is Mandatory</h2>
-<p>In scripting and systems code, distinguishing pure data reads from function execution eliminates ambiguity. Requiring <code>call fn(...)</code> makes every function jump visible in both standalone statements and expressions, and allows zero-argument calls to stay clear without conflicting with variable identifiers.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">task_decl = [ "# @pure" ] [ "pub" ] "task" IDENT "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;
+param     = [ "mut" ] IDENT ":" type_expr [ "=" default_expr ] ;
+call_site = "call" call_target "(" [ named_or_pos_args ] ")" ;</code></pre></div>
 
-<h2 id="default-parameters-optional-named-arguments">Default Parameters &amp; Optional Named Arguments</h2>
-<p>Parameters with default values (<code>param: TYPE = &lt;default&gt;</code>) must appear after required parameters. At the call site, arguments may be passed positionally or by keyword (for example <code>call render_page(status: 200, title: "Home")</code>); the compiler reorders and fills omitted defaults statically at compile time with zero runtime overhead.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Defaulted parameters must follow all required parameters. At compile time, the checker reorders named arguments into canonical parameter positions and injects omitted default expressions with zero runtime dispatch cost. Every task emits a C99 forward declaration so direct and mutual recursion always resolve cleanly.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Tail-Call &amp; Depth Guard</strong>
+  Self-recursive calls in tail position (without enclosing <code>defer</code>) lower to <code>goto __chant_tail_start;</code> in constant stack space. Under Phase 7 debug/test builds, non-tail recursion increments a runtime counter (<code>chant_recursion_enter</code>) and traps cleanly on overflow instead of segfaulting.
+</div>
 
-<h2 id="purity-annotations-recursion">Purity Annotations &amp; Recursion</h2>
-<p>Deterministic helper functions that perform no I/O, global mutation, or shell execution should carry <code># @pure</code> (verified with <code>chant check --audit</code> and enforced by <code>[E014]</code>). Functions can call themselves or mutually recurse across tasks cleanly because Chant emits C99 forward declarations for every task. In C99 tail-position self-recursion lowers to a zero-stack-growth loop.</p>
-
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="default-parameters-named-arguments-tail-recursion">Default Parameters, Named Arguments &amp; Tail Recursion</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task render_page(
@@ -103,19 +109,61 @@ task sum_down(n: NUMBER, acc: NUMBER = 0) -&gt; NUMBER:
 
 p1: call render_page("Dashboard")
 p2: call render_page(status: 404, title: "Missing")
-s: call sum_down(5)
-show "[p1] | [p2] | [s]"</code></pre></div>
+s: call sum_down(10)
+show "[p1] | [p2] | sum=[s]"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Warning [W011] &mdash; Unbounded Self-Recursion</strong>
-  If a recursive <code>task</code> calls itself without a preceding base-case branch (<code>if</code>/<code>match</code>/<code>return</code>), the compiler emits <code>[W011]</code>. Always place the termination guard before the recursive call.
+<h3 id="mutual-recursion-across-paired-tasks">Mutual Recursion Across Paired Tasks</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task is_even(n: NUMBER) -&gt; FLAG:
+    if [n] == 0:
+        return true
+    return call is_odd([n] - 1)
+
+# @pure
+task is_odd(n: NUMBER) -&gt; FLAG:
+    if [n] == 0:
+        return false
+    return call is_even([n] - 1)
+
+ev: call is_even(8)
+show "is_even(8)=[ev]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Purity transitivity (<code>[E014]</code>):</strong> A <code># @pure</code> task cannot call any impure task, perform I/O (<code>show</code>, <code>read</code>, <code>run</code>), or mutate outer bindings.</li>
+  <li><strong>Zero-sized returns (<code>()</code> / void):</strong> Tasks omitting <code>-&gt; TYPE</code> lower to C <code>void</code> functions and cannot be assigned to variables.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E014</code></td><td><code>show</code> inside <code># @pure</code></td><td>Side effect inside pure task</td><td>Remove I/O or drop <code># @pure</code></td></tr>
+      <tr><td><code>W011</code></td><td>Unconditional self-call</td><td>Missing base-case guard</td><td>Add <code>if ... return</code> first</td></tr>
+      <tr><td><code>P013</code></td><td><code>fn()</code> standalone</td><td>Missing <code>call</code> prefix</td><td>Write <code>call fn()</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E014)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail"># @pure
 task bad_pure() -&gt; TEXT:
     show "side effect inside pure task"
     return "err"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Feature</th><th>Syntax</th><th>Compile-Time Guarantee</th></tr></thead>
+    <tbody>
+      <tr><td>Pure task</td><td><code># @pure</code> above <code>task</code></td><td>Enforces zero I/O / zero global mutation</td></tr>
+      <tr><td>Default param</td><td><code>port: NUMBER = 8080</code></td><td>Filled statically at call site</td></tr>
+      <tr><td>Named arg</td><td><code>call f(status: 200, title: "X")</code></td><td>Reordered statically to C99 arg order</td></tr>
+      <tr><td>Tail recursion</td><td><code>return call self(...)</code></td><td>Lowered to loop without stack growth</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/07-control-flow-and-loops.html">&larr; Prev: 07. Control Flow &amp; Loops</a>
@@ -128,10 +176,14 @@ task bad_pure() -&gt; TEXT:
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#why-call-is-mandatory">Why call Is Mandatory</a></li>
-<li class="toc-h2"><a href="#default-parameters-optional-named-arguments">Default Parameters &amp; Optional Named Arguments</a></li>
-<li class="toc-h2"><a href="#purity-annotations-recursion">Purity Annotations &amp; Recursion</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#default-parameters-named-arguments-tail-recursion">Default Parameters, Named Arguments &amp; Tail Recursion</a></li>
+<li class="toc-h3"><a href="#mutual-recursion-across-paired-tasks">Mutual Recursion Across Paired Tasks</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

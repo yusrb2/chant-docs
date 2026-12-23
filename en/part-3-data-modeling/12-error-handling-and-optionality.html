@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>12. Errors, Option &amp; defer — Chant Documentation</title>
-  <meta name="description" content="Chant eliminates null pointers and hidden exceptions: absence is modeled with Option, recoverable failures use Result, and cleanup runs deterministically via de">
+  <meta name="description" content="Chant replaces null pointers and exceptions with stack-allocated Option, typed Result values, explicit propagation (? / or return), and deterministic LIFO defer">
   <meta property="og:title" content="12. Errors, Option &amp; defer — Chant Documentation">
-  <meta property="og:description" content="Chant eliminates null pointers and hidden exceptions: absence is modeled with Option, recoverable failures use Result, and cleanup runs deterministically via de">
+  <meta property="og:description" content="Chant replaces null pointers and exceptions with stack-allocated Option, typed Result values, explicit propagation (? / or return), and deterministic LIFO defer">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/12-error-handling-and-optionality.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/12-error-handling-and-optionality.html">
@@ -73,37 +73,32 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>12. Error Handling &amp; Optionality</h1>
-<p class="lead">Chant eliminates <code>null</code> pointers and hidden exceptions: absence is modeled with <code>Option&lt;T&gt;</code>, recoverable failures use <code>Result&lt;T, E&gt;</code>, and cleanup runs deterministically via <code>defer</code>.</p>
+        <h1>12. Errors, Optionality &amp; <code>defer</code></h1>
+<p class="lead">Chant replaces null pointers and exceptions with stack-allocated <code>Option&lt;T&gt;</code>, typed <code>Result&lt;T, E&gt;</code> values, explicit propagation (<code>?</code> / <code>or return</code>), and deterministic LIFO <code>defer</code> cleanup.</p>
 
-<h2 id="optionality-without-null-option">Optionality Without <code>null</code> (<code>Option&lt;T&gt;</code>)</h2>
-<p><code>Option&lt;T&gt;</code> represents either <code>Some(value)</code> or <code>None</code>. Unwrap safely via inline fallback (<code>opt or "default"</code>, <code>opt.unwrap_or("default")</code>), early return (<code>val: [opt] or return None</code>), or exhaustive <code>match</code>.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">opt_type   = "Option" "&lt;" type_expr "&gt;" ;
+res_type   = "Result" "&lt;" type_expr "," type_expr "&gt;" ;
+unwrap_or  = expr "or" ( expr | "return" [ expr ] ) ;
+try_expr   = call_expr "?" [ "." "map_err" "(" expr ")" ] ;
+defer_stmt = ( "defer" | "errdefer" ) ( ":" block | stmt ) ;</code></pre></div>
 
-<h2 id="typed-recoverable-errors-result-propagation">Typed Recoverable Errors (<code>Result&lt;T, E&gt;</code>) &amp; <code>?</code> Propagation</h2>
-<p>Fallible tasks return <code>Result&lt;T, E&gt;</code> with explicit <code>Ok(val)</code> or <code>Err(err)</code>. Use <code>?</code> to propagate errors upward automatically, or handle failures inline with <code>match</code> / <code>if let</code>.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p><code>Option&lt;T&gt;</code> lowers to a stack struct (niche-optimized with zero extra tag byte for <code>Option&lt;FLAG&gt;</code> and <code>Option&lt;SLICE&gt;</code>). <code>Result&lt;T, E&gt;</code> compiles to a flat tagged struct with <code>.is_ok</code> and a union payload. Both <code>defer</code> and <code>errdefer</code> run in strict LIFO order before every return statement (and before loop <code>break</code>/<code>continue</code> exits), ensuring resources close without exceptions.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Control-Flow Desugaring</strong>
+  <code>x: call f()?</code> expands at lowering into an explicit branch checking <code>!res.is_ok</code>, running active <code>errdefer</code> and <code>defer</code> blocks in reverse registration order, and returning <code>Err(res.err)</code>.
+</div>
 
-<h2 id="deterministic-cleanup-defer-errdefer">Deterministic Cleanup (<code>defer</code> &amp; <code>errdefer</code>)</h2>
-<p>Register cleanup blocks immediately after acquiring a resource with <code>defer:</code>. Chant lowers <code>defer</code> blocks in LIFO order before every return path; <code>errdefer:</code> runs only when returning an error result.</p>
-
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="option-match-fallback-lifo-defer"><code>Option&lt;T&gt;</code> Match, Fallback &amp; LIFO <code>defer</code></h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant">enum ConfigErr:
-    MISSING_PORT
-
-# @pure
+<pre><code class="language-chant"># @pure
 task find_label(id: NUMBER) -&gt; Option&lt;TEXT&gt;:
     if [id] == 1:
         return Some("primary")
     return None
-
-# @pure
-task validate_port(p: NUMBER) -&gt; Result&lt;NUMBER, ConfigErr&gt;:
-    if [p] &lt;= 0:
-        return Err(ConfigErr.MISSING_PORT)
-    return Ok([p])
-
-task run_checked() -&gt; Result&lt;TEXT, ConfigErr&gt;:
-    p: call validate_port(8080)?
-    return Ok("ok:[p]")
 
 task run_job(id: NUMBER) -&gt; Option&lt;TEXT&gt;:
     defer:
@@ -115,20 +110,64 @@ chosen: (call find_label(2)) or "fallback"
 match call find_label(1):
     Some(lbl) -&gt; show "found=[lbl] fallback=[chosen]"
     None -&gt; show "missing"
-res: call run_checked()
-if [res].is_ok():
-    show "valid=[res].unwrap()"
 _r: call run_job(1)</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E013] &amp; [E018] &mdash; Unhandled Variants or Unclosed Handles</strong>
-  Omitting the <code>None</code> branch when matching an <code>Option&lt;T&gt;</code> triggers <code>[E013]</code>. Leaving a <code>#[must_close]</code> handle unclosed on a return path triggers resource warnings/errors.
+<h3 id="result-propagation-with-and-errdefer"><code>Result&lt;T, E&gt;</code> Propagation With <code>?</code> and <code>errdefer</code></h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum ConfigErr:
+    MISSING_PORT
+    OUT_OF_RANGE
+
+# @pure
+task parse_port(p: NUMBER) -&gt; Result&lt;NUMBER, ConfigErr&gt;:
+    if [p] == 0:
+        return Err(ConfigErr.MISSING_PORT)
+    if [p] &lt; 0 or [p] &gt; 65535:
+        return Err(ConfigErr.OUT_OF_RANGE)
+    return Ok([p])
+
+task start_listener(p: NUMBER) -&gt; Result&lt;TEXT, ConfigErr&gt;:
+    errdefer:
+        show "rolling back listener allocation"
+    valid_p: call parse_port([p])?
+    return Ok("listening:[valid_p]")
+
+res: call start_listener(8080)
+if [res].is_ok():
+    show "listener started"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Unused <code>Result</code> error (<code>[E013]</code>):</strong> Discarding a <code>Result&lt;T, E&gt;</code> return value without checking <code>.is_ok()</code> or propagating via <code>?</code> fails compilation.</li>
+  <li><strong><code>errdefer</code> discrimination:</strong> <code>errdefer</code> executes only when returning <code>Err(...)</code>; normal <code>Ok(...)</code> returns skip <code>errdefer</code> while still running <code>defer</code>.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Code</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E012</code> / <code>E013</code></td><td><code>match [opt]: Some(v) -&gt; ...</code></td><td>Missing <code>None</code> arm on <code>Option&lt;T&gt;</code></td><td>Add <code>None -&gt; ...</code></td></tr>
+      <tr><td><code>E001</code></td><td><code>y: [opt] or return "wrong"</code></td><td><code>or return</code> type mismatches task return</td><td>Return matching type</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">x: Some("ok")
 match [x]:
     Some(v) -&gt; show "[v]"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Construct</th><th>Purpose</th><th>Exit Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><code>Some(v)</code> / <code>None</code></td><td><code>Option&lt;T&gt;</code> constructors</td><td>Unwrap via <code>or</code>, <code>or return</code>, <code>.unwrap_or(v)</code>, <code>match</code></td></tr>
+      <tr><td><code>Ok(v)</code> / <code>Err(e)</code></td><td><code>Result&lt;T, E&gt;</code> constructors</td><td>Propagate via <code>?</code> or inspect <code>.is_ok()</code></td></tr>
+      <tr><td><code>defer:</code> / <code>errdefer:</code></td><td>Deterministic cleanup</td><td>LIFO order on return (<code>errdefer</code> on <code>Err</code> only)</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">&larr; Prev: 11. Mutability &amp; Memory</a>
@@ -141,10 +180,14 @@ match [x]:
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#optionality-without-null-option">Optionality Without null (Option)</a></li>
-<li class="toc-h2"><a href="#typed-recoverable-errors-result-propagation">Typed Recoverable Errors (Result) &amp; ? Propagation</a></li>
-<li class="toc-h2"><a href="#deterministic-cleanup-defer-errdefer">Deterministic Cleanup (defer &amp; errdefer)</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#option-match-fallback-lifo-defer">Option Match, Fallback &amp; LIFO defer</a></li>
+<li class="toc-h3"><a href="#result-propagation-with-and-errdefer">Result Propagation With ? and errdefer</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

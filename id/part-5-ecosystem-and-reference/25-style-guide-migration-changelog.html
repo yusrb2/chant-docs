@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>25. Migrasi &amp; Riwayat — Chant Documentation</title>
-  <meta name="description" content="Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip Chant lama, serta catatan rilis sesuai repositori chant-lang.">
+  <meta name="description" content="Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip .chs lama, serta riwayat rilis yang selaras dengan chant-lang.">
   <meta property="og:title" content="25. Migrasi &amp; Riwayat — Chant Documentation">
-  <meta property="og:description" content="Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip Chant lama, serta catatan rilis sesuai repositori chant-lang.">
+  <meta property="og:description" content="Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip .chs lama, serta riwayat rilis yang selaras dengan chant-lang.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">
@@ -73,29 +73,77 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22d. Panduan Gaya, Catatan Migrasi &amp; Riwayat Versi</h1>
-<p class="lead">Aturan pemformatan kanonis oleh <code>chant fmt</code>, panduan migrasi skrip Chant lama, serta catatan rilis sesuai repositori <code>chant-lang</code>.</p>
+        <h1>25. Panduan Gaya, Migrasi &amp; Riwayat Versi</h1>
+<p class="lead">Aturan pemformatan kanonis oleh <code>chant fmt</code>, panduan migrasi skrip <code>.chs</code> lama, serta riwayat rilis yang selaras dengan <code>chant-lang</code>.</p>
 
-<h2 id="panduan-gaya-kanonis-chant-fmt">Panduan Gaya Kanonis (<code>chant fmt</code>)</h2>
-<ul>
-  <li><strong>Indentasi:</strong> Tepat 4 spasi per blok tanpa karakter tab.</li>
-  <li><strong>Urutan Berkas:</strong> <code>import</code> &rarr; <code>const</code> / <code>static_assert</code> &rarr; <code>enum</code> / <code>record</code> &rarr; <code>task</code> &rarr; eksekusi tingkat atas &rarr; blok <code>test</code>.</li>
-  <li><strong>Penamaan:</strong> <code>snake_case</code> untuk variabel/task, <code>PascalCase</code> untuk tipe/enum, <code>SCREAMING_SNAKE_CASE</code> untuk konstanta.</li>
-  <li><strong>Kemurnian:</strong> Tandai fungsi murni dengan <code># @pure</code> dan jalankan <code>chant check --strict</code> di CI.</li>
-</ul>
+<h2 id="sintaks-gaya-formal">Sintaks Gaya Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>urutan kanonis</span></span></div>
+<pre><code class="language-ebnf">1. import "..." as alias
+2. const / static_assert
+3. enum / record / type / class / interface
+4. definisi task (# @pure terlebih dahulu)
+5. pernyataan eksekusi tingkat atas
+6. blok test "..." dan bench "..."</code></pre></div>
 
-<h2 id="catatan-migrasi">Catatan Migrasi</h2>
+<h2 id="semantik-mekanisme-migrasi">Semantik &amp; Mekanisme Migrasi</h2>
 <h3 id="1-variabel-kurung-siku-di-luar-string">1. Variabel Kurung Siku di Luar String</h3>
-<p>Skrip Chant generasi awal mewajibkan <code>[var]</code> di seluruh ekspresi aritmetika maupun logika. Kode modern cukup memakai pengenal polos di ekspresi dan menyimpan sintaks <code>[var]</code> khusus untuk interpolasi di dalam string (<code>"Total: [count]"</code>). Kode lama dengan <code>[var]</code> tetap didukung demi kompatibilitas.</p>
+<p>Chant versi awal mewajibkan <code>[var]</code> pada ekspresi biasa (<code>[x] + 1</code>). Chant modern menerima pengenal polos di ekspresi (<code>x + 1</code>) dan membatasi <code>[var]</code> untuk interpolasi string (<code>"Total: [x]"</code>).</p>
 
 <h3 id="2-kata-kunci-pelompatan-loop-skip-continue">2. Kata Kunci Pelompatan Loop (<code>skip</code> &rarr; <code>continue</code>)</h3>
-<p>Baik <code>skip</code> maupun <code>continue</code> melompati iterasi loop berjalan; kode baru disarankan memakai <code>continue</code> (atau <code>continue outer</code>) untuk loop dan menyisakan <code>skip</code> khusus pada guard ringkas seperti <code>or skip</code>.</p>
+<p>Gunakan <code>continue</code> (dan <code>continue &lt;label&gt;</code>) di tubuh loop. Sisakan <code>skip</code> khusus untuk guard sebaris seperti <code>or skip</code>.</p>
 
-<h2 id="riwayat-perubahan-versi">Riwayat Perubahan &amp; Versi</h2>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="gaya-format-modern">Gaya Format Modern</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">const RETRY_LIMIT: 3
+static_assert [RETRY_LIMIT] &gt; 0, "positive retries"
+
+# @pure
+task next_step(step: NUMBER) -&gt; NUMBER:
+    return step + 1
+
+mut i: 0
+repeat while [i] &lt; RETRY_LIMIT:
+    i = call next_step([i])
+    if [i] == 2:
+        continue
+    show "step=[i]"</code></pre></div>
+
+<h3 id="gerbang-format-otomatis">Gerbang Format Otomatis</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant fmt main.chs
+chant fmt --check main.chs
+chant check --strict main.chs</code></pre></div>
+
+<h2 id="kasus-tepi-riwayat-rilis">Kasus Tepi &amp; Riwayat Rilis</h2>
 <ul>
-  <li><strong>v1.1.0 (Biner Compiler Aktif):</strong> Menambahkan <code>Option&lt;T&gt;</code> (<code>Some</code>/<code>None</code>, <code>or return</code>, <code>.unwrap_or()</code>), parameter default &amp; argumen bernama, tuple <code>(T1, T2)</code> + destrukturisasi, <code>record</code> nominal + parameter <code>mut</code>, namespace modul (<code>import ... as ...</code>, <code>pub</code>), <code>Result&lt;T, E&gt;</code> + <code>?</code>, <code>std/utf8.chs</code>, ASan arena redzone, dan cache objek C per modul.</li>
+  <li><strong>v1.1.0 (Biner Compiler Aktif):</strong> Menambahkan <code>Option&lt;T&gt;</code> (<code>Some</code>/<code>None</code>, <code>or return</code>, <code>.unwrap_or()</code>), parameter default &amp; argumen bernama, tuple &amp; destrukturisasi, <code>record</code> nominal + parameter <code>mut</code>, namespace modul (<code>import ... as ...</code>, <code>pub</code>), <code>Result&lt;T, E&gt;</code> + <code>?</code>, <code>#[derive(Debug, Eq, Clone)]</code>, <code>byte_at</code>, <code>std/utf8.chs</code>, ASan arena redzone, <code>BufWriter</code>, dan cache objek C terpisah.</li>
   <li><strong>v1.0.0:</strong> Rilis stabil pertama dengan <code>enum</code> tanpa payload, exhaustive <code>match</code>, penegakan <code># @pure</code> (<code>[E014]</code>), build cache inkremental, dan diagnostik Mentor Guardrail.</li>
 </ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Masalah</th><th>Pola Lama</th><th>Bentuk Kanonis Modern</th></tr></thead>
+    <tbody>
+      <tr><td>Format tidak konsisten</td><td>2 spasi atau tab</td><td>Jalankan <code>chant fmt</code> (4 spasi)</td></tr>
+      <tr><td>Lompatan loop</td><td><code>skip</code> di dalam loop</td><td>Tulis <code>continue</code></td></tr>
+      <tr><td>Ekspresi panjang</td><td><code>[count] + [delta]</code></td><td>Pakai <code>count + delta</code> di luar string</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Item</th><th>Konvensi</th><th>Perintah Cek</th></tr></thead>
+    <tbody>
+      <tr><td>Indentasi</td><td>4 spasi ASCII</td><td><code>chant fmt --check</code></td></tr>
+      <tr><td>Strict Lint</td><td>0 peringatan</td><td><code>chant check --strict</code></td></tr>
+      <tr><td>Sanitizer</td><td>ASan + UBSan + Redzone</td><td><code>chant test --sanitize</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">&larr; Sebelumnya: 24. Tata Bahasa EBNF</a>
@@ -108,11 +156,16 @@
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#panduan-gaya-kanonis-chant-fmt">Panduan Gaya Kanonis (chant fmt)</a></li>
-<li class="toc-h2"><a href="#catatan-migrasi">Catatan Migrasi</a></li>
+<li class="toc-h2"><a href="#sintaks-gaya-formal">Sintaks Gaya Formal</a></li>
+<li class="toc-h2"><a href="#semantik-mekanisme-migrasi">Semantik &amp; Mekanisme Migrasi</a></li>
 <li class="toc-h3"><a href="#1-variabel-kurung-siku-di-luar-string">1. Variabel Kurung Siku di Luar String</a></li>
 <li class="toc-h3"><a href="#2-kata-kunci-pelompatan-loop-skip-continue">2. Kata Kunci Pelompatan Loop (skip → continue)</a></li>
-<li class="toc-h2"><a href="#riwayat-perubahan-versi">Riwayat Perubahan &amp; Versi</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#gaya-format-modern">Gaya Format Modern</a></li>
+<li class="toc-h3"><a href="#gerbang-format-otomatis">Gerbang Format Otomatis</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-riwayat-rilis">Kasus Tepi &amp; Riwayat Rilis</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

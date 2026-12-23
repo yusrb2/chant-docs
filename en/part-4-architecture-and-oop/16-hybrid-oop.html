@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>16. Hybrid OOP — Chant Documentation</title>
-  <meta name="description" content="Chant&#x27;s Hybrid OOP model maps encapsulation, single inheritance, interfaces, and explicit dynamic dispatch directly onto deterministic C99 structs and static vt">
+  <meta name="description" content="Chant&#x27;s Hybrid OOP specification maps encapsulation, single inheritance, interfaces, and explicit dynamic polymorphism directly onto deterministic C99 structs a">
   <meta property="og:title" content="16. Hybrid OOP — Chant Documentation">
-  <meta property="og:description" content="Chant&#x27;s Hybrid OOP model maps encapsulation, single inheritance, interfaces, and explicit dynamic dispatch directly onto deterministic C99 structs and static vt">
+  <meta property="og:description" content="Chant&#x27;s Hybrid OOP specification maps encapsulation, single inheritance, interfaces, and explicit dynamic polymorphism directly onto deterministic C99 structs a">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/16-hybrid-oop.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/16-hybrid-oop.html">
@@ -73,14 +73,17 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>16. Hybrid OOP (<code>class</code>, <code>interface</code>, <code>dyn</code>)</h1>
-<p class="lead">Chant's Hybrid OOP model maps encapsulation, single inheritance, interfaces, and explicit dynamic dispatch directly onto deterministic C99 structs and static vtables without hidden heap allocations or garbage collection.</p>
+        <h1>16. Hybrid OOP (<code>class</code>, <code>interface</code>, <code>dyn</code>) <span class="spec-tag">[Spec]</span></h1>
+<p class="lead">Chant's Hybrid OOP specification maps encapsulation, single inheritance, interfaces, and explicit dynamic polymorphism directly onto deterministic C99 structs and static vtables with zero hidden allocations.</p>
 
-<h2 id="encapsulation-class-self-mut-self">Encapsulation: <code>class</code>, <code>self</code> &amp; <code>mut self</code></h2>
-<p>Unlike pure <code>record</code> DTOs, a <code>class</code> bundles private fields (unmarked fields are private to methods inside the class; exported fields use <code>pub</code>) with explicit methods. Read-only methods receive <code>self</code> (lowered to <code>const ClassName *self</code>), while mutating methods must declare <code>mut self</code> (lowered to <code>ClassName *self</code>).</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span><span class="spec-tag">[Spec]</span></span></div>
+<pre><code class="language-ebnf">iface_decl = [ "pub" ] "interface" IDENT ":" INDENT { method_sig } DEDENT ;
+class_decl = [ "pub" ] "class" IDENT [ "extends" IDENT ] [ "implements" ident_list ] ":" block ;
+dyn_type   = "dyn" IDENT ;</code></pre></div>
 
-<h2 id="inheritance-extends-super-override">Inheritance: <code>extends</code>, <code>super</code> &amp; <code>override</code></h2>
-<p>Single inheritance lowers cleanly in C99 by embedding the parent struct as the very first member (<code>_base</code>) of the child struct. Because C99 guarantees zero leading padding before the first struct member, upcasting a child pointer to its parent pointer is zero-cost.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Unmarked fields inside a <code>class</code> are private to class methods; exported fields use <code>pub</code>. Read-only methods bind <code>self</code> (<code>const T *self</code>), while mutating methods require <code>mut self</code> (<code>T *self</code>). Single inheritance embeds the parent struct as member zero (<code>_base</code>) so base casts incur zero offset arithmetic. Concrete class calls resolve statically; runtime polymorphism uses explicit <code>dyn &lt;Interface&gt;</code> fat pointers (<code>{ void *data; const VTable *vtable; }</code>).</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="C99 _base struct inheritance layout">
@@ -93,13 +96,10 @@
     <rect x="334" y="48" width="294" height="76" fill="var(--bg)" stroke="var(--rl)"/>
     <text x="346" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">ChildModel Fields (appended)</text>
     <text x="346" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *email;</text>
-    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child is safe at offset 0</text>
+    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child aligns at offset 0</text>
   </svg>
-  <figcaption>Figure 16.1 &mdash; C99 single inheritance places <code>Parent _base</code> at byte offset 0 so base pointers align without runtime casting overhead.</figcaption>
+  <figcaption>Figure 16.1 &mdash; Single inheritance embeds <code>Parent _base</code> at byte offset 0 for zero-cost upcasting.</figcaption>
 </figure>
-
-<h2 id="abstraction-polymorphism-static-vs-dyn">Abstraction &amp; Polymorphism: Static vs. <code>dyn &lt;Interface&gt;</code></h2>
-<p>Calling a method on a concrete class resolves via direct <strong>static dispatch</strong> at compile time (inlinable C99 call, zero vtable lookup). When heterogeneous runtime polymorphism is explicitly needed, declare parameters or collections as <code>dyn &lt;Interface&gt;</code>, which Chant lowers to a 2-word <strong>fat pointer</strong> <code>{ void *data; const VTable *vtable; }</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 175" width="680" height="175" role="img" aria-label="dyn Interface fat pointer vs static dispatch">
@@ -109,7 +109,6 @@
     <text x="38" y="72" fill="var(--ink)" font-family="var(--fm)" font-size="11">call file_log.write("ok")</text>
     <text x="38" y="88" fill="var(--im)" font-family="var(--fm)" font-size="11">-&gt; chant_FileLogger_write(&amp;file_log, "ok")</text>
     <text x="28" y="122" fill="var(--im)" font-family="var(--fs)" font-size="12">Direct C call, zero indirection, inlinable.</text>
-
     <rect x="336" y="14" width="328" height="146" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="348" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Explicit dyn Logger Fat Pointer (16 B)</text>
     <rect x="348" y="50" width="144" height="42" fill="var(--bg)" stroke="var(--ac)"/>
@@ -124,11 +123,13 @@
     <line x1="420" y1="92" x2="420" y2="108" stroke="var(--ac)"/>
     <line x1="576" y1="92" x2="576" y2="108" stroke="var(--ac)"/>
   </svg>
-  <figcaption>Figure 16.2 &mdash; Concrete classes dispatch statically; <code>dyn &lt;Interface&gt;</code> makes dynamic vtable dispatch explicit via a two-pointer fat value.</figcaption>
+  <figcaption>Figure 16.2 &mdash; Concrete calls dispatch statically; <code>dyn &lt;Interface&gt;</code> builds an explicit 16-byte fat pointer.</figcaption>
 </figure>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="class-encapsulation-inheritance-dyn-dispatch-spec">Class Encapsulation, Inheritance &amp; <code>dyn</code> Dispatch <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-14 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 14 specification: Hybrid OOP
 interface Serializable:
     task to_json(self) -&gt; TEXT
@@ -162,10 +163,48 @@ mut acc: call UserAccount.init(10, "ops@chant.local")
 call acc.deactivate()
 call dump_dyn(acc)</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Pending Compiler Phase Note &amp; Private Field Access</strong>
-  Accessing a private field (such as <code>acc.email</code>) outside its declaring class or calling <code>mut self</code> on an immutable binding is rejected statically. Until Phase 14 is compiled into <code>chant</code>, model stateful entities using <code>record</code> DTOs with free <code>task</code> functions and explicit <code>enum</code> dispatch.
+<h3 id="active-data-oriented-alternative-record-free-task-enum">Active Data-Oriented Alternative (<code>record</code> + Free <code>task</code> + <code>enum</code>)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record Account:
+    id: NUMBER
+    email: TEXT
+    active: FLAG
+
+task deactivate(mut a: Account):
+    a.active = false
+
+mut acc: Account(id: 10, email: "ops@chant.local", active: true)
+call deactivate(mut [acc])
+show "[acc.email] active=[acc.active]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>No multiple implementation inheritance:</strong> Classes inherit at most one base class (<code>extends</code>), preventing diamond layout ambiguity in C99 structs; share behavior through multiple <code>implements</code> interfaces instead.</li>
+  <li><strong>Receiver mutability lock:</strong> Calling a <code>mut self</code> method on an immutable variable raises an immutability violation (<code>[E002]</code>).</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Condition</th><th>Diagnostic / Rule</th><th>Resolution</th></tr></thead>
+    <tbody>
+      <tr><td>Reading private field externally</td><td>Visibility violation (<code>E011</code>)</td><td>Expose accessor or add <code>pub</code></td></tr>
+      <tr><td>Omitting required interface method</td><td>Contract failure</td><td>Implement all signature-matching methods</td></tr>
+      <tr><td><code>mut self</code> call on immutable var</td><td>Immutability violation (<code>E002</code>)</td><td>Bind target instance with <code>mut</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Keyword</th><th>Role</th><th>C99 Mapping</th></tr></thead>
+    <tbody>
+      <tr><td><code>class</code> / <code>self</code> / <code>mut self</code></td><td>Encapsulated entity</td><td><code>struct</code> + <code>const T*</code> / <code>T*</code> method arg</td></tr>
+      <tr><td><code>extends</code> / <code>super</code> / <code>override</code></td><td>Single inheritance</td><td>Offset-0 <code>_base</code> member</td></tr>
+      <tr><td><code>interface</code> / <code>dyn T</code></td><td>Explicit polymorphism</td><td>Static vtable + <code>{ void *data; VTable *vt; }</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -179,10 +218,14 @@ call dump_dyn(acc)</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#encapsulation-class-self-mut-self">Encapsulation: class, self &amp; mut self</a></li>
-<li class="toc-h2"><a href="#inheritance-extends-super-override">Inheritance: extends, super &amp; override</a></li>
-<li class="toc-h2"><a href="#abstraction-polymorphism-static-vs-dyn">Abstraction &amp; Polymorphism: Static vs. dyn</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#class-encapsulation-inheritance-dyn-dispatch-spec">Class Encapsulation, Inheritance &amp; dyn Dispatch [Spec]</a></li>
+<li class="toc-h3"><a href="#active-data-oriented-alternative-record-free-task-enum">Active Data-Oriented Alternative (record + Free task + enum)</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>04. Sintaks &amp; Gaya — Chant Documentation</title>
-  <meta name="description" content="Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi kurung siku [var] secara ketat di dalam string.">
+  <meta name="description" content="Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi [var] secara ketat di dalam literal string.">
   <meta property="og:title" content="04. Sintaks &amp; Gaya — Chant Documentation">
-  <meta property="og:description" content="Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi kurung siku [var] secara ketat di dalam string.">
+  <meta property="og:description" content="Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi [var] secara ketat di dalam literal string.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/04-lexical-structure-and-style.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/04-lexical-structure-and-style.html">
@@ -73,32 +73,31 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>4. Struktur Leksikal &amp; Gaya Kanonis</h1>
-<p class="lead">Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi kurung siku <code>[var]</code> secara ketat di dalam string.</p>
+        <h1>04. Aturan Leksikal &amp; Gaya Kanonis</h1>
+<p class="lead">Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi <code>[var]</code> secara ketat di dalam literal string.</p>
 
-<h2 id="indentasi-pembatas-blok">Indentasi &amp; Pembatas Blok</h2>
-<p>Blok dibuka dengan tanda titik dua (<code>:</code>) dan indentasi bertambah tepat 4 spasi. Karakter tab ditolak oleh lexer (<code>[P001]</code>). Komentar dimulai dengan <code>#</code> hingga akhir baris; anotasi ChantDoc di atas <code>task</code> menggunakan <code># @pure</code>, <code># @param</code>, dan <code># @return</code>.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">indent_unit = "    " ;  (* tepat 4 spasi ASCII; tab ditolak *)
+comment     = "#" { ANY_CHAR_EXCEPT_NEWLINE } ;
+chantdoc    = "# @pure" | "# @param " IDENT TEXT | "# @return " TEXT ;
+number_lit  = DIGITS [ "." DIGITS ] ;  (* pemisah "_" di Fase 8 [Spec] *)</code></pre></div>
 
-<h2 id="konvensi-penamaan-urutan-berkas-kanonis">Konvensi Penamaan &amp; Urutan Berkas Kanonis</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Entitas</th><th>Konvensi</th><th>Contoh</th></tr></thead>
-    <tbody>
-      <tr><td>Variabel, parameter, task, modul</td><td><code>snake_case</code></td><td><code>max_retries</code>, <code>parse_header</code></td></tr>
-      <tr><td>Record, enum, class, interface</td><td><code>PascalCase</code></td><td><code>HttpMethod</code>, <code>ServerConfig</code></td></tr>
-      <tr><td>Konstanta waktu kompilasi</td><td><code>SCREAMING_SNAKE_CASE</code></td><td><code>MAX_POOL</code>, <code>PAGE_SIZE</code></td></tr>
-    </tbody>
-  </table>
+<h2 id="semantik-lowering-leksikal">Semantik &amp; Lowering Leksikal</h2>
+<p>Lexer zero-copy mengelola stack indentasi untuk token <code>INDENT</code>/<code>DEDENT</code> secara deterministik. Di luar string, pengenal diselesaikan langsung sebagai ekspresi; di dalam string kutip ganda, <code>[expr]</code> diturunkan ke operasi format ber-buffer stack C.</p>
+<div class="callout">
+  <strong class="callout-title">Catatan &mdash; Urutan Kanonis Berkas</strong>
+  Susun modul berurutan: <code>import</code> &rarr; <code>const</code> / <code>static_assert</code> &rarr; <code>enum</code> / <code>record</code> &rarr; definisi <code>task</code> &rarr; pernyataan tingkat atas &rarr; blok <code>test</code>.
 </div>
-<p>Urutan kanonis berkas menjaga keterbacaan: <code>import</code> di atas, diikuti <code>const</code> / <code>static_assert</code>, definisi tipe (<code>enum</code>, <code>record</code>), fungsi pembantu (<code>task</code>), logika tingkat atas, lalu blok <code>test</code> di bagian bawah.</p>
 
-<h2 id="pengenal-polos-vs-interpolasi-string">Pengenal Polos vs. Interpolasi String</h2>
-<p>Di luar string, variabel dapat direferensikan langsung (<code>limit - used</code>). Di dalam string kutip ganda, bungkus ekspresi dengan kurung siku (<code>"[name]"</code>) atau gunakan format <code>f"...{expr}..."</code>.</p>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="urutan-berkas-interpolasi">Urutan Berkas &amp; Interpolasi</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant"># Urutan kanonis: const -&gt; task -&gt; eksekusi
-const DEFAULT_LIMIT: 1000
+<pre><code class="language-chant">const DEFAULT_LIMIT: 1000
 
 # @pure
+# @param used Kuota terpakai
+# @return Baris status
 task format_quota(used: NUMBER, limit: NUMBER) -&gt; TEXT:
     remaining: limit - used
     return "Quota: [remaining] / [limit] remaining"
@@ -106,17 +105,42 @@ task format_quota(used: NUMBER, limit: NUMBER) -&gt; TEXT:
 msg: call format_quota(250, DEFAULT_LIMIT)
 show "[msg]"</code></pre></div>
 
-<h2 id="pemisah-digit-numerik">Pemisah Digit Numerik</h2>
+<h3 id="pemisah-digit-numerik-spec">Pemisah Digit Numerik <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-8 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip">max_bytes: 1_048_576
 mask_bits: 0xFF_00</code></pre></div>
-<p>Pemisah garis bawah (<code>1_000_000</code>) mempermudah pembacaan konstanta besar pada spesifikasi; biner <code>chant 1.1.0</code> saat ini menerima digit berurutan (<code>1048576</code>).</p>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P001] &mdash; Indentasi Tidak Valid</strong>
-  Menggunakan 2 spasi, 3 spasi, atau tab selain 4 spasi memicu error parser. Jalankan <code>chant fmt &lt;file.chs&gt;</code> untuk menormalkan format berkas secara deterministik.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>String multibaris mentah:</strong> <code>"""..."""</code> menjaga baris baru apa adanya tanpa interpolasi <code>[var]</code>; pakai string biasa atau <code>f"..."</code> untuk interpolasi.</li>
+  <li><strong>Penempatan ChantDoc:</strong> <code># @pure</code> harus tepat di atas header <code>task</code> agar pemeriksaan kemurnian dan constant folding aktif.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Input Salah</th><th>Akar Masalah</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>P001</code></td><td>Karakter tab di awal baris</td><td>Tab dilarang untuk indentasi</td><td>Jalankan <code>chant fmt</code> (4 spasi)</td></tr>
+      <tr><td><code>L007</code></td><td><code>f"x={}"</code></td><td>Kurung kurawal kosong di f-string</td><td>Isi ekspresi atau escape <code>{{}}</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (P001)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">if true:
+	show "tab indent rejected"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Jenis Simbol</th><th>Konvensi</th><th>Contoh</th></tr></thead>
+    <tbody>
+      <tr><td>Variabel, parameter, task</td><td><code>snake_case</code></td><td><code>max_retries</code>, <code>parse_header</code></td></tr>
+      <tr><td>Enum, record, class</td><td><code>PascalCase</code></td><td><code>HttpMethod</code>, <code>ItemData</code></td></tr>
+      <tr><td>Konstanta</td><td><code>SCREAMING_SNAKE_CASE</code></td><td><code>MAX_POOL</code>, <code>PAGE_SIZE</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -130,11 +154,14 @@ mask_bits: 0xFF_00</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#indentasi-pembatas-blok">Indentasi &amp; Pembatas Blok</a></li>
-<li class="toc-h2"><a href="#konvensi-penamaan-urutan-berkas-kanonis">Konvensi Penamaan &amp; Urutan Berkas Kanonis</a></li>
-<li class="toc-h2"><a href="#pengenal-polos-vs-interpolasi-string">Pengenal Polos vs. Interpolasi String</a></li>
-<li class="toc-h2"><a href="#pemisah-digit-numerik">Pemisah Digit Numerik</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-leksikal">Semantik &amp; Lowering Leksikal</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#urutan-berkas-interpolasi">Urutan Berkas &amp; Interpolasi</a></li>
+<li class="toc-h3"><a href="#pemisah-digit-numerik-spec">Pemisah Digit Numerik [Spec]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>20. Diagnostik &amp; Lint — Chant Documentation</title>
-  <meta name="description" content="Diagnostik Chant melaporkan lokasi akurat file:line:col dengan struktur standar What / Why / Fix. Error keras (E001–E026) menghentikan kompilasi, sedangkan lint">
+  <meta name="description" content="Diagnostik Chant melaporkan lokasi file:line:col dengan struktur What / Why / Fix. Error keras (E001–E026) memblokir seluruh build; lint ketat (W001–W014) menja">
   <meta property="og:title" content="20. Diagnostik &amp; Lint — Chant Documentation">
-  <meta property="og:description" content="Diagnostik Chant melaporkan lokasi akurat file:line:col dengan struktur standar What / Why / Fix. Error keras (E001–E026) menghentikan kompilasi, sedangkan lint">
+  <meta property="og:description" content="Diagnostik Chant melaporkan lokasi file:line:col dengan struktur What / Why / Fix. Error keras (E001–E026) memblokir seluruh build; lint ketat (W001–W014) menja">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
@@ -73,13 +73,48 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>20. Referensi Diagnostik &amp; Lint Compiler</h1>
-<p class="lead">Diagnostik Chant melaporkan lokasi akurat <code>file:line:col</code> dengan struktur standar What / Why / Fix. Error keras (<code>E001</code>&ndash;<code>E026</code>) menghentikan kompilasi, sedangkan lint ketat (<code>W001</code>&ndash;<code>W014</code>) dipromosikan menjadi error pada <code>chant check --strict</code>.</p>
+        <h1>20. Referensi Diagnostik &amp; Lint</h1>
+<p class="lead">Diagnostik Chant melaporkan lokasi <code>file:line:col</code> dengan struktur What / Why / Fix. Error keras (<code>E001</code>&ndash;<code>E026</code>) memblokir seluruh build; lint ketat (<code>W001</code>&ndash;<code>W014</code>) menjadi error pada <code>chant check --strict</code>.</p>
 
-<h2 id="error-semantik-keamanan-e001-e026">Error Semantik &amp; Keamanan (<code>E001</code>&ndash;<code>E026</code>)</h2>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>sintaks cli &amp; atribut</span></span></div>
+<pre><code class="language-ebnf">explain_cmd = "chant" "explain" ( "P" | "E" | "W" ) DIGITS ;
+allow_attr  = "#[allow(" ( "W001" | ... | "W014" ) ")]" ;  (* #[allow(all)] &amp; E* ditolak *)</code></pre></div>
+
+<h2 id="semantik-kebijakan-strict-lint">Semantik &amp; Kebijakan Strict Lint</h2>
+<p>Setiap kode diagnostik tercatat di katalog <code>explain_catalog.rs</code>. Penekanan terlingkup lewat <code>#[allow(W001)]</code> hanya berlaku untuk peringatan bernama di atas task terkait; penekanan global (<code>#[allow(all)]</code>) maupun penekanan error keras selalu ditolak.</p>
+<div class="callout">
+  <strong class="callout-title">Catatan &mdash; Perbaikan Otomatis</strong>
+  Jalankan <code>chant fix --dry-run &lt;file.chs&gt;</code> untuk melihat diff perbaikan mekanis yang aman sebelum diterapkan.
+</div>
+
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="salah-alasan-perbaikan-pelindung-injeksi-perintah-e006">Salah &rarr; Alasan &rarr; Perbaikan: Pelindung Injeksi Perintah (<code>[E006]</code>)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E006)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">env "USER_ARG" or "test" -&gt; [arg]
+run "echo [arg]" or stop "exec failed"</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>perbaikan</span></span></div>
+<pre><code class="language-chant">env "USER_ARG" or "test" -&gt; [arg]
+run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
+
+<h3 id="penekanan-lint-lokal-dengan-allow-w001">Penekanan Lint Lokal dengan <code>#[allow(W001)]</code></h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">#[allow(W001)]
+task audit_hook(trace_id: TEXT):
+    show "hook invoked"
+
+call audit_hook("req-01")</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Mode normal vs. <code>--strict</code>:</strong> <code>chant check</code> menampilkan peringatan tanpa gagal, sedangkan <code>--strict</code> mengembalikan exit non-nol.</li>
+  <li><strong>Batas <code>chant fix</code>:</strong> Hanya menyentuh perbaikan mekanis yang dijamin tidak mengubah semantik.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan-e001-e026">Diagnostik Compiler &amp; Perbaikan (<code>E001</code>&ndash;<code>E026</code>)</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Kode</th><th>Judul Diagnostik</th><th>Perintah Penjelasan</th></tr></thead>
+    <thead><tr><th>Kode</th><th>Judul Diagnostik</th><th>Perintah</th></tr></thead>
     <tbody>
       <tr><td><code>E001</code></td><td>Strict Type Lock Violation</td><td><code>chant explain E001</code></td></tr>
       <tr><td><code>E002</code></td><td>Immutability Violation</td><td><code>chant explain E002</code></td></tr>
@@ -106,41 +141,28 @@
   </table>
 </div>
 
-<h2 id="lint-ketat-w001-w014">Lint Ketat (<code>W001</code>&ndash;<code>W014</code>)</h2>
+<h2 id="referensi-cepat-lint-ketat-w001-w014">Referensi Cepat: Lint Ketat (<code>W001</code>&ndash;<code>W014</code>)</h2>
 <div class="table-wrap">
   <table>
     <thead><tr><th>Kode</th><th>Judul Lint</th><th>Solusi</th></tr></thead>
     <tbody>
-      <tr><td><code>W001</code></td><td>Unused Variable or Dead <code>mut</code> Binding</td><td>Gunakan variabel atau awali nama dengan <code>_</code></td></tr>
-      <tr><td><code>W002</code></td><td>Unused Task / Unreachable Code</td><td>Hapus kode tak terpakai</td></tr>
+      <tr><td><code>W001</code></td><td>Unused Variable or Dead <code>mut</code> Binding</td><td>Gunakan variabel atau awali <code>_</code></td></tr>
+      <tr><td><code>W002</code></td><td>Unused Task / Unreachable Code</td><td>Hapus cabang/task tak terpakai</td></tr>
       <tr><td><code>W003</code></td><td>Redundant Self-Assignment</td><td>Hapus <code>x = [x]</code></td></tr>
-      <tr><td><code>W004</code></td><td>Variable Shadowing in Same Scope</td><td>Ubah nama variabel yang bertumpuk</td></tr>
-      <tr><td><code>W005</code></td><td>Unbounded Recursion Without Clear Base Case</td><td>Tambahkan guard <code>if</code> / <code>return</code> sebelum rekursi</td></tr>
-      <tr><td><code>W006</code></td><td>Potential Dangling Slice View</td><td>Jangan mengembalikan slice buffer lokal stack</td></tr>
-      <tr><td><code>W007</code></td><td>Suboptimal Struct Memory Layout</td><td>Urutkan field terbesar di awal struct</td></tr>
-      <tr><td><code>W008</code></td><td>Loop-Invariant Allocation</td><td>Keluarkan alokasi arena dari dalam loop</td></tr>
-      <tr><td><code>W009</code></td><td>Dead Store</td><td>Hapus assignment yang tertimpa sebelum dibaca</td></tr>
-      <tr><td><code>W010</code></td><td>Dead <code>[pure]</code> Call</td><td>Pakai hasil fungsi murni atau hapus panggilan</td></tr>
-      <tr><td><code>W011</code></td><td>Large Stack Buffer Allocation</td><td>Gunakan arena/heap untuk buffer besar</td></tr>
+      <tr><td><code>W004</code></td><td>Variable Shadowing in Same Scope</td><td>Ubah nama lokal</td></tr>
+      <tr><td><code>W005</code></td><td>Unbounded Recursion Without Clear Base Case</td><td>Tambahkan kondisi penghenti</td></tr>
+      <tr><td><code>W006</code></td><td>Potential Dangling Slice View</td><td>Kembalikan <code>TEXT</code> milik pemanggil</td></tr>
+      <tr><td><code>W007</code></td><td>Suboptimal Struct Memory Layout</td><td>Urutkan field terbesar di awal</td></tr>
+      <tr><td><code>W008</code></td><td>Loop-Invariant Allocation</td><td>Pindahkan alokasi ke luar loop</td></tr>
+      <tr><td><code>W009</code></td><td>Dead Store</td><td>Hapus assignment yang tertimpa</td></tr>
+      <tr><td><code>W010</code></td><td>Dead <code>[pure]</code> Call</td><td>Pakai hasil fungsi atau hapus panggilan</td></tr>
+      <tr><td><code>W011</code></td><td>Large Stack Buffer Allocation</td><td>Gunakan heap/arena untuk buffer besar</td></tr>
       <tr><td><code>W012</code></td><td>Suspicious Empty Statement / Branch</td><td>Isi atau hapus cabang kosong</td></tr>
       <tr><td><code>W013</code></td><td>Constant Condition</td><td>Sederhanakan kondisi konstan</td></tr>
       <tr><td><code>W014</code></td><td>Direct Float Equality Comparison</td><td>Gunakan toleransi epsilon</td></tr>
     </tbody>
   </table>
 </div>
-
-<h2 id="contoh-salah-penjelasan-perbaikan">Contoh Salah &rarr; Penjelasan &rarr; Perbaikan</h2>
-<h3 id="e006-pelindung-injeksi-perintah"><code>[E006]</code> Pelindung Injeksi Perintah</h3>
-<p>Menyisipkan input taint dari env ke string shell memungkinkan metakarakter shell dijalankan. Gunakan <code>run exec [...]</code> atau <code>capture exec [...]</code> berbasis array argumen tanpa <code>/bin/sh</code>.</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E006)</span></span></div>
-<pre><code class="language-chant doctest-compile-fail">env "USER_ARG" or "test" -&gt; [arg]
-run "echo [arg]" or stop "exec failed"</code></pre></div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>perbaikan</span></span></div>
-<pre><code class="language-chant">env "USER_ARG" or "test" -&gt; [arg]
-run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
-
-<h3 id="penekanan-lint-lokal">Penekanan Lint Lokal</h3>
-<p>Peringatan ketat (<code>W001</code>&ndash;<code>W014</code>) dapat diredam secara terlingkup di atas task via <code>#[allow(W001)]</code>; <code>#[allow(all)]</code> maupun penekanan error keras <code>E*</code> selalu ditolak.</p>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">&larr; Sebelumnya: 19. Web (chs-fwww)</a>
@@ -153,11 +175,14 @@ run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#error-semantik-keamanan-e001-e026">Error Semantik &amp; Keamanan (E001–E026)</a></li>
-<li class="toc-h2"><a href="#lint-ketat-w001-w014">Lint Ketat (W001–W014)</a></li>
-<li class="toc-h2"><a href="#contoh-salah-penjelasan-perbaikan">Contoh Salah → Penjelasan → Perbaikan</a></li>
-<li class="toc-h3"><a href="#e006-pelindung-injeksi-perintah">[E006] Pelindung Injeksi Perintah</a></li>
-<li class="toc-h3"><a href="#penekanan-lint-lokal">Penekanan Lint Lokal</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-kebijakan-strict-lint">Semantik &amp; Kebijakan Strict Lint</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#salah-alasan-perbaikan-pelindung-injeksi-perintah-e006">Salah → Alasan → Perbaikan: Pelindung Injeksi Perintah ([E006])</a></li>
+<li class="toc-h3"><a href="#penekanan-lint-lokal-dengan-allow-w001">Penekanan Lint Lokal dengan #[allow(W001)]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan-e001-e026">Diagnostik Compiler &amp; Perbaikan (E001–E026)</a></li>
+<li class="toc-h2"><a href="#referensi-cepat-lint-ketat-w001-w014">Referensi Cepat: Lint Ketat (W001–W014)</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

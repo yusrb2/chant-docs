@@ -4,399 +4,399 @@
     "url": "en/part-1-getting-started/01-overview-and-philosophy.html",
     "title": "01. Overview & Philosophy",
     "part": "Chant Manual",
-    "headings": "Zero-Magic Explicit Control Flow Direct C99 Compilation & Memory Discipline Canonical Example Edge Cases & Diagnostics",
-    "summary": "Chant (.chs) is a statically checked systems and scripting language that compiles directly to portable C99 and small native binaries without a garbage collector"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Minimal Task Invocation CLI Threshold Checker (Pure Logic + Explicit Exit) Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant (.chs) is a statically checked systems and scripting language that compiles directly to ISO C99 source and links against standard libc into standalone nat"
   },
   {
     "lang": "en",
     "url": "en/part-1-getting-started/02-installation-and-setup.html",
     "title": "02. Installation & Toolchain",
     "part": "Chant Manual",
-    "headings": "Prerequisites & Toolchain Architecture Building & Installing from Source Editor Support (LSP & Formatting) Edge Cases & Diagnostics",
-    "summary": "Chant compiles on Linux and POSIX environments using the Rust toolchain to build the compiler and a standard C99 compiler (gcc or clang) to link native binaries"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Source Build & Verification Formatter & Language Server Integration Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant builds on Linux and POSIX hosts using the Rust compiler for chant itself and any ISO C99 backend compiler (gcc or clang) to emit native executables."
   },
   {
     "lang": "en",
     "url": "en/part-1-getting-started/03-first-program-and-cli.html",
     "title": "03. Getting Started & CLI",
     "part": "Chant Manual",
-    "headings": "Writing & Running Your First Program Daily CLI Reference Build Cache Behavior Edge Cases & Diagnostics",
-    "summary": "Every Chant source file uses the .chs extension and executes directly via top-level statements without mandatory boilerplate, scaling cleanly into multi-file ap"
+    "headings": "Formal Syntax Semantics & Build Cache Lowering Canonical Examples Minimal Script Check & Execution Release Build & C99 Audit Workflow Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant source files use the .chs extension and execute top-level code directly while scaling into cached multi-module ELF binaries produced by chant build."
   },
   {
     "lang": "en",
     "url": "en/part-2-fundamentals/04-lexical-structure-and-style.html",
     "title": "04. Syntax & Style",
     "part": "Chant Manual",
-    "headings": "Indentation & Block Delimiters Naming Conventions & Canonical File Order Bare Identifiers vs. String Interpolation Numeric Digit Separators Edge Cases & Diagnostics",
-    "summary": "Chant enforces significant 4-space indentation, bare identifiers in expressions, and bracketed interpolation [var] strictly inside double-quoted strings."
+    "headings": "Formal Syntax Semantics & Lexical Lowering Canonical Examples Canonical Ordering & String Interpolation Digit Separators [Spec] Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant enforces significant 4-space indentation, bare variable identifiers in expressions, and bracketed interpolation [var] strictly inside string literals."
   },
   {
     "lang": "en",
     "url": "en/part-2-fundamentals/05-variables-mutability-constants.html",
     "title": "05. Variables, mut & const",
     "part": "Chant Manual",
-    "headings": "Immutable Bindings & Strict Type Lock Explicit Mutability (mut) Compile-Time Constants & static_assert Edge Cases & Diagnostics",
-    "summary": "Every binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, and compile-time invariants use const and static"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Compile-Time Buffer Sizing & Mutation Retry Counter in Pure Helper + Bounded State Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Every local binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, while compile-time invariants use const an"
   },
   {
     "lang": "en",
     "url": "en/part-2-fundamentals/06-primitives-strings-conversions.html",
     "title": "06. Primitives & Strings",
     "part": "Chant Manual",
-    "headings": "Scalar Primitives & C99 Mapping String Interpolation & Multiline Strings Arithmetic Precedence & Short-Circuit Boolean Logic Explicit Type Conversions Edge Cases & Diagnostics",
-    "summary": "Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions."
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Explicit Conversions & Multiline Block Environment Flag Parsing With Guarded Fallback Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions, short-circuit boolean logic, and explicit conversion statements"
   },
   {
     "lang": "en",
     "url": "en/part-2-fundamentals/07-control-flow-and-loops.html",
     "title": "07. Control Flow & Loops",
     "part": "Chant Manual",
-    "headings": "Conditional Branching (if / else if / else) Range Iteration, repeat while, break & continue Standalone while, Inclusive Ranges (..=) & Membership in Edge Cases & Diagnostics",
-    "summary": "Chant enforces boolean FLAG conditions in branches and loops, eliminates fallthrough surprises, and lowers structured loops directly to zero-allocation C99 loop"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Labeled Loops, Ranges, break & continue Standalone while, Inclusive ..= & in Operator [Spec] Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant enforces strict FLAG boolean conditions on all branches and loops, provides labeled break/continue jumps, and lowers numeric ranges and slices directly to"
   },
   {
     "lang": "en",
     "url": "en/part-2-fundamentals/08-functions-and-explicit-calls.html",
     "title": "08. Tasks & call",
     "part": "Chant Manual",
-    "headings": "Why call Is Mandatory Default Parameters & Optional Named Arguments Purity Annotations & Recursion Edge Cases & Diagnostics",
-    "summary": "Chant declares functions with task and requires every call site to begin with call, keeping control transfers explicit while supporting default parameters, name"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Default Parameters, Named Arguments & Tail Recursion Mutual Recursion Across Paired Tasks Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant declares functions using task and enforces explicit call invocations on call sites, supporting default parameters, named arguments, # @pure checking, and "
   },
   {
     "lang": "en",
     "url": "en/part-3-data-modeling/09-collections-and-slices.html",
     "title": "09. Collections, Slices & Set",
     "part": "Chant Manual",
-    "headings": "LIST<T> & Empty List Type Inference Zero-Copy Slices (s[start..end]) Typed Maps & Set<T> Edge Cases & Diagnostics",
-    "summary": "Chant distinguishes heap-managed dynamic collections (LIST, typed maps) from zero-copy views (SLICE) that borrow byte ranges without heap allocation."
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Typed Empty List, Zero-Copy HTTP Header Slice & Map Counter HTTP Query Pair Splitter Using Slices Generic Set<T> Deduplication [Spec] Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant separates heap-allocated dynamic collections (LIST, typed maps, Set [Spec]) from zero-copy views (SLICE) that borrow byte ranges without heap allocation."
   },
   {
     "lang": "en",
     "url": "en/part-3-data-modeling/10-tuples-and-records.html",
     "title": "10. Tuples & Records",
     "part": "Chant Manual",
-    "headings": "Tuples & Positional Destructuring Nominal record Definitions Record Destructuring & type Aliases Edge Cases & Diagnostics",
-    "summary": "Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both lowered directly to flat C99 struct types on the sta"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Multi-Return Tuple Destructuring & Nominal Records Service Configuration Record With Pure Formatting Record Destructuring & Type Aliases [Spec] Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both compiled directly to flat stack-allocated C99 struct"
   },
   {
     "lang": "en",
     "url": "en/part-3-data-modeling/11-value-vs-mut-semantics.html",
     "title": "11. Mutability & Memory",
     "part": "Chant Manual",
-    "headings": "Stack vs. Heap Memory Model Explicit mut Parameters & C99 Pointer Lowering Edge Cases & Diagnostics",
-    "summary": "Chant passes parameters by read-only value (or read-only const T* for large records > 16 bytes) by default; modifying caller state requires explicit mut at both"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples In-Place Counter Mutation Across Tasks Combined Read-Only DTO + Mutable Metrics State Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant passes parameters as read-only values (or const T* for records > 16 bytes) by default; mutating caller data requires explicit mut at both the parameter de"
   },
   {
     "lang": "en",
     "url": "en/part-3-data-modeling/12-error-handling-and-optionality.html",
     "title": "12. Errors, Option & defer",
     "part": "Chant Manual",
-    "headings": "Optionality Without null (Option<T>) Typed Recoverable Errors (Result<T, E>) & ? Propagation Deterministic Cleanup (defer & errdefer) Edge Cases & Diagnostics",
-    "summary": "Chant eliminates null pointers and hidden exceptions: absence is modeled with Option, recoverable failures use Result, and cleanup runs deterministically via de"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Option<T> Match, Fallback & LIFO defer Result<T, E> Propagation With ? and errdefer Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant replaces null pointers and exceptions with stack-allocated Option, typed Result values, explicit propagation (? / or return), and deterministic LIFO defer"
   },
   {
     "lang": "en",
     "url": "en/part-3-data-modeling/13-tagged-unions-and-match.html",
     "title": "13. Enums & match",
     "part": "Chant Manual",
-    "headings": "Unitless enum & Exhaustive match Tagged Unions & C99 Memory Layout Edge Cases & Diagnostics",
-    "summary": "Algebraic enums let you make illegal states unrepresentable by tying payloads strictly to specific state variants and verifying exhaustiveness at compile time."
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Unitless Enum State Machine With Derive Traits Closed Dispatch Without Vtables (Explicit Enum Strategy) Tagged Union With Variant Payloads [Spec] Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant enumerations enforce exhaustive branch coverage at compile time and lower cleanly to compact C99 integers and jump tables, extending in Phase 13 to stack-"
   },
   {
     "lang": "en",
     "url": "en/part-4-architecture-and-oop/14-modules-and-visibility.html",
     "title": "14. Modules & Visibility",
     "part": "Chant Manual",
-    "headings": "Private-by-Default Encapsulation Qualified Imports & C99 Name Mangling Single-File Visibility Check Edge Cases & Diagnostics",
-    "summary": "Chant files encapsulate all symbols privately by default; cross-module APIs require explicit pub exports and qualified namespace imports via import \"...\" as ."
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Private-by-Default Module & Qualified Caller Single-File Public API Exports Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant encapsulates every module's declarations as private by default; cross-file APIs require explicit pub exports and qualified namespace imports via import \"."
   },
   {
     "lang": "en",
     "url": "en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html",
     "title": "15. Functions as Values",
     "part": "Chant Manual",
-    "headings": "Task References & Callback Signatures Explicit Closures & Capture Rules C99 Function Pointer Lowering Edge Cases & Diagnostics",
-    "summary": "Chant models higher-order callbacks, route handlers, and middleware guards via typed function values (fn(ArgTypes) -> RetType) lowered transparently to C99 func"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Route Guard Closure & Dispatch Callback [Spec] Equivalent Active Pattern: Closed Enum Strategy Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant specifies first-class function types (fn(ArgTypes) -> RetType) and explicit closures to express route handlers, callbacks, and middleware guards directly "
   },
   {
     "lang": "en",
     "url": "en/part-4-architecture-and-oop/16-hybrid-oop.html",
     "title": "16. Hybrid OOP",
     "part": "Chant Manual",
-    "headings": "Encapsulation: class, self & mut self Inheritance: extends, super & override Abstraction & Polymorphism: Static vs. dyn <Interface> Edge Cases & Diagnostics",
-    "summary": "Chant's Hybrid OOP model maps encapsulation, single inheritance, interfaces, and explicit dynamic dispatch directly onto deterministic C99 structs and static vt"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Class Encapsulation, Inheritance & dyn Dispatch [Spec] Active Data-Oriented Alternative (record + Free task + enum) Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant's Hybrid OOP specification maps encapsulation, single inheritance, interfaces, and explicit dynamic polymorphism directly onto deterministic C99 structs a"
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/17-testing-and-verification.html",
     "title": "17. Testing & Verification",
     "part": "Chant Manual",
-    "headings": "Inline test Blocks & Zero Release Overhead Assertions & Edge-Case Coverage Edge Cases & Diagnostics",
-    "summary": "Chant embeds unit tests directly inside .chs files using test \"...\" blocks and assert_eq / assert, verified with AddressSanitizer and UndefinedBehaviorSanitizer"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Boundary Testing Pure Validation Tasks Testing Mutable Record State & Sanitizer Execution Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant embeds unit tests and micro-benchmarks directly inside .chs files via test \"...\" and bench \"...\" blocks, linking AddressSanitizer and UndefinedBehaviorSan"
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/18-standard-library-reference.html",
     "title": "18. Standard Library",
     "part": "Chant Manual",
-    "headings": "Core Built-in Primitives Standard Library Modules (stdlib/std/) Ecosystem Libraries (chant-lib/) & Spec Collections Runnable Example",
-    "summary": "Chant pairs zero-bloat compiler built-ins (filesystem, environment, subprocess, text operations) with modular stdlib packages under stdlib/std/ and companion li"
+    "headings": "Formal Syntax Semantics & C99 Lowering Canonical Examples Built-in Environment, Filesystem Probes & String Splitting Shell-Free Subprocess Execution & Glob Scanning Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant combines zero-overhead compiler built-ins (filesystem, environment, subprocess, formatting, slices) with modular packages under stdlib/std/ and companion "
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html",
     "title": "19. Web (chs-fwww)",
     "part": "Chant Manual",
-    "headings": "Request Lifecycle & Architecture Routing, Multiline SQL & render_page Static Vanilla CSS Assets Edge Cases & Diagnostics",
-    "summary": "chs-fwww is Chant's lightweight SQL-first web framework featuring explicit CGI/HTTP routing, ?-parameterized SQLite/network queries, view rendering via named ar"
+    "headings": "Formal Syntax Semantics & Request Lifecycle Canonical Examples Route Handler With Multiline Parameterized SQL & render_page Static Vanilla CSS Asset & CLI Build Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "chs-fwww is Chant's SQL-first web framework providing CGI/HTTP request routing, explicit ?-parameterized SQLite queries, named-argument HTML rendering, and vani"
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html",
     "title": "20. Diagnostics & Lints",
     "part": "Chant Manual",
-    "headings": "Semantic & Safety Errors (E001–E026) Strict Lints (W001–W014) Broken → Explained → Fixed Examples [E006] Command Injection Shield Scoped Lint Suppression",
-    "summary": "Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints"
+    "headings": "Formal Syntax Semantics & Strict Lint Policy Canonical Examples Broken → Reason → Fixed: Command Injection Shield ([E006]) Scoped Suppression on Intentionally Unused Helpers Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes (E001–E026) Quick Reference: Strict Lints (W001–W014)",
+    "summary": "Chant diagnostics emit exact file:line:col source spans formatted into What / Why / Fix explanations. Hard errors (E001–E026) block all builds; strict lints (W0"
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html",
     "title": "21. C99 Lowering & Internals",
     "part": "Chant Manual",
-    "headings": "Construct-to-C99 Translation Table Memory Layout Architecture Diagrams Arena Discipline & Binary Size Engineering",
-    "summary": "Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), deterministic stack usage, a"
+    "headings": "Formal Inspection Syntax Semantics & Memory Layout Architecture Canonical Examples Inspecting Generated C99 & Struct Memory Maps Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Chant lowers high-level safety abstractions directly into transparent, dependency-free ISO C99 code designed for compact binaries (~200–500 KB), predictable sta"
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/22-cheat-sheet.html",
     "title": "22. 1-Page Cheat Sheet",
     "part": "Chant Manual",
-    "headings": "Syntax Essentials CLI Commands",
-    "summary": "Concise daily reference for Chant syntax, types, operators, loops, error propagation, and CLI commands."
+    "headings": "Formal Syntax Semantics & Core Rules Canonical Examples Complete Minimal CLI Service Snippet CLI Workflow Summary Edge Cases & Subtle Behavior Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Dense daily lookup covering Chant declarations, type constructors, loops, error guards, module exports, and CLI commands."
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/23-rosetta-stone.html",
     "title": "23. Rosetta Stone",
     "part": "Chant Manual",
-    "headings": "Side-by-Side Comparison Complete Program Comparison",
-    "summary": "Quick cross-language translation guide mapping familiar Python, C, and Go idioms to Chant's explicit, zero-magic C99 constructs."
+    "headings": "Formal Comparison Matrix Semantics & Mental Model Differences Canonical Examples Safe Division With Optionality CLI Port Validation With In-Place State Mutation Edge Cases & Migration Pitfalls Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Cross-language comparison mapping familiar Python, C99, and Go constructs directly to Chant syntax, explicit mutability, and underlying C99 memory semantics."
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html",
     "title": "24. Formal Grammar (EBNF)",
     "part": "Chant Manual",
-    "headings": "Top-Level Program & Declarations Tasks, Types & Statements Expressions & Operator Precedence",
-    "summary": "Extended Backus-Naur Form specification for Chant's canonical module structure, declarations, statements, types, and expressions."
+    "headings": "Formal Syntax: Modules & Type Declarations Semantics: Statements & Type Expressions Canonical Examples Grammar Derivation: Typed Declaration & Exhaustive Branch Grammar Derivation: Defaulted Parameters & Pure Recursion Edge Cases & Subtle Grammar Rules Compiler Diagnostics & Fixes Quick Reference: Operator Precedence",
+    "summary": "Extended Backus-Naur Form grammar specifying Chant module items, declarations, statements, type expressions, and operator precedence across Phases 1–14."
   },
   {
     "lang": "en",
     "url": "en/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html",
     "title": "25. Migration & Changelog",
     "part": "Chant Manual",
-    "headings": "Canonical Style Guide (chant fmt) Migration Notes 1. Legacy Bracketed Variables Outside Strings 2. Loop Skip Keyword (skip → continue) Changelog & Versioning",
-    "summary": "Canonical formatting enforced by chant fmt, practical guidance for upgrading legacy Chant scripts, and release history grounded in chant-lang."
+    "headings": "Formal Style Rules Semantics & Migration Mechanics 1. Legacy Bracketed Variables Outside Strings 2. Loop Skip Keyword (skip → continue) Canonical Examples Modern Formatted Style Automated Style Gate Edge Cases & Changelog Compiler Diagnostics & Fixes Quick Reference",
+    "summary": "Canonical formatting enforced by chant fmt, deterministic migration rules for upgrading older .chs scripts, and release history aligned with chant-lang."
   },
   {
     "lang": "id",
     "url": "id/part-1-getting-started/01-overview-and-philosophy.html",
     "title": "01. Ikhtisar & Filosofi",
     "part": "Manual Chant",
-    "headings": "Alur Kontrol Eksplisit Tanpa Sihir Kompilasi C99 Langsung & Disiplin Memori Contoh Kanonis Kasus Tepi & Diagnostik",
-    "summary": "Chant (.chs) adalah bahasa pemrograman skrip dan sistem yang diperiksa secara statis dan dikompilasi langsung ke C99 portabel serta biner native berukuran ringk"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Pemanggilan Task Minimal Pemeriksa Port CLI Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant (.chs) adalah bahasa skrip dan sistem yang diperiksa secara statis, dikompilasi langsung ke C99 portabel, dan di-link terhadap libc standar menjadi biner "
   },
   {
     "lang": "id",
     "url": "id/part-1-getting-started/02-installation-and-setup.html",
     "title": "02. Instalasi & Toolchain",
     "part": "Manual Chant",
-    "headings": "Prasyarat & Arsitektur Toolchain Membangun & Memasang dari Source Dukungan Editor (LSP & Formatter) Kasus Tepi & Diagnostik",
-    "summary": "Chant dikompilasi di Linux dan lingkungan POSIX menggunakan toolchain Rust untuk membangun compiler serta compiler C99 standar (gcc atau clang) untuk menghasilk"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Build dari Source & Verifikasi Formatter & Language Server Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant dibangun di Linux dan sistem POSIX menggunakan toolchain Rust untuk compiler chant serta compiler C99 standar (gcc atau clang) untuk linking biner native."
   },
   {
     "lang": "id",
     "url": "id/part-1-getting-started/03-first-program-and-cli.html",
     "title": "03. Memulai & CLI",
     "part": "Manual Chant",
-    "headings": "Menulis & Menjalankan Program Pertama Referensi CLI Harian Perilaku Build Cache Kasus Tepi & Diagnostik",
-    "summary": "Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin"
+    "headings": "Sintaks Formal Semantik & Cache Kompilasi Contoh Kanonis Validasi & Eksekusi Skrip Minimal Build Rilis & Audit C99 Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Berkas sumber Chant berekstensi .chs menjalankan kode tingkat atas secara langsung serta dapat dikompilasi menjadi biner ELF tercache lewat chant build."
   },
   {
     "lang": "id",
     "url": "id/part-2-fundamentals/04-lexical-structure-and-style.html",
     "title": "04. Sintaks & Gaya",
     "part": "Manual Chant",
-    "headings": "Indentasi & Pembatas Blok Konvensi Penamaan & Urutan Berkas Kanonis Pengenal Polos vs. Interpolasi String Pemisah Digit Numerik Kasus Tepi & Diagnostik",
-    "summary": "Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi kurung siku [var] secara ketat di dalam string."
+    "headings": "Sintaks Formal Semantik & Lowering Leksikal Contoh Kanonis Urutan Berkas & Interpolasi Pemisah Digit Numerik [Spec] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi [var] secara ketat di dalam literal string."
   },
   {
     "lang": "id",
     "url": "id/part-2-fundamentals/05-variables-mutability-constants.html",
     "title": "05. Variabel, mut & const",
     "part": "Manual Chant",
-    "headings": "Variabel Imutabel & Penguncian Tipe Ketat Mutabilitas Eksplisit (mut) Konstanta Kompilasi & static_assert Kasus Tepi & Diagnostik",
-    "summary": "Setiap pengikatan variabel di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang dapat diubah wajib memakai mut, sedangkan invarian "
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Kapasitas Buffer Kompilasi & Mutasi Penghitung Retry dengan Batas Kompilasi Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Setiap variabel lokal di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang diubah mewajibkan mut, sedangkan invarian kompilasi mema"
   },
   {
     "lang": "id",
     "url": "id/part-2-fundamentals/06-primitives-strings-conversions.html",
     "title": "06. Primitif & String",
     "part": "Manual Chant",
-    "headings": "Tipe Primitif Skalar & Lowering C99 Interpolasi & String Multibaris Presedensi Aritmetika & Logika Short-Circuit Konversi Tipe Eksplisit Kasus Tepi & Diagnostik",
-    "summary": "Chant menyediakan tiga tipe skalar utama—TEXT, NUMBER, dan FLAG—tanpa koersi tipe implisit dan mewajibkan konversi eksplisit."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Konversi Eksplisit & String Multibaris Parsing Konfigurasi Env dengan Fallback Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menyediakan tiga tipe skalar—TEXT, NUMBER, dan FLAG—tanpa koersi implisit, dengan logika short-circuit dan pernyataan konversi eksplisit."
   },
   {
     "lang": "id",
     "url": "id/part-2-fundamentals/07-control-flow-and-loops.html",
     "title": "07. Alur Kontrol & Loop",
     "part": "Manual Chant",
-    "headings": "Percabangan (if / else if / else) Rentang, repeat while, break & continue while Mandiri, Rentang Inklusif (..=) & Operator in Kasus Tepi & Diagnostik",
-    "summary": "Chant mewajibkan kondisi bertipe FLAG pada percabangan dan perulangan, mencegah truthiness implisit, dan menurunkan loop ke C99 tanpa alokasi tambahan."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Loop Berlabel, Rentang, break & continue while Mandiri, Rentang ..= & Operator in [Spec] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant mewajibkan kondisi bertipe FLAG pada seluruh cabang dan loop, menyediakan lompatan berlabel break/continue, serta menurunkan rentang ke loop C99 tanpa alo"
   },
   {
     "lang": "id",
     "url": "id/part-2-fundamentals/08-functions-and-explicit-calls.html",
     "title": "08. Task & call",
     "part": "Manual Chant",
-    "headings": "Mengapa call Wajib Parameter Default & Argumen Bernama Anotasi Kemurnian & Rekursi Kasus Tepi & Diagnostik",
-    "summary": "Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Parameter Default, Argumen Bernama & Rekursi Ekor Rekursi Saling Memanggil (Mutual Recursion) Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant mendeklarasikan fungsi dengan task dan mewajibkan call pada titik pemanggilan, dengan dukungan parameter default, argumen bernama, audit # @pure, dan opti"
   },
   {
     "lang": "id",
     "url": "id/part-3-data-modeling/09-collections-and-slices.html",
     "title": "09. Koleksi, Slice & Set",
     "part": "Manual Chant",
-    "headings": "LIST<T> & Inferensi List Kosong Slice Zero-Copy (s[start..end]) Map Bertipe & Set<T> Kasus Tepi & Diagnostik",
-    "summary": "Chant memisahkan koleksi dinamis di heap (LIST, map bertipe) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis List Kosong Terinferensi, Slice Header HTTP & Map Counter Pemecahan CSV dengan Indeks Iterasi Deduplikasi Set<T> Generik [Spec] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant memisahkan koleksi dinamis di heap (LIST, map bertipe, Set [Spec]) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap."
   },
   {
     "lang": "id",
     "url": "id/part-3-data-modeling/10-tuples-and-records.html",
     "title": "10. Tuple & Record",
     "part": "Manual Chant",
-    "headings": "Tuple & Destrukturisasi Posisional Definisi record Nominal Destrukturisasi Record & Alias type Kasus Tepi & Diagnostik",
-    "summary": "Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal; keduanya diturunkan langsung ke struct C99 datar di stack."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Destrukturisasi Tuple & Record Nominal Record Konfigurasi Database & Helper Murni Destrukturisasi Kurung Kurawal & Alias type [Spec] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal yang diturunkan ke struct C99 datar di stack."
   },
   {
     "lang": "id",
     "url": "id/part-3-data-modeling/11-value-vs-mut-semantics.html",
     "title": "11. Mutabilitas & Memori",
     "part": "Manual Chant",
-    "headings": "Model Memori Stack vs. Heap Parameter mut Eksplisit & Pointer C99 Kasus Tepi & Diagnostik",
-    "summary": "Chant mengirim argumen secara nilai read-only (atau const T* untuk record > 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Mutasi Counter di Tempat Kombinasi DTO Read-Only & State Metrik Mutabel Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant mengirim argumen secara read-only (atau const T* untuk record > 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi parameter dan t"
   },
   {
     "lang": "id",
     "url": "id/part-3-data-modeling/12-error-handling-and-optionality.html",
     "title": "12. Error, Option & defer",
     "part": "Manual Chant",
-    "headings": "Opsionalitas Tanpa null (Option<T>) Error Bertipe (Result<T, E>) & Propagasi ? Pembersihan Deterministik (defer & errdefer) Kasus Tepi & Diagnostik",
-    "summary": "Chant menghilangkan pointer null dan exception tersembunyi: ketiadaan nilai dimodelkan lewat Option, kegagalan terpulihkan memakai Result, dan pembersihan berja"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Option<T> Match, Fallback & defer LIFO Propagasi Result<T, E> dengan ? dan errdefer Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menggantikan pointer null dan exception dengan Option, Result bertipe, propagasi eksplisit (? / or return), dan pembersihan LIFO defer."
   },
   {
     "lang": "id",
     "url": "id/part-3-data-modeling/13-tagged-unions-and-match.html",
     "title": "13. Enum & match",
     "part": "Manual Chant",
-    "headings": "enum Tanpa Payload & Exhaustive match Tagged Union & Tata Letak Memori C99 Kasus Tepi & Diagnostik",
-    "summary": "Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Mesin Status Enum dengan Trait Derive Dispatch Tertutup Tanpa Vtable Tagged Union Berpayload [Spec] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Enumerasi Chant menegakkan kelengkapan cabang saat kompilasi dan diturunkan menjadi integer C99 ringkas serta jump table switch, termasuk dukungan tagged union "
   },
   {
     "lang": "id",
     "url": "id/part-4-architecture-and-oop/14-modules-and-visibility.html",
     "title": "14. Modul & Visibilitas",
     "part": "Manual Chant",
-    "headings": "Enkapsulasi Privat Secara Bawaan Impor Terkualifikasi & Mangling Nama C99 Contoh Ekspor Publik Tunggal Kasus Tepi & Diagnostik",
-    "summary": "Setiap berkas Chant menyembunyikan simbolnya secara privat secara bawaan; API lintas modul mewajibkan ekspor pub dan impor bernama lewat import \"...\" as ."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Modul Privat Bawaan & Pemanggil Terkualifikasi Ekspor Publik Satu Berkas Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Setiap modul Chant menjaga deklarasinya bersifat privat secara bawaan; API lintas berkas wajib diekspor memakai pub dan diimpor dengan alias via import \"...\" as"
   },
   {
     "lang": "id",
     "url": "id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html",
     "title": "15. Fungsi sebagai Nilai",
     "part": "Manual Chant",
-    "headings": "Referensi Task & Signature Callback Closure Eksplisit & Aturan Capture Lowering Function Pointer C99 Kasus Tepi & Diagnostik",
-    "summary": "Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -> RetType) yang diturunkan secara transparan ke funct"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Route Guard Closure & Callback Dispatch [Spec] Pola Aktif Setara: Strategi Enum Tertutup Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menetapkan tipe fungsi first-class (fn(ArgTypes) -> RetType) dan closure eksplisit untuk menulis route handler, callback, dan middleware guard di atas poi"
   },
   {
     "lang": "id",
     "url": "id/part-4-architecture-and-oop/16-hybrid-oop.html",
     "title": "16. OOP Hibrida",
     "part": "Manual Chant",
-    "headings": "Enkapsulasi: class, self & mut self Pewarisan: extends, super & override Abstraksi & Polimorfisme: Dispatch Statis vs. dyn <Interface> Kasus Tepi & Diagnostik",
-    "summary": "Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Enkapsulasi Kelas, Pewarisan & Dispatch dyn [Spec] Alternatif Aktif Berbasis Data (record + task) Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Spesifikasi OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan polimorfisme dinamis eksplisit ke struct C99 serta vtable statis tanpa al"
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/17-testing-and-verification.html",
     "title": "17. Pengujian & Verifikasi",
     "part": "Manual Chant",
-    "headings": "Blok test Inline & Nol Biaya Produksi Asersi & Cakupan Kasus Tepi Kasus Tepi & Diagnostik",
-    "summary": "Chant menyematkan unit test langsung di berkas .chs lewat blok test \"...\" dan assert_eq / assert, yang dapat diverifikasi dengan AddressSanitizer dan UBSan lewa"
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Uji Batas Tugas Murni Uji Mutasi Record & Eksekusi Sanitizer Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menyematkan unit test dan micro-benchmark langsung di berkas .chs lewat blok test \"...\" dan bench \"...\", serta mengaktifkan AddressSanitizer dan UBSan lew"
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/18-standard-library-reference.html",
     "title": "18. Pustaka Standar",
     "part": "Manual Chant",
-    "headings": "Primitif Built-in Inti Modul Pustaka Standar (stdlib/std/) Pustaka Ekosistem (chant-lib/) & Spesifikasi Contoh Dapat Dijalankan",
-    "summary": "Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/."
+    "headings": "Sintaks Formal Semantik & Lowering C99 Contoh Kanonis Probe Sistem Berkas, Env & Pemecahan String Eksekusi Subproses Bebas Shell & Pencarian Glob Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, format, slice) dengan modul di stdlib/std/ serta pustaka ekosistem di chant-lib/."
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html",
     "title": "19. Web (chs-fwww)",
     "part": "Manual Chant",
-    "headings": "Siklus Permintaan & Arsitektur Routing, SQL Multibaris & render_page Integrasi CSS Statis Murni Kasus Tepi & Diagnostik",
-    "summary": "chs-fwww adalah framework web SQL-first ringan untuk Chant yang memadukan routing CGI/HTTP eksplisit, query SQL terparameterisasi ?, rendering view berargumen b"
+    "headings": "Sintaks Formal Semantik & Siklus Permintaan Contoh Kanonis Route Handler dengan SQL Multibaris & render_page Aset CSS Statis & Pengujian CLI Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "chs-fwww adalah framework web SQL-first Chant untuk routing CGI/HTTP, query SQLite berparameter ?, rendering HTML berargumen bernama, dan penyajian CSS statis t"
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html",
     "title": "20. Diagnostik & Lint",
     "part": "Manual Chant",
-    "headings": "Error Semantik & Keamanan (E001–E026) Lint Ketat (W001–W014) Contoh Salah → Penjelasan → Perbaikan [E006] Pelindung Injeksi Perintah Penekanan Lint Lokal",
-    "summary": "Diagnostik Chant melaporkan lokasi akurat file:line:col dengan struktur standar What / Why / Fix. Error keras (E001–E026) menghentikan kompilasi, sedangkan lint"
+    "headings": "Sintaks Formal Semantik & Kebijakan Strict Lint Contoh Kanonis Salah → Alasan → Perbaikan: Pelindung Injeksi Perintah ([E006]) Penekanan Lint Lokal dengan #[allow(W001)] Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan (E001–E026) Referensi Cepat: Lint Ketat (W001–W014)",
+    "summary": "Diagnostik Chant melaporkan lokasi file:line:col dengan struktur What / Why / Fix. Error keras (E001–E026) memblokir seluruh build; lint ketat (W001–W014) menja"
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html",
     "title": "21. Lowering C99 & Internal",
     "part": "Manual Chant",
-    "headings": "Tabel Pemetaan Konstruksi ke C99 Diagram Tata Letak Memori C99 Disiplin Arena & Ukuran Biner",
-    "summary": "Chant menurunkan abstraksi aman ke kode C99 transparan bebas dependensi demi biner ringkas (~200–500 KB), alokasi stack terprediksi, dan optimasi compiler C."
+    "headings": "Sintaks Inspeksi Formal Semantik & Arsitektur Tata Letak Memori Contoh Kanonis Inspeksi Kode C99 & Peta Memori Struct Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Chant menurunkan abstraksi bahasa ke kode ISO C99 yang transparan dan bebas dependensi eksternal untuk biner ringkas (~200–500 KB), tata letak stack determinist"
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/22-cheat-sheet.html",
     "title": "22. Lembar Contekan",
     "part": "Manual Chant",
-    "headings": "Ringkasan Sintaks Perintah CLI",
-    "summary": "Referensi cepat harian untuk sintaks Chant, tipe data, operator, perulangan, penanganan error, dan perintah CLI."
+    "headings": "Sintaks Formal Semantik & Aturan Inti Contoh Kanonis Skrip Layanan Minimal Lengkap Ringkasan Alur CLI Kasus Tepi & Perilaku Khusus Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Referensi padat harian untuk deklarasi Chant, tipe data, loop, guard error, ekspor modul, dan perintah CLI."
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/23-rosetta-stone.html",
     "title": "23. Batu Rosetta",
     "part": "Manual Chant",
-    "headings": "Perbandingan Berdampingan Contoh Program Ringkas",
-    "summary": "Panduan perbandingan lintas bahasa dari idiom Python, C, dan Go menuju konstruksi C99 Chant yang eksplisit dan bebas sihir."
+    "headings": "Matriks Perbandingan Formal Perbedaan Semantik & Model Memori Contoh Kanonis Pembagian Aman dengan Option<NUMBER> Mutasi Struct Metrik di Tempat Kasus Tepi & Kebiasaan Bahasa Asal Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Perbandingan lintas bahasa yang memetakan idiom Python, C99, dan Go langsung ke sintaks Chant, mutabilitas eksplisit, dan semantik memori C99."
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html",
     "title": "24. Tata Bahasa EBNF",
     "part": "Manual Chant",
-    "headings": "Program & Deklarasi Tingkat Atas Task, Tipe & Pernyataan Ekspresi & Presedensi Operator",
-    "summary": "Spesifikasi Extended Backus-Naur Form untuk struktur modul kanonis, deklarasi, pernyataan, tipe, dan ekspresi bahasa Chant."
+    "headings": "Sintaks Formal: Modul & Deklarasi Tipe Semantik: Pernyataan & Ekspresi Tipe Contoh Kanonis Derivasi Tata Bahasa: Enum & Branch Lengkap Derivasi Tata Bahasa: Parameter Default & Rekursi Kasus Tepi & Aturan Tata Bahasa Khusus Diagnostik Compiler & Perbaikan Referensi Cepat: Presedensi Operator",
+    "summary": "Spesifikasi Extended Backus-Naur Form untuk item modul, deklarasi, pernyataan, ekspresi tipe, dan presedensi operator Chant pada Fase 1–14."
   },
   {
     "lang": "id",
     "url": "id/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html",
     "title": "25. Migrasi & Riwayat",
     "part": "Manual Chant",
-    "headings": "Panduan Gaya Kanonis (chant fmt) Catatan Migrasi 1. Variabel Kurung Siku di Luar String 2. Kata Kunci Pelompatan Loop (skip → continue) Riwayat Perubahan & Versi",
-    "summary": "Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip Chant lama, serta catatan rilis sesuai repositori chant-lang."
+    "headings": "Sintaks Gaya Formal Semantik & Mekanisme Migrasi 1. Variabel Kurung Siku di Luar String 2. Kata Kunci Pelompatan Loop (skip → continue) Contoh Kanonis Gaya Format Modern Gerbang Format Otomatis Kasus Tepi & Riwayat Rilis Diagnostik Compiler & Perbaikan Referensi Cepat",
+    "summary": "Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip .chs lama, serta riwayat rilis yang selaras dengan chant-lang."
   }
 ]

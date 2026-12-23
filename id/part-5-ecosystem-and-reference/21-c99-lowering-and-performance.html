@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>21. Lowering C99 &amp; Internal — Chant Documentation</title>
-  <meta name="description" content="Chant menurunkan abstraksi aman ke kode C99 transparan bebas dependensi demi biner ringkas (~200–500 KB), alokasi stack terprediksi, dan optimasi compiler C.">
+  <meta name="description" content="Chant menurunkan abstraksi bahasa ke kode ISO C99 yang transparan dan bebas dependensi eksternal untuk biner ringkas (~200–500 KB), tata letak stack determinist">
   <meta property="og:title" content="21. Lowering C99 &amp; Internal — Chant Documentation">
-  <meta property="og:description" content="Chant menurunkan abstraksi aman ke kode C99 transparan bebas dependensi demi biner ringkas (~200–500 KB), alokasi stack terprediksi, dan optimasi compiler C.">
+  <meta property="og:description" content="Chant menurunkan abstraksi bahasa ke kode ISO C99 yang transparan dan bebas dependensi eksternal untuk biner ringkas (~200–500 KB), tata letak stack determinist">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
@@ -74,27 +74,16 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>21. Lowering C99 &amp; Internal Memori</h1>
-<p class="lead">Chant menurunkan abstraksi aman ke kode C99 transparan bebas dependensi demi biner ringkas (~200&ndash;500 KB), alokasi stack terprediksi, dan optimasi compiler C.</p>
+<p class="lead">Chant menurunkan abstraksi bahasa ke kode ISO C99 yang transparan dan bebas dependensi eksternal untuk biner ringkas (~200&ndash;500 KB), tata letak stack deterministik, dan build rilis nol-overhead.</p>
 
-<h2 id="tabel-pemetaan-konstruksi-ke-c99">Tabel Pemetaan Konstruksi ke C99</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Konstruksi Chant</th><th>Keluaran C99</th><th>Catatan Optimasi</th></tr></thead>
-    <tbody>
-      <tr><td><code>NUMBER</code> / <code>FLAG</code> / <code>TEXT</code></td><td><code>double</code>, <code>bool</code>, <code>const char *</code></td><td>Literal string dideduplikasi di <code>.rodata</code></td></tr>
-      <tr><td><code>SLICE</code> (<code>s[a..b]</code>)</td><td><code>ChantSlice { const char *ptr; size_t len; }</code></td><td>View pointer+panjang tanpa salinan; BCE pada loop <code>each</code></td></tr>
-      <tr><td><code>record</code> / <code>(T1, T2)</code></td><td><code>typedef struct { ... }</code></td><td>Dialokasikan di stack; record &gt; 16 B dikirim via <code>const T*</code></td></tr>
-      <tr><td><code>mut param: T</code></td><td><code>T * CHANT_RESTRICT param</code></td><td>Bebas aliasing untuk optimasi vektor/register</td></tr>
-      <tr><td><code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code></td><td>Struct nilai C99 / niche tag</td><td>Nol alokasi heap</td></tr>
-      <tr><td><code>enum</code> + <code>match</code></td><td>Enum <code>uint8_t</code> + <code>switch</code> C</td><td>Jump table O(1)</td></tr>
-      <tr><td>Tail-call <code>task</code></td><td><code>goto __chant_tail_start;</code></td><td>Ruang stack konstan untuk rekursi ekor</td></tr>
-      <tr><td><code>Unit</code> / <code>()</code></td><td>Dihilangkan (0 byte)</td><td>Parameter ZST dihapus dari signature C</td></tr>
-    </tbody>
-  </table>
-</div>
+<h2 id="sintaks-inspeksi-formal">Sintaks Inspeksi Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>cli</span></span></div>
+<pre><code class="language-bash">chant build --emit-c &lt;file.chs&gt;
+chant inspect [--map] [--c] &lt;file.chs&gt; [&lt;Type|fn&gt;]
+chant peek &lt;file.chs&gt; --to ir|rust [--raw]</code></pre></div>
 
-<h2 id="diagram-tata-letak-memori-c99">Diagram Tata Letak Memori C99</h2>
-<p>Keempat diagram berikut merangkum pemetaan DTO nilai, list dinamis, pewarisan tunggal, tagged enum, dan dispatch dinamis di atas struct C99 standar.</p>
+<h2 id="semantik-arsitektur-tata-letak-memori">Semantik &amp; Arsitektur Tata Letak Memori</h2>
+<p>Chant meniadakan garbage collector, mesin virtual, dan inisialisasi berat <code>stdio</code>. Tipe agregat tetap (<code>record</code>, tuple, <code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>) berada di stack C99; list dinamis memakai arena demand-paged <code>mmap</code>/<code>VirtualAlloc</code> yang direset antar iterasi loop read-only; rekursi ekor diturunkan menjadi <code>goto __chant_tail_start;</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Tata letak memori Stack vs Heap">
@@ -116,7 +105,7 @@
     <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Tanpa salinan heap ekstra</text>
     <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
   </svg>
-  <figcaption>Gambar 21.1 &mdash; Tipe nilai di stack (<code>record</code>, tuple, <code>Option</code>) vs. buffer <code>LIST</code> dan <code>SLICE</code> zero-copy.</figcaption>
+  <figcaption>Gambar 21.1 &mdash; Tipe nilai di stack vs. buffer <code>LIST</code> dan <code>SLICE</code> zero-copy.</figcaption>
 </figure>
 
 <figure class="diagram">
@@ -176,13 +165,58 @@
   <figcaption>Gambar 21.4 &mdash; Dispatch statis vs. fat pointer <code>dyn &lt;Interface&gt;</code> (<code>void *data</code> + <code>VTable *vtable</code>).</figcaption>
 </figure>
 
-<h2 id="disiplin-arena-ukuran-biner">Disiplin Arena &amp; Ukuran Biner</h2>
-<p>Runtime Chant meminimalisir ketergantungan <code>stdio</code> dan memakai halaman demand-paged arena (<code>mmap</code> / <code>VirtualAlloc</code>). Loop murni otomatis menyisipkan <code>chant_arena_mark()</code> / <code>chant_arena_reset()</code> agar pemakaian RAM tetap datar.</p>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="inspeksi-kode-c99-peta-memori-struct">Inspeksi Kode C99 &amp; Peta Memori Struct</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record PacketHeader:
+    magic: NUMBER
+    seq: NUMBER
+    flags: FLAG
+
+#[inline(always)]
+# @pure
+task packet_sum(h: PacketHeader) -&gt; NUMBER:
+    return [h.magic] + [h.seq]
+
+hdr: PacketHeader(magic: 42, seq: 1, flags: true)
+s: call packet_sum([hdr])
+show "seq=[hdr.seq] sum=[s]"</code></pre></div>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant inspect --map packet.chs PacketHeader
+chant build --release --strip --emit-c packet.chs</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
 <ul>
-  <li><strong>Build rilis (<code>--release</code>):</strong> Mengaktifkan <code>-O3 -flto -ffunction-sections -fdata-sections -Wl,--gc-sections</code> serta menanggalkan blok <code>test</code> dan <code>bench</code>.</li>
-  <li><strong>Biner ultra-ringkas (<code>--size --strip --musl</code>):</strong> Menghasilkan ELF statis minimalis dengan <code>musl</code> bila tersedia.</li>
-  <li><strong>Audit C99:</strong> Gunakan <code>--emit-c &lt;file.chs&gt;</code> untuk membaca keluaran C99 lengkap dengan direktif <code>#line</code>.</li>
+  <li><strong>Eliminasi ZST:</strong> Tipe unit <code>()</code> menempati 0 byte dan dihilangkan dari parameter fungsi C.</li>
+  <li><strong>Atribut alignment:</strong> <code>#[align(N)]</code> mewajibkan pangkat dua; <code>#[packed]</code> menekan peringatan padding <code>[W007]</code>.</li>
 </ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pemicu</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>W007</code></td><td>Field kecil sebelum field 8 B</td><td>Padding alignment internal</td><td>Urutkan field terbesar dahulu atau pakai <code>#[packed]</code></td></tr>
+      <tr><td><code>W008</code></td><td>Alokasi arena di dalam loop</td><td>Pertumbuhan heap per iterasi</td><td>Pindahkan alokasi ke luar loop</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Konstruksi Chant</th><th>Keluaran C99</th><th>Catatan Optimasi</th></tr></thead>
+    <tbody>
+      <tr><td><code>NUMBER</code> / <code>FLAG</code> / <code>TEXT</code></td><td><code>double</code>, <code>bool</code>, <code>const char *</code></td><td>Literal string dideduplikasi di <code>.rodata</code></td></tr>
+      <tr><td><code>SLICE</code> (<code>s[a..b]</code>)</td><td><code>ChantSlice { const char *ptr; size_t len; }</code></td><td>View pointer+panjang; BCE di loop <code>each</code></td></tr>
+      <tr><td><code>record</code> / <code>(T1, T2)</code></td><td><code>typedef struct { ... }</code></td><td>Alokasi stack; &gt; 16 B dikirim via <code>const T*</code></td></tr>
+      <tr><td><code>mut param: T</code></td><td><code>T * CHANT_RESTRICT param</code></td><td>Hint tanpa aliasing untuk in-place mutation</td></tr>
+      <tr><td><code>enum</code> + <code>match</code></td><td>Enum <code>uint8_t</code> + <code>switch</code> C</td><td>Jump table O(1)</td></tr>
+      <tr><td>Tail-call <code>task</code></td><td><code>goto __chant_tail_start;</code></td><td>Ruang stack konstan</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">&larr; Sebelumnya: 20. Diagnostik &amp; Lint</a>
@@ -195,9 +229,13 @@
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#tabel-pemetaan-konstruksi-ke-c99">Tabel Pemetaan Konstruksi ke C99</a></li>
-<li class="toc-h2"><a href="#diagram-tata-letak-memori-c99">Diagram Tata Letak Memori C99</a></li>
-<li class="toc-h2"><a href="#disiplin-arena-ukuran-biner">Disiplin Arena &amp; Ukuran Biner</a></li>
+<li class="toc-h2"><a href="#sintaks-inspeksi-formal">Sintaks Inspeksi Formal</a></li>
+<li class="toc-h2"><a href="#semantik-arsitektur-tata-letak-memori">Semantik &amp; Arsitektur Tata Letak Memori</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#inspeksi-kode-c99-peta-memori-struct">Inspeksi Kode C99 &amp; Peta Memori Struct</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

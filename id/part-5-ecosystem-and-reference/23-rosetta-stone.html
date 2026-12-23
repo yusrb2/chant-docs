@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>23. Batu Rosetta — Chant Documentation</title>
-  <meta name="description" content="Panduan perbandingan lintas bahasa dari idiom Python, C, dan Go menuju konstruksi C99 Chant yang eksplisit dan bebas sihir.">
+  <meta name="description" content="Perbandingan lintas bahasa yang memetakan idiom Python, C99, dan Go langsung ke sintaks Chant, mutabilitas eksplisit, dan semantik memori C99.">
   <meta property="og:title" content="23. Batu Rosetta — Chant Documentation">
-  <meta property="og:description" content="Panduan perbandingan lintas bahasa dari idiom Python, C, dan Go menuju konstruksi C99 Chant yang eksplisit dan bebas sihir.">
+  <meta property="og:description" content="Perbandingan lintas bahasa yang memetakan idiom Python, C99, dan Go langsung ke sintaks Chant, mutabilitas eksplisit, dan semantik memori C99.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/23-rosetta-stone.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/23-rosetta-stone.html">
@@ -73,28 +73,32 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22b. Batu Rosetta (Chant vs. Python / C / Go)</h1>
-<p class="lead">Panduan perbandingan lintas bahasa dari idiom Python, C, dan Go menuju konstruksi C99 Chant yang eksplisit dan bebas sihir.</p>
+        <h1>23. Batu Rosetta (Chant vs. C99 / Go / Python)</h1>
+<p class="lead">Perbandingan lintas bahasa yang memetakan idiom Python, C99, dan Go langsung ke sintaks Chant, mutabilitas eksplisit, dan semantik memori C99.</p>
 
-<h2 id="perbandingan-berdampingan">Perbandingan Berdampingan</h2>
+<h2 id="matriks-perbandingan-formal">Matriks Perbandingan Formal</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Konsep</th><th>Chant</th><th>Python</th><th>C99</th><th>Go</th></tr></thead>
+    <thead><tr><th>Konsep</th><th>Chant</th><th>C99</th><th>Go</th><th>Python</th></tr></thead>
     <tbody>
-      <tr><td>Variabel imutabel</td><td><code>x: 42</code></td><td><code>x = 42</code> (mutabel)</td><td><code>const double x = 42;</code></td><td><code>const x = 42</code></td></tr>
-      <tr><td>Variabel mutabel</td><td><code>mut n: 0</code></td><td><code>n = 0</code></td><td><code>double n = 0;</code></td><td><code>n := 0</code></td></tr>
-      <tr><td>Definisi fungsi</td><td><code>task add(a: NUMBER, b: NUMBER) -&gt; NUMBER:</code></td><td><code>def add(a, b):</code></td><td><code>double add(double a, double b)</code></td><td><code>func add(a, b float64) float64</code></td></tr>
+      <tr><td>Variabel imutabel</td><td><code>x: 42</code></td><td><code>const double x = 42;</code></td><td><code>const x = 42</code></td><td><code>x = 42</code> (mutabel)</td></tr>
+      <tr><td>Variabel mutabel</td><td><code>mut n: 0</code></td><td><code>double n = 0;</code></td><td><code>n := 0</code></td><td><code>n = 0</code></td></tr>
+      <tr><td>Definisi fungsi</td><td><code>task add(a: NUMBER, b: NUMBER) -&gt; NUMBER:</code></td><td><code>double add(double a, double b)</code></td><td><code>func add(a, b float64) float64</code></td><td><code>def add(a, b):</code></td></tr>
       <tr><td>Pemanggilan</td><td><code>call add(1, 2)</code></td><td><code>add(1, 2)</code></td><td><code>add(1, 2)</code></td><td><code>add(1, 2)</code></td></tr>
-      <tr><td>Loop rentang</td><td><code>each i in 0..5:</code></td><td><code>for i in range(5):</code></td><td><code>for (int i=0; i&lt;5; i++)</code></td><td><code>for i := range 5</code></td></tr>
-      <tr><td>Nilai opsional</td><td><code>Option&lt;TEXT&gt;</code> (<code>Some</code>/<code>None</code>)</td><td><code>Optional[str]</code> / <code>None</code></td><td>pointer <code>NULL</code></td><td><code>*string</code> atau <code>(T, bool)</code></td></tr>
-      <tr><td>Penanganan error</td><td><code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code></td><td><code>try / except</code></td><td><code>errno</code> / kode return</td><td><code>if err != nil { return err }</code></td></tr>
-      <tr><td>Cleanup</td><td><code>defer:</code> / <code>errdefer:</code></td><td><code>with ... as ...:</code></td><td><code>goto cleanup;</code></td><td><code>defer fn()</code></td></tr>
-      <tr><td>Mutasi argumen</td><td><code>call bump(mut [c])</code></td><td>referensi implisit</td><td><code>bump(&amp;c)</code></td><td><code>bump(&amp;c)</code></td></tr>
+      <tr><td>Loop rentang</td><td><code>each i in 0..5:</code></td><td><code>for (int i=0; i&lt;5; i++)</code></td><td><code>for i := range 5</code></td><td><code>for i in range(5):</code></td></tr>
+      <tr><td>Nilai opsional</td><td><code>Option&lt;TEXT&gt;</code> (<code>Some</code>/<code>None</code>)</td><td>pointer <code>NULL</code></td><td><code>(T, bool)</code> / <code>*T</code></td><td><code>Optional[str]</code></td></tr>
+      <tr><td>Penanganan error</td><td><code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code></td><td><code>errno</code> / kode return</td><td><code>if err != nil { return err }</code></td><td><code>try / except</code></td></tr>
+      <tr><td>Cleanup</td><td><code>defer:</code> / <code>errdefer:</code></td><td><code>goto cleanup;</code></td><td><code>defer fn()</code></td><td><code>with ... as ...:</code></td></tr>
+      <tr><td>Mutasi argumen</td><td><code>call bump(mut [c])</code></td><td><code>bump(&amp;c)</code></td><td><code>bump(&amp;c)</code></td><td>Referensi implisit</td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="contoh-program-ringkas">Contoh Program Ringkas</h2>
+<h2 id="perbedaan-semantik-model-memori">Perbedaan Semantik &amp; Model Memori</h2>
+<p>Berbeda dengan Python, Chant memeriksa tipe secara statis tanpa VM maupun GC. Berbeda dengan Go, tidak ada jeda GC karena struct dan nilai hidup di stack C99. Berbeda dengan C99 mentah, pointer <code>null</code>, koersi implisit, dan slice menggantung ditolak oleh compiler.</p>
+
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="pembagian-aman-dengan-option">Pembagian Aman dengan <code>Option&lt;NUMBER&gt;</code></h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task safe_div(a: NUMBER, b: NUMBER) -&gt; Option&lt;NUMBER&gt;:
@@ -104,6 +108,48 @@ task safe_div(a: NUMBER, b: NUMBER) -&gt; Option&lt;NUMBER&gt;:
 
 val: (call safe_div(10, 2)) or 0
 show "result=[val]"</code></pre></div>
+
+<h3 id="mutasi-struct-metrik-di-tempat">Mutasi Struct Metrik di Tempat</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record Metrics:
+    ok: NUMBER
+
+task inc_ok(mut m: Metrics):
+    m.ok += 1
+
+mut metrics: Metrics(ok: 0)
+call inc_ok(mut [metrics])
+show "ok=[metrics.ok]"</code></pre></div>
+
+<h2 id="kasus-tepi-kebiasaan-bahasa-asal">Kasus Tepi &amp; Kebiasaan Bahasa Asal</h2>
+<ul>
+  <li><strong>Tanpa truthiness angka:</strong> Pola C/Python <code>if [count]:</code> gagal dengan <code>[E001]</code>; tulis <code>if [count] &gt; 0:</code>.</li>
+  <li><strong>Tanpa konversi string otomatis:</strong> Gunakan <code>to text [n] -&gt; [s]</code> atau interpolasi <code>"[n]"</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Refleks Bahasa Asal</th><th>Mekanisme Diagnostik</th><th>Padanan Chant</th></tr></thead>
+    <tbody>
+      <tr><td><code>null</code> / pointer <code>NULL</code></td><td>Idiom translator</td><td><code>Option&lt;T&gt;</code> (<code>Some(v)</code> / <code>None</code>)</td></tr>
+      <tr><td><code>try / catch</code></td><td>Idiom translator</td><td><code>Result&lt;T, E&gt;</code> + <code>?</code> / <code>or return</code></td></tr>
+      <tr><td><code>i++</code></td><td>Diagnostik lexer</td><td><code>i += 1</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Bahasa Asal</th><th>Pergeseran Konsep</th><th>Jaminan Utama Chant</th></tr></thead>
+    <tbody>
+      <tr><td>Dari Python</td><td>Tipe statis, <code>call</code>, tanpa GC</td><td>Biner native ~200&ndash;500 KB</td></tr>
+      <tr><td>Dari C99</td><td>Tanpa <code>NULL</code> mentah, slice aman</td><td>Keamanan batas &amp; <code>defer</code> LIFO</td></tr>
+      <tr><td>Dari Go</td><td>Tanpa jeda GC, <code>mut [v]</code> eksplisit</td><td>Struct C99 langsung di stack</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">&larr; Sebelumnya: 22. Lembar Contekan</a>
@@ -116,8 +162,14 @@ show "result=[val]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#perbandingan-berdampingan">Perbandingan Berdampingan</a></li>
-<li class="toc-h2"><a href="#contoh-program-ringkas">Contoh Program Ringkas</a></li>
+<li class="toc-h2"><a href="#matriks-perbandingan-formal">Matriks Perbandingan Formal</a></li>
+<li class="toc-h2"><a href="#perbedaan-semantik-model-memori">Perbedaan Semantik &amp; Model Memori</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#pembagian-aman-dengan-option">Pembagian Aman dengan Option</a></li>
+<li class="toc-h3"><a href="#mutasi-struct-metrik-di-tempat">Mutasi Struct Metrik di Tempat</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-kebiasaan-bahasa-asal">Kasus Tepi &amp; Kebiasaan Bahasa Asal</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

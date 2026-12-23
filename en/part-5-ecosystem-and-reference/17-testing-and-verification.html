@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>17. Testing &amp; Verification — Chant Documentation</title>
-  <meta name="description" content="Chant embeds unit tests directly inside .chs files using test &quot;...&quot; blocks and assert_eq / assert, verified with AddressSanitizer and UndefinedBehaviorSanitizer">
+  <meta name="description" content="Chant embeds unit tests and micro-benchmarks directly inside .chs files via test &quot;...&quot; and bench &quot;...&quot; blocks, linking AddressSanitizer and UndefinedBehaviorSan">
   <meta property="og:title" content="17. Testing &amp; Verification — Chant Documentation">
-  <meta property="og:description" content="Chant embeds unit tests directly inside .chs files using test &quot;...&quot; blocks and assert_eq / assert, verified with AddressSanitizer and UndefinedBehaviorSanitizer">
+  <meta property="og:description" content="Chant embeds unit tests and micro-benchmarks directly inside .chs files via test &quot;...&quot; and bench &quot;...&quot; blocks, linking AddressSanitizer and UndefinedBehaviorSan">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/17-testing-and-verification.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/17-testing-and-verification.html">
@@ -74,14 +74,23 @@
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>17. Testing &amp; Verification</h1>
-<p class="lead">Chant embeds unit tests directly inside <code>.chs</code> files using <code>test "..."</code> blocks and <code>assert_eq</code> / <code>assert</code>, verified with AddressSanitizer and UndefinedBehaviorSanitizer via <code>chant test --sanitize</code>.</p>
+<p class="lead">Chant embeds unit tests and micro-benchmarks directly inside <code>.chs</code> files via <code>test "..."</code> and <code>bench "..."</code> blocks, linking AddressSanitizer and UndefinedBehaviorSanitizer checks when invoked with <code>--sanitize</code>.</p>
 
-<h2 id="inline-test-blocks-zero-release-overhead">Inline <code>test</code> Blocks &amp; Zero Release Overhead</h2>
-<p>Test blocks live alongside the tasks they verify without external test runner setup. During <code>chant test</code>, the compiler builds a test runner that executes every <code>test</code> block and reports per-test pass/fail status. During production compilation (<code>chant build --release</code>), all <code>test</code> and <code>bench</code> blocks are stripped with zero bytes of binary overhead.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">test_blk   = "test" STRING ":" INDENT { stmt | assert_stmt } DEDENT ;
+bench_blk  = "bench" STRING ":" INDENT { stmt } DEDENT ;
+assert_stmt = "assert_eq" expr "," expr | "assert" flag_expr ;</code></pre></div>
 
-<h2 id="assertions-edge-case-coverage">Assertions &amp; Edge-Case Coverage</h2>
-<p>Use <code>assert_eq actual, expected</code> for value equality checks (numbers, strings, flags, enums) and <code>assert &lt;cond&gt;</code> for boolean invariants. Combine positive path checks with boundary conditions (empty inputs, zero bounds, fallback paths) and pass <code>--sanitize</code> to catch out-of-bounds slices, arena use-after-reset errors, or integer overflows under ASan/UBSan.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>During <code>chant test</code>, the backend compiles each <code>test</code> block into a separate isolated C function called sequentially from an injected test runner <code>main()</code>, tallying passed/failed assertions cleanly. Under <code>chant build --release</code>, all <code>test</code> and <code>bench</code> blocks are stripped prior to codegen (0 bytes of binary overhead). Passing <code>--sanitize</code> enables <code>-fsanitize=address,undefined</code> alongside manual 16-byte arena redzone poisoning.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Arena Redzones</strong>
+  Under <code>--sanitize</code>, <code>ChantArena</code> poisons unallocated slack and 16-byte redzones around every arena object via <code>ASAN_POISON_MEMORY_REGION</code>, trapping buffer overruns without altering release memory footprints.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="boundary-testing-pure-validation-tasks">Boundary Testing Pure Validation Tasks</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>test</span></span></div>
 <pre><code class="language-chant doctest-test"># @pure
 task clamp_port(port: NUMBER) -&gt; NUMBER:
@@ -97,14 +106,51 @@ test "clamp_port validates bounds":
     assert_eq call clamp_port(99999), 65535
     assert call clamp_port(443) &gt; 0</code></pre></div>
 
+<h3 id="testing-mutable-record-state-sanitizer-execution">Testing Mutable Record State &amp; Sanitizer Execution</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>test</span></span></div>
+<pre><code class="language-chant doctest-test">record Counter:
+    hits: NUMBER
+
+task add_hits(mut c: Counter, n: NUMBER):
+    c.hits += [n]
+
+test "mutable record updates accurately":
+    mut c: Counter(hits: 2)
+    call add_hits(mut [c], 5)
+    assert_eq [c.hits], 7</code></pre></div>
+
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
 <pre><code class="language-bash">chant test app.chs
-chant test --sanitize app.chs</code></pre></div>
+chant test --sanitize app.chs
+chant bench app.chs</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout">
-  <strong class="callout-title">Isolated Scope Inside <code>test</code> Blocks</strong>
-  Each <code>test "..."</code> block runs in its own isolated C function scope rather than sharing top-level script variables. Call tasks or declare test fixtures inside the <code>test</code> block itself, or the compiler will report <code>[E007]</code> (Undefined Symbol).
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Isolated test scopes:</strong> Top-level script variables are not captured inside <code>test "..."</code> blocks; declare fixtures locally inside the block or invoke <code>task</code> helpers.</li>
+  <li><strong>Preventing dead-code elimination in benchmarks:</strong> Wrap benchmark outputs in <code>black_box(x)</code> inside <code>bench</code> blocks so <code>-O3</code> does not fold constant work away.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E007</code></td><td>Reading top-level var in <code>test</code></td><td>Isolated test function scope</td><td>Declare variable inside <code>test</code></td></tr>
+      <tr><td><code>P055</code></td><td><code>assert_eq a b</code></td><td>Missing comma separator</td><td>Write <code>assert_eq a, b</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Command / Assertion</th><th>Purpose</th><th>Production Cost</th></tr></thead>
+    <tbody>
+      <tr><td><code>test "..."</code> / <code>chant test</code></td><td>Isolated unit verification</td><td>0 bytes (stripped)</td></tr>
+      <tr><td><code>chant test --sanitize</code></td><td>ASan + UBSan + Arena redzone</td><td>Debug/test only</td></tr>
+      <tr><td><code>bench "..."</code> / <code>chant bench</code></td><td>Reports <code>ns/op</code> and allocations</td><td>0 bytes (stripped)</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -118,9 +164,14 @@ chant test --sanitize app.chs</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#inline-test-blocks-zero-release-overhead">Inline test Blocks &amp; Zero Release Overhead</a></li>
-<li class="toc-h2"><a href="#assertions-edge-case-coverage">Assertions &amp; Edge-Case Coverage</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#boundary-testing-pure-validation-tasks">Boundary Testing Pure Validation Tasks</a></li>
+<li class="toc-h3"><a href="#testing-mutable-record-state-sanitizer-execution">Testing Mutable Record State &amp; Sanitizer Execution</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

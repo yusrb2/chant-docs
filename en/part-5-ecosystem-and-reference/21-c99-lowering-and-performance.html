@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>21. C99 Lowering &amp; Internals — Chant Documentation</title>
-  <meta name="description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), deterministic stack usage, a">
+  <meta name="description" content="Chant lowers high-level safety abstractions directly into transparent, dependency-free ISO C99 code designed for compact binaries (~200–500 KB), predictable sta">
   <meta property="og:title" content="21. C99 Lowering &amp; Internals — Chant Documentation">
-  <meta property="og:description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), deterministic stack usage, a">
+  <meta property="og:description" content="Chant lowers high-level safety abstractions directly into transparent, dependency-free ISO C99 code designed for compact binaries (~200–500 KB), predictable sta">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
@@ -74,27 +74,16 @@
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>21. C99 Lowering &amp; Internals</h1>
-<p class="lead">Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200&ndash;500 KB), deterministic stack usage, and aggressive C compiler optimization.</p>
+<p class="lead">Chant lowers high-level safety abstractions directly into transparent, dependency-free ISO C99 code designed for compact binaries (~200&ndash;500 KB), predictable stack layout, and zero-overhead release builds.</p>
 
-<h2 id="construct-to-c99-translation-table">Construct-to-C99 Translation Table</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Chant Construct</th><th>Generated C99 Output</th><th>Optimization Notes</th></tr></thead>
-    <tbody>
-      <tr><td><code>NUMBER</code> / <code>FLAG</code> / <code>TEXT</code></td><td><code>double</code>, <code>bool</code>, <code>const char *</code></td><td>Literal strings deduplicated across translation units</td></tr>
-      <tr><td><code>SLICE</code> (<code>s[a..b]</code>)</td><td><code>ChantSlice { const char *ptr; size_t len; }</code></td><td>Zero-copy pointer+len view; BCE on <code>each</code> loops</td></tr>
-      <tr><td><code>record</code> / <code>(T1, T2)</code></td><td><code>typedef struct { ... }</code></td><td>Stack-allocated; read-only records &gt; 16 B pass via <code>const T*</code></td></tr>
-      <tr><td><code>mut param: T</code></td><td><code>T * CHANT_RESTRICT param</code></td><td>No aliasing; direct in-place register/memory write</td></tr>
-      <tr><td><code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code></td><td>Inline C99 struct / tagged niche</td><td>Zero heap allocation; <code>Option&lt;bool&gt;</code> niche-packed</td></tr>
-      <tr><td><code>enum</code> + <code>match</code></td><td><code>uint8_t</code> enum + C <code>switch</code> jump table</td><td>Dense integer/enum matching lowers to O(1) switch</td></tr>
-      <tr><td><code>task</code> self-tail call</td><td><code>goto __chant_tail_start;</code></td><td>Constant stack space across arbitrary recursion depth</td></tr>
-      <tr><td><code>Unit</code> / empty struct <code>()</code></td><td>Eliminated (0 bytes)</td><td>Zero-sized parameters removed from C signature</td></tr>
-    </tbody>
-  </table>
-</div>
+<h2 id="formal-inspection-syntax">Formal Inspection Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>cli</span></span></div>
+<pre><code class="language-bash">chant build --emit-c &lt;file.chs&gt;
+chant inspect [--map] [--c] &lt;file.chs&gt; [&lt;Type|fn&gt;]
+chant peek &lt;file.chs&gt; --to ir|rust [--raw]</code></pre></div>
 
-<h2 id="memory-layout-architecture-diagrams">Memory Layout Architecture Diagrams</h2>
-<p>The four diagrams below summarize how Chant maps value DTOs, growable lists, inheritance, algebraic enums, and dynamic dispatch directly to standard C99 layouts.</p>
+<h2 id="semantics-memory-layout-architecture">Semantics &amp; Memory Layout Architecture</h2>
+<p>Chant avoids garbage collection, virtual machines, and heavy <code>stdio</code> initialization. Value aggregates (<code>record</code>, tuple, <code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>) remain inline on the C99 stack; growable lists and text builders use a demand-paged <code>mmap</code> / <code>VirtualAlloc</code> arena reset cleanly at read-only loop boundaries; self-recursive tail calls compile to <code>goto __chant_tail_start;</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Stack vs Heap allocation in Chant">
@@ -116,7 +105,7 @@
     <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Zero extra heap copies</text>
     <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
   </svg>
-  <figcaption>Figure 21.1 &mdash; Stack-resident values (<code>record</code>, tuple, <code>Option</code>) vs. heap/arena-backed <code>LIST</code> and zero-copy <code>SLICE</code>.</figcaption>
+  <figcaption>Figure 21.1 &mdash; Stack-resident values vs. heap/arena-backed <code>LIST</code> and zero-copy <code>SLICE</code>.</figcaption>
 </figure>
 
 <figure class="diagram">
@@ -176,13 +165,58 @@
   <figcaption>Figure 21.4 &mdash; Static dispatch vs. <code>dyn &lt;Interface&gt;</code> fat pointer (<code>void *data</code> + static <code>VTable *vtable</code>).</figcaption>
 </figure>
 
-<h2 id="arena-discipline-binary-size-engineering">Arena Discipline &amp; Binary Size Engineering</h2>
-<p>Chant's runtime bypasses heavy <code>stdio</code> initialization and relies on POSIX <code>mmap</code> / Win32 <code>VirtualAlloc</code> pages for demand-paged arena allocation. Read-only loops without outer mutations automatically emit <code>chant_arena_mark()</code> and <code>chant_arena_reset()</code> per iteration so long-running daemons maintain flat RSS.</p>
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="inspecting-generated-c99-struct-memory-maps">Inspecting Generated C99 &amp; Struct Memory Maps</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record PacketHeader:
+    magic: NUMBER
+    seq: NUMBER
+    flags: FLAG
+
+#[inline(always)]
+# @pure
+task packet_sum(h: PacketHeader) -&gt; NUMBER:
+    return [h.magic] + [h.seq]
+
+hdr: PacketHeader(magic: 42, seq: 1, flags: true)
+s: call packet_sum([hdr])
+show "seq=[hdr.seq] sum=[s]"</code></pre></div>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant inspect --map packet.chs PacketHeader
+chant build --release --strip --emit-c packet.chs</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
 <ul>
-  <li><strong>Release builds (<code>--release</code>):</strong> Enable <code>-O3 -flto -ffunction-sections -fdata-sections -Wl,--gc-sections</code> and remove all <code>test</code> / <code>bench</code> blocks plus debug checked-math traps.</li>
-  <li><strong>Static minimal binaries (<code>--size --strip --musl</code>):</strong> Optimize for minimal ELF footprint with musl libc when installed.</li>
-  <li><strong>Inspection:</strong> Pass <code>--emit-c &lt;file.chs&gt;</code> to audit generated C99 output line by line with <code>#line</code> directives preserved.</li>
+  <li><strong>ZST elimination:</strong> Unit values <code>()</code> and empty structs occupy 0 bytes and are removed from C parameter signatures completely.</li>
+  <li><strong>Alignment attributes:</strong> <code>#[align(N)]</code> requires <code>N</code> to be a power of two; <code>#[packed]</code> disables struct padding diagnostics (<code>[W007]</code>).</li>
 </ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Trigger</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>W007</code></td><td>Small field before 8 B field</td><td>Internal alignment padding</td><td>Reorder largest fields first or add <code>#[packed]</code></td></tr>
+      <tr><td><code>W008</code></td><td>Arena allocation in tight loop</td><td>Loop-invariant heap growth</td><td>Hoist buffer creation outside loop</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Chant Construct</th><th>Generated C99 Output</th><th>Optimization Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>NUMBER</code> / <code>FLAG</code> / <code>TEXT</code></td><td><code>double</code>, <code>bool</code>, <code>const char *</code></td><td>String literals deduplicated across TUs</td></tr>
+      <tr><td><code>SLICE</code> (<code>s[a..b]</code>)</td><td><code>ChantSlice { const char *ptr; size_t len; }</code></td><td>Zero-copy pointer+len; BCE on <code>each</code> loops</td></tr>
+      <tr><td><code>record</code> / <code>(T1, T2)</code></td><td><code>typedef struct { ... }</code></td><td>Stack-resident; &gt; 16 B passed as <code>const T*</code></td></tr>
+      <tr><td><code>mut param: T</code></td><td><code>T * CHANT_RESTRICT param</code></td><td>No-alias hint; direct in-place mutation</td></tr>
+      <tr><td><code>enum</code> + <code>match</code></td><td><code>uint8_t</code> enum + C <code>switch</code></td><td>O(1) jump-table lowering</td></tr>
+      <tr><td><code>task</code> self-tail call</td><td><code>goto __chant_tail_start;</code></td><td>Constant stack space</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">&larr; Prev: 20. Diagnostics &amp; Lints</a>
@@ -195,9 +229,13 @@
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#construct-to-c99-translation-table">Construct-to-C99 Translation Table</a></li>
-<li class="toc-h2"><a href="#memory-layout-architecture-diagrams">Memory Layout Architecture Diagrams</a></li>
-<li class="toc-h2"><a href="#arena-discipline-binary-size-engineering">Arena Discipline &amp; Binary Size Engineering</a></li>
+<li class="toc-h2"><a href="#formal-inspection-syntax">Formal Inspection Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-memory-layout-architecture">Semantics &amp; Memory Layout Architecture</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#inspecting-generated-c99-struct-memory-maps">Inspecting Generated C99 &amp; Struct Memory Maps</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

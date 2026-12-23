@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>06. Primitif &amp; String — Chant Documentation</title>
-  <meta name="description" content="Chant menyediakan tiga tipe skalar utama—TEXT, NUMBER, dan FLAG—tanpa koersi tipe implisit dan mewajibkan konversi eksplisit.">
+  <meta name="description" content="Chant menyediakan tiga tipe skalar—TEXT, NUMBER, dan FLAG—tanpa koersi implisit, dengan logika short-circuit dan pernyataan konversi eksplisit.">
   <meta property="og:title" content="06. Primitif &amp; String — Chant Documentation">
-  <meta property="og:description" content="Chant menyediakan tiga tipe skalar utama—TEXT, NUMBER, dan FLAG—tanpa koersi tipe implisit dan mewajibkan konversi eksplisit.">
+  <meta property="og:description" content="Chant menyediakan tiga tipe skalar—TEXT, NUMBER, dan FLAG—tanpa koersi implisit, dengan logika short-circuit dan pernyataan konversi eksplisit.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/06-primitives-strings-conversions.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/06-primitives-strings-conversions.html">
@@ -73,29 +73,24 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>6. Tipe Primitif, String &amp; Konversi</h1>
-<p class="lead">Chant menyediakan tiga tipe skalar utama&mdash;<code>TEXT</code>, <code>NUMBER</code>, dan <code>FLAG</code>&mdash;tanpa koersi tipe implisit dan mewajibkan konversi eksplisit.</p>
+        <h1>06. Tipe Primitif, String &amp; Konversi</h1>
+<p class="lead">Chant menyediakan tiga tipe skalar&mdash;<code>TEXT</code>, <code>NUMBER</code>, dan <code>FLAG</code>&mdash;tanpa koersi implisit, dengan logika short-circuit dan pernyataan konversi eksplisit.</p>
 
-<h2 id="tipe-primitif-skalar-lowering-c99">Tipe Primitif Skalar &amp; Lowering C99</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Tipe Chant</th><th>Domain</th><th>Lowering C99</th></tr></thead>
-    <tbody>
-      <tr><td><code>TEXT</code></td><td>Nilai string UTF-8 imutabel</td><td><code>const char *</code></td></tr>
-      <tr><td><code>NUMBER</code></td><td>Floating-point IEEE-754 64-bit</td><td><code>double</code></td></tr>
-      <tr><td><code>FLAG</code></td><td>Nilai kebenaran boolean (<code>true</code> / <code>false</code>)</td><td><code>bool</code> (<code>_Bool</code>)</td></tr>
-    </tbody>
-  </table>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">conv_stmt = "to" "text" expr "-&gt;" var_target
+          | "to" ( "number" | "flag" ) expr "-&gt;" var_target [ "or" expr ] ;
+str_lit   = '"' { char | "[" expr "]" } '"' | '"""' { any_char } '"""' ;</code></pre></div>
+
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p><code>NUMBER</code> dipetakan ke IEEE-754 <code>double</code>, <code>FLAG</code> ke <code>bool</code>, dan <code>TEXT</code> ke <code>const char *</code> yang dideduplikasi di <code>.rodata</code>. Operator <code>*</code>, <code>/</code>, <code>%</code> berpresedensi lebih tinggi daripada <code>+</code>, <code>-</code>; <code>and</code> / <code>or</code> bersifat short-circuit kiri-ke-kanan.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Guard Pembagian Nol</strong>
+  Pada mode debug/test (<code>-DCHANT_CHECKED_MATH</code>), pembagian dan modulo melewati <code>chant_div_guard</code>/<code>chant_mod_guard</code> untuk menangkap pembagian nol dengan pesan lokasi yang jelas.
 </div>
 
-<h2 id="interpolasi-string-multibaris">Interpolasi &amp; String Multibaris</h2>
-<p>Interpolasi sebaris mengevaluasi <code>[expr]</code> di dalam kutip <code>"..."</code>, sedangkan string multibaris (<code>"""..."""</code>) menjaga baris baru secara utuh untuk template HTML, query SQL, maupun teks bantuan.</p>
-
-<h2 id="presedensi-aritmetika-logika-short-circuit">Presedensi Aritmetika &amp; Logika Short-Circuit</h2>
-<p>Operator perkalian dan sisa bagi (<code>*</code>, <code>/</code>, <code>%</code>) memiliki presedensi lebih tinggi daripada penjumlahan (<code>+</code>, <code>-</code>). Operator <code>and</code> dan <code>or</code> bersifat short-circuit dari kiri ke kanan; <code>not</code> menegasikan <code>FLAG</code>.</p>
-
-<h2 id="konversi-tipe-eksplisit">Konversi Tipe Eksplisit</h2>
-<p>Chant melarang koersi otomatis. Gunakan pernyataan konversi: <code>to text [expr] -&gt; [out]</code>, <code>to number [expr] -&gt; [out] or 0</code>, dan <code>to flag [expr] -&gt; [out] or false</code>.</p>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="konversi-eksplisit-string-multibaris">Konversi Eksplisit &amp; String Multibaris</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">raw_port: "8080"
 to number [raw_port] -&gt; [port] or 80
@@ -106,19 +101,51 @@ rem: [port] % 100
 
 banner: """
 Service configuration
-multiline block
+multiline raw SQL/text block
 """
 show "[banner] port=[port_text] high=[flag_text] mod=[rem]"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E001] &mdash; Larangan Koersi Implisit</strong>
-  Menggabungkan <code>"port=" + [port]</code> atau memakai <code>NUMBER</code> sebagai kondisi <code>if</code> gagal dengan <code>[E001]</code>. Gunakan <code>to text</code> atau perbandingan eksplisit (<code>[n] &gt; 0</code>).
+<h3 id="parsing-konfigurasi-env-dengan-fallback">Parsing Konfigurasi Env dengan Fallback</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">env "ENABLE_TLS" or "false" -&gt; [raw_tls]
+to flag [raw_tls] -&gt; [tls_on] or false
+env "MAX_CONNS" or "128" -&gt; [raw_conns]
+to number [raw_conns] -&gt; [conns] or 64
+to text [tls_on] -&gt; [tls_s]
+show "tls=[tls_s] max_conns=[conns]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Modulo bilangan:</strong> <code>%</code> mengonversi operand ke <code>long long</code> dan berhenti aman pada pembagi <code>0</code> saat debug.</li>
+  <li><strong>Perbandingan float:</strong> Membandingkan hasil float dengan <code>==</code> memicu peringatan <code>[W014]</code> pada mode ketat; gunakan rentang toleransi.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Kode Salah</th><th>Akar Masalah</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>"n=" + [n]</code></td><td>Larangan koersi implisit</td><td>Gunakan <code>to text [n] -&gt; [s]</code> atau <code>"[n]"</code></td></tr>
+      <tr><td><code>E004</code></td><td><code>to number [raw] -&gt; [x]</code></td><td>Parse tanpa fallback <code>or</code></td><td>Tambahkan fallback <code>or 0</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">n: 42
 bad: "value=" + [n]
 show "[bad]"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Tipe Chant</th><th>Tipe C99</th><th>Ukuran</th><th>Literal / Konversi</th></tr></thead>
+    <tbody>
+      <tr><td><code>TEXT</code></td><td><code>const char *</code></td><td>8 B</td><td><code>"utf-8"</code>, <code>to text [x] -&gt; [s]</code></td></tr>
+      <tr><td><code>NUMBER</code></td><td><code>double</code></td><td>8 B</td><td><code>42</code>, <code>3.14</code>, <code>to number [s] -&gt; [n] or 0</code></td></tr>
+      <tr><td><code>FLAG</code></td><td><code>bool</code></td><td>1 B</td><td><code>true</code> / <code>false</code>, <code>to flag [s] -&gt; [f] or false</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/05-variables-mutability-constants.html">&larr; Sebelumnya: 05. Variabel, mut &amp; const</a>
@@ -131,11 +158,14 @@ show "[bad]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#tipe-primitif-skalar-lowering-c99">Tipe Primitif Skalar &amp; Lowering C99</a></li>
-<li class="toc-h2"><a href="#interpolasi-string-multibaris">Interpolasi &amp; String Multibaris</a></li>
-<li class="toc-h2"><a href="#presedensi-aritmetika-logika-short-circuit">Presedensi Aritmetika &amp; Logika Short-Circuit</a></li>
-<li class="toc-h2"><a href="#konversi-tipe-eksplisit">Konversi Tipe Eksplisit</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#konversi-eksplisit-string-multibaris">Konversi Eksplisit &amp; String Multibaris</a></li>
+<li class="toc-h3"><a href="#parsing-konfigurasi-env-dengan-fallback">Parsing Konfigurasi Env dengan Fallback</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>20. Diagnostics &amp; Lints — Chant Documentation</title>
-  <meta name="description" content="Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints">
+  <meta name="description" content="Chant diagnostics emit exact file:line:col source spans formatted into What / Why / Fix explanations. Hard errors (E001–E026) block all builds; strict lints (W0">
   <meta property="og:title" content="20. Diagnostics &amp; Lints — Chant Documentation">
-  <meta property="og:description" content="Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints">
+  <meta property="og:description" content="Chant diagnostics emit exact file:line:col source spans formatted into What / Why / Fix explanations. Hard errors (E001–E026) block all builds; strict lints (W0">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
@@ -73,13 +73,48 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>20. Compiler Diagnostics &amp; Lints Reference</h1>
-<p class="lead">Chant diagnostics report exact <code>file:line:col</code> spans with a standardized What / Why / Fix structure. Hard errors (<code>E001</code>&ndash;<code>E026</code>) block compilation, while strict lints (<code>W001</code>&ndash;<code>W014</code>) become errors under <code>chant check --strict</code>.</p>
+        <h1>20. Diagnostics &amp; Lints Reference</h1>
+<p class="lead">Chant diagnostics emit exact <code>file:line:col</code> source spans formatted into What / Why / Fix explanations. Hard errors (<code>E001</code>&ndash;<code>E026</code>) block all builds; strict lints (<code>W001</code>&ndash;<code>W014</code>) become compile errors under <code>chant check --strict</code>.</p>
 
-<h2 id="semantic-safety-errors-e001-e026">Semantic &amp; Safety Errors (<code>E001</code>&ndash;<code>E026</code>)</h2>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>cli &amp; attribute syntax</span></span></div>
+<pre><code class="language-ebnf">explain_cmd = "chant" "explain" ( "P" | "E" | "W" ) DIGITS ;
+allow_attr  = "#[allow(" ( "W001" | ... | "W014" ) ")]" ;  (* #[allow(all)] &amp; E* rejected *)</code></pre></div>
+
+<h2 id="semantics-strict-lint-policy">Semantics &amp; Strict Lint Policy</h2>
+<p>Every compiler diagnostic maps to a documented entry in <code>explain_catalog.rs</code> (verified at test time). Scoped suppression via <code>#[allow(W001)]</code> applies strictly to the annotated task for the named warning; blanket suppression (<code>#[allow(all)]</code>) and suppression of safety errors (<code>E001</code>&ndash;<code>E026</code>) are disallowed.</p>
+<div class="callout">
+  <strong class="callout-title">Note &mdash; Zero Alert Fatigue</strong>
+  Run <code>chant fix --dry-run &lt;file.chs&gt;</code> to preview deterministic patches for mechanical mutability and lint issues before applying edits.
+</div>
+
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="broken-reason-fixed-command-injection-shield-e006">Broken &rarr; Reason &rarr; Fixed: Command Injection Shield (<code>[E006]</code>)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E006)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">env "USER_ARG" or "test" -&gt; [arg]
+run "echo [arg]" or stop "exec failed"</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>fixed</span></span></div>
+<pre><code class="language-chant">env "USER_ARG" or "test" -&gt; [arg]
+run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
+
+<h3 id="scoped-suppression-on-intentionally-unused-helpers">Scoped Suppression on Intentionally Unused Helpers</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">#[allow(W001)]
+task audit_hook(trace_id: TEXT):
+    show "hook invoked"
+
+call audit_hook("req-01")</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Strict mode vs. default check:</strong> <code>chant check</code> permits warnings <code>W001</code>&ndash;<code>W014</code> with non-fatal output, whereas <code>chant check --strict</code> exits non-zero on any unallowed warning.</li>
+  <li><strong>Auto-fix safety:</strong> <code>chant fix</code> applies only mechanical non-semantic edits (for example unused variable prefixes or redundant mutability).</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes-e001-e026">Compiler Diagnostics &amp; Fixes (<code>E001</code>&ndash;<code>E026</code>)</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Code</th><th>Compiler Title</th><th>Inspect Command</th></tr></thead>
+    <thead><tr><th>Code</th><th>Compiler Title</th><th>Inspect</th></tr></thead>
     <tbody>
       <tr><td><code>E001</code></td><td>Strict Type Lock Violation</td><td><code>chant explain E001</code></td></tr>
       <tr><td><code>E002</code></td><td>Immutability Violation</td><td><code>chant explain E002</code></td></tr>
@@ -106,41 +141,28 @@
   </table>
 </div>
 
-<h2 id="strict-lints-w001-w014">Strict Lints (<code>W001</code>&ndash;<code>W014</code>)</h2>
+<h2 id="quick-reference-strict-lints-w001-w014">Quick Reference: Strict Lints (<code>W001</code>&ndash;<code>W014</code>)</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Code</th><th>Lint Title</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Code</th><th>Lint Title</th><th>Remediation</th></tr></thead>
     <tbody>
-      <tr><td><code>W001</code></td><td>Unused Variable or Dead <code>mut</code> Binding</td><td>Prefix intentionally unused names with <code>_</code></td></tr>
-      <tr><td><code>W002</code></td><td>Unused Task / Unreachable Code</td><td>Remove dead branches or mark entry helpers cleanly</td></tr>
-      <tr><td><code>W003</code></td><td>Redundant Self-Assignment</td><td>Remove <code>x = [x]</code></td></tr>
-      <tr><td><code>W004</code></td><td>Variable Shadowing in Same Scope</td><td>Rename shadowed bindings</td></tr>
-      <tr><td><code>W005</code></td><td>Unbounded Recursion Without Clear Base Case</td><td>Add <code>if</code> / <code>return</code> before recursive call</td></tr>
-      <tr><td><code>W006</code></td><td>Potential Dangling Slice View</td><td>Avoid returning slice of local stack buffer</td></tr>
-      <tr><td><code>W007</code></td><td>Suboptimal Struct Memory Layout</td><td>Order largest fields first to save padding</td></tr>
-      <tr><td><code>W008</code></td><td>Loop-Invariant Allocation</td><td>Hoist arena allocations outside loops</td></tr>
-      <tr><td><code>W009</code></td><td>Dead Store</td><td>Remove overwritten unread assignments</td></tr>
-      <tr><td><code>W010</code></td><td>Dead <code>[pure]</code> Call</td><td>Use or remove pure calls whose result is discarded</td></tr>
-      <tr><td><code>W011</code></td><td>Large Stack Buffer Allocation</td><td>Use heap/arena for large buffers</td></tr>
-      <tr><td><code>W012</code></td><td>Suspicious Empty Statement / Branch</td><td>Fill or remove no-op branch</td></tr>
-      <tr><td><code>W013</code></td><td>Constant Condition</td><td>Simplify tautological <code>if</code> checks</td></tr>
-      <tr><td><code>W014</code></td><td>Direct Float Equality Comparison</td><td>Use epsilon tolerance (<code>abs(a - b) &lt; 1e-9</code>)</td></tr>
+      <tr><td><code>W001</code></td><td>Unused Variable or Dead <code>mut</code> Binding</td><td>Read binding or prefix <code>_</code></td></tr>
+      <tr><td><code>W002</code></td><td>Unused Task / Unreachable Code</td><td>Remove dead branch or task</td></tr>
+      <tr><td><code>W003</code></td><td>Redundant Self-Assignment</td><td>Delete <code>x = [x]</code></td></tr>
+      <tr><td><code>W004</code></td><td>Variable Shadowing in Same Scope</td><td>Rename shadowed local</td></tr>
+      <tr><td><code>W005</code></td><td>Unbounded Recursion Without Clear Base Case</td><td>Add termination check first</td></tr>
+      <tr><td><code>W006</code></td><td>Potential Dangling Slice View</td><td>Return owned <code>TEXT</code></td></tr>
+      <tr><td><code>W007</code></td><td>Suboptimal Struct Memory Layout</td><td>Order largest fields first</td></tr>
+      <tr><td><code>W008</code></td><td>Loop-Invariant Allocation</td><td>Hoist arena allocation outside loop</td></tr>
+      <tr><td><code>W009</code></td><td>Dead Store</td><td>Remove unread overwritten write</td></tr>
+      <tr><td><code>W010</code></td><td>Dead <code>[pure]</code> Call</td><td>Use return value or remove call</td></tr>
+      <tr><td><code>W011</code></td><td>Large Stack Buffer Allocation</td><td>Move large buffers to heap/arena</td></tr>
+      <tr><td><code>W012</code></td><td>Suspicious Empty Statement / Branch</td><td>Fill or remove empty branch</td></tr>
+      <tr><td><code>W013</code></td><td>Constant Condition</td><td>Simplify tautological check</td></tr>
+      <tr><td><code>W014</code></td><td>Direct Float Equality Comparison</td><td>Use epsilon difference bound</td></tr>
     </tbody>
   </table>
 </div>
-
-<h2 id="broken-explained-fixed-examples">Broken &rarr; Explained &rarr; Fixed Examples</h2>
-<h3 id="e006-command-injection-shield"><code>[E006]</code> Command Injection Shield</h3>
-<p>Concatenating user/env tainted variables into a shell string passes unsanitized shell metacharacters. Switch to <code>run exec [...]</code> or <code>capture exec [...]</code> with an argv list so the OS spawns the process directly without <code>/bin/sh</code>.</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E006)</span></span></div>
-<pre><code class="language-chant doctest-compile-fail">env "USER_ARG" or "test" -&gt; [arg]
-run "echo [arg]" or stop "exec failed"</code></pre></div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>fixed</span></span></div>
-<pre><code class="language-chant">env "USER_ARG" or "test" -&gt; [arg]
-run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
-
-<h3 id="scoped-lint-suppression">Scoped Lint Suppression</h3>
-<p>Strict warnings (<code>W001</code>&ndash;<code>W014</code>) may be scoped cleanly on a specific task via <code>#[allow(W001)]</code>. Global <code>#[allow(all)]</code> and suppressing <code>E*</code> hard errors are rejected by design.</p>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">&larr; Prev: 19. Web (chs-fwww)</a>
@@ -153,11 +175,14 @@ run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#semantic-safety-errors-e001-e026">Semantic &amp; Safety Errors (E001–E026)</a></li>
-<li class="toc-h2"><a href="#strict-lints-w001-w014">Strict Lints (W001–W014)</a></li>
-<li class="toc-h2"><a href="#broken-explained-fixed-examples">Broken → Explained → Fixed Examples</a></li>
-<li class="toc-h3"><a href="#e006-command-injection-shield">[E006] Command Injection Shield</a></li>
-<li class="toc-h3"><a href="#scoped-lint-suppression">Scoped Lint Suppression</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-strict-lint-policy">Semantics &amp; Strict Lint Policy</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#broken-reason-fixed-command-injection-shield-e006">Broken → Reason → Fixed: Command Injection Shield ([E006])</a></li>
+<li class="toc-h3"><a href="#scoped-suppression-on-intentionally-unused-helpers">Scoped Suppression on Intentionally Unused Helpers</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes-e001-e026">Compiler Diagnostics &amp; Fixes (E001–E026)</a></li>
+<li class="toc-h2"><a href="#quick-reference-strict-lints-w001-w014">Quick Reference: Strict Lints (W001–W014)</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>11. Mutabilitas &amp; Memori — Chant Documentation</title>
-  <meta name="description" content="Chant mengirim argumen secara nilai read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus">
+  <meta name="description" content="Chant mengirim argumen secara read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi parameter dan t">
   <meta property="og:title" content="11. Mutabilitas &amp; Memori — Chant Documentation">
-  <meta property="og:description" content="Chant mengirim argumen secara nilai read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus">
+  <meta property="og:description" content="Chant mengirim argumen secara read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi parameter dan t">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/11-value-vs-mut-semantics.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/11-value-vs-mut-semantics.html">
@@ -73,14 +73,20 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>11. Semantik Nilai vs. Referensi (Parameter <code>mut</code>)</h1>
-<p class="lead">Chant mengirim argumen secara nilai read-only (atau <code>const T*</code> untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan <code>mut</code> di deklarasi sekaligus titik pemanggilan.</p>
+        <h1>11. Mutabilitas &amp; Semantik Memori</h1>
+<p class="lead">Chant mengirim argumen secara read-only (atau <code>const T*</code> untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan <code>mut</code> di deklarasi parameter dan titik pemanggilan.</p>
 
-<h2 id="model-memori-stack-vs-heap">Model Memori Stack vs. Heap</h2>
-<p>Skalar berukuran tetap, tuple, record, dan <code>Option&lt;T&gt;</code> hidup langsung di frame stack C99 tanpa alokasi heap maupun penghitung referensi. Sebaliknya, <code>LIST&lt;T&gt;</code> dinamis memakai buffer runtime yang dapat tumbuh.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">mut_param = "mut" IDENT ":" type_expr ;
+mut_arg   = "mut" "[" IDENT "]" ;
+mut_call  = "call" IDENT "(" mut_arg { "," expr } ")" ;</code></pre></div>
+
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Skalar, tuple, record, dan <code>Option&lt;T&gt;</code> dialokasikan langsung di stack C99. Parameter record read-only &gt; 16 byte dikirim otomatis melalui <code>const T*</code> untuk menghindari penyalinan stack. Parameter <code>mut</code> diturunkan menjadi pointer <code>T * CHANT_RESTRICT</code> agar mutasi terjadi di tempat dengan jaminan bebas aliasing.</p>
 
 <figure class="diagram">
-  <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Tata letak memori Stack vs Heap di Chant">
+  <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Tata letak memori Stack vs Heap">
     <rect x="16" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="28" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Frame Stack C99 (Lingkup O(1))</text>
     <rect x="28" y="50" width="276" height="32" fill="var(--bg)" stroke="var(--ac)"/>
@@ -89,7 +95,6 @@
     <text x="38" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="12">Option&lt;NUMBER&gt; { bool is_some; double val; }</text>
     <rect x="28" y="130" width="276" height="28" fill="var(--bg)" stroke="var(--ac)"/>
     <text x="38" y="149" fill="var(--ink)" font-family="var(--fm)" font-size="12">LIST&lt;TEXT&gt; *items (ptr stack) ───────┐</text>
-
     <rect x="364" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="376" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Buffer Pendukung Arena / Heap</text>
     <rect x="376" y="56" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
@@ -100,12 +105,11 @@
     <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Tanpa salinan heap ekstra</text>
     <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
   </svg>
-  <figcaption>Gambar 11.1 &mdash; Tipe nilai (<code>record</code>, tuple, <code>Option</code>) berada di stack C99; <code>LIST</code> menunjuk buffer dinamis sementara <code>SLICE</code> meminjam view tanpa salinan.</figcaption>
+  <figcaption>Gambar 11.1 &mdash; Tipe nilai di stack vs. buffer <code>LIST</code> di heap/arena dan view <code>SLICE</code> zero-copy.</figcaption>
 </figure>
 
-<h2 id="parameter-mut-eksplisit-pointer-c99">Parameter <code>mut</code> Eksplisit &amp; Pointer C99</h2>
-<p>Untuk mengubah argumen di tempat, deklarasikan <code>mut p: Type</code> dan kirim <code>mut [arg]</code> saat pemanggilan. Backend C99 menurunkannya menjadi pointer ber-qualifier <code>CHANT_RESTRICT</code> agar mutasi lintas fungsi selalu transparan.</p>
-
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="mutasi-counter-di-tempat">Mutasi Counter di Tempat</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">record Counter:
     label: TEXT
@@ -118,12 +122,44 @@ mut reqs: Counter(label: "http_ok", value: 0)
 call bump(mut [reqs], 3)
 show "[reqs.label]=[reqs.value]"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] / [E001] &mdash; Variabel Imutabel Dikirim ke Parameter <code>mut</code></strong>
-  Mengirim variabel tanpa <code>mut</code> ke parameter <code>mut</code>, atau lupa menulis <code>mut [...]</code> di titik pemanggilan, ditolak secara statis.
+<h3 id="kombinasi-dto-read-only-state-metrik-mutabel">Kombinasi DTO Read-Only &amp; State Metrik Mutabel</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record RequestMeta:
+    route: TEXT
+    status: NUMBER
+
+record Stats:
+    ok_count: NUMBER
+    err_count: NUMBER
+
+task record_metric(meta: RequestMeta, mut stats: Stats):
+    if [meta.status] &lt; 400:
+        stats.ok_count += 1
+    else:
+        stats.err_count += 1
+
+req: RequestMeta(route: "/api/items", status: 200)
+mut st: Stats(ok_count: 0, err_count: 0)
+call record_metric([req], mut [st])
+show "ok=[st.ok_count] err=[st.err_count]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Kemurnian vs. parameter <code>mut</code>:</strong> Task berparameter <code>mut</code> mengubah state luar sehingga tidak boleh memakai <code># @pure</code> (<code>[E014]</code>).</li>
+  <li><strong>Semantik move:</strong> Handle pemilik sumber daya (<code>#[must_close]</code>) menolak pemakaian ulang setelah dipindahkan (<code>[E018]</code>).</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td>Variabel imutabel dikirim ke parameter <code>mut</code></td><td>Binding read-only</td><td>Deklarasikan variabel pemanggil dengan <code>mut</code></td></tr>
+      <tr><td><code>E018</code></td><td>Memakai ulang handle yang sudah di-move</td><td>Use after move</td><td>Gunakan sekali atau clone eksplisit</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">record Counter:
     value: NUMBER
 
@@ -132,6 +168,17 @@ task bump(mut c: Counter):
 
 ro: Counter(value: 0)
 call bump(mut [ro])</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Bentuk Parameter</th><th>Ukuran &lt;= 16 B (C99)</th><th>Ukuran &gt; 16 B (C99)</th><th>Kontrak Pemanggil</th></tr></thead>
+    <tbody>
+      <tr><td><code>x: T</code></td><td>By value (<code>T</code>)</td><td><code>const T *</code></td><td>Read-only, bebas efek samping</td></tr>
+      <tr><td><code>mut x: T</code></td><td><code>T * CHANT_RESTRICT</code></td><td><code>T * CHANT_RESTRICT</code></td><td>Wajib menulis <code>mut [x]</code> di pemanggil</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/10-tuples-and-records.html">&larr; Sebelumnya: 10. Tuple &amp; Record</a>
@@ -144,9 +191,14 @@ call bump(mut [ro])</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#model-memori-stack-vs-heap">Model Memori Stack vs. Heap</a></li>
-<li class="toc-h2"><a href="#parameter-mut-eksplisit-pointer-c99">Parameter mut Eksplisit &amp; Pointer C99</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#mutasi-counter-di-tempat">Mutasi Counter di Tempat</a></li>
+<li class="toc-h3"><a href="#kombinasi-dto-read-only-state-metrik-mutabel">Kombinasi DTO Read-Only &amp; State Metrik Mutabel</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>01. Overview &amp; Philosophy — Chant Documentation</title>
-  <meta name="description" content="Chant (.chs) is a statically checked systems and scripting language that compiles directly to portable C99 and small native binaries without a garbage collector">
+  <meta name="description" content="Chant (.chs) is a statically checked systems and scripting language that compiles directly to ISO C99 source and links against standard libc into standalone nat">
   <meta property="og:title" content="01. Overview &amp; Philosophy — Chant Documentation">
-  <meta property="og:description" content="Chant (.chs) is a statically checked systems and scripting language that compiles directly to portable C99 and small native binaries without a garbage collector">
+  <meta property="og:description" content="Chant (.chs) is a statically checked systems and scripting language that compiles directly to ISO C99 source and links against standard libc into standalone nat">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/01-overview-and-philosophy.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/01-overview-and-philosophy.html">
@@ -73,22 +73,26 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>1. Overview &amp; Philosophy</h1>
-<p class="lead">Chant (<code>.chs</code>) is a statically checked systems and scripting language that compiles directly to portable C99 and small native binaries without a garbage collector or virtual machine.</p>
+        <h1>01. Overview &amp; Philosophy</h1>
+<p class="lead">Chant (<code>.chs</code>) is a statically checked systems and scripting language that compiles directly to ISO C99 source and links against standard <code>libc</code> into standalone native binaries (~200&ndash;500 KB) without a garbage collector or virtual machine.</p>
 
-<h2 id="zero-magic-explicit-control-flow">Zero-Magic Explicit Control Flow</h2>
-<p>Chant rejects hidden runtime behavior. Function calls always require the explicit <code>call</code> keyword, variable mutations require explicit <code>mut</code> declarations, and fallible operations force the caller to handle failure inline via guards (<code>or</code>, <code>or return</code>) or typed wrappers (<code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>).</p>
-<p>By keeping control flow visible in source code, a developer can read any Chant module and trace every branch, memory mutation, and OS boundary without consulting implicit operator overloads or hidden exception tables.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<p>A Chant compilation unit is a sequence of top-level declarations, tasks, executable statements, and inline tests. Invocations always carry the explicit <code>call</code> prefix.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">program   = { import_stmt | const_stmt | type_decl | task_decl | stmt | test_blk } ;
+call_expr = "call" IDENT "(" [ arg_list ] ")" ;</code></pre></div>
 
-<h2 id="direct-c99-compilation-memory-discipline">Direct C99 Compilation &amp; Memory Discipline</h2>
-<p>The Chant compiler parses <code>.chs</code> source into a typed Intermediate Representation (IR), verifies immutability, taint propagation, and exhaustiveness rules, and lowers the program into dependency-free C99 compiled by <code>gcc</code> or <code>clang</code>.</p>
-<ul>
-  <li><strong>Compact binaries:</strong> Typical CLI utilities compile to ~200&ndash;500 KB standalone executables linked only against standard <code>libc</code>.</li>
-  <li><strong>No GC pauses:</strong> Value types, tuples, records, and <code>Option&lt;T&gt;</code> live directly on the C99 stack; strings and loops minimize heap churn through zero-copy slices and per-loop arena resets.</li>
-  <li><strong>Transferable concepts:</strong> Learning Chant teaches C99 data layout, stack vs. heap allocation, explicit error propagation, and static dispatch without forcing manual header files or pointer arithmetic upfront.</li>
-</ul>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Every top-level statement outside a <code>task</code> lowers sequentially into the generated C99 <code>int main(void)</code> entry point. Named tasks lower to typed C functions (with <code>static inline</code> hints on internal pure helpers), while fixed-width data structures (<code>record</code>, tuple, <code>Option&lt;T&gt;</code>) remain stack-resident.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering</strong>
+  Omitting a garbage collector and VM allows compiled binaries to start in sub-millisecond cold time, link deterministically against POSIX/Win32 C APIs, and inspect generated C line-for-line via <code>chant build --emit-c</code>.
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>ascii</span><span>compilation pipeline</span></span></div>
+<pre><code>.chs source -&gt; Lexer/Parser -&gt; Type + Purity + Guard Check -&gt; IR + DCE -&gt; C99 (.c) -&gt; ELF binary</code></pre></div>
 
-<h2 id="canonical-example">Canonical Example</h2>
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="minimal-task-invocation">Minimal Task Invocation</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task classify_load(cpu_pct: NUMBER) -&gt; TEXT:
@@ -101,16 +105,51 @@ task classify_load(cpu_pct: NUMBER) -&gt; TEXT:
 status: call classify_load(74)
 show "System status: [status]"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P013] &mdash; Standalone Calls Require <code>call</code></strong>
-  Writing a standalone statement <code>ping()</code> without <code>call</code> fails with <code>[P013]</code>. Chant requires <code>call ping()</code> so invocations cannot be confused with variable assignments.
+<h3 id="cli-threshold-checker-pure-logic-explicit-exit">CLI Threshold Checker (Pure Logic + Explicit Exit)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task is_port_valid(port: NUMBER) -&gt; FLAG:
+    return [port] &gt;= 1 and [port] &lt;= 65535
+
+env "APP_PORT" or "8080" -&gt; [raw_port]
+to number [raw_port] -&gt; [app_port] or 0
+if not (call is_port_valid([app_port])):
+    stop "Invalid APP_PORT"
+show "Listening on :[app_port]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>No operator overloading or implicit truthiness:</strong> Conditions require strict <code>FLAG</code> expressions; numeric zero is never coerced to <code>false</code>.</li>
+  <li><strong>Order of top-level initialization:</strong> Top-level statements execute strictly top-to-bottom; constants declared with <code>const</code> fold before runtime execution.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Corrected Form</th></tr></thead>
+    <tbody>
+      <tr><td><code>P013</code></td><td><code>ping()</code></td><td>Standalone call without <code>call</code></td><td><code>call ping()</code></td></tr>
+      <tr><td><code>E003</code></td><td><code>if 1:</code></td><td>Non-<code>FLAG</code> condition</td><td><code>if [x] &gt; 0:</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (P013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">task ping():
     show "pong"
 
 ping()</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Property</th><th>Guarantee</th><th>Mechanism</th></tr></thead>
+    <tbody>
+      <tr><td>Target Runtime</td><td>ISO C99 + <code>libc</code></td><td>No VM, no GC pause, demand-paged arena</td></tr>
+      <tr><td>Execution Flow</td><td>Explicit jumps only</td><td>Mandatory <code>call</code>, <code>or</code> guards, typed errors</td></tr>
+      <tr><td>Binary Size</td><td>~200&ndash;500 KB typical</td><td>Reachability DCE + <code>--release --strip</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <span></span>
@@ -123,10 +162,14 @@ ping()</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#zero-magic-explicit-control-flow">Zero-Magic Explicit Control Flow</a></li>
-<li class="toc-h2"><a href="#direct-c99-compilation-memory-discipline">Direct C99 Compilation &amp; Memory Discipline</a></li>
-<li class="toc-h2"><a href="#canonical-example">Canonical Example</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#minimal-task-invocation">Minimal Task Invocation</a></li>
+<li class="toc-h3"><a href="#cli-threshold-checker-pure-logic-explicit-exit">CLI Threshold Checker (Pure Logic + Explicit Exit)</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

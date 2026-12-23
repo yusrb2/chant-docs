@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>15. Fungsi sebagai Nilai — Chant Documentation</title>
-  <meta name="description" content="Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -&gt; RetType) yang diturunkan secara transparan ke funct">
+  <meta name="description" content="Chant menetapkan tipe fungsi first-class (fn(ArgTypes) -&gt; RetType) dan closure eksplisit untuk menulis route handler, callback, dan middleware guard di atas poi">
   <meta property="og:title" content="15. Fungsi sebagai Nilai — Chant Documentation">
-  <meta property="og:description" content="Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -&gt; RetType) yang diturunkan secara transparan ke funct">
+  <meta property="og:description" content="Chant menetapkan tipe fungsi first-class (fn(ArgTypes) -&gt; RetType) dan closure eksplisit untuk menulis route handler, callback, dan middleware guard di atas poi">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
@@ -73,17 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>15. Fungsi First-Class &amp; Closure (<code>fn(...)</code>)</h1>
-<p class="lead">Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (<code>fn(ArgTypes) -&gt; RetType</code>) yang diturunkan secara transparan ke function pointer C99.</p>
+        <h1>15. Fungsi sebagai Nilai &amp; Closure (<code>fn(...)</code>) <span class="spec-tag">[Spec]</span></h1>
+<p class="lead">Chant menetapkan tipe fungsi first-class (<code>fn(ArgTypes) -&gt; RetType</code>) dan closure eksplisit untuk menulis route handler, callback, dan middleware guard di atas pointer fungsi C99.</p>
 
-<h2 id="referensi-task-signature-callback">Referensi Task &amp; Signature Callback</h2>
-<p>Tipe fungsi tanpa tangkapan variabel (<em>non-capturing</em>) diturunkan menjadi pointer fungsi C99 murni tanpa alokasi heap. Callback dikirim sebagai argumen ke router atau fungsi utilitas dan dipanggil eksplisit dengan <code>call handler(req)</code>.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span><span class="spec-tag">[Spec]</span></span></div>
+<pre><code class="language-ebnf">fn_type = "fn" "(" [ type_list ] ")" [ "-&gt;" type_expr ] ;  (* Fase 11 [Spec] *)
+closure = "fn" "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;</code></pre></div>
 
-<h2 id="closure-eksplisit-aturan-capture">Closure Eksplisit &amp; Aturan Capture</h2>
-<p>Saat closure menangkap variabel sekitar, compiler membentuk struct konteks <code>{ fn_ptr, env_ctx }</code>. Variabel imutabel disalin secara aman, sedangkan mutasi tetap eksplisit agar masa hidup state tidak melampaui lingkup aman.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Nilai fungsi tanpa capture variabel diturunkan langsung ke pointer fungsi C99 murni (<code>Ret (*)(Args)</code>) dengan biaya heap 0 byte. Closure yang menangkap state luar dikompilasi ke pasangan pointer fungsi dan pointer lingkungan (<code>{ fn_ptr, env_ctx }</code>).</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Pola Aktif di <code>chant 1.1.0</code></strong>
+  Selama tipe <code>fn(...)</code> masih berada di spesifikasi Fase 11, dispatch callback berkinerja nol-overhead ditulis lewat <code>enum</code> tertutup dan <code>match</code> lengkap.
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="route-guard-closure-callback-dispatch-spec">Route Guard Closure &amp; Callback Dispatch <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-11 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi Fase 11: tipe fn first-class &amp; callback
 record Req:
     path: TEXT
@@ -105,21 +113,47 @@ is_admin: call require_role("admin")
 req: Req(path: "/admin", role: "admin")
 show call dispatch(req, is_admin, admin_home)</code></pre></div>
 
-<h2 id="lowering-function-pointer-c99">Lowering Function Pointer C99</h2>
+<h3 id="pola-aktif-setara-strategi-enum-tertutup">Pola Aktif Setara: Strategi Enum Tertutup</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum GuardKind:
+    ALLOW_ALL
+    ADMIN_ONLY
+
+# @pure
+task check_guard(g: GuardKind, role: TEXT) -&gt; FLAG:
+    match [g]:
+        GuardKind.ALLOW_ALL -&gt; return true
+        GuardKind.ADMIN_ONLY -&gt; return [role] is "admin"
+
+ok: call check_guard(GuardKind.ADMIN_ONLY, "admin")
+show "authorized=[ok]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Masa hidup nilai tangkapan:</strong> Closure yang dikembalikan melampaui frame stack tempat variabel dibuat membutuhkan alokasi arena.</li>
+  <li><strong><code>call</code> tetap wajib:</strong> Memanggil callback tetap memakai <code>call cb(arg)</code> agar lompatan tak langsung terlihat jelas.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Tipe Chant</th><th>Lowering C99</th><th>Biaya Heap</th></tr></thead>
+    <thead><tr><th>Kondisi</th><th>Diagnostik / Aturan</th><th>Solusi</th></tr></thead>
     <tbody>
-      <tr><td><code>fn(A) -&gt; B</code> tanpa capture</td><td>Pointer fungsi <code>B (*fn)(A)</code></td><td>0 byte</td></tr>
-      <tr><td>Closure <code>fn(A) -&gt; B</code></td><td><code>struct { B (*fn)(void *env, A); void *env; }</code></td><td>Struct stack (atau arena saat direturn)</td></tr>
+      <tr><td>Signature callback tidak cocok</td><td>Error tipe (<code>E001</code>)</td><td>Samakan tipe parameter dan kembalian <code>fn(...)</code></td></tr>
+      <tr><td>Memanggil tanpa <code>call</code></td><td>Error parser (<code>P013</code>)</td><td>Awali pemanggilan dengan <code>call</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Catatan Fase Compiler Mendatang</strong>
-  Tipe <code>fn(...)</code> dan closure merupakan spesifikasi Fase 11. Di <code>chant 1.1.0</code> saat ini, gunakan varian <code>enum</code> dengan <code>match</code> lengkap untuk dispatch statis tanpa overhead.
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Bentuk Chant</th><th>Lowering C99</th><th>Biaya Alokasi</th></tr></thead>
+    <tbody>
+      <tr><td><code>fn(A) -&gt; B</code> tanpa capture</td><td>Pointer fungsi <code>B (*fn)(A)</code></td><td>0 byte heap (pointer 8 B)</td></tr>
+      <tr><td>Closure ber-capture</td><td><code>struct { B (*fn)(void*, A); void *env; }</code></td><td>Pasangan 16 B + frame env</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -133,10 +167,14 @@ show call dispatch(req, is_admin, admin_home)</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#referensi-task-signature-callback">Referensi Task &amp; Signature Callback</a></li>
-<li class="toc-h2"><a href="#closure-eksplisit-aturan-capture">Closure Eksplisit &amp; Aturan Capture</a></li>
-<li class="toc-h2"><a href="#lowering-function-pointer-c99">Lowering Function Pointer C99</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#route-guard-closure-callback-dispatch-spec">Route Guard Closure &amp; Callback Dispatch [Spec]</a></li>
+<li class="toc-h3"><a href="#pola-aktif-setara-strategi-enum-tertutup">Pola Aktif Setara: Strategi Enum Tertutup</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

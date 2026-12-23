@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>10. Tuple &amp; Record — Chant Documentation</title>
-  <meta name="description" content="Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal; keduanya diturunkan langsung ke struct C99 datar di stack.">
+  <meta name="description" content="Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal yang diturunkan ke struct C99 datar di stack.">
   <meta property="og:title" content="10. Tuple &amp; Record — Chant Documentation">
-  <meta property="og:description" content="Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal; keduanya diturunkan langsung ke struct C99 datar di stack.">
+  <meta property="og:description" content="Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal yang diturunkan ke struct C99 datar di stack.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/10-tuples-and-records.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/10-tuples-and-records.html">
@@ -74,14 +74,26 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>10. Tuple &amp; Record (DTO Data Murni)</h1>
-<p class="lead">Chant memodelkan data komposit melalui tuple posisional <code>(T1, T2)</code> dan <code>record</code> nominal; keduanya diturunkan langsung ke <code>struct</code> C99 datar di stack.</p>
+<p class="lead">Chant memodelkan data komposit melalui tuple posisional <code>(T1, T2)</code> dan <code>record</code> nominal yang diturunkan ke <code>struct</code> C99 datar di stack.</p>
 
-<h2 id="tuple-destrukturisasi-posisional">Tuple &amp; Destrukturisasi Posisional</h2>
-<p>Tuple mengembalikan banyak nilai dari <code>task</code> tanpa alokasi heap maupun struct tambahan. Ambil komponennya lewat <code>(a, b): expr</code>, abaikan nilai dengan <code>_</code> (<code>(host, _): expr</code>), atau akses lewat indeks (<code>pair.0</code>).</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">tuple_type    = "(" type_expr "," type_list ")" ;
+tuple_bind    = "(" ( IDENT | "_" ) { "," ( IDENT | "_" ) } ")" ":" expr ;
+record_decl   = [ "pub" ] "record" IDENT ":" INDENT { IDENT ":" type_expr } DEDENT ;
+record_init   = IDENT "(" IDENT ":" expr { "," IDENT ":" expr } ")" ;
+alias_decl    = [ "pub" ] "type" IDENT "=" type_expr ;                (* Fase 9 [Spec] *)
+rec_destruct  = "{" IDENT { "," IDENT } "}" ":" expr ;                (* Fase 9 [Spec] *)</code></pre></div>
 
-<h2 id="definisi-record-nominal">Definisi <code>record</code> Nominal</h2>
-<p><code>record</code> mendefinisikan tipe data bernama dengan field bertipe. Mutabilitas dikendalikan oleh pengikatan <code>mut</code> pada variabel atau parameter. Inisialisasi wajib menyebut nama field (<code>Item(name: "cable", price: 12)</code>) untuk mencegah kesalahan urutan argumen.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Tuple diturunkan ke struct C99 kanonis (<code>chs_tup_str_num</code>) sehingga dapat dikirim antar modul tanpa deklarasi manual. <code>record</code> menjadi <code>typedef struct</code> bernama dengan inisialisasi wajib menyebut nama field (<code>Item(name: "sensor", price: 45)</code>). Mutabilitas field mengikuti penanda <code>mut</code> pada pengikatan variabel.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Inspeksi Padding</strong>
+  Kedua tipe dialokasikan inline di stack C99. Pada <code>chant check --strict</code>, urutan field dengan padding berlebih memicu lint <code>[W007]</code>.
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="destrukturisasi-tuple-record-nominal">Destrukturisasi Tuple &amp; Record Nominal</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">record Product:
     name: TEXT
@@ -94,11 +106,26 @@ task split_endpoint(raw: TEXT) -&gt; (TEXT, NUMBER):
 (host, port): call split_endpoint("db.internal")
 (first_only, _): call split_endpoint("cache.internal")
 item: Product(name: "sensor", price: 45)
-show "[host]:[port] ([first_only]) -&gt; [item.name] ($[item.price])"</code></pre></div>
+pair: ("health", 200)
+show "[host]:[port] ([first_only]) -&gt; [item.name] ($[item.price]) | [pair.0]:[pair.1]"</code></pre></div>
 
-<h2 id="destrukturisasi-record-alias-type">Destrukturisasi Record &amp; Alias <code>type</code></h2>
+<h3 id="record-konfigurasi-database-helper-murni">Record Konfigurasi Database &amp; Helper Murni</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record DbConfig:
+    driver: TEXT
+    target: TEXT
+    pool_size: NUMBER
+
+# @pure
+task dsn_summary(cfg: DbConfig) -&gt; TEXT:
+    return "[cfg.driver]://[cfg.target] (pool=[cfg.pool_size])"
+
+db_cfg: DbConfig(driver: "sqlite", target: "app.db", pool_size: 4)
+show call dsn_summary([db_cfg])</code></pre></div>
+
+<h3 id="destrukturisasi-kurung-kurawal-alias-type-spec">Destrukturisasi Kurung Kurawal &amp; Alias <code>type</code> <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-9 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi Fase 9: destrukturisasi record &amp; alias tipe
 type UserId = NUMBER
 
@@ -110,12 +137,42 @@ row: Item(name: "switch", price: 120)
 { name, price }: row
 uid: UserId = 42
 show "[uid]: [name] = [price]"</code></pre></div>
-<p>Destrukturisasi kurung kurawal (<code>{ name, price }: item</code>) dan alias <code>type</code> tercantum pada spesifikasi Fase 9; biner <code>chant 1.1.0</code> saat ini menggunakan akses field langsung (<code>item.name</code>) dan destrukturisasi tuple.</p>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] &amp; [E012] &mdash; Field Record Imutabel</strong>
-  Mengubah field tanpa penanda <code>mut</code> memicu error <code>[E002]</code>, dan jumlah elemen destrukturisasi tuple yang tidak cocok ditolak sebelum kompilasi C99.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Keamanan field:</strong> Field yang hilang atau salah ketik saat inisialisasi ditolak secara statis sebelum codegen.</li>
+  <li><strong>Indeks tuple:</strong> Mengakses indeks melebihi ukuran tuple (<code>pair.9</code>) ditolak compiler.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td><code>p.price = 10</code> pada variabel tetap</td><td>Variabel tidak memakai <code>mut</code></td><td>Deklarasikan <code>mut p: Product(...)</code></td></tr>
+      <tr><td><code>P062</code></td><td><code>mut field: NUMBER</code> dalam <code>record</code></td><td>Deklarasi field hanya <code>nama: TIPE</code></td><td>Letakkan <code>mut</code> di variabel/parameter</td></tr>
+      <tr><td><code>W007</code></td><td><code>FLAG</code> sebelum <code>NUMBER</code></td><td>Pemborosan byte padding</td><td>Urutkan field terbesar di awal</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">record Item:
+    stock: NUMBER
+
+it: Item(stock: 5)
+it.stock = 6</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Konstruksi</th><th>Sintaks</th><th>Lowering C99</th></tr></thead>
+    <tbody>
+      <tr><td>Tipe / nilai tuple</td><td><code>(TEXT, NUMBER)</code> / <code>("a", 1)</code></td><td><code>typedef struct { ... } chs_tup_...</code></td></tr>
+      <tr><td>Destrukturisasi / indeks</td><td><code>(a, _): expr</code> / <code>pair.0</code></td><td>Akses anggota struct langsung</td></tr>
+      <tr><td>Record nominal</td><td><code>record Item: ...</code> / <code>Item(f: v)</code></td><td><code>typedef struct { ... } chant_rec_Item</code></td></tr>
+      <tr><td>Alias tipe</td><td><code>type Id = NUMBER</code> <span class="spec-tag">[Spec]</span></td><td>Typedef C99 transparan</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -129,10 +186,15 @@ show "[uid]: [name] = [price]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#tuple-destrukturisasi-posisional">Tuple &amp; Destrukturisasi Posisional</a></li>
-<li class="toc-h2"><a href="#definisi-record-nominal">Definisi record Nominal</a></li>
-<li class="toc-h2"><a href="#destrukturisasi-record-alias-type">Destrukturisasi Record &amp; Alias type</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#destrukturisasi-tuple-record-nominal">Destrukturisasi Tuple &amp; Record Nominal</a></li>
+<li class="toc-h3"><a href="#record-konfigurasi-database-helper-murni">Record Konfigurasi Database &amp; Helper Murni</a></li>
+<li class="toc-h3"><a href="#destrukturisasi-kurung-kurawal-alias-type-spec">Destrukturisasi Kurung Kurawal &amp; Alias type [Spec]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

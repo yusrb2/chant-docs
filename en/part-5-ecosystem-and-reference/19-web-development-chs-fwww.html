@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>19. Web (chs-fwww) — Chant Documentation</title>
-  <meta name="description" content="chs-fwww is Chant&#x27;s lightweight SQL-first web framework featuring explicit CGI/HTTP routing, ?-parameterized SQLite/network queries, view rendering via named ar">
+  <meta name="description" content="chs-fwww is Chant&#x27;s SQL-first web framework providing CGI/HTTP request routing, explicit ?-parameterized SQLite queries, named-argument HTML rendering, and vani">
   <meta property="og:title" content="19. Web (chs-fwww) — Chant Documentation">
-  <meta property="og:description" content="chs-fwww is Chant&#x27;s lightweight SQL-first web framework featuring explicit CGI/HTTP routing, ?-parameterized SQLite/network queries, view rendering via named ar">
+  <meta property="og:description" content="chs-fwww is Chant&#x27;s SQL-first web framework providing CGI/HTTP request routing, explicit ?-parameterized SQLite queries, named-argument HTML rendering, and vani">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">
@@ -73,15 +73,24 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>19. SQL-First Web Development (<code>chs-fwww</code>)</h1>
-<p class="lead"><code>chs-fwww</code> is Chant's lightweight SQL-first web framework featuring explicit CGI/HTTP routing, <code>?</code>-parameterized SQLite/network queries, view rendering via named arguments, and static vanilla CSS assets.</p>
+        <h1>19. Web Development (<code>chs-fwww</code>)</h1>
+<p class="lead"><code>chs-fwww</code> is Chant's SQL-first web framework providing CGI/HTTP request routing, explicit <code>?</code>-parameterized SQLite queries, named-argument HTML rendering, and vanilla static CSS asset serving without runtime reflection.</p>
 
-<h2 id="request-lifecycle-architecture">Request Lifecycle &amp; Architecture</h2>
-<p>Rather than reflection-heavy ORMs or runtime template engines, <code>chs-fwww</code> processes each HTTP request through an explicit pipeline: normalize URI method and path, match route patterns (<code>route_match</code> / <code>route_param</code>), validate inputs with <code># @pure</code> validators, execute parameterized SQL queries (<code>db_query_params</code> / <code>db_exec_params</code>), and write escaped HTML responses.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">route_check = "call" alias ".route_match(" STRING ")" ;
+sql_query   = "call" alias ".db_query_params(" sql_text "," param_list ")" ;
+page_render = "call" alias ".render_page(" "status:" NUM "," "view_path:" TEXT "," ... ")" ;</code></pre></div>
 
-<h2 id="routing-multiline-sql-render-page">Routing, Multiline SQL &amp; <code>render_page</code></h2>
-<p>Multiline strings (<code>"""..."""</code>) keep SQL queries readable while keeping parameter bindings explicit via <code>LIST&lt;TEXT&gt;</code> arrays. Named arguments make template calls like <code>call render_page(status: 200, ...)</code> self-documenting.</p>
+<h2 id="semantics-request-lifecycle">Semantics &amp; Request Lifecycle</h2>
+<p>Every incoming request follows a linear five-stage pipeline: (1) normalize method and URI path, (2) match route segments with zero-copy slice extractors (<code>route_match</code> / <code>route_param</code>), (3) validate inputs in <code># @pure</code> validators, (4) run <code>?</code>-parameterized SQL via <code>db_query_params</code> / <code>db_exec_params</code>, and (5) escape output strings via <code>html_escape</code> and flush HTTP headers/body through stack buffers.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Per-Request Arena Reset</strong>
+  Long-lived server loops in <code>chs-fwww</code> pair fixed app configuration state with a per-worker request arena that calls <code>arena_reset()</code> after each response, preventing heap growth across requests.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="route-handler-with-multiline-parameterized-sql-render-page">Route Handler With Multiline Parameterized SQL &amp; <code>render_page</code></h3>
 <!-- doctest:skip-chs-fwww -->
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs (chs-fwww)</span></span></div>
 <pre><code class="language-chant doctest-skip">import "./lib/fwww.chs" as fwww
@@ -113,18 +122,41 @@ if call fwww.route_match("GET /items/:id"):
             value: [rows.0]
         )</code></pre></div>
 
-<h2 id="static-vanilla-css-assets">Static Vanilla CSS Assets</h2>
-<p>Serve static assets from <code>public/</code> (for example <code>public/style.css</code>) with cache headers and path-traversal guards. HTML helpers in <code>lib/fwww.chs</code> automatically escape untrusted strings via <code>html_escape</code> unless calling <code>render_page_html</code> explicitly for trusted markup.</p>
-
+<h3 id="static-vanilla-css-asset-cli-build">Static Vanilla CSS Asset &amp; CLI Build</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Build and run fwww CLI tests
+<pre><code class="language-bash"># Serve static public/style.css with cache headers and run dev server
 chant build --no-cache cli.chs -o fwww
-./fwww dev --port 8080</code></pre></div>
+./fwww dev --port 8080
+./fwww test</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">SQL Parameterization &amp; Bounded Body Size</strong>
-  Never interpolate untrusted user input directly into SQL strings; always bind parameters via <code>db_query_params</code> / <code>db_exec_params</code>. Enforce <code>is_body_too_large()</code> before reading request bodies.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Bounded request bodies:</strong> Always verify <code>is_body_too_large()</code> (returning <code>413 Payload Too Large</code>) before reading <code>stdin</code> payloads.</li>
+  <li><strong>Trusted HTML vs. auto-escaping:</strong> <code>render_page</code> HTML-escapes injected <code>value</code> strings automatically; reserve <code>render_page_html</code> solely for pre-sanitized HTML fragments.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Hazard / Error</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td>SQL injection</td><td>Concatenating <code>[id]</code> into SQL string</td><td>Unparameterized SQL text</td><td>Bind parameters via <code>db_query_params([sql], [[id]])</code></td></tr>
+      <tr><td>XSS output leak</td><td>Passing user input to <code>render_page_html</code></td><td>Unescaped trusted-HTML path</td><td>Use default auto-escaping <code>render_page</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>API Symbol</th><th>Arguments</th><th>Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>route_match</code> / <code>route_param</code></td><td><code>pattern: TEXT</code>, <code>name: TEXT</code></td><td>Zero-copy method/URI matching &amp; param extraction</td></tr>
+      <tr><td><code>db_query_params</code> / <code>db_exec_params</code></td><td><code>sql: TEXT</code>, <code>params: LIST&lt;TEXT&gt;</code></td><td>Ordered <code>?</code>-bound SQLite execution</td></tr>
+      <tr><td><code>render_page</code></td><td><code>status</code>, <code>view_path</code>, <code>title</code>, <code>key</code>, <code>value</code></td><td>HTML-escaped view rendering with named args</td></tr>
+      <tr><td><code>db_exec_tx</code></td><td><code>statements: LIST&lt;TEXT&gt;</code></td><td>Explicit transactional batch execution</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -138,10 +170,14 @@ chant build --no-cache cli.chs -o fwww
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#request-lifecycle-architecture">Request Lifecycle &amp; Architecture</a></li>
-<li class="toc-h2"><a href="#routing-multiline-sql-render-page">Routing, Multiline SQL &amp; render_page</a></li>
-<li class="toc-h2"><a href="#static-vanilla-css-assets">Static Vanilla CSS Assets</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-request-lifecycle">Semantics &amp; Request Lifecycle</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#route-handler-with-multiline-parameterized-sql-render-page">Route Handler With Multiline Parameterized SQL &amp; render_page</a></li>
+<li class="toc-h3"><a href="#static-vanilla-css-asset-cli-build">Static Vanilla CSS Asset &amp; CLI Build</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

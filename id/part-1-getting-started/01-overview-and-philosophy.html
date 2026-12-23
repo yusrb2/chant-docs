@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>01. Ikhtisar &amp; Filosofi — Chant Documentation</title>
-  <meta name="description" content="Chant (.chs) adalah bahasa pemrograman skrip dan sistem yang diperiksa secara statis dan dikompilasi langsung ke C99 portabel serta biner native berukuran ringk">
+  <meta name="description" content="Chant (.chs) adalah bahasa skrip dan sistem yang diperiksa secara statis, dikompilasi langsung ke C99 portabel, dan di-link terhadap libc standar menjadi biner ">
   <meta property="og:title" content="01. Ikhtisar &amp; Filosofi — Chant Documentation">
-  <meta property="og:description" content="Chant (.chs) adalah bahasa pemrograman skrip dan sistem yang diperiksa secara statis dan dikompilasi langsung ke C99 portabel serta biner native berukuran ringk">
+  <meta property="og:description" content="Chant (.chs) adalah bahasa skrip dan sistem yang diperiksa secara statis, dikompilasi langsung ke C99 portabel, dan di-link terhadap libc standar menjadi biner ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/01-overview-and-philosophy.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/01-overview-and-philosophy.html">
@@ -73,22 +73,26 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>1. Ikhtisar &amp; Filosofi</h1>
-<p class="lead">Chant (<code>.chs</code>) adalah bahasa pemrograman skrip dan sistem yang diperiksa secara statis dan dikompilasi langsung ke C99 portabel serta biner native berukuran ringkas tanpa garbage collector maupun mesin virtual.</p>
+        <h1>01. Ikhtisar &amp; Filosofi</h1>
+<p class="lead">Chant (<code>.chs</code>) adalah bahasa skrip dan sistem yang diperiksa secara statis, dikompilasi langsung ke C99 portabel, dan di-link terhadap <code>libc</code> standar menjadi biner native (~200&ndash;500 KB) tanpa garbage collector atau VM.</p>
 
-<h2 id="alur-kontrol-eksplisit-tanpa-sihir">Alur Kontrol Eksplisit Tanpa Sihir</h2>
-<p>Chant menolak perilaku runtime tersembunyi. Pemanggilan fungsi wajib menggunakan kata kunci <code>call</code>, mutasi variabel wajib dideklarasikan dengan <code>mut</code>, dan operasi yang dapat gagal memaksa pemanggil menangani kegagalan secara eksplisit melalui guard (<code>or</code>, <code>or return</code>) atau tipe terstruktur (<code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>).</p>
-<p>Dengan menjaga alur kontrol tetap terlihat di kode sumber, pembaca dapat menelusuri setiap percabangan, mutasi memori, dan panggilan OS tanpa menebak perilaku tersembunyi.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<p>Unit kompilasi Chant berisi deklarasi tingkat atas, <code>task</code>, pernyataan eksekusi, dan blok uji. Pemanggilan fungsi mandiri mewajibkan prefiks <code>call</code>.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">program   = { import_stmt | const_stmt | type_decl | task_decl | stmt | test_blk } ;
+call_expr = "call" IDENT "(" [ arg_list ] ")" ;</code></pre></div>
 
-<h2 id="kompilasi-c99-langsung-disiplin-memori">Kompilasi C99 Langsung &amp; Disiplin Memori</h2>
-<p>Compiler Chant mengubah kode <code>.chs</code> menjadi IR bertipe, memeriksa aturan imutabilitas, propagasi taint, dan kelengkapan percabangan, lalu menurunkannya ke C99 murni yang dikompilasi oleh <code>gcc</code> atau <code>clang</code>.</p>
-<ul>
-  <li><strong>Biner ringkas:</strong> Utilitas CLI umumnya menghasilkan executable mandiri berukuran ~200&ndash;500 KB yang hanya bergantung pada <code>libc</code> standar.</li>
-  <li><strong>Tanpa jeda GC:</strong> Tipe nilai, tuple, record, dan <code>Option&lt;T&gt;</code> dialokasikan langsung di stack C99; string dan perulangan menekan alokasi heap dengan slice zero-copy.</li>
-  <li><strong>Keterampilan portabel:</strong> Mempelajari Chant melatih pemahaman tata letak memori C99, stack vs. heap, dan propagasi error eksplisit tanpa kerumitan file header manual.</li>
-</ul>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Pernyataan tingkat atas di luar <code>task</code> diturunkan berurutan ke <code>int main(void)</code>. Setiap <code>task</code> menjadi fungsi C bertipe, sedangkan tipe data berukuran tetap (<code>record</code>, tuple, <code>Option&lt;T&gt;</code>) ditempatkan langsung di stack.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99</strong>
+  Tanpa VM atau GC, biner terkompilasi langsung berjalan dalam hitungan sub-milidetik dan kode C99 hasil kompilasi dapat diaudit lewat <code>chant build --emit-c</code>.
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>ascii</span><span>pipeline kompilasi</span></span></div>
+<pre><code>sumber .chs -&gt; Lexer/Parser -&gt; Checker Tipe/Purity/Guard -&gt; IR + DCE -&gt; C99 (.c) -&gt; Biner ELF</code></pre></div>
 
 <h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="pemanggilan-task-minimal">Pemanggilan Task Minimal</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task classify_load(cpu_pct: NUMBER) -&gt; TEXT:
@@ -101,16 +105,51 @@ task classify_load(cpu_pct: NUMBER) -&gt; TEXT:
 status: call classify_load(74)
 show "System status: [status]"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P013] &mdash; Pemanggilan Mandiri Wajib Memakai <code>call</code></strong>
-  Menulis pernyataan mandiri <code>ping()</code> tanpa <code>call</code> ditolak dengan <code>[P013]</code>. Chant mewajibkan <code>call ping()</code> agar pemanggilan tugas selalu eksplisit.
+<h3 id="pemeriksa-port-cli">Pemeriksa Port CLI</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task is_port_valid(port: NUMBER) -&gt; FLAG:
+    return [port] &gt;= 1 and [port] &lt;= 65535
+
+env "APP_PORT" or "8080" -&gt; [raw_port]
+to number [raw_port] -&gt; [app_port] or 0
+if not (call is_port_valid([app_port])):
+    stop "Invalid APP_PORT"
+show "Listening on :[app_port]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Tanpa truthiness implisit:</strong> Kondisi cabang mewajibkan tipe <code>FLAG</code>; angka <code>0</code> tidak pernah dikonversi ke <code>false</code>.</li>
+  <li><strong>Urutan eksekusi tingkat atas:</strong> Pernyataan dieksekusi dari atas ke bawah setelah evaluasi konstanta <code>const</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>P013</code></td><td><code>ping()</code></td><td>Pemanggilan tanpa <code>call</code></td><td><code>call ping()</code></td></tr>
+      <tr><td><code>E003</code></td><td><code>if 1:</code></td><td>Kondisi bukan <code>FLAG</code></td><td><code>if [x] &gt; 0:</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (P013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">task ping():
     show "pong"
 
 ping()</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Properti</th><th>Jaminan</th><th>Mekanisme</th></tr></thead>
+    <tbody>
+      <tr><td>Target Runtime</td><td>ISO C99 + <code>libc</code></td><td>Tanpa VM, tanpa GC, arena demand-paged</td></tr>
+      <tr><td>Alur Kontrol</td><td>Eksplisit sepenuhnya</td><td>Wajib <code>call</code>, guard <code>or</code>, error bertipe</td></tr>
+      <tr><td>Ukuran Biner</td><td>~200&ndash;500 KB</td><td>DCE reachability + <code>--release --strip</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <span></span>
@@ -123,10 +162,14 @@ ping()</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#alur-kontrol-eksplisit-tanpa-sihir">Alur Kontrol Eksplisit Tanpa Sihir</a></li>
-<li class="toc-h2"><a href="#kompilasi-c99-langsung-disiplin-memori">Kompilasi C99 Langsung &amp; Disiplin Memori</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
 <li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h3"><a href="#pemanggilan-task-minimal">Pemanggilan Task Minimal</a></li>
+<li class="toc-h3"><a href="#pemeriksa-port-cli">Pemeriksa Port CLI</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

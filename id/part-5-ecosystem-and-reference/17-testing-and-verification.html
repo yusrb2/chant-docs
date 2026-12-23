@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>17. Pengujian &amp; Verifikasi — Chant Documentation</title>
-  <meta name="description" content="Chant menyematkan unit test langsung di berkas .chs lewat blok test &quot;...&quot; dan assert_eq / assert, yang dapat diverifikasi dengan AddressSanitizer dan UBSan lewa">
+  <meta name="description" content="Chant menyematkan unit test dan micro-benchmark langsung di berkas .chs lewat blok test &quot;...&quot; dan bench &quot;...&quot;, serta mengaktifkan AddressSanitizer dan UBSan lew">
   <meta property="og:title" content="17. Pengujian &amp; Verifikasi — Chant Documentation">
-  <meta property="og:description" content="Chant menyematkan unit test langsung di berkas .chs lewat blok test &quot;...&quot; dan assert_eq / assert, yang dapat diverifikasi dengan AddressSanitizer dan UBSan lewa">
+  <meta property="og:description" content="Chant menyematkan unit test dan micro-benchmark langsung di berkas .chs lewat blok test &quot;...&quot; dan bench &quot;...&quot;, serta mengaktifkan AddressSanitizer dan UBSan lew">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/17-testing-and-verification.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/17-testing-and-verification.html">
@@ -74,14 +74,23 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>17. Pengujian &amp; Verifikasi</h1>
-<p class="lead">Chant menyematkan unit test langsung di berkas <code>.chs</code> lewat blok <code>test "..."</code> dan <code>assert_eq</code> / <code>assert</code>, yang dapat diverifikasi dengan AddressSanitizer dan UBSan lewat <code>chant test --sanitize</code>.</p>
+<p class="lead">Chant menyematkan unit test dan micro-benchmark langsung di berkas <code>.chs</code> lewat blok <code>test "..."</code> dan <code>bench "..."</code>, serta mengaktifkan AddressSanitizer dan UBSan lewat <code>--sanitize</code>.</p>
 
-<h2 id="blok-test-inline-nol-biaya-produksi">Blok <code>test</code> Inline &amp; Nol Biaya Produksi</h2>
-<p>Blok pengujian berada di berkas yang sama tanpa setup runner eksternal. Saat <code>chant test</code> dijalankan, compiler mengeksekusi seluruh blok pengujian. Pada build produksi (<code>chant build --release</code>), seluruh blok <code>test</code> dan <code>bench</code> dihapus sempurna tanpa menambah ukuran biner.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">test_blk    = "test" STRING ":" INDENT { stmt | assert_stmt } DEDENT ;
+bench_blk   = "bench" STRING ":" INDENT { stmt } DEDENT ;
+assert_stmt = "assert_eq" expr "," expr | "assert" flag_expr ;</code></pre></div>
 
-<h2 id="asersi-cakupan-kasus-tepi">Asersi &amp; Cakupan Kasus Tepi</h2>
-<p>Gunakan <code>assert_eq aktual, ekspektasi</code> untuk memeriksa kesetaraan nilai dan <code>assert &lt;kondisi&gt;</code> untuk invarian boolean. Tambahkan flag <code>--sanitize</code> agar runtime ASan/UBSan menguji batas slice, redzone arena, dan overflow integer.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Saat <code>chant test</code> dijalankan, compiler menurunkan tiap blok <code>test</code> menjadi fungsi C terisolasi. Pada build <code>--release</code>, seluruh blok <code>test</code> dan <code>bench</code> dihapus sempurna (0 byte). Flag <code>--sanitize</code> menyalakan ASan, UBSan, dan poisoning redzone arena 16-byte.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Redzone Arena</strong>
+  Pada mode <code>--sanitize</code>, alokasi arena memberi redzone beracun di antara objek untuk mendeteksi pembacaan/penulisan di luar batas secara langsung.
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="uji-batas-tugas-murni">Uji Batas Tugas Murni</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>test</span></span></div>
 <pre><code class="language-chant doctest-test"># @pure
 task clamp_port(port: NUMBER) -&gt; NUMBER:
@@ -97,14 +106,51 @@ test "clamp_port validates bounds":
     assert_eq call clamp_port(99999), 65535
     assert call clamp_port(443) &gt; 0</code></pre></div>
 
+<h3 id="uji-mutasi-record-eksekusi-sanitizer">Uji Mutasi Record &amp; Eksekusi Sanitizer</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>test</span></span></div>
+<pre><code class="language-chant doctest-test">record Counter:
+    hits: NUMBER
+
+task add_hits(mut c: Counter, n: NUMBER):
+    c.hits += [n]
+
+test "mutable record updates accurately":
+    mut c: Counter(hits: 2)
+    call add_hits(mut [c], 5)
+    assert_eq [c.hits], 7</code></pre></div>
+
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
 <pre><code class="language-bash">chant test app.chs
-chant test --sanitize app.chs</code></pre></div>
+chant test --sanitize app.chs
+chant bench app.chs</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout">
-  <strong class="callout-title">Lingkup Terisolasi di Dalam Blok <code>test</code></strong>
-  Setiap blok <code>test "..."</code> dikompilasi ke fungsi C terpisah dan tidak berbagi variabel lokal tingkat atas. Deklarasikan fixture di dalam blok <code>test</code> atau panggil <code>task</code> agar tidak memicu <code>[E007]</code>.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Lingkup test terisolasi:</strong> Variabel tingkat atas tidak otomatis tersedia di dalam blok <code>test</code>; deklarasikan di dalam blok atau panggil <code>task</code>.</li>
+  <li><strong>Mencegah eliminasi benchmark:</strong> Gunakan <code>black_box(x)</code> agar optimasi <code>-O3</code> tidak menghapus kalkulasi konstan.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E007</code></td><td>Membaca variabel luar di <code>test</code></td><td>Lingkup fungsi uji terpisah</td><td>Deklarasikan di dalam blok <code>test</code></td></tr>
+      <tr><td><code>P055</code></td><td><code>assert_eq a b</code></td><td>Koma pemisah hilang</td><td>Tulis <code>assert_eq a, b</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Perintah / Asersi</th><th>Fungsi</th><th>Biaya Rilis</th></tr></thead>
+    <tbody>
+      <tr><td><code>test "..."</code> / <code>chant test</code></td><td>Verifikasi unit terisolasi</td><td>0 byte (dihapus)</td></tr>
+      <tr><td><code>chant test --sanitize</code></td><td>ASan + UBSan + Redzone arena</td><td>Khusus debug/uji</td></tr>
+      <tr><td><code>bench "..."</code> / <code>chant bench</code></td><td>Melaporkan <code>ns/op</code> &amp; alokasi</td><td>0 byte (dihapus)</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -118,9 +164,14 @@ chant test --sanitize app.chs</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#blok-test-inline-nol-biaya-produksi">Blok test Inline &amp; Nol Biaya Produksi</a></li>
-<li class="toc-h2"><a href="#asersi-cakupan-kasus-tepi">Asersi &amp; Cakupan Kasus Tepi</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#uji-batas-tugas-murni">Uji Batas Tugas Murni</a></li>
+<li class="toc-h3"><a href="#uji-mutasi-record-eksekusi-sanitizer">Uji Mutasi Record &amp; Eksekusi Sanitizer</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

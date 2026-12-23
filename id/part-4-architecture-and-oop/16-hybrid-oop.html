@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>16. OOP Hibrida — Chant Documentation</title>
-  <meta name="description" content="Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a">
+  <meta name="description" content="Spesifikasi OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan polimorfisme dinamis eksplisit ke struct C99 serta vtable statis tanpa al">
   <meta property="og:title" content="16. OOP Hibrida — Chant Documentation">
-  <meta property="og:description" content="Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a">
+  <meta property="og:description" content="Spesifikasi OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan polimorfisme dinamis eksplisit ke struct C99 serta vtable statis tanpa al">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/16-hybrid-oop.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/16-hybrid-oop.html">
@@ -73,19 +73,22 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>16. OOP Hibrida (<code>class</code>, <code>interface</code>, <code>dyn</code>)</h1>
-<p class="lead">Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa alokasi heap tersembunyi maupun GC.</p>
+        <h1>16. OOP Hibrida (<code>class</code>, <code>interface</code>, <code>dyn</code>) <span class="spec-tag">[Spec]</span></h1>
+<p class="lead">Spesifikasi OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan polimorfisme dinamis eksplisit ke struct C99 serta vtable statis tanpa alokasi tersembunyi.</p>
 
-<h2 id="enkapsulasi-class-self-mut-self">Enkapsulasi: <code>class</code>, <code>self</code> &amp; <code>mut self</code></h2>
-<p>Berbeda dengan DTO <code>record</code>, <code>class</code> menggabungkan field privat (field tanpa <code>pub</code> hanya diakses method internal) dengan method eksplisit. Method read-only menerima <code>self</code> (<code>const T *self</code>), sedangkan mutasi mewajibkan <code>mut self</code> (<code>T *self</code>).</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span><span class="spec-tag">[Spec]</span></span></div>
+<pre><code class="language-ebnf">iface_decl = [ "pub" ] "interface" IDENT ":" INDENT { method_sig } DEDENT ;
+class_decl = [ "pub" ] "class" IDENT [ "extends" IDENT ] [ "implements" ident_list ] ":" block ;
+dyn_type   = "dyn" IDENT ;</code></pre></div>
 
-<h2 id="pewarisan-extends-super-override">Pewarisan: <code>extends</code>, <code>super</code> &amp; <code>override</code></h2>
-<p>Pewarisan tunggal di C99 menyematkan struct induk sebagai anggota pertama (<code>_base</code>) pada offset byte 0. Karena standar C99 menjamin nol padding sebelum anggota pertama, konversi pointer anak ke induk bernilai biaya nol.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Field tanpa <code>pub</code> di dalam <code>class</code> bersifat privat; method read-only memakai <code>self</code> (<code>const T *self</code>), sementara mutasi mewajibkan <code>mut self</code> (<code>T *self</code>). Pewarisan tunggal menyematkan struct induk di offset 0 (<code>_base</code>). Pemanggilan konkret diselesaikan statis, sedangkan polimorfisme dinamis memakai fat pointer <code>dyn &lt;Interface&gt;</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tata letak pewarisan struct _base C99">
     <rect x="16" y="14" width="628" height="126" fill="var(--ba)" stroke="var(--rl)"/>
-    <text x="30" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">struct ChildModel (Pewarisan Tunggal di C99)</text>
+    <text x="30" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">struct ChildModel (Pewarisan _base C99)</text>
     <rect x="30" y="48" width="290" height="76" fill="var(--bg)" stroke="var(--ac)"/>
     <text x="42" y="70" fill="var(--ac)" font-family="var(--fm)" font-size="12" font-weight="700">ParentModel _base (offset 0)</text>
     <text x="42" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">double id;</text>
@@ -93,13 +96,10 @@
     <rect x="334" y="48" width="294" height="76" fill="var(--bg)" stroke="var(--rl)"/>
     <text x="346" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Field ChildModel (tambahan)</text>
     <text x="346" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *email;</text>
-    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child aman di offset 0</text>
+    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child sejajar di offset 0</text>
   </svg>
-  <figcaption>Gambar 16.1 &mdash; Pewarisan tunggal C99 meletakkan <code>Parent _base</code> di offset 0 agar pointer induk tetap sejajar tanpa biaya runtime.</figcaption>
+  <figcaption>Gambar 16.1 &mdash; Pewarisan tunggal meletakkan <code>Parent _base</code> di offset 0 tanpa overhead pointer.</figcaption>
 </figure>
-
-<h2 id="abstraksi-polimorfisme-dispatch-statis-vs-dyn">Abstraksi &amp; Polimorfisme: Dispatch Statis vs. <code>dyn &lt;Interface&gt;</code></h2>
-<p>Pemanggilan method pada kelas konkret diselesaikan secara <strong>statis</strong> saat kompilasi (tanpa vtable). Untuk polimorfisme heterogen saat runtime, tandai parameter atau koleksi secara eksplisit dengan <code>dyn &lt;Interface&gt;</code> yang diturunkan menjadi <em>fat pointer</em> 2-kata <code>{ void *data; const VTable *vtable; }</code>.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 175" width="680" height="175" role="img" aria-label="Fat pointer dyn Interface vs dispatch statis">
@@ -109,7 +109,6 @@
     <text x="38" y="72" fill="var(--ink)" font-family="var(--fm)" font-size="11">call file_log.write("ok")</text>
     <text x="38" y="88" fill="var(--im)" font-family="var(--fm)" font-size="11">-&gt; chant_FileLogger_write(&amp;file_log, "ok")</text>
     <text x="28" y="122" fill="var(--im)" font-family="var(--fs)" font-size="12">Panggilan C langsung, dapat di-inline.</text>
-
     <rect x="336" y="14" width="328" height="146" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="348" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Fat Pointer dyn Logger (16 B)</text>
     <rect x="348" y="50" width="144" height="42" fill="var(--bg)" stroke="var(--ac)"/>
@@ -124,11 +123,13 @@
     <line x1="420" y1="92" x2="420" y2="108" stroke="var(--ac)"/>
     <line x1="576" y1="92" x2="576" y2="108" stroke="var(--ac)"/>
   </svg>
-  <figcaption>Gambar 16.2 &mdash; Kelas konkret memakai dispatch statis; <code>dyn &lt;Interface&gt;</code> membuat lookup vtable eksplisit via fat pointer.</figcaption>
+  <figcaption>Gambar 16.2 &mdash; Dispatch statis vs. fat pointer <code>dyn &lt;Interface&gt;</code> 16-byte.</figcaption>
 </figure>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="enkapsulasi-kelas-pewarisan-dispatch-dyn-spec">Enkapsulasi Kelas, Pewarisan &amp; Dispatch <code>dyn</code> <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-14 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi Fase 14: OOP Hibrida
 interface Serializable:
     task to_json(self) -&gt; TEXT
@@ -162,10 +163,48 @@ mut acc: call UserAccount.init(10, "ops@chant.local")
 call acc.deactivate()
 call dump_dyn(acc)</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Catatan Fase &amp; Akses Field Privat</strong>
-  Mengakses field privat di luar kelas atau memanggil <code>mut self</code> pada variabel imutabel ditolak statis. Selama Fase 14 belum aktif di biner, gunakan <code>record</code> bersama <code>task</code> bebas dan dispatch <code>enum</code>.
+<h3 id="alternatif-aktif-berbasis-data-record-task">Alternatif Aktif Berbasis Data (<code>record</code> + <code>task</code>)</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record Account:
+    id: NUMBER
+    email: TEXT
+    active: FLAG
+
+task deactivate(mut a: Account):
+    a.active = false
+
+mut acc: Account(id: 10, email: "ops@chant.local", active: true)
+call deactivate(mut [acc])
+show "[acc.email] active=[acc.active]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Pewarisan tunggal saja:</strong> Kelas mewarisi maksimal satu induk (<code>extends</code>) untuk mencegah ambiguitas tata letak C99; gabungkan kontrak perilaku lewat banyak <code>implements</code>.</li>
+  <li><strong>Mutabilitas receiver:</strong> Memanggil method <code>mut self</code> pada instance imutabel ditolak dengan <code>[E002]</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kondisi</th><th>Diagnostik</th><th>Solusi</th></tr></thead>
+    <tbody>
+      <tr><td>Membaca field privat dari luar</td><td>Pelanggaran visibilitas (<code>E011</code>)</td><td>Buat accessor atau beri <code>pub</code></td></tr>
+      <tr><td>Method interface belum diimplementasi</td><td>Kegagalan kontrak</td><td>Lengkapi semua method signature</td></tr>
+      <tr><td>Panggil <code>mut self</code> pada variabel imutabel</td><td>Pelanggaran mutabilitas (<code>E002</code>)</td><td>Deklarasikan variabel dengan <code>mut</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kata Kunci</th><th>Peran</th><th>Pemetaan C99</th></tr></thead>
+    <tbody>
+      <tr><td><code>class</code> / <code>self</code> / <code>mut self</code></td><td>Entitas terenkapsulasi</td><td><code>struct</code> + argumen <code>const T*</code> / <code>T*</code></td></tr>
+      <tr><td><code>extends</code> / <code>super</code> / <code>override</code></td><td>Pewarisan tunggal</td><td>Anggota <code>_base</code> di offset 0</td></tr>
+      <tr><td><code>interface</code> / <code>dyn T</code></td><td>Polimorfisme eksplisit</td><td>VTable statis + <code>{ void *data; VTable *vt; }</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -179,10 +218,14 @@ call dump_dyn(acc)</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#enkapsulasi-class-self-mut-self">Enkapsulasi: class, self &amp; mut self</a></li>
-<li class="toc-h2"><a href="#pewarisan-extends-super-override">Pewarisan: extends, super &amp; override</a></li>
-<li class="toc-h2"><a href="#abstraksi-polimorfisme-dispatch-statis-vs-dyn">Abstraksi &amp; Polimorfisme: Dispatch Statis vs. dyn</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#enkapsulasi-kelas-pewarisan-dispatch-dyn-spec">Enkapsulasi Kelas, Pewarisan &amp; Dispatch dyn [Spec]</a></li>
+<li class="toc-h3"><a href="#alternatif-aktif-berbasis-data-record-task">Alternatif Aktif Berbasis Data (record + task)</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

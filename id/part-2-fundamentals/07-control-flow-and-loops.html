@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>07. Alur Kontrol &amp; Loop — Chant Documentation</title>
-  <meta name="description" content="Chant mewajibkan kondisi bertipe FLAG pada percabangan dan perulangan, mencegah truthiness implisit, dan menurunkan loop ke C99 tanpa alokasi tambahan.">
+  <meta name="description" content="Chant mewajibkan kondisi bertipe FLAG pada seluruh cabang dan loop, menyediakan lompatan berlabel break/continue, serta menurunkan rentang ke loop C99 tanpa alo">
   <meta property="og:title" content="07. Alur Kontrol &amp; Loop — Chant Documentation">
-  <meta property="og:description" content="Chant mewajibkan kondisi bertipe FLAG pada percabangan dan perulangan, mencegah truthiness implisit, dan menurunkan loop ke C99 tanpa alokasi tambahan.">
+  <meta property="og:description" content="Chant mewajibkan kondisi bertipe FLAG pada seluruh cabang dan loop, menyediakan lompatan berlabel break/continue, serta menurunkan rentang ke loop C99 tanpa alo">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/07-control-flow-and-loops.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/07-control-flow-and-loops.html">
@@ -73,15 +73,26 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>7. Alur Kontrol &amp; Perulangan</h1>
-<p class="lead">Chant mewajibkan kondisi bertipe <code>FLAG</code> pada percabangan dan perulangan, mencegah truthiness implisit, dan menurunkan loop ke C99 tanpa alokasi tambahan.</p>
+        <h1>07. Alur Kontrol &amp; Perulangan</h1>
+<p class="lead">Chant mewajibkan kondisi bertipe <code>FLAG</code> pada seluruh cabang dan loop, menyediakan lompatan berlabel <code>break</code>/<code>continue</code>, serta menurunkan rentang ke loop C99 tanpa alokasi.</p>
 
-<h2 id="percabangan-if-else-if-else">Percabangan (<code>if</code> / <code>else if</code> / <code>else</code>)</h2>
-<p>Setiap ekspresi kondisi wajib bertipe <code>FLAG</code> (<code>[E001]</code> menolak angka atau string langsung). Untuk guard satu baris, Chant mendukung <code>if &lt;cond&gt; -&gt; skip</code> dan <code>if &lt;cond&gt; -&gt; stop "..."</code>.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">if_stmt   = "if" flag_expr ":" block { "else" "if" flag_expr ":" block } [ "else" ":" block ] ;
+loop_stmt = [ IDENT ":" ] ( "each" IDENT [ "," IDENT ] "in" iter ":" block
+                          | "repeat" ( "forever" | "while" flag_expr | num_expr "times" ) ":" block
+                          | "while" flag_expr ":" block ) ;    (* while mandiri: [Spec] F7 *)
+iter      = num_expr ( ".." | "..=" ) num_expr | expr ;        (* ..= inklusif: [Spec] F7 *)</code></pre></div>
 
-<h2 id="rentang-repeat-while-break-continue">Rentang, <code>repeat while</code>, <code>break</code> &amp; <code>continue</code></h2>
-<p>Compiler aktif mendukung rentang eksklusif (<code>each i in 1..5:</code>), loop bersyarat (<code>repeat while &lt;cond&gt;:</code>), iterasi koleksi (<code>each item in [items]:</code>), serta <code>break</code> dan <code>continue</code> (atau <code>skip</code>). Label loop (<code>outer: repeat while ...</code>) mengizinkan keluar dari loop bersarang secara eksplisit.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Rentang eksklusif (<code>1..5</code>) mengiterasi <code>1, 2, 3, 4</code> memakai penghitung stack C99 tanpa list heap. Loop read-only otomatis menyisipkan <code>chant_arena_mark()</code> / <code>chant_arena_reset()</code> di tiap iterasi agar RAM tetap datar. Loop berlabel (<code>outer:</code>) melompat ke label C secara deterministik.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Loop Rentang Tanpa Alokasi</strong>
+  <code>each i in 0..1000:</code> dikompilasi menjadi loop skalar C99 (<code>0</code> byte alokasi heap).
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="loop-berlabel-rentang-break-continue">Loop Berlabel, Rentang, <code>break</code> &amp; <code>continue</code></h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">mut total: 0
 each page in 1..5:
@@ -90,21 +101,17 @@ each page in 1..5:
     total += [page]
 
 mut retries: 0
-repeat while [retries] &lt; 3:
+outer: repeat while [retries] &lt; 5:
     retries += 1
-    if [retries] == 2:
-        break
+    each probe in 0..3:
+        if [probe] == 1 and [retries] == 2:
+            break outer
 
-if [total] &gt; 5:
-    show "Sum [total], stopped at retry [retries]"
-else if [total] == 0:
-    show "Empty"
-else:
-    show "Small sum [total]"</code></pre></div>
+show "total=[total] stopped_retry=[retries]"</code></pre></div>
 
-<h2 id="while-mandiri-rentang-inklusif-operator-in"><code>while</code> Mandiri, Rentang Inklusif (<code>..=</code>) &amp; Operator <code>in</code></h2>
+<h3 id="while-mandiri-rentang-operator-in-spec"><code>while</code> Mandiri, Rentang <code>..=</code> &amp; Operator <code>in</code> <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-7 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi sintaks Fase 7-8
 mut count: 0
 while [count] &lt; 3:
@@ -116,16 +123,41 @@ each code in 200..=204:
 methods: ["GET", "POST"]
 if "POST" in methods:
     show "Accepted"</code></pre></div>
-<p>Sintaks <code>while</code> tanpa <code>repeat</code>, rentang inklusif <code>..=</code>, dan ekspresi keanggotaan <code>in</code> merupakan spesifikasi Fase 7&ndash;8; biner <code>chant 1.1.0</code> saat ini menggunakan <code>repeat while</code> dan rentang eksklusif <code>..</code>.</p>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E001] &amp; [E009] &mdash; Kondisi Non-FLAG &amp; Lingkup Kontrol Loop</strong>
-  Kondisi bertipe angka atau teks pada <code>if</code> / <code>repeat while</code> memicu <code>[E001]</code>. Memanggil <code>break</code> atau <code>continue</code> di luar loop memicu <code>[E009]</code>.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Rentang kosong:</strong> Bila <code>start &gt;= end</code> pada rentang eksklusif (<code>5..5</code>), tubuh loop tidak dijalankan.</li>
+  <li><strong>Batas kedalaman blok (<code>[E005]</code>):</strong> Kedalaman bersarang &gt; 3 tingkat ditolak; pisahkan ke <code>task</code> terpisah.</li>
+  <li><strong>Loop tak terbatas (<code>[E026]</code>):</strong> <code>repeat forever:</code> tanpa <code>sleep</code> atau jalan keluar ditolak.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>if 1:</code></td><td>Kondisi bukan <code>FLAG</code></td><td>Tulis <code>if [n] == 1:</code></td></tr>
+      <tr><td><code>E009</code></td><td><code>break</code> di luar loop</td><td>Kontrol loop di luar blok</td><td>Pindahkan ke dalam loop</td></tr>
+      <tr><td><code>E005</code></td><td>Bersarang &gt; 3 tingkat</td><td>Melebihi batas kompleksitas</td><td>Ekstrak ke fungsi <code>task</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">if 1:
     show "not a FLAG"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Konstruksi</th><th>Status</th><th>Perilaku</th></tr></thead>
+    <tbody>
+      <tr><td><code>if / else if / else</code></td><td>Aktif</td><td>Percabangan boolean ketat</td></tr>
+      <tr><td><code>each i in a..b:</code></td><td>Aktif</td><td>Rentang eksklusif (<code>a..=b</code> <span class="spec-tag">[Spec]</span>)</td></tr>
+      <tr><td><code>repeat while [c]:</code></td><td>Aktif</td><td>Loop pra-uji (<code>while [c]:</code> <span class="spec-tag">[Spec]</span>)</td></tr>
+      <tr><td><code>break [lbl]</code> / <code>continue [lbl]</code></td><td>Aktif</td><td>Keluar atau lompat iterasi berlabel</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/06-primitives-strings-conversions.html">&larr; Sebelumnya: 06. Primitif &amp; String</a>
@@ -138,10 +170,14 @@ if "POST" in methods:
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#percabangan-if-else-if-else">Percabangan (if / else if / else)</a></li>
-<li class="toc-h2"><a href="#rentang-repeat-while-break-continue">Rentang, repeat while, break &amp; continue</a></li>
-<li class="toc-h2"><a href="#while-mandiri-rentang-inklusif-operator-in">while Mandiri, Rentang Inklusif (..=) &amp; Operator in</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#loop-berlabel-rentang-break-continue">Loop Berlabel, Rentang, break &amp; continue</a></li>
+<li class="toc-h3"><a href="#while-mandiri-rentang-operator-in-spec">while Mandiri, Rentang ..= &amp; Operator in [Spec]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

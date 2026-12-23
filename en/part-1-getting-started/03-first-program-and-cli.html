@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>03. Getting Started &amp; CLI — Chant Documentation</title>
-  <meta name="description" content="Every Chant source file uses the .chs extension and executes directly via top-level statements without mandatory boilerplate, scaling cleanly into multi-file ap">
+  <meta name="description" content="Chant source files use the .chs extension and execute top-level code directly while scaling into cached multi-module ELF binaries produced by chant build.">
   <meta property="og:title" content="03. Getting Started &amp; CLI — Chant Documentation">
-  <meta property="og:description" content="Every Chant source file uses the .chs extension and executes directly via top-level statements without mandatory boilerplate, scaling cleanly into multi-file ap">
+  <meta property="og:description" content="Chant source files use the .chs extension and execute top-level code directly while scaling into cached multi-module ELF binaries produced by chant build.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/03-first-program-and-cli.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/03-first-program-and-cli.html">
@@ -73,54 +73,66 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>3. First Program &amp; CLI Workflow</h1>
-<p class="lead">Every Chant source file uses the <code>.chs</code> extension and executes directly via top-level statements without mandatory boilerplate, scaling cleanly into multi-file applications compiled with <code>chant build</code>.</p>
+        <h1>03. Getting Started &amp; CLI Workflow</h1>
+<p class="lead">Chant source files use the <code>.chs</code> extension and execute top-level code directly while scaling into cached multi-module ELF binaries produced by <code>chant build</code>.</p>
 
-<h2 id="writing-running-your-first-program">Writing &amp; Running Your First Program</h2>
-<p>Create a starter file with <code>chant new hello.chs</code> or write a file directly. Top-level statements run in order from top to bottom inside the generated C99 <code>main()</code> function.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>cli</span></span></div>
+<pre><code class="language-bash">chant &lt;file.chs&gt; [ARGS...]
+chant check [--strict] [--audit] &lt;file.chs&gt;
+chant build &lt;file.chs&gt; [--release|--size|--debug] [--strip] [--split-debuginfo] [--emit-c] [--no-cache] [-o &lt;out&gt;]
+chant run &lt;file.chs&gt; [--dry-run|--no-cache|--sanitize] [-- args...]
+chant test [--sanitize] [--no-cache] &lt;file.chs&gt;</code></pre></div>
+
+<h2 id="semantics-build-cache-lowering">Semantics &amp; Build Cache Lowering</h2>
+<p>Chant hashes source contents, imported modules, and compiler flags to store incremental object files in the cache directory (default system cache <code>/tmp/chant-cache</code> or project <code>.chant-cache/</code> when active). Separate C translation units (<code>chant_shared.h</code> plus module <code>.c</code>/<code>.o</code>) avoid recompiling unchanged dependencies.</p>
+<div class="callout">
+  <strong class="callout-title">Note &mdash; Cache Cleaning</strong>
+  Pass <code>--no-cache</code> on <code>build</code>, <code>run</code>, or <code>test</code> to force full regeneration, run <code>chant pkg clean</code> to clear stale downloaded package artifacts, or use <code>chant clean</code> <span class="spec-tag">[Spec]</span> when cleaning workspace cache directories.
+</div>
+
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="minimal-script-check-execution">Minimal Script Check &amp; Execution</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant"># hello.chs — minimal standalone Chant script
-service: "auth-gateway"
-port: 8080
-show "Starting [service] on port [port]"</code></pre></div>
+<pre><code class="language-chant">service: "metrics-agent"
+port: 9100
+show "Starting [service] on :[port]"</code></pre></div>
 
+<h3 id="release-build-c99-audit-workflow">Release Build &amp; C99 Audit Workflow</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Validate syntax, types, and strict guardrails
-chant check --strict hello.chs
+<pre><code class="language-bash">chant check --strict --audit agent.chs
+chant build --release --strip agent.chs -o agent
+chant build --no-cache --emit-c agent.chs   # inspects agent.c</code></pre></div>
 
-# Run immediately via cached temporary binary
-chant run hello.chs
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Default release symbols:</strong> <code>--release</code> preserves basic symbols by default for stack traces; pass <code>--strip</code> to strip symbols or <code>--split-debuginfo</code> to write <code>&lt;binary&gt;.debug</code>.</li>
+  <li><strong>Exit codes under <code>check --strict</code>:</strong> Any <code>W001</code>&ndash;<code>W014</code> lint fails compilation under <code>--strict</code> unless locally permitted with <code>#[allow(W00X)]</code>.</li>
+</ul>
 
-# Compile a standalone optimized ELF binary
-chant build --release hello.chs -o hello</code></pre></div>
-
-<h2 id="daily-cli-reference">Daily CLI Reference</h2>
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Command</th><th>Purpose</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Code</th><th>Trigger</th><th>Root Cause</th><th>Fix</th></tr></thead>
     <tbody>
-      <tr><td><code>chant run &lt;file.chs&gt; [-- args...]</code></td><td>Compile and run script immediately</td><td>Supports <code>--dry-run</code>, <code>--no-cache</code>, <code>--sanitize</code></td></tr>
-      <tr><td><code>chant build &lt;file.chs&gt; [flags]</code></td><td>Emit native ELF binary</td><td>Supports <code>--release</code>, <code>--size</code>, <code>--debug</code>, <code>--strip</code>, <code>--emit-c</code></td></tr>
-      <tr><td><code>chant check [--strict] [--audit] &lt;file.chs&gt;</code></td><td>Run static checks without linking</td><td><code>--strict</code> promotes lints and enforces guardrails</td></tr>
-      <tr><td><code>chant test [--sanitize] &lt;file.chs&gt;</code></td><td>Run embedded <code>test "..."</code> blocks</td><td><code>--sanitize</code> enables ASan + UBSan checks</td></tr>
-      <tr><td><code>chant fmt [--check] &lt;file.chs&gt;</code></td><td>Enforce canonical 4-space style</td><td>Deterministic output</td></tr>
-      <tr><td><code>chant explain &lt;CODE&gt;</code></td><td>Inspect diagnostic What/Why/Fix manual</td><td>Example: <code>chant explain E001</code></td></tr>
-      <tr><td><code>chant pkg &lt;list|clean&gt;</code></td><td>Manage package cache</td><td>Bypass object cache with <code>--no-cache</code>; <code>chant clean</code> <span class="spec-tag">[Spec]</span></td></tr>
+      <tr><td><code>P001</code></td><td>Leading tab character</td><td>Lexer forbids tabs</td><td>Run <code>chant fmt file.chs</code></td></tr>
+      <tr><td><code>W001</code></td><td>Unused local binding</td><td>Warning promoted by <code>--strict</code></td><td>Use variable or prefix <code>_name</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="build-cache-behavior">Build Cache Behavior</h2>
-<p>Repeated <code>chant build</code> and <code>chant run</code> invocations cache compiled objects in the system temporary cache (e.g., <code>/tmp/chant-cache</code>) keyed by source content and compiler flags. Pass <code>--no-cache</code> to force full C99 regeneration, or <code>--emit-c &lt;out.c&gt;</code> to inspect the generated C99 output directly.</p>
-<div class="callout">
-  <strong class="callout-title">Note on Project Clean Commands</strong>
-  Use <code>chant pkg clean</code> to purge stale dependency artifacts in the package cache, and <code>--no-cache</code> to bypass cached object files during compilation.
-</div>
-
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P001] &mdash; Tab Indentation Rejected</strong>
-  Mixing tabs and spaces breaks block parsing. Always run <code>chant fmt</code> or configure your editor to emit 4 spaces per indentation level.
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Command</th><th>Flags</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><code>chant new</code></td><td><code>&lt;file.chs&gt;</code></td><td>Writes minimal template script</td></tr>
+      <tr><td><code>chant check</code></td><td><code>--strict</code>, <code>--audit</code></td><td>Runs parser, type/purity checker, taint report</td></tr>
+      <tr><td><code>chant run</code></td><td><code>--sanitize</code>, <code>--dry-run</code></td><td>Compiles temp binary and runs with optional ASan/UBSan</td></tr>
+      <tr><td><code>chant build</code></td><td><code>--release</code>, <code>--size</code>, <code>--musl</code>, <code>--emit-c</code></td><td>Links optimized standalone binary or emits C99</td></tr>
+      <tr><td><code>chant explain</code></td><td><code>&lt;CODE&gt;</code></td><td>Prints What/Why/Fix entry for any diagnostic code</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -134,10 +146,14 @@ chant build --release hello.chs -o hello</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#writing-running-your-first-program">Writing &amp; Running Your First Program</a></li>
-<li class="toc-h2"><a href="#daily-cli-reference">Daily CLI Reference</a></li>
-<li class="toc-h2"><a href="#build-cache-behavior">Build Cache Behavior</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-build-cache-lowering">Semantics &amp; Build Cache Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#minimal-script-check-execution">Minimal Script Check &amp; Execution</a></li>
+<li class="toc-h3"><a href="#release-build-c99-audit-workflow">Release Build &amp; C99 Audit Workflow</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

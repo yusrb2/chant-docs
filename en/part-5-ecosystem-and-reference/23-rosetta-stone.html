@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>23. Rosetta Stone — Chant Documentation</title>
-  <meta name="description" content="Quick cross-language translation guide mapping familiar Python, C, and Go idioms to Chant&#x27;s explicit, zero-magic C99 constructs.">
+  <meta name="description" content="Cross-language comparison mapping familiar Python, C99, and Go constructs directly to Chant syntax, explicit mutability, and underlying C99 memory semantics.">
   <meta property="og:title" content="23. Rosetta Stone — Chant Documentation">
-  <meta property="og:description" content="Quick cross-language translation guide mapping familiar Python, C, and Go idioms to Chant&#x27;s explicit, zero-magic C99 constructs.">
+  <meta property="og:description" content="Cross-language comparison mapping familiar Python, C99, and Go constructs directly to Chant syntax, explicit mutability, and underlying C99 memory semantics.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/23-rosetta-stone.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/23-rosetta-stone.html">
@@ -73,28 +73,32 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22b. Rosetta Stone (Chant vs. Python / C / Go)</h1>
-<p class="lead">Quick cross-language translation guide mapping familiar Python, C, and Go idioms to Chant's explicit, zero-magic C99 constructs.</p>
+        <h1>23. Rosetta Stone (Chant vs. C99 / Go / Python)</h1>
+<p class="lead">Cross-language comparison mapping familiar Python, C99, and Go constructs directly to Chant syntax, explicit mutability, and underlying C99 memory semantics.</p>
 
-<h2 id="side-by-side-comparison">Side-by-Side Comparison</h2>
+<h2 id="formal-comparison-matrix">Formal Comparison Matrix</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Concept</th><th>Chant</th><th>Python</th><th>C99</th><th>Go</th></tr></thead>
+    <thead><tr><th>Concept</th><th>Chant</th><th>C99</th><th>Go</th><th>Python</th></tr></thead>
     <tbody>
-      <tr><td>Immutable bind</td><td><code>x: 42</code></td><td><code>x = 42</code> (mutable)</td><td><code>const double x = 42;</code></td><td><code>const x = 42</code></td></tr>
-      <tr><td>Mutable bind</td><td><code>mut n: 0</code></td><td><code>n = 0</code></td><td><code>double n = 0;</code></td><td><code>n := 0</code></td></tr>
-      <tr><td>Function def</td><td><code>task add(a: NUMBER, b: NUMBER) -&gt; NUMBER:</code></td><td><code>def add(a, b):</code></td><td><code>double add(double a, double b)</code></td><td><code>func add(a, b float64) float64</code></td></tr>
+      <tr><td>Immutable binding</td><td><code>x: 42</code></td><td><code>const double x = 42;</code></td><td><code>const x = 42</code></td><td><code>x = 42</code> (mutable)</td></tr>
+      <tr><td>Mutable binding</td><td><code>mut n: 0</code></td><td><code>double n = 0;</code></td><td><code>n := 0</code></td><td><code>n = 0</code></td></tr>
+      <tr><td>Function definition</td><td><code>task add(a: NUMBER, b: NUMBER) -&gt; NUMBER:</code></td><td><code>double add(double a, double b)</code></td><td><code>func add(a, b float64) float64</code></td><td><code>def add(a, b):</code></td></tr>
       <tr><td>Function call</td><td><code>call add(1, 2)</code></td><td><code>add(1, 2)</code></td><td><code>add(1, 2)</code></td><td><code>add(1, 2)</code></td></tr>
-      <tr><td>Range loop</td><td><code>each i in 0..5:</code></td><td><code>for i in range(5):</code></td><td><code>for (int i=0; i&lt;5; i++)</code></td><td><code>for i := range 5</code></td></tr>
-      <tr><td>Optional value</td><td><code>Option&lt;TEXT&gt;</code> (<code>Some</code>/<code>None</code>)</td><td><code>Optional[str]</code> / <code>None</code></td><td><code>NULL</code> pointer</td><td><code>*string</code> or <code>(T, bool)</code></td></tr>
-      <tr><td>Error handling</td><td><code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code></td><td><code>try / except</code></td><td><code>errno</code> / return code</td><td><code>if err != nil { return err }</code></td></tr>
-      <tr><td>Cleanup</td><td><code>defer:</code> / <code>errdefer:</code></td><td><code>with ... as ...:</code></td><td><code>goto cleanup;</code></td><td><code>defer fn()</code></td></tr>
-      <tr><td>Mutate arg</td><td><code>call bump(mut [c])</code></td><td>implicit object ref</td><td><code>bump(&amp;c)</code></td><td><code>bump(&amp;c)</code></td></tr>
+      <tr><td>Range loop</td><td><code>each i in 0..5:</code></td><td><code>for (int i=0; i&lt;5; i++)</code></td><td><code>for i := range 5</code></td><td><code>for i in range(5):</code></td></tr>
+      <tr><td>Optional value</td><td><code>Option&lt;TEXT&gt;</code> (<code>Some</code>/<code>None</code>)</td><td><code>NULL</code> pointer</td><td><code>(T, bool)</code> / <code>*T</code></td><td><code>Optional[str]</code></td></tr>
+      <tr><td>Error handling</td><td><code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code></td><td><code>errno</code> / return code</td><td><code>if err != nil { return err }</code></td><td><code>try / except</code></td></tr>
+      <tr><td>Cleanup</td><td><code>defer:</code> / <code>errdefer:</code></td><td><code>goto cleanup;</code></td><td><code>defer fn()</code></td><td><code>with ... as ...:</code></td></tr>
+      <tr><td>Mutate caller struct</td><td><code>call bump(mut [c])</code></td><td><code>bump(&amp;c)</code></td><td><code>bump(&amp;c)</code></td><td>Implicit reference</td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="complete-program-comparison">Complete Program Comparison</h2>
+<h2 id="semantics-mental-model-differences">Semantics &amp; Mental Model Differences</h2>
+<p>Unlike Python, Chant checks types statically before execution and omits a VM/GC. Unlike Go, Chant runs zero garbage collector and compiles closures, options, and records straight to stack C99. Unlike raw C99, Chant eliminates null pointers, dangling local slice returns (<code>[W006]</code>), and implicit coercions (<code>[E001]</code>).</p>
+
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="safe-division-with-optionality">Safe Division With Optionality</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant"># @pure
 task safe_div(a: NUMBER, b: NUMBER) -&gt; Option&lt;NUMBER&gt;:
@@ -104,6 +108,48 @@ task safe_div(a: NUMBER, b: NUMBER) -&gt; Option&lt;NUMBER&gt;:
 
 val: (call safe_div(10, 2)) or 0
 show "result=[val]"</code></pre></div>
+
+<h3 id="cli-port-validation-with-in-place-state-mutation">CLI Port Validation With In-Place State Mutation</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record Metrics:
+    ok: NUMBER
+
+task inc_ok(mut m: Metrics):
+    m.ok += 1
+
+mut metrics: Metrics(ok: 0)
+call inc_ok(mut [metrics])
+show "ok=[metrics.ok]"</code></pre></div>
+
+<h2 id="edge-cases-migration-pitfalls">Edge Cases &amp; Migration Pitfalls</h2>
+<ul>
+  <li><strong>No truthy integers:</strong> Coming from C or Python, <code>if [count]:</code> fails with <code>[E001]</code>; write <code>if [count] &gt; 0:</code>.</li>
+  <li><strong>No implicit string coercion:</strong> Convert numbers with <code>to text [n] -&gt; [s]</code> or interpolate inside <code>"[n]"</code>.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Foreign Reflex</th><th>Diagnostic Code</th><th>Chant Equivalent</th></tr></thead>
+    <tbody>
+      <tr><td><code>null</code> / <code>None</code> pointer check</td><td>Idiom translator</td><td><code>Option&lt;T&gt;</code> (<code>Some(v)</code> / <code>None</code>)</td></tr>
+      <tr><td><code>try { ... } catch</code></td><td>Idiom translator</td><td><code>Result&lt;T, E&gt;</code> + <code>?</code> / <code>or return</code></td></tr>
+      <tr><td><code>i++</code></td><td>Lexer diagnostic</td><td><code>i += 1</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Origin Language</th><th>Key Mental Shift</th><th>Primary Chant Guarantee</th></tr></thead>
+    <tbody>
+      <tr><td>From Python</td><td>Static types, <code>call</code>, zero GC</td><td>~200&ndash;500 KB native binary</td></tr>
+      <tr><td>From C99</td><td>No raw <code>NULL</code>, checked slices</td><td>Bounds safety &amp; LIFO <code>defer</code></td></tr>
+      <tr><td>From Go</td><td>No GC pauses, explicit <code>mut [v]</code></td><td>Direct C99 stack structs</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">&larr; Prev: 22. 1-Page Cheat Sheet</a>
@@ -116,8 +162,14 @@ show "result=[val]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#side-by-side-comparison">Side-by-Side Comparison</a></li>
-<li class="toc-h2"><a href="#complete-program-comparison">Complete Program Comparison</a></li>
+<li class="toc-h2"><a href="#formal-comparison-matrix">Formal Comparison Matrix</a></li>
+<li class="toc-h2"><a href="#semantics-mental-model-differences">Semantics &amp; Mental Model Differences</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#safe-division-with-optionality">Safe Division With Optionality</a></li>
+<li class="toc-h3"><a href="#cli-port-validation-with-in-place-state-mutation">CLI Port Validation With In-Place State Mutation</a></li>
+<li class="toc-h2"><a href="#edge-cases-migration-pitfalls">Edge Cases &amp; Migration Pitfalls</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

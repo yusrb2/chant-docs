@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>09. Collections, Slices &amp; Set — Chant Documentation</title>
-  <meta name="description" content="Chant distinguishes heap-managed dynamic collections (LIST, typed maps) from zero-copy views (SLICE) that borrow byte ranges without heap allocation.">
+  <meta name="description" content="Chant separates heap-allocated dynamic collections (LIST, typed maps, Set [Spec]) from zero-copy views (SLICE) that borrow byte ranges without heap allocation.">
   <meta property="og:title" content="09. Collections, Slices &amp; Set — Chant Documentation">
-  <meta property="og:description" content="Chant distinguishes heap-managed dynamic collections (LIST, typed maps) from zero-copy views (SLICE) that borrow byte ranges without heap allocation.">
+  <meta property="og:description" content="Chant separates heap-allocated dynamic collections (LIST, typed maps, Set [Spec]) from zero-copy views (SLICE) that borrow byte ranges without heap allocation.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/09-collections-and-slices.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/09-collections-and-slices.html">
@@ -73,18 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>9. Collections &amp; Slices</h1>
-<p class="lead">Chant distinguishes heap-managed dynamic collections (<code>LIST&lt;T&gt;</code>, typed maps) from zero-copy views (<code>SLICE</code>) that borrow byte ranges without heap allocation.</p>
+        <h1>09. Collections, Slices &amp; Sets</h1>
+<p class="lead">Chant separates heap-allocated dynamic collections (<code>LIST&lt;T&gt;</code>, typed maps, <code>Set&lt;T&gt;</code> <span class="spec-tag">[Spec]</span>) from zero-copy views (<code>SLICE</code>) that borrow byte ranges without heap allocation.</p>
 
-<h2 id="list-empty-list-type-inference"><code>LIST&lt;T&gt;</code> &amp; Empty List Type Inference</h2>
-<p>Lists hold homogeneous values (<code>TEXT</code>, <code>NUMBER</code>, or <code>FLAG</code>). When returning <code>[]</code> from a typed task or assigning to an annotated binding (<code>rows: LIST&lt;TEXT&gt; = []</code>), Chant infers the concrete element type automatically; an untyped <code>mut buf: []</code> locks its type on the first <code>add</code>.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">list_type  = "LIST" "&lt;" type_expr "&gt;" ;
+slice_expr = expr "[" [ num_expr ] ".." [ num_expr ] "]" ;
+map_init   = "mut" IDENT "=" "map" "of" ( "TEXT" | "NUMBER" ) ;
+set_type   = "Set" "&lt;" type_expr "&gt;" ;  (* Phase 8 [Spec] *)</code></pre></div>
 
-<h2 id="zero-copy-slices-s-start-end">Zero-Copy Slices (<code>s[start..end]</code>)</h2>
-<p>Slicing a <code>TEXT</code> or <code>SLICE</code> value (<code>s[0..4]</code>, <code>s[2..]</code>, <code>s[..5]</code>) produces a 16-byte stack value <code>ChantSlice { const char *ptr; size_t len; }</code> pointing straight into the original buffer without copying bytes onto the heap.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p><code>LIST&lt;T&gt;</code> lowers to a growable C array wrapper (<code>ChantTextList</code>, <code>ChantNumList</code>, <code>ChantFlagList</code>). Returning <code>[]</code> from a typed task infers the return element type automatically; an empty <code>mut buf: []</code> locks its type on the first <code>add</code>. A slice expression (<code>s[0..4]</code>) constructs a 16-byte stack value <code>ChantSlice { const char *ptr; size_t len; }</code> borrowing memory directly from the source buffer without copying.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Zero-Copy BCE Loops</strong>
+  Iterating a <code>SLICE</code> with <code>each ch in [s]:</code> lowers to a C99 <code>for (size_t i = 0; i &lt; sl.len; i++)</code> loop with Bounds Check Elimination (BCE) verified once at loop entry.
+</div>
 
-<h2 id="typed-maps-set">Typed Maps &amp; <code>Set&lt;T&gt;</code></h2>
-<p>Associative maps map <code>TEXT</code> keys to <code>NUMBER</code> or <code>TEXT</code> values (<code>mut counts = map of NUMBER</code>), supporting safe lookups via <code>get ... or &lt;fallback&gt; into [var]</code> and membership checks with <code>has</code>.</p>
-
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="typed-empty-list-zero-copy-http-header-slice-map-counter">Typed Empty List, Zero-Copy HTTP Header Slice &amp; Map Counter</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">task empty_logs(skip_all: FLAG) -&gt; LIST&lt;TEXT&gt;:
     if [skip_all]:
@@ -94,28 +101,66 @@
 rows: LIST&lt;TEXT&gt; = call empty_logs(false)
 n: count of [rows]
 
-header: "GET /health HTTP/1.1"
-method: header[0..3]
+req_line: "GET /healthz HTTP/1.1"
+method: req_line[0..3]
+path: req_line[4..12]
 
 mut counts = map of NUMBER
 set counts["GET"] = [n]
 get counts["GET"] or 0 into [hits]
 if [counts] has "GET":
-    show "method=[method] hits=[hits]"</code></pre></div>
+    show "method=[method] path=[path] hits=[hits]"</code></pre></div>
 
+<h3 id="http-query-pair-splitter-using-slices">HTTP Query Pair Splitter Using Slices</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">raw_csv: "auth,metrics,health"
+parts: split [raw_csv] by ","
+total: count of [parts]
+each idx, seg in [parts]:
+    show "[[idx]] [seg] (total=[total])"</code></pre></div>
+
+<h3 id="generic-set-deduplication-spec">Generic <code>Set&lt;T&gt;</code> Deduplication <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-8 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 8 specification: Set&lt;T&gt;
 seen: Set&lt;TEXT&gt; = Set.new()
 seen.add("127.0.0.1")
 if "127.0.0.1" in seen:
     show "Known IP"</code></pre></div>
-<p>Generic <code>Set&lt;T&gt;</code> backed by open-addressing hashing is defined in the Phase 8 specification; active <code>chant 1.1.0</code> uses <code>map of NUMBER</code> keys for deduplication.</p>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Warning [W006] &amp; Error [E001] &mdash; Dangling Slices and Homogeneous Elements</strong>
-  Returning a <code>SLICE</code> derived from a local stack buffer emits <code>[W006]</code>. Inserting a mismatched type into a typed list or map raises <code>[E001]</code>.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Out-of-bounds slice clamps:</strong> <code>chant_slice_range</code> clamps negative or oversized bounds safely to <code>[0, target.len]</code> without out-of-bounds reads.</li>
+  <li><strong>Dangling local slices (<code>[W006]</code>):</strong> Returning a slice into a function-local stack buffer is flagged at compile time.</li>
+  <li><strong>Map missing keys:</strong> Always read maps via <code>get m[k] or fallback into [out]</code> so missing keys are handled explicitly.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Code</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>add "x" to [nums]</code></td><td>Heterogeneous list element</td><td>Keep homogeneous elements</td></tr>
+      <tr><td><code>E004</code></td><td><code>get m["k"] into [v]</code></td><td>Missing <code>or</code> fallback on lookup</td><td>Add <code>or 0</code> / <code>or ""</code></td></tr>
+      <tr><td><code>W006</code></td><td>Return slice of local buffer</td><td>Dangling view after frame pop</td><td>Return owned <code>TEXT</code> instead</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">mut nums: LIST&lt;NUMBER&gt; = [1, 2]
+add "bad" to [nums]</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Collection / View</th><th>Allocation</th><th>Key Operations</th></tr></thead>
+    <tbody>
+      <tr><td><code>LIST&lt;T&gt;</code></td><td>Heap/Arena buffer</td><td><code>add ... to</code>, <code>remove ... from</code>, <code>count of</code>, <code>each</code></td></tr>
+      <tr><td><code>SLICE</code></td><td>16 B stack struct</td><td><code>s[a..b]</code>, <code>s[a..]</code>, <code>s[..b]</code>, <code>byte_at(s, i)</code></td></tr>
+      <tr><td><code>map of TEXT|NUMBER</code></td><td>Open-addressed table</td><td><code>set m[k] = v</code>, <code>get m[k] or def into [v]</code>, <code>has</code></td></tr>
+      <tr><td><code>Set&lt;T&gt;</code> <span class="spec-tag">[Spec]</span></td><td>Hash set (Phase 8)</td><td><code>Set.new()</code>, <code>add</code>, <code>in</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -129,10 +174,15 @@ if "127.0.0.1" in seen:
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#list-empty-list-type-inference">LIST &amp; Empty List Type Inference</a></li>
-<li class="toc-h2"><a href="#zero-copy-slices-s-start-end">Zero-Copy Slices (s[start..end])</a></li>
-<li class="toc-h2"><a href="#typed-maps-set">Typed Maps &amp; Set</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#typed-empty-list-zero-copy-http-header-slice-map-counter">Typed Empty List, Zero-Copy HTTP Header Slice &amp; Map Counter</a></li>
+<li class="toc-h3"><a href="#http-query-pair-splitter-using-slices">HTTP Query Pair Splitter Using Slices</a></li>
+<li class="toc-h3"><a href="#generic-set-deduplication-spec">Generic Set Deduplication [Spec]</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

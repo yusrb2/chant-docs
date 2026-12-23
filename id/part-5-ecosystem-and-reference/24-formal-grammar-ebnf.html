@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>24. Tata Bahasa EBNF — Chant Documentation</title>
-  <meta name="description" content="Spesifikasi Extended Backus-Naur Form untuk struktur modul kanonis, deklarasi, pernyataan, tipe, dan ekspresi bahasa Chant.">
+  <meta name="description" content="Spesifikasi Extended Backus-Naur Form untuk item modul, deklarasi, pernyataan, ekspresi tipe, dan presedensi operator Chant pada Fase 1–14.">
   <meta property="og:title" content="24. Tata Bahasa EBNF — Chant Documentation">
-  <meta property="og:description" content="Spesifikasi Extended Backus-Naur Form untuk struktur modul kanonis, deklarasi, pernyataan, tipe, dan ekspresi bahasa Chant.">
+  <meta property="og:description" content="Spesifikasi Extended Backus-Naur Form untuk item modul, deklarasi, pernyataan, ekspresi tipe, dan presedensi operator Chant pada Fase 1–14.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">
@@ -73,10 +73,10 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22c. Tata Bahasa Formal (EBNF)</h1>
-<p class="lead">Spesifikasi Extended Backus-Naur Form untuk struktur modul kanonis, deklarasi, pernyataan, tipe, dan ekspresi bahasa Chant.</p>
+        <h1>24. Tata Bahasa Formal (EBNF)</h1>
+<p class="lead">Spesifikasi Extended Backus-Naur Form untuk item modul, deklarasi, pernyataan, ekspresi tipe, dan presedensi operator Chant pada Fase 1&ndash;14.</p>
 
-<h2 id="program-deklarasi-tingkat-atas">Program &amp; Deklarasi Tingkat Atas</h2>
+<h2 id="sintaks-formal-modul-deklarasi-tipe">Sintaks Formal: Modul &amp; Deklarasi Tipe</h2>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>ebnf</span></span></div>
 <pre><code class="language-ebnf">program        = { import_stmt | const_stmt | static_assert | type_decl | task_decl | stmt | test_blk } ;
 import_stmt    = "import" STRING "as" IDENT ;
@@ -84,26 +84,26 @@ const_stmt     = [ "pub" ] "const" IDENT ":" expr ;
 static_assert  = "static_assert" expr "," STRING ;
 
 type_decl      = enum_decl | record_decl | alias_decl | class_decl | iface_decl ;
-enum_decl      = [ "pub" ] "enum" IDENT ":" INDENT { enum_variant } DEDENT ;
-enum_variant   = IDENT [ "(" param_list ")" ] ;  (* bentuk payload: [Spec] Fase 13 *)
+enum_decl      = [ "#[derive(" derive_list ")]" ] [ "pub" ] "enum" IDENT ":" INDENT { enum_variant } DEDENT ;
+enum_variant   = IDENT [ "(" param_list ")" ] ;                    (* payload: Fase 13 [Spec] *)
 record_decl    = [ "pub" ] "record" IDENT ":" INDENT { IDENT ":" type_expr } DEDENT ;
-alias_decl     = [ "pub" ] "type" IDENT "=" type_expr ;                (* [Spec] Fase 9 *)
-iface_decl     = [ "pub" ] "interface" IDENT ":" INDENT { sig } DEDENT ; (* [Spec] Fase 14 *)
+alias_decl     = [ "pub" ] "type" IDENT "=" type_expr ;                (* Fase 9 [Spec] *)
+iface_decl     = [ "pub" ] "interface" IDENT ":" INDENT { sig } DEDENT ; (* Fase 14 [Spec] *)
 class_decl     = [ "pub" ] "class" IDENT [ "extends" IDENT ]
-                 [ "implements" ident_list ] ":" block ;               (* [Spec] Fase 14 *)</code></pre></div>
+                 [ "implements" ident_list ] ":" block ;               (* Fase 14 [Spec] *)</code></pre></div>
 
-<h2 id="task-tipe-pernyataan">Task, Tipe &amp; Pernyataan</h2>
+<h2 id="semantik-pernyataan-ekspresi-tipe">Semantik: Pernyataan &amp; Ekspresi Tipe</h2>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>ebnf</span></span></div>
-<pre><code class="language-ebnf">task_decl      = [ "pub" ] "task" IDENT "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;
+<pre><code class="language-ebnf">task_decl      = [ "# @pure" ] [ "pub" ] "task" IDENT "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;
 param          = [ "mut" ] IDENT ":" type_expr [ "=" expr ] ;
 
 type_expr      = "TEXT" | "NUMBER" | "FLAG" | "SLICE" | "()"
                | "LIST" "&lt;" type_expr "&gt;"
                | "Option" "&lt;" type_expr "&gt;"
                | "Result" "&lt;" type_expr "," type_expr "&gt;"
-               | "Set" "&lt;" type_expr "&gt;"                                  (* [Spec] Fase 8 *)
-               | "fn" "(" [ type_list ] ")" [ "-&gt;" type_expr ]          (* [Spec] Fase 11 *)
-               | "dyn" IDENT                                            (* [Spec] Fase 14 *)
+               | "Set" "&lt;" type_expr "&gt;"                                  (* Fase 8 [Spec] *)
+               | "fn" "(" [ type_list ] ")" [ "-&gt;" type_expr ]          (* Fase 11 [Spec] *)
+               | "dyn" IDENT                                            (* Fase 14 [Spec] *)
                | "(" type_expr "," type_list ")"
                | IDENT [ "." IDENT ] ;
 
@@ -113,11 +113,52 @@ decl_stmt      = [ "mut" ] IDENT [ ":" type_expr ] ( ":" | "=" ) expr [ "or" fal
 call_stmt      = "call" call_target "(" [ arg_list ] ")" [ "?" ] ;
 loop_stmt      = [ IDENT ":" ] ( "each" IDENT [ "," IDENT ] "in" iter_src ":" block
                                | "repeat" ( "forever" | "while" expr | expr "times" ) ":" block
-                               | "while" expr ":" block ) ;             (* while mandiri: [Spec] F7 *)
-iter_src       = expr ( ".." | "..=" ) expr | expr ;                    (* ..= : [Spec] F7 *)
+                               | "while" expr ":" block ) ;             (* while mandiri: F7 [Spec] *)
+iter_src       = expr ( ".." | "..=" ) expr | expr ;                    (* ..= : F7 [Spec] *)
 defer_stmt     = ( "defer" | "errdefer" ) ( ":" block | stmt ) ;</code></pre></div>
 
-<h2 id="ekspresi-presedensi-operator">Ekspresi &amp; Presedensi Operator</h2>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="derivasi-tata-bahasa-enum-branch-lengkap">Derivasi Tata Bahasa: Enum &amp; Branch Lengkap</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum Mode:
+    FAST
+    SAFE
+
+mode: Mode = Mode.SAFE
+match [mode]:
+    Mode.FAST -&gt; show "fast"
+    Mode.SAFE -&gt; show "safe"</code></pre></div>
+
+<h3 id="derivasi-tata-bahasa-parameter-default-rekursi">Derivasi Tata Bahasa: Parameter Default &amp; Rekursi</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task step_sum(n: NUMBER, acc: NUMBER = 0) -&gt; NUMBER:
+    if [n] &lt;= 0:
+        return [acc]
+    return call step_sum([n] - 1, [acc] + [n])
+
+res: call step_sum(4)
+show "sum=[res]"</code></pre></div>
+
+<h2 id="kasus-tepi-aturan-tata-bahasa-khusus">Kasus Tepi &amp; Aturan Tata Bahasa Khusus</h2>
+<ul>
+  <li><strong>Spasi signifikan:</strong> Setiap blok mewajibkan titik dua (<code>:</code>), baris baru, dan indentasi tepat 4 spasi.</li>
+  <li><strong>Pemisahan <code>[var]</code> vs. slice:</strong> Di ekspresi biasa <code>[x]</code> dibaca sebagai variabel lama, sedangkan postfix <code>s[a..b]</code> diparsing sebagai <code>SliceRange</code> zero-copy.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pelanggaran Sintaks</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>P001</code></td><td>Token tak terduga / indentasi salah</td><td>Melanggar aturan indentasi 4 spasi</td><td>Jalankan <code>chant fmt</code></td></tr>
+      <tr><td><code>P013</code></td><td>Pengenal diikuti <code>()</code></td><td>Pemanggilan mandiri butuh <code>call</code></td><td>Tambahkan <code>call</code> di depan</td></tr>
+      <tr><td><code>P054</code></td><td>Indeks <code>s[0]</code></td><td><code>[]</code> di ekspresi wajib berisi <code>..</code></td><td>Pakai <code>s[0..1]</code> atau <code>get list[0]</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat-presedensi-operator">Referensi Cepat: Presedensi Operator</h2>
 <div class="table-wrap">
   <table>
     <thead><tr><th>Presedensi (Tinggi &rarr; Rendah)</th><th>Operator</th><th>Asosiativitas</th></tr></thead>
@@ -127,7 +168,7 @@ defer_stmt     = ( "defer" | "errdefer" ) ( ":" block | stmt ) ;</code></pre></d
       <tr><td>3 (Perkalian)</td><td><code>*</code>, <code>/</code>, <code>%</code></td><td>Kiri</td></tr>
       <tr><td>4 (Penjumlahan)</td><td><code>+</code>, <code>-</code></td><td>Kiri</td></tr>
       <tr><td>5 (Geser Bit)</td><td><code>&lt;&lt;</code>, <code>&gt;&gt;</code></td><td>Kiri</td></tr>
-      <tr><td>6 (Perbandingan)</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>is</code>, <code>in</code> <span class="spec-tag">Spec</span></td><td>Kiri</td></tr>
+      <tr><td>6 (Perbandingan)</td><td><code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>is</code>, <code>in</code> <span class="spec-tag">[Spec]</span></td><td>Kiri</td></tr>
       <tr><td>7 (Logika)</td><td><code>and</code>, lalu <code>or</code> (short-circuit)</td><td>Kiri</td></tr>
     </tbody>
   </table>
@@ -144,9 +185,14 @@ defer_stmt     = ( "defer" | "errdefer" ) ( ":" block | stmt ) ;</code></pre></d
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#program-deklarasi-tingkat-atas">Program &amp; Deklarasi Tingkat Atas</a></li>
-<li class="toc-h2"><a href="#task-tipe-pernyataan">Task, Tipe &amp; Pernyataan</a></li>
-<li class="toc-h2"><a href="#ekspresi-presedensi-operator">Ekspresi &amp; Presedensi Operator</a></li>
+<li class="toc-h2"><a href="#sintaks-formal-modul-deklarasi-tipe">Sintaks Formal: Modul &amp; Deklarasi Tipe</a></li>
+<li class="toc-h2"><a href="#semantik-pernyataan-ekspresi-tipe">Semantik: Pernyataan &amp; Ekspresi Tipe</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#derivasi-tata-bahasa-enum-branch-lengkap">Derivasi Tata Bahasa: Enum &amp; Branch Lengkap</a></li>
+<li class="toc-h3"><a href="#derivasi-tata-bahasa-parameter-default-rekursi">Derivasi Tata Bahasa: Parameter Default &amp; Rekursi</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-aturan-tata-bahasa-khusus">Kasus Tepi &amp; Aturan Tata Bahasa Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat-presedensi-operator">Referensi Cepat: Presedensi Operator</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

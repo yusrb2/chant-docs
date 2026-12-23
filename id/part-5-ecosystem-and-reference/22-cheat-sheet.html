@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>22. Lembar Contekan — Chant Documentation</title>
-  <meta name="description" content="Referensi cepat harian untuk sintaks Chant, tipe data, operator, perulangan, penanganan error, dan perintah CLI.">
+  <meta name="description" content="Referensi padat harian untuk deklarasi Chant, tipe data, loop, guard error, ekspor modul, dan perintah CLI.">
   <meta property="og:title" content="22. Lembar Contekan — Chant Documentation">
-  <meta property="og:description" content="Referensi cepat harian untuk sintaks Chant, tipe data, operator, perulangan, penanganan error, dan perintah CLI.">
+  <meta property="og:description" content="Referensi padat harian untuk deklarasi Chant, tipe data, loop, guard error, ekspor modul, dan perintah CLI.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/22-cheat-sheet.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/22-cheat-sheet.html">
@@ -73,36 +73,71 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22a. Lembar Contekan 1 Halaman</h1>
-<p class="lead">Referensi cepat harian untuk sintaks Chant, tipe data, operator, perulangan, penanganan error, dan perintah CLI.</p>
+        <h1>22. Lembar Contekan 1 Halaman</h1>
+<p class="lead">Referensi padat harian untuk deklarasi Chant, tipe data, loop, guard error, ekspor modul, dan perintah CLI.</p>
 
-<h2 id="ringkasan-sintaks">Ringkasan Sintaks</h2>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">[mut] id: expr              task name(p: T = def) -&gt; R:       call name(arg) [?]
+[pub] record R: ...         [pub] enum E: A B               [pub] const K: val
+import "./p.chs" as m       match [v]: Pat -&gt; act           defer: block</code></pre></div>
+
+<h2 id="semantik-aturan-inti">Semantik &amp; Aturan Inti</h2>
+<p>Variabel bersifat imutabel kecuali ditandai <code>mut</code>, kondisi cabang mewajibkan <code>FLAG</code>, pemanggilan fungsi mewajibkan <code>call</code>, dan error ditangani eksplisit via <code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code>.</p>
+
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="skrip-layanan-minimal-lengkap">Skrip Layanan Minimal Lengkap</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">const PORT: 8080
+static_assert [PORT] &gt; 0, "port required"
+
+record Status:
+    code: NUMBER
+    label: TEXT
+
+# @pure
+task format_status(s: Status) -&gt; TEXT:
+    return "[[s.code]] [s.label]"
+
+st: Status(code: 200, label: "OK")
+show call format_status([st])</code></pre></div>
+
+<h3 id="ringkasan-alur-cli">Ringkasan Alur CLI</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant check --strict app.chs
+chant run app.chs -- arg1
+chant build --release --strip app.chs -o app
+chant test --sanitize app.chs</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Aturan kurung siku:</strong> Pakai pengenal polos di ekspresi; simpan <code>[id]</code> khusus untuk interpolasi string.</li>
+  <li><strong>Lompatan loop:</strong> Gunakan <code>continue</code> di tubuh loop dan batasi <code>skip</code> pada guard <code>or skip</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Konsep</th><th>Bentuk Kanonis</th><th>Catatan</th></tr></thead>
+    <thead><tr><th>Kode</th><th>Pemicu</th><th>Solusi</th></tr></thead>
     <tbody>
-      <tr><td>Imutabel / Mutabel</td><td><code>x: 10</code> / <code>mut n: 0</code></td><td>Mengubah tanpa <code>mut</code> gagal dengan <code>[E002]</code></td></tr>
-      <tr><td>Tipe Eksplisit</td><td><code>host: TEXT = "localhost"</code></td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>LIST&lt;T&gt;</code>, <code>SLICE</code></td></tr>
-      <tr><td>Konversi</td><td><code>to text [n] -&gt; [s]</code></td><td>Juga <code>to number [s] -&gt; [n] or 0</code>, <code>to flag ...</code></td></tr>
-      <tr><td>Percabangan</td><td><code>if [x] &gt; 0: ... else if ... else: ...</code></td><td>Kondisi wajib <code>FLAG</code></td></tr>
-      <tr><td>Perulangan</td><td><code>each i in 1..5:</code> / <code>repeat while [c]:</code></td><td><code>break</code>, <code>continue</code> / <code>skip</code>; <code>while</code>/<code>..=</code> di <span class="spec-tag">Spec</span></td></tr>
-      <tr><td>Task &amp; Call</td><td><code>task f(a: NUMBER = 1) -&gt; NUMBER:</code> / <code>call f(2)</code></td><td>Mendukung argumen bernama; <code># @pure</code> untuk murni</td></tr>
-      <tr><td>Tuple &amp; Record</td><td><code>(a, b): expr</code> / <code>Item(name: "x")</code></td><td>Mutasi parameter via <code>mut p: T</code> + <code>mut [v]</code></td></tr>
-      <tr><td>Error &amp; Defer</td><td><code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code>, <code>defer:</code></td><td><code>match [opt]: Some(v) -&gt; ... / None -&gt; ...</code></td></tr>
-      <tr><td>Modul</td><td><code>import "./mod.chs" as m</code> / <code>pub task ...</code></td><td>Privat secara bawaan</td></tr>
-      <tr><td>Pengujian</td><td><code>test "desc": assert_eq a, b</code></td><td>Jalankan via <code>chant test --sanitize</code></td></tr>
+      <tr><td><code>E001</code> / <code>E002</code></td><td>Ketidakcocokan tipe atau mutasi ilegal</td><td>Samakan tipe atau tambah <code>mut</code></td></tr>
+      <tr><td><code>E004</code> / <code>E006</code></td><td>Guard <code>or</code> hilang atau injeksi shell</td><td>Tambahkan <code>or</code> / gunakan <code>exec [...]</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="perintah-cli">Perintah CLI</h2>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash">chant check --strict app.chs       # Pemeriksaan statis + lint ketat
-chant run app.chs -- arg1          # Kompilasi &amp; jalankan langsung
-chant build --release --strip app.chs -o app
-chant test --sanitize app.chs      # Pengujian ASan + UBSan
-chant fmt app.chs                  # Format kanonis 4 spasi
-chant explain E006                 # Penjelasan error What/Why/Fix</code></pre></div>
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Konsep</th><th>Bentuk Kanonis</th><th>Lowering C99</th></tr></thead>
+    <tbody>
+      <tr><td>Skalar primitif</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code></td><td><code>const char*</code>, <code>double</code>, <code>bool</code></td></tr>
+      <tr><td>Slice / List / Map</td><td><code>s[a..b]</code>, <code>LIST&lt;T&gt;</code>, <code>map of T</code></td><td><code>ChantSlice</code> 16 B / buffer arena</td></tr>
+      <tr><td>Error &amp; Cleanup</td><td><code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>defer:</code></td><td>Struct stack + cleanup LIFO</td></tr>
+      <tr><td>OOP &amp; Closure <span class="spec-tag">[Spec]</span></td><td><code>class</code>, <code>interface</code>, <code>dyn</code>, <code>fn(...)</code></td><td>Struct <code>_base</code>, fat pointer, ptr fungsi</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">&larr; Sebelumnya: 21. Lowering C99 &amp; Internal</a>
@@ -115,8 +150,14 @@ chant explain E006                 # Penjelasan error What/Why/Fix</code></pre><
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#ringkasan-sintaks">Ringkasan Sintaks</a></li>
-<li class="toc-h2"><a href="#perintah-cli">Perintah CLI</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-aturan-inti">Semantik &amp; Aturan Inti</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#skrip-layanan-minimal-lengkap">Skrip Layanan Minimal Lengkap</a></li>
+<li class="toc-h3"><a href="#ringkasan-alur-cli">Ringkasan Alur CLI</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

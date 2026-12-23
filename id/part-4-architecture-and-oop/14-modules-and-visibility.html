@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>14. Modul &amp; Visibilitas — Chant Documentation</title>
-  <meta name="description" content="Setiap berkas Chant menyembunyikan simbolnya secara privat secara bawaan; API lintas modul mewajibkan ekspor pub dan impor bernama lewat import &quot;...&quot; as .">
+  <meta name="description" content="Setiap modul Chant menjaga deklarasinya bersifat privat secara bawaan; API lintas berkas wajib diekspor memakai pub dan diimpor dengan alias via import &quot;...&quot; as">
   <meta property="og:title" content="14. Modul &amp; Visibilitas — Chant Documentation">
-  <meta property="og:description" content="Setiap berkas Chant menyembunyikan simbolnya secara privat secara bawaan; API lintas modul mewajibkan ekspor pub dan impor bernama lewat import &quot;...&quot; as .">
+  <meta property="og:description" content="Setiap modul Chant menjaga deklarasinya bersifat privat secara bawaan; API lintas berkas wajib diekspor memakai pub dan diimpor dengan alias via import &quot;...&quot; as">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/14-modules-and-visibility.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/14-modules-and-visibility.html">
@@ -74,16 +74,25 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>14. Modul &amp; Visibilitas (<code>pub</code>)</h1>
-<p class="lead">Setiap berkas Chant menyembunyikan simbolnya secara privat secara bawaan; API lintas modul mewajibkan ekspor <code>pub</code> dan impor bernama lewat <code>import "..." as &lt;alias&gt;</code>.</p>
+<p class="lead">Setiap modul Chant menjaga deklarasinya bersifat privat secara bawaan; API lintas berkas wajib diekspor memakai <code>pub</code> dan diimpor dengan alias via <code>import "..." as &lt;alias&gt;</code>.</p>
 
-<h2 id="enkapsulasi-privat-secara-bawaan">Enkapsulasi Privat Secara Bawaan</h2>
-<p>Pada proyek multiberkas, definisi tingkat atas (<code>task</code>, <code>record</code>, <code>enum</code>, <code>const</code>) tanpa <code>pub</code> hanya terlihat di berkasnya sendiri. Menambahkan <code>pub</code> mengekspor simbol tersebut melalui namespace alias pengimpor.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">import_stmt = "import" STRING "as" IDENT ;
+export_decl = "pub" ( const_stmt | enum_decl | record_decl | task_decl ) ;
+qual_access = IDENT "." IDENT ;</code></pre></div>
 
-<h2 id="impor-terkualifikasi-mangling-nama-c99">Impor Terkualifikasi &amp; Mangling Nama C99</h2>
-<p>Pernyataan <code>import "./models/user.chs" as user</code> mengikat semua simbol publik di bawah <code>user.&lt;simbol&gt;</code> sehingga meniadakan benturan nama lintas modul. Saat kompilasi, loader menangani impor berlian sekali dan menghasilkan pengenal C99 unik (<code>chant_task_mod_&lt;alias&gt;__&lt;nama&gt;</code>).</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Loader modul menyelesaikan path relatif dan paket (<code>vendor/</code> atau cache Git global lewat <code>chant.toml</code>) sekali per build, menduplikasi impor berlian secara aman, dan menolak siklus impor. Simbol publik diturunkan dengan mangling nama unik <code>chant_task_mod_&lt;alias&gt;__&lt;simbol&gt;</code> ke unit objek C terpisah.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Bebas Benturan Simbol</strong>
+  Impor berkualifikasi memisahkan <code>user.Item</code> dari <code>order.Item</code> tanpa konflik simbol linker C.
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="modul-privat-bawaan-pemanggil-terkualifikasi">Modul Privat Bawaan &amp; Pemanggil Terkualifikasi</h3>
 <!-- doctest:skip-multi-file -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>models/user.chs (modul)</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>models/user.chs</span></span></div>
 <pre><code class="language-chant doctest-skip">pub const MAX_NAME_LEN: 64
 
 pub record User:
@@ -94,19 +103,18 @@ pub record User:
 pub task format_user(u: User) -&gt; TEXT:
     return "User#[u.id] ([u.name])"
 
-# Pembantu privat — tidak dapat dipanggil dari luar
 task internal_audit(u: User):
     show "audit [u.id]"</code></pre></div>
 
 <!-- doctest:skip-multi-file -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs (pemanggil)</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs</span></span></div>
 <pre><code class="language-chant doctest-skip">import "./models/user.chs" as user
 
 u: user.User(id: 7, name: "alice")
 label: call user.format_user([u])
 show "[label] (max=[user.MAX_NAME_LEN])"</code></pre></div>
 
-<h2 id="contoh-ekspor-publik-tunggal">Contoh Ekspor Publik Tunggal</h2>
+<h3 id="ekspor-publik-satu-berkas">Ekspor Publik Satu Berkas</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">pub const API_VERSION: 2
 
@@ -120,10 +128,33 @@ pub task describe(ep: Endpoint) -&gt; TEXT:
 health_ep: Endpoint(path: "/status")
 show call describe([health_ep])</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E011] &amp; [E010] &mdash; Akses Privat &amp; Siklus Impor</strong>
-  Mengakses simbol non-<code>pub</code> dari modul lain ditolak dengan <code>[E011]</code>. Ketergantungan siklik (<code>a.chs</code> &rarr; <code>b.chs</code> &rarr; <code>a.chs</code>) ditolak loader (<code>[E010]</code>).
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Privasi transitif:</strong> Mengembalikan tipe privat dari <code>pub task</code> membatasi konstruksi di pemanggil; ekspor DTO bersama sebagai <code>pub record</code>.</li>
+  <li><strong>Keamanan path:</strong> Resolver menolak traversal keluar batas direktori proyek/vendor.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E011</code></td><td>Memanggil task tanpa <code>pub</code> dari modul lain</td><td>Simbol bersifat privat</td><td>Tambahkan <code>pub</code></td></tr>
+      <tr><td><code>E010</code> / <code>E011</code></td><td><code>a.chs</code> &harr; <code>b.chs</code> siklik</td><td>Ketergantungan melingkar</td><td>Pisahkan tipe bersama ke berkas ketiga</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mekanisme</th><th>Sintaks</th><th>Cakupan &amp; Efek</th></tr></thead>
+    <tbody>
+      <tr><td>Impor modul</td><td><code>import "./a.chs" as mod</code></td><td>Mengikat simbol publik di <code>mod.*</code></td></tr>
+      <tr><td>Ekspor publik</td><td><code>pub task</code> / <code>pub record</code> / <code>pub const</code></td><td>Terlihat oleh berkas pengimpor</td></tr>
+      <tr><td>Cache paket</td><td><code>chant.toml</code> + <code>chant.lock</code> + <code>vendor/</code></td><td>Resolusi Git deterministik tanpa duplikasi proyek</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -137,10 +168,14 @@ show call describe([health_ep])</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#enkapsulasi-privat-secara-bawaan">Enkapsulasi Privat Secara Bawaan</a></li>
-<li class="toc-h2"><a href="#impor-terkualifikasi-mangling-nama-c99">Impor Terkualifikasi &amp; Mangling Nama C99</a></li>
-<li class="toc-h2"><a href="#contoh-ekspor-publik-tunggal">Contoh Ekspor Publik Tunggal</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#modul-privat-bawaan-pemanggil-terkualifikasi">Modul Privat Bawaan &amp; Pemanggil Terkualifikasi</a></li>
+<li class="toc-h3"><a href="#ekspor-publik-satu-berkas">Ekspor Publik Satu Berkas</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

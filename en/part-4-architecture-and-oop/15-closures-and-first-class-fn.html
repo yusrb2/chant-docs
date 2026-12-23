@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>15. Functions as Values — Chant Documentation</title>
-  <meta name="description" content="Chant models higher-order callbacks, route handlers, and middleware guards via typed function values (fn(ArgTypes) -&gt; RetType) lowered transparently to C99 func">
+  <meta name="description" content="Chant specifies first-class function types (fn(ArgTypes) -&gt; RetType) and explicit closures to express route handlers, callbacks, and middleware guards directly ">
   <meta property="og:title" content="15. Functions as Values — Chant Documentation">
-  <meta property="og:description" content="Chant models higher-order callbacks, route handlers, and middleware guards via typed function values (fn(ArgTypes) -&gt; RetType) lowered transparently to C99 func">
+  <meta property="og:description" content="Chant specifies first-class function types (fn(ArgTypes) -&gt; RetType) and explicit closures to express route handlers, callbacks, and middleware guards directly ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
@@ -73,17 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>15. First-Class Functions &amp; Closures (<code>fn(...)</code>)</h1>
-<p class="lead">Chant models higher-order callbacks, route handlers, and middleware guards via typed function values (<code>fn(ArgTypes) -&gt; RetType</code>) lowered transparently to C99 function pointers.</p>
+        <h1>15. Functions as Values &amp; Closures (<code>fn(...)</code>) <span class="spec-tag">[Spec]</span></h1>
+<p class="lead">Chant specifies first-class function types (<code>fn(ArgTypes) -&gt; RetType</code>) and explicit closures to express route handlers, callbacks, and middleware guards directly over C99 function pointers.</p>
 
-<h2 id="task-references-callback-signatures">Task References &amp; Callback Signatures</h2>
-<p>Non-capturing function types represent plain C99 function pointers (for example <code>TEXT (*handler)(Request)</code>), incurring zero heap allocation or closure environment overhead. Functions are passed as values to routers or higher-order helpers and invoked explicitly via <code>call handler(req)</code>.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span><span class="spec-tag">[Spec]</span></span></div>
+<pre><code class="language-ebnf">fn_type = "fn" "(" [ type_list ] ")" [ "-&gt;" type_expr ] ;  (* Phase 11 [Spec] *)
+closure = "fn" "(" [ param_list ] ")" [ "-&gt;" type_expr ] ":" block ;</code></pre></div>
 
-<h2 id="explicit-closures-capture-rules">Explicit Closures &amp; Capture Rules</h2>
-<p>When a closure captures surrounding bindings, the compiler synthesizes a stack-allocated context struct <code>{ fn_ptr, env_ctx }</code> passed alongside the callback. Capturing immutable values copies scalars cleanly; mutable captures are explicit so shared state lifetime stays bounded within the enclosing stack scope.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Non-capturing function values lower directly to raw C99 function pointers (<code>Ret (*)(Args)</code>) with 0 heap bytes. When a closure captures enclosing bindings, the compiler synthesizes a stack environment struct paired with a trampoline pointer (<code>{ fn_ptr, env_ctx }</code>) so captured values stay explicit in C memory.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Active Workaround on <code>chant 1.1.0</code></strong>
+  While <code>fn(...)</code> types await Phase 11 implementation in the compiler binary, zero-overhead callback dispatch is written using closed <code>enum</code> tags paired with exhaustive <code>match</code> handlers.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="route-guard-closure-dispatch-callback-spec">Route Guard Closure &amp; Dispatch Callback <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-11 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 11 specification: first-class fn types &amp; callbacks
 record Req:
     path: TEXT
@@ -105,21 +113,47 @@ is_admin: call require_role("admin")
 req: Req(path: "/admin", role: "admin")
 show call dispatch(req, is_admin, admin_home)</code></pre></div>
 
-<h2 id="c99-function-pointer-lowering">C99 Function Pointer Lowering</h2>
+<h3 id="equivalent-active-pattern-closed-enum-strategy">Equivalent Active Pattern: Closed Enum Strategy</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum GuardKind:
+    ALLOW_ALL
+    ADMIN_ONLY
+
+# @pure
+task check_guard(g: GuardKind, role: TEXT) -&gt; FLAG:
+    match [g]:
+        GuardKind.ALLOW_ALL -&gt; return true
+        GuardKind.ADMIN_ONLY -&gt; return [role] is "admin"
+
+ok: call check_guard(GuardKind.ADMIN_ONLY, "admin")
+show "authorized=[ok]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Lifetime of captured stack values:</strong> Returning a capturing closure above the frame where a mutable variable was allocated requires arena promotion rather than dangling stack pointers.</li>
+  <li><strong>Explicit call sites remain mandatory:</strong> Calling a function variable still requires <code>call cb(arg)</code> so indirect jumps remain visually distinguishable from data reads.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Chant Type</th><th>C99 Lowering</th><th>Heap Cost</th></tr></thead>
+    <thead><tr><th>Condition</th><th>Diagnostic / Rule</th><th>Resolution</th></tr></thead>
     <tbody>
-      <tr><td>Non-capturing <code>fn(A) -&gt; B</code></td><td><code>B (*fn)(A)</code> raw function pointer</td><td>0 bytes</td></tr>
-      <tr><td>Capturing closure <code>fn(A) -&gt; B</code></td><td><code>struct { B (*fn)(void *env, A); void *env; }</code></td><td>Stack struct (or arena when returned)</td></tr>
+      <tr><td>Mismatched callback signature</td><td>Type check error (<code>E001</code>)</td><td>Align parameter and return types of <code>fn(...)</code></td></tr>
+      <tr><td>Missing <code>call</code> on callback</td><td>Parser error (<code>P013</code>)</td><td>Prefix invocation with <code>call</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Pending Compiler Phase Note</strong>
-  First-class <code>fn(...)</code> types and closures belong to Phase 11 of the language evolution specification. On active <code>chant 1.1.0</code>, pass named strategy tags via <code>enum</code> + exhaustive <code>match</code> for zero-overhead static dispatch.
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Chant Form</th><th>C99 Lowering</th><th>Allocation Cost</th></tr></thead>
+    <tbody>
+      <tr><td>Non-capturing <code>fn(A) -&gt; B</code></td><td><code>B (*fn)(A)</code> function pointer</td><td>0 heap bytes (8 B pointer)</td></tr>
+      <tr><td>Capturing closure <code>fn(A) -&gt; B</code></td><td><code>struct { B (*fn)(void*, A); void *env; }</code></td><td>16 B pair + env frame</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -133,10 +167,14 @@ show call dispatch(req, is_admin, admin_home)</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#task-references-callback-signatures">Task References &amp; Callback Signatures</a></li>
-<li class="toc-h2"><a href="#explicit-closures-capture-rules">Explicit Closures &amp; Capture Rules</a></li>
-<li class="toc-h2"><a href="#c99-function-pointer-lowering">C99 Function Pointer Lowering</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#route-guard-closure-dispatch-callback-spec">Route Guard Closure &amp; Dispatch Callback [Spec]</a></li>
+<li class="toc-h3"><a href="#equivalent-active-pattern-closed-enum-strategy">Equivalent Active Pattern: Closed Enum Strategy</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

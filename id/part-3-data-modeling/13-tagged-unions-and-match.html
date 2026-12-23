@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>13. Enum &amp; match — Chant Documentation</title>
-  <meta name="description" content="Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.">
+  <meta name="description" content="Enumerasi Chant menegakkan kelengkapan cabang saat kompilasi dan diturunkan menjadi integer C99 ringkas serta jump table switch, termasuk dukungan tagged union ">
   <meta property="og:title" content="13. Enum &amp; match — Chant Documentation">
-  <meta property="og:description" content="Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.">
+  <meta property="og:description" content="Enumerasi Chant menegakkan kelengkapan cabang saat kompilasi dan diturunkan menjadi integer C99 ringkas serta jump table switch, termasuk dukungan tagged union ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/13-tagged-unions-and-match.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/13-tagged-unions-and-match.html">
@@ -73,33 +73,20 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>13. Tagged Union (<code>enum</code> Berpayload) &amp; Exhaustive <code>match</code></h1>
-<p class="lead">Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.</p>
+        <h1>13. Enum &amp; Exhaustive <code>match</code></h1>
+<p class="lead">Enumerasi Chant menegakkan kelengkapan cabang saat kompilasi dan diturunkan menjadi integer C99 ringkas serta jump table <code>switch</code>, termasuk dukungan tagged union di Fase 13.</p>
 
-<h2 id="enum-tanpa-payload-exhaustive-match"><code>enum</code> Tanpa Payload &amp; Exhaustive <code>match</code></h2>
-<p>Di compiler aktif (<code>chant 1.1.0</code>), <code>enum</code> tanpa payload dikompilasi menjadi integer ringkas (otomatis diperkecil menjadi <code>uint8_t</code> jika varian &lt; 256) dan mewajibkan seluruh varian atau wildcard <code>_</code> ditangani di <code>match</code> (<code>[E013]</code>).</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">enum_decl    = [ "#[derive(" derive_list ")]" ] [ "pub" ] "enum" IDENT ":" INDENT { variant } DEDENT ;
+variant      = IDENT [ "(" param_list ")" ] ;  (* bentuk payload: Fase 13 [Spec] *)
+match_stmt   = "match" expr ":" INDENT { pattern "-&gt;" ( stmt | ":" block ) } DEDENT ;</code></pre></div>
 
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant">enum ConnState:
-    IDLE
-    OPEN
-    CLOSED
-
-# @pure
-task state_code(s: ConnState) -&gt; NUMBER:
-    match [s]:
-        ConnState.IDLE -&gt; return 0
-        ConnState.OPEN -&gt; return 1
-        ConnState.CLOSED -&gt; return 2
-
-code: call state_code(ConnState.OPEN)
-show "state_code=[code]"</code></pre></div>
-
-<h2 id="tagged-union-tata-letak-memori-c99">Tagged Union &amp; Tata Letak Memori C99</h2>
-<p>Varian <code>enum</code> berpayload mengikat field bertipe ke setiap tag. Chant menurunkannya menjadi <code>struct { int tag; union { ... } data; }</code> datar di stack C99 tanpa alokasi objek terpisah per varian.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Enum tanpa payload otomatis menyusut menjadi <code>uint8_t</code> (&le; 255 varian) atau <code>uint16_t</code>, dan statement <code>match</code> diturunkan menjadi jump table <code>switch</code> C99 O(1). Enum berpayload (<em>tagged union</em>) dikompilasi ke struct stack berisi tag diskriminan dan <code>union</code> inline.</p>
 
 <figure class="diagram">
-  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tata letak struct tagged union C99">
+  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tata letak struct tagged union">
     <rect x="16" y="16" width="628" height="122" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="30" y="38" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">typedef struct chant_enum_HttpEvent (Alokasi Stack)</text>
     <rect x="30" y="52" width="160" height="68" fill="var(--bg)" stroke="var(--ac)"/>
@@ -111,11 +98,48 @@ show "state_code=[code]"</code></pre></div>
     <text x="220" y="94" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *url; double code; } Redirect;</text>
     <text x="220" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *mime; double len; } Body;</text>
   </svg>
-  <figcaption>Gambar 13.1 &mdash; Lowering C99 untuk <code>enum</code> berpayload: diskriminan <code>tag</code> disertai <code>union</code> inline di stack.</figcaption>
+  <figcaption>Gambar 13.1 &mdash; Lowering C99 untuk <code>enum</code> berpayload: diskriminan <code>tag</code> + <code>union</code> inline.</figcaption>
 </figure>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="mesin-status-enum-dengan-trait-derive">Mesin Status Enum dengan Trait Derive</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">#[derive(Debug, Eq, Clone)]
+enum ConnState:
+    IDLE
+    OPEN
+    CLOSED
+
+# @pure
+task state_code(s: ConnState) -&gt; NUMBER:
+    match [s]:
+        ConnState.IDLE -&gt; return 0
+        ConnState.OPEN -&gt; return 1
+        ConnState.CLOSED -&gt; return 2
+
+st: ConnState.OPEN
+code: call state_code([st])
+name: [st].debug()
+show "[name]=[code]"</code></pre></div>
+
+<h3 id="dispatch-tertutup-tanpa-vtable">Dispatch Tertutup Tanpa Vtable</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum Codec:
+    JSON
+    CSV
+
+# @pure
+task content_type(c: Codec) -&gt; TEXT:
+    match [c]:
+        Codec.JSON -&gt; return "application/json"
+        Codec.CSV -&gt; return "text/csv"
+
+mime: call content_type(Codec.JSON)
+show "mime=[mime]"</code></pre></div>
+
+<h3 id="tagged-union-berpayload-spec">Tagged Union Berpayload <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-13 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi Fase 13: tagged union
 enum HttpEvent:
     Redirect(url: TEXT, code: NUMBER)
@@ -126,12 +150,23 @@ match ev:
     HttpEvent.Redirect(url, code) -&gt; show "Redirect [[code]] -&gt; [url]"
     HttpEvent.Body(mime, bytes) -&gt; show "Body [mime] ([bytes] bytes)"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E013] &mdash; Match Tidak Lengkap</strong>
-  Menambah varian baru ke <code>enum</code> langsung menandai semua blok <code>match</code> yang lupa menangani varian tersebut.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Wildcard <code>_</code> vs. lengan eksplisit:</strong> Menulis setiap varian memaksa compiler mendeteksi cabang hilang saat varian baru ditambahkan.</li>
+  <li><strong>Batas <code>#[derive(...)]</code>:</strong> Hanya menerima trait bawaan <code>Debug</code>, <code>Eq</code>, <code>Clone</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E013</code></td><td>Varian enum terlewat di <code>match</code></td><td>Cabang belum lengkap</td><td>Tangani semua varian atau tambah <code>_</code></td></tr>
+      <tr><td><code>P051</code></td><td>Blok <code>match</code> kosong</td><td>Minimal butuh satu lengan</td><td>Tambahkan baris <code>pola -&gt; aksi</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">enum State:
     READY
     BUSY
@@ -139,6 +174,19 @@ match ev:
 s: State.READY
 match [s]:
     State.READY -&gt; show "ready"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fitur</th><th>Sintaks</th><th>Keluaran C99</th></tr></thead>
+    <tbody>
+      <tr><td>Enum tanpa payload</td><td><code>enum Kind: A B</code></td><td><code>uint8_t</code> / <code>uint16_t</code> enum</td></tr>
+      <tr><td>Helper derive</td><td><code>#[derive(Debug, Eq, Clone)]</code></td><td><code>.debug()</code>, <code>.eq()</code>, <code>.clone()</code></td></tr>
+      <tr><td>Match lengkap</td><td><code>match [v]: Enum.A -&gt; ...</code></td><td>Jump table <code>switch</code> C99</td></tr>
+      <tr><td>Tagged union</td><td><code>enum Ev: Ok(x: TEXT)</code> <span class="spec-tag">[Spec]</span></td><td><code>struct { int tag; union { ... } data; }</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/12-error-handling-and-optionality.html">&larr; Sebelumnya: 12. Error, Option &amp; defer</a>
@@ -151,9 +199,15 @@ match [s]:
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#enum-tanpa-payload-exhaustive-match">enum Tanpa Payload &amp; Exhaustive match</a></li>
-<li class="toc-h2"><a href="#tagged-union-tata-letak-memori-c99">Tagged Union &amp; Tata Letak Memori C99</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#mesin-status-enum-dengan-trait-derive">Mesin Status Enum dengan Trait Derive</a></li>
+<li class="toc-h3"><a href="#dispatch-tertutup-tanpa-vtable">Dispatch Tertutup Tanpa Vtable</a></li>
+<li class="toc-h3"><a href="#tagged-union-berpayload-spec">Tagged Union Berpayload [Spec]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

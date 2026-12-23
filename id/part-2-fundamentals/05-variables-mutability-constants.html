@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>05. Variabel, mut &amp; const — Chant Documentation</title>
-  <meta name="description" content="Setiap pengikatan variabel di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang dapat diubah wajib memakai mut, sedangkan invarian ">
+  <meta name="description" content="Setiap variabel lokal di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang diubah mewajibkan mut, sedangkan invarian kompilasi mema">
   <meta property="og:title" content="05. Variabel, mut &amp; const — Chant Documentation">
-  <meta property="og:description" content="Setiap pengikatan variabel di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang dapat diubah wajib memakai mut, sedangkan invarian ">
+  <meta property="og:description" content="Setiap variabel lokal di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang diubah mewajibkan mut, sedangkan invarian kompilasi mema">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/05-variables-mutability-constants.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/05-variables-mutability-constants.html">
@@ -73,18 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>5. Variabel, Mutabilitas &amp; Konstanta</h1>
-<p class="lead">Setiap pengikatan variabel di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang dapat diubah wajib memakai <code>mut</code>, sedangkan invarian kompilasi memakai <code>const</code> dan <code>static_assert</code>.</p>
+        <h1>05. Variabel, Mutabilitas &amp; Konstanta</h1>
+<p class="lead">Setiap variabel lokal di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang diubah mewajibkan <code>mut</code>, sedangkan invarian kompilasi memakai <code>const</code> dan <code>static_assert</code>.</p>
 
-<h2 id="variabel-imutabel-penguncian-tipe-ketat">Variabel Imutabel &amp; Penguncian Tipe Ketat</h2>
-<p>Deklarasi <code>name: value</code> mengikat variabel imutabel yang tipenya dikunci sepanjang lingkupnya (<code>[E001]</code> menolak perubahan tipe saat reassignment). Anotasi tipe eksplisit memakai <code>name: TYPE = expr</code> untuk memperjelas kontrak tipe.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">decl_stmt     = [ "mut" ] IDENT [ ":" type_expr ] ( ":" | "=" ) expr ;
+const_stmt    = [ "pub" ] "const" IDENT ":" const_expr ;
+static_assert = "static_assert" const_flag_expr "," STRING ;
+assign_stmt   = IDENT ( "=" | "+=" | "-=" ) expr ;</code></pre></div>
 
-<h2 id="mutabilitas-eksplisit-mut">Mutabilitas Eksplisit (<code>mut</code>)</h2>
-<p>Mengubah variabel imutabel memicu error compiler <code>[E002]</code>. Awali deklarasi dengan <code>mut</code> untuk mengizinkan pembaruan lewat <code>=</code> atau <code>+=</code> / <code>-=</code>. Chant melarang <code>i++</code> tersembunyi; tulis <code>i += 1</code> secara eksplisit.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Variabel imutabel tidak dapat di-assign ulang setelah inisialisasi dan tipenya terkunci seumur hidup lingkupnya. Konstanta <code>const</code> dievaluasi pada waktu kompilasi (dibatasi fuel evaluasi murni) lalu di-inline langsung ke literal C99 tanpa variabel global. <code>static_assert</code> menghentikan kompilasi dengan <code>[E016]</code> bila kondisi bernilai <code>false</code>.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99</strong>
+  Variabel imutabel diturunkan ke <code>const double</code> / <code>const char *</code> (atau <code>const T*</code> untuk record &gt; 16 byte); variabel <code>mut</code> diturunkan langsung ke alokasi stack mutabel.
+</div>
 
-<h2 id="konstanta-kompilasi-static-assert">Konstanta Kompilasi &amp; <code>static_assert</code></h2>
-<p>Konstanta <code>const NAME: expr</code> dievaluasi pada waktu kompilasi bersama fungsi <code># @pure</code>. Gunakan <code>static_assert &lt;kondisi&gt;, "&lt;pesan&gt;"</code> untuk memvalidasi batas kapasitas sebelum kode C99 dihasilkan.</p>
-
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="kapasitas-buffer-kompilasi-mutasi">Kapasitas Buffer Kompilasi &amp; Mutasi</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">const MAX_POOL: 16
 const PAGE_SIZE: 4096
@@ -98,14 +105,52 @@ mut attempts: 0
 attempts += 1
 show "Target [host] (attempt [attempts], buffer [TOTAL_BYTES] bytes)"</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] &amp; [E001] &mdash; Imutabilitas dan Kunci Tipe</strong>
-  Mengubah variabel tanpa <code>mut</code> gagal dengan <code>[E002]</code>. Memasukkan nilai <code>TEXT</code> ke variabel bertipe <code>NUMBER</code> gagal dengan <code>[E001]</code>.
+<h3 id="penghitung-retry-dengan-batas-kompilasi">Penghitung Retry dengan Batas Kompilasi</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task backoff_ms(attempt: NUMBER, base_ms: NUMBER) -&gt; NUMBER:
+    return [attempt] * [base_ms]
+
+const BASE_MS: 250
+static_assert [BASE_MS] &gt;= 50, "Backoff base too low"
+mut step: 1
+step += 1
+wait: call backoff_ms([step], BASE_MS)
+show "Next retry delay: [wait]ms"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Tanpa <code>i++</code> / <code>i--</code>:</strong> Lexer menolak operator increment implisit; tulis <code>i += 1</code> atau <code>i -= 1</code>.</li>
+  <li><strong>Peringatan shadowing:</strong> Mendeklarasikan variabel lokal di dalam <code>task</code> dengan nama yang sama seperti variabel global memicu peringatan <code>[W005]</code>/<code>[W004]</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td><code>limit: 10; limit = 20</code></td><td>Variabel tidak memakai <code>mut</code></td><td><code>mut limit: 10; limit = 20</code></td></tr>
+      <tr><td><code>E001</code></td><td><code>mut n: 1; n = "a"</code></td><td>Pelanggaran penguncian tipe</td><td>Pertahankan tipe atau konversi</td></tr>
+      <tr><td><code>E016</code></td><td><code>static_assert false, "bad"</code></td><td>Invarian kompilasi gagal</td><td>Sesuaikan nilai konstanta</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">limit: 10
 limit = 20</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Bentuk</th><th>Mutabilitas</th><th>Waktu Evaluasi</th><th>Representasi C99</th></tr></thead>
+    <tbody>
+      <tr><td><code>x: expr</code></td><td>Imutabel</td><td>Runtime</td><td>Variabel stack read-only</td></tr>
+      <tr><td><code>mut x: expr</code></td><td>Mutabel</td><td>Runtime</td><td>Variabel stack mutabel</td></tr>
+      <tr><td><code>const X: expr</code></td><td>Imutabel</td><td>Kompilasi</td><td>Konstanta C inline</td></tr>
+      <tr><td><code>static_assert c, "m"</code></td><td>&mdash;</td><td>Kompilasi</td><td>0 byte</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/04-lexical-structure-and-style.html">&larr; Sebelumnya: 04. Sintaks &amp; Gaya</a>
@@ -118,10 +163,14 @@ limit = 20</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#variabel-imutabel-penguncian-tipe-ketat">Variabel Imutabel &amp; Penguncian Tipe Ketat</a></li>
-<li class="toc-h2"><a href="#mutabilitas-eksplisit-mut">Mutabilitas Eksplisit (mut)</a></li>
-<li class="toc-h2"><a href="#konstanta-kompilasi-static-assert">Konstanta Kompilasi &amp; static_assert</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#kapasitas-buffer-kompilasi-mutasi">Kapasitas Buffer Kompilasi &amp; Mutasi</a></li>
+<li class="toc-h3"><a href="#penghitung-retry-dengan-batas-kompilasi">Penghitung Retry dengan Batas Kompilasi</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

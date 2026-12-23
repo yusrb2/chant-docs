@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>14. Modules &amp; Visibility — Chant Documentation</title>
-  <meta name="description" content="Chant files encapsulate all symbols privately by default; cross-module APIs require explicit pub exports and qualified namespace imports via import &quot;...&quot; as .">
+  <meta name="description" content="Chant encapsulates every module&#x27;s declarations as private by default; cross-file APIs require explicit pub exports and qualified namespace imports via import &quot;.">
   <meta property="og:title" content="14. Modules &amp; Visibility — Chant Documentation">
-  <meta property="og:description" content="Chant files encapsulate all symbols privately by default; cross-module APIs require explicit pub exports and qualified namespace imports via import &quot;...&quot; as .">
+  <meta property="og:description" content="Chant encapsulates every module&#x27;s declarations as private by default; cross-file APIs require explicit pub exports and qualified namespace imports via import &quot;.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/14-modules-and-visibility.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-4-architecture-and-oop/14-modules-and-visibility.html">
@@ -74,16 +74,25 @@
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>14. Modules &amp; Visibility (<code>pub</code>)</h1>
-<p class="lead">Chant files encapsulate all symbols privately by default; cross-module APIs require explicit <code>pub</code> exports and qualified namespace imports via <code>import "..." as &lt;alias&gt;</code>.</p>
+<p class="lead">Chant encapsulates every module's declarations as private by default; cross-file APIs require explicit <code>pub</code> exports and qualified namespace imports via <code>import "..." as &lt;alias&gt;</code>.</p>
 
-<h2 id="private-by-default-encapsulation">Private-by-Default Encapsulation</h2>
-<p>In multi-file projects, top-level definitions (<code>task</code>, <code>record</code>, <code>enum</code>, <code>const</code>) without <code>pub</code> are visible only inside their own <code>.chs</code> file. Marking a symbol <code>pub</code> exposes it to importers through the module's namespace alias.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">import_stmt = "import" STRING "as" IDENT ;
+export_decl = "pub" ( const_stmt | enum_decl | record_decl | task_decl ) ;
+qual_access = IDENT "." IDENT ;</code></pre></div>
 
-<h2 id="qualified-imports-c99-name-mangling">Qualified Imports &amp; C99 Name Mangling</h2>
-<p>Importing a file with <code>import "./models/user.chs" as user</code> binds every exported symbol under <code>user.&lt;symbol&gt;</code>, preventing naming collisions across domain modules (<code>user.Item</code> vs. <code>order.Item</code>). During compilation, Chant resolves diamond imports once and lowers module symbols to unique C99 identifiers (<code>chant_task_mod_&lt;alias&gt;__&lt;name&gt;</code>).</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>The module loader resolves relative file paths and package dependencies (from <code>vendor/</code> or the global Git cache configured by <code>chant.toml</code>) once per build, deduplicating diamond dependencies and rejecting circular imports. Every exported symbol receives a deterministic mangled C99 name (<code>chant_task_mod_&lt;alias&gt;__&lt;symbol&gt;</code>) and compiles into separate cached C object units (<code>chant_shared.h</code> + module <code>.o</code>).</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Zero Namespace Collisions</strong>
+  Qualified imports prevent collisions between identically named domain types (for example <code>user.Item</code> vs. <code>order.Item</code>) without preprocessor header guards or manual C prefixes.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="private-by-default-module-qualified-caller">Private-by-Default Module &amp; Qualified Caller</h3>
 <!-- doctest:skip-multi-file -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>models/user.chs (module)</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>models/user.chs</span></span></div>
 <pre><code class="language-chant doctest-skip">pub const MAX_NAME_LEN: 64
 
 pub record User:
@@ -94,19 +103,18 @@ pub record User:
 pub task format_user(u: User) -&gt; TEXT:
     return "User#[u.id] ([u.name])"
 
-# Private helper — cannot be called outside models/user.chs
 task internal_audit(u: User):
     show "audit [u.id]"</code></pre></div>
 
 <!-- doctest:skip-multi-file -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs (caller)</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs</span></span></div>
 <pre><code class="language-chant doctest-skip">import "./models/user.chs" as user
 
 u: user.User(id: 7, name: "alice")
 label: call user.format_user([u])
 show "[label] (max=[user.MAX_NAME_LEN])"</code></pre></div>
 
-<h2 id="single-file-visibility-check">Single-File Visibility Check</h2>
+<h3 id="single-file-public-api-exports">Single-File Public API Exports</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">pub const API_VERSION: 2
 
@@ -120,10 +128,33 @@ pub task describe(ep: Endpoint) -&gt; TEXT:
 health_ep: Endpoint(path: "/status")
 show call describe([health_ep])</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E011] &amp; [E010] &mdash; Private Access &amp; Import Cycles</strong>
-  Referencing a non-<code>pub</code> symbol from another module raises <code>[E011]</code>. Circular imports (<code>a.chs</code> &rarr; <code>b.chs</code> &rarr; <code>a.chs</code>) are detected and rejected by the module loader (<code>[E010]</code>).
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Transitive privacy:</strong> Re-exporting or returning a non-<code>pub</code> type from a <code>pub task</code> prevents external callers from constructing it cleanly; mark shared DTOs <code>pub record</code>.</li>
+  <li><strong>Path traversal rejection:</strong> Package import resolution rejects unsafe parent traversals outside project/vendor roots.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E011</code></td><td>Calling non-<code>pub</code> task from importer</td><td>Symbol is module-private</td><td>Mark declaration <code>pub</code></td></tr>
+      <tr><td><code>E010</code> / <code>E011</code></td><td><code>a.chs</code> &harr; <code>b.chs</code> circular import</td><td>Dependency cycle</td><td>Extract shared types into third file</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Mechanism</th><th>Syntax</th><th>Scope &amp; Effect</th></tr></thead>
+    <tbody>
+      <tr><td>Import module</td><td><code>import "./a.chs" as mod</code></td><td>Binds public exports under <code>mod.*</code></td></tr>
+      <tr><td>Public export</td><td><code>pub task</code> / <code>pub record</code> / <code>pub const</code></td><td>Visible across importing files</td></tr>
+      <tr><td>Package cache</td><td><code>chant.toml</code> + <code>chant.lock</code> + <code>vendor/</code></td><td>Git-native resolution without <code>node_modules</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -137,10 +168,14 @@ show call describe([health_ep])</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#private-by-default-encapsulation">Private-by-Default Encapsulation</a></li>
-<li class="toc-h2"><a href="#qualified-imports-c99-name-mangling">Qualified Imports &amp; C99 Name Mangling</a></li>
-<li class="toc-h2"><a href="#single-file-visibility-check">Single-File Visibility Check</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#private-by-default-module-qualified-caller">Private-by-Default Module &amp; Qualified Caller</a></li>
+<li class="toc-h3"><a href="#single-file-public-api-exports">Single-File Public API Exports</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

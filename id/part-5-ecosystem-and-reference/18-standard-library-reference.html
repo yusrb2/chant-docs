@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>18. Pustaka Standar — Chant Documentation</title>
-  <meta name="description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/.">
+  <meta name="description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, format, slice) dengan modul di stdlib/std/ serta pustaka ekosistem di chant-lib/.">
   <meta property="og:title" content="18. Pustaka Standar — Chant Documentation">
-  <meta property="og:description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/.">
+  <meta property="og:description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, format, slice) dengan modul di stdlib/std/ serta pustaka ekosistem di chant-lib/.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/18-standard-library-reference.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/18-standard-library-reference.html">
@@ -74,48 +74,22 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>18. Referensi Pustaka Standar &amp; Built-in Inti</h1>
-<p class="lead">Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul <code>stdlib/std/</code> dan pustaka ekosistem di <code>chant-lib/</code>.</p>
+<p class="lead">Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, format, slice) dengan modul di <code>stdlib/std/</code> serta pustaka ekosistem di <code>chant-lib/</code>.</p>
 
-<h2 id="primitif-built-in-inti">Primitif Built-in Inti</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Kategori</th><th>Built-in / Sintaks</th><th>Signature / Kembalian</th></tr></thead>
-    <tbody>
-      <tr><td><strong>Filesystem (<code>fs_*</code>)</strong></td><td><code>call fs_mkdir_all(path)</code>, <code>call fs_remove(path)</code>, <code>call fs_remove_all(path)</code>, <code>call fs_rename(src, dst)</code>, <code>call fs_is_file(path)</code>, <code>call fs_is_dir(path)</code>, <code>call fs_size(path)</code>, <code>call fs_mtime(path)</code>, <code>call fs_stat(path)</code>, <code>call fs_glob(pattern)</code></td><td>Mengembalikan <code>FLAG</code>, <code>NUMBER</code>, <code>TEXT</code>, atau <code>LIST&lt;TEXT&gt;</code></td></tr>
-      <tr><td><strong>Environment (<code>env</code>)</strong></td><td><code>env "KEY" or "default" -&gt; [var]</code>, <code>call env_get(key)</code>, <code>call env_set(key, val)</code></td><td>Membaca/mengatur variabel proses dengan pelacakan taint</td></tr>
-      <tr><td><strong>Subprocess</strong></td><td><code>call cmd_run(argv, cwd, timeout_ms)</code>, <code>capture exec [...] -&gt; [out] or ...</code></td><td>Eksekusi tanpa shell (<code>execvp</code>/<code>posix_spawn</code>)</td></tr>
-      <tr><td><strong>Teks &amp; Format</strong></td><td><code>f"...{expr}..."</code>, <code>trim [s]</code>, <code>parts: split [s] by [sep]</code>, <code>to text [x] -&gt; [s]</code>, <code>to number [s] -&gt; [n] or 0</code></td><td>Irisan zero-copy <code>s[a..b]</code></td></tr>
-      <tr><td><strong>List &amp; Map</strong></td><td><code>add [val] to [list]</code>, <code>remove [val] from [list]</code>, <code>count of [list]</code>, <code>set map[k] = v</code>, <code>get map[k] or def into [v]</code></td><td>Penyimpanan homogen bertipe</td></tr>
-    </tbody>
-  </table>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">std_import = "import" STRING "as" IDENT ;  (* mis. stdlib/std/io.chs, chs-str, chs-json *)
+builtin    = "call" ( "fs_*" | "env_*" | "cmd_run" | "byte_at" | "io_*" | "utf8_*" ) "(" [ args ] ")" ;</code></pre></div>
+
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Built-in inti diturunkan langsung menjadi fungsi C99 ringkas (<code>chant_fs_*</code>, <code>chant_cmd_run</code> berbasis <code>execvp</code>/<code>posix_spawn</code> tanpa shell, dan <code>chant_write_fd</code> tanpa buffer berat <code>stdio</code>). Modul di <code>stdlib/std/</code> memakai buffer stack (<code>BufWriter</code> 4096 B) dan handle <code>#[must_close]</code>.</p>
+<div class="callout">
+  <strong class="callout-title">Catatan &mdash; Pemetaan Pustaka Standar &amp; Ekosistem</strong>
+  Primitif fs/env/teks tersedia langsung sebagai built-in compiler; I/O berbuffer, OS, waktu, kontrak TCP, dan UTF-8 berada di <code>stdlib/std/</code>; utilitas string, JSON, matematika, koleksi, CLI, dan web berada di <code>chant-lib/</code> (<code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, <code>chs-math</code>, <code>chs-col</code>, <code>chs-cli</code>, <code>chs-fwww</code>). <code>Set&lt;T&gt;</code> berstatus <span class="spec-tag">[Spec]</span> (Fase 8).
 </div>
 
-<h2 id="modul-pustaka-standar-stdlib-std">Modul Pustaka Standar (<code>stdlib/std/</code>)</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Modul</th><th>Simbol Utama</th><th>Fungsi</th></tr></thead>
-    <tbody>
-      <tr><td><code>std/io.chs</code></td><td><code>io_stdout_writer()</code>, <code>io_stderr_writer()</code>, <code>io_write_str(w, s)</code>, <code>io_flush(w)</code></td><td><code>BufWriter</code> 4096-byte tanpa <code>stdio</code> maupun alokasi heap (<code>#[must_close]</code>)</td></tr>
-      <tr><td><code>std/os.chs</code></td><td><code>os_home(fallback)</code>, <code>os_path_env(fallback)</code>, <code>os_exists(path)</code>, <code>os_cwd()</code>, <code>os_path_sep()</code></td><td>Utilitas path &amp; env lintas OS</td></tr>
-      <tr><td><code>std/time.chs</code></td><td><code>time_now_iso()</code>, <code>time_unix_sec()</code>, <code>time_sleep_sec(s)</code>, <code>time_elapsed_sec(a, b)</code>, <code>time_format_duration(s)</code></td><td>Timestamp epoch &amp; durasi murni</td></tr>
-      <tr><td><code>std/net.chs</code></td><td><code>net_open(host, port)</code>, <code>net_close(conn)</code>, <code>net_valid_port(port)</code>, <code>net_format_addr(host, port)</code></td><td>Validasi port TCP &amp; kontrak <code>#[must_close]</code></td></tr>
-      <tr><td><code>std/utf8.chs</code></td><td><code>utf8_is_cont(b)</code>, <code>utf8_char_width(b0)</code>, <code>Utf8Err</code></td><td>Validasi UTF-8 &amp; lebar codepoint tanpa alokasi</td></tr>
-    </tbody>
-  </table>
-</div>
-
-<h2 id="pustaka-ekosistem-chant-lib-spesifikasi">Pustaka Ekosistem (<code>chant-lib/</code>) &amp; Spesifikasi</h2>
-<ul>
-  <li><code>chs-str</code> &mdash; Inspeksi string, split, trim berbasis slice zero-copy.</li>
-  <li><code>chs-json</code> &mdash; Lexer/parser JSON zero-copy dan serialisasi ke <code>BufWriter</code>.</li>
-  <li><code>chs-fs</code> &mdash; Manipulasi path murni dan I/O berkas eksplisit.</li>
-  <li><code>chs-math</code> &mdash; Operasi numerik murni <code># @pure</code>, trigonometri, dan matriks.</li>
-  <li><code>chs-col</code> &mdash; Koleksi generik ramah stack dan arena (<code>RingBuf</code>, <code>HashMap</code>, <code>BitSet</code>).</li>
-  <li><code>chs-cli</code> &mdash; Parser argumen &amp; subcommand tanpa alokasi heap.</li>
-  <li><code>Set&lt;T&gt;</code> <span class="spec-tag">Spec</span> &mdash; Tipe himpunan generik pada spesifikasi Fase 8.</li>
-</ul>
-
-<h2 id="contoh-dapat-dijalankan">Contoh Dapat Dijalankan</h2>
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="probe-sistem-berkas-env-pemecahan-string">Probe Sistem Berkas, Env &amp; Pemecahan String</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">env "HOME" or "/tmp" -&gt; [home_dir]
 is_dir: call fs_is_dir([home_dir])
@@ -126,6 +100,47 @@ raw_csv: "auth,metrics,health"
 services: split [raw_csv] by ","
 n: count of [services]
 show "home=[home_dir] dir=[dir_s] file=[ok_s] services=[n]"</code></pre></div>
+
+<h3 id="eksekusi-subproses-bebas-shell-pencarian-glob">Eksekusi Subproses Bebas Shell &amp; Pencarian Glob</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">capture exec ["uname", "-s"] -&gt; [os_name] or:
+    show "uname unavailable"
+matches: call fs_glob("*.chs")
+cnt: count of [matches]
+show "os=[os_name] chs_files=[cnt]"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Propagasi taint:</strong> Nilai dari <code>env</code>, <code>read</code>, dan <code>capture exec</code> bertanda taint; menyisipkannya ke perintah shell memicu <code>[E006]</code> kecuali lewat array <code>exec [...]</code>.</li>
+  <li><strong>Handle <code>#[must_close]</code>:</strong> Membuka writer atau koneksi tanpa menutupnya di semua jalur keluar memicu diagnostik <code>[E015]</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E006</code></td><td><code>run "rm [env_var]"</code></td><td>Input taint masuk ke shell</td><td>Gunakan <code>run exec ["rm", [env_var]]</code></td></tr>
+      <tr><td><code>E015</code></td><td>Writer <code>#[must_close]</code> tak ditutup</td><td>Kebocoran sumber daya</td><td>Tutup di semua cabang atau gunakan <code>defer</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Modul / Grup</th><th>Simbol Terverifikasi</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Filesystem</strong></td><td><code>fs_mkdir_all</code>, <code>fs_remove</code>, <code>fs_remove_all</code>, <code>fs_rename</code>, <code>fs_stat</code>, <code>fs_size</code>, <code>fs_mtime</code>, <code>fs_is_dir</code>, <code>fs_is_file</code>, <code>fs_glob</code></td><td>Query &amp; mutasi sistem berkas aman</td></tr>
+      <tr><td><strong>Env &amp; Exec</strong></td><td><code>env_get(k)</code>, <code>env_set(k, v)</code>, <code>cmd_run(argv, cwd, ms)</code>, <code>capture exec [...]</code></td><td>Env dan proses eksternal bebas shell</td></tr>
+      <tr><td><strong>Teks &amp; Format</strong></td><td><code>f"...{x}..."</code>, <code>split [s] by [sep]</code>, <code>trim [s]</code>, <code>s[a..b]</code>, <code>byte_at(s, i)</code></td><td>Irisan &amp; pemformatan zero-copy</td></tr>
+      <tr><td><strong><code>std/io.chs</code></strong></td><td><code>io_stdout_writer()</code>, <code>io_stderr_writer()</code>, <code>io_write_str(w, s)</code>, <code>io_flush(w)</code></td><td><code>BufWriter</code> 4096 B tanpa <code>stdio</code></td></tr>
+      <tr><td><strong><code>std/os</code> &amp; <code>std/time</code></strong></td><td><code>os_home</code>, <code>os_cwd</code>, <code>os_exists</code>, <code>time_now_iso</code>, <code>time_unix_sec</code>, <code>time_elapsed_sec</code></td><td>Helper OS &amp; timestamp epoch</td></tr>
+      <tr><td><strong><code>std/net</code> &amp; <code>std/utf8</code></strong></td><td><code>net_open</code>, <code>net_close</code>, <code>net_valid_port</code>, <code>utf8_is_cont</code>, <code>utf8_char_width</code></td><td>Kontrak TCP &amp; validasi UTF-8</td></tr>
+      <tr><td><strong><code>chant-lib/</code></strong></td><td><code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, <code>chs-math</code>, <code>chs-col</code>, <code>chs-cli</code>, <code>chs-fwww</code>; <code>Set&lt;T&gt;</code> <span class="spec-tag">[Spec]</span></td><td>Pustaka ekosistem modular</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">&larr; Sebelumnya: 17. Pengujian &amp; Verifikasi</a>
@@ -138,10 +153,14 @@ show "home=[home_dir] dir=[dir_s] file=[ok_s] services=[n]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#primitif-built-in-inti">Primitif Built-in Inti</a></li>
-<li class="toc-h2"><a href="#modul-pustaka-standar-stdlib-std">Modul Pustaka Standar (stdlib/std/)</a></li>
-<li class="toc-h2"><a href="#pustaka-ekosistem-chant-lib-spesifikasi">Pustaka Ekosistem (chant-lib/) &amp; Spesifikasi</a></li>
-<li class="toc-h2"><a href="#contoh-dapat-dijalankan">Contoh Dapat Dijalankan</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#probe-sistem-berkas-env-pemecahan-string">Probe Sistem Berkas, Env &amp; Pemecahan String</a></li>
+<li class="toc-h3"><a href="#eksekusi-subproses-bebas-shell-pencarian-glob">Eksekusi Subproses Bebas Shell &amp; Pencarian Glob</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

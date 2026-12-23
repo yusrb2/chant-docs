@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>05. Variables, mut &amp; const — Chant Documentation</title>
-  <meta name="description" content="Every binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, and compile-time invariants use const and static">
+  <meta name="description" content="Every local binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, while compile-time invariants use const an">
   <meta property="og:title" content="05. Variables, mut &amp; const — Chant Documentation">
-  <meta property="og:description" content="Every binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, and compile-time invariants use const and static">
+  <meta property="og:description" content="Every local binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, while compile-time invariants use const an">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/05-variables-mutability-constants.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/05-variables-mutability-constants.html">
@@ -73,18 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>5. Variables, Mutability &amp; Constants</h1>
-<p class="lead">Every binding in Chant is immutable by default with strict type lock; reassignable state requires explicit <code>mut</code>, and compile-time invariants use <code>const</code> and <code>static_assert</code>.</p>
+        <h1>05. Variables, Mutability &amp; Constants</h1>
+<p class="lead">Every local binding in Chant is immutable by default with strict type lock; reassignable state requires explicit <code>mut</code>, while compile-time invariants use <code>const</code> and <code>static_assert</code>.</p>
 
-<h2 id="immutable-bindings-strict-type-lock">Immutable Bindings &amp; Strict Type Lock</h2>
-<p>Declaring <code>name: value</code> binds an immutable variable whose type is locked for its lifetime (<code>[E001]</code> prevents switching types on reassignment). Explicit type annotations use <code>name: TYPE = expr</code> when clarifying an uninitialized or typed declaration.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">decl_stmt     = [ "mut" ] IDENT [ ":" type_expr ] ( ":" | "=" ) expr ;
+const_stmt    = [ "pub" ] "const" IDENT ":" const_expr ;
+static_assert = "static_assert" const_flag_expr "," STRING ;
+assign_stmt   = IDENT ( "=" | "+=" | "-=" ) expr ;</code></pre></div>
 
-<h2 id="explicit-mutability-mut">Explicit Mutability (<code>mut</code>)</h2>
-<p>Attempting to reassign an immutable variable produces compiler error <code>[E002]</code>. Prefix the binding with <code>mut</code> to allow updates via <code>=</code> or <code>+=</code> / <code>-=</code>. Chant prohibits hidden post-increment syntax (<code>i++</code>); use <code>i += 1</code>.</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Immutable bindings (<code>x: 10</code> or <code>host: TEXT = "localhost"</code>) cannot be reassigned after initialization and never change their locked type. Constants declared with <code>const</code> are evaluated at compile time (subject to the compiler pure-evaluation fuel limit) and folded inline into C99 literals with zero runtime global storage. <code>static_assert</code> aborts compilation cleanly with <code>[E016]</code> if its condition evaluates to <code>false</code>.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering</strong>
+  Immutable scalar locals emit <code>const double</code> / <code>const char *</code> or pass-by-<code>const T*</code> for records &gt; 16 bytes; <code>mut</code> bindings emit mutable stack variables with <code>+=</code>/<code>-=</code> lowering directly to C compound assignment.
+</div>
 
-<h2 id="compile-time-constants-static-assert">Compile-Time Constants &amp; <code>static_assert</code></h2>
-<p>Declare compile-time constants with <code>const NAME: expr</code>. Chant evaluates constant arithmetic and <code># @pure</code> calls during compilation and verifies invariants with <code>static_assert &lt;condition&gt;, "&lt;message&gt;"</code> before C99 code generation begins.</p>
-
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="compile-time-buffer-sizing-mutation">Compile-Time Buffer Sizing &amp; Mutation</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">const MAX_POOL: 16
 const PAGE_SIZE: 4096
@@ -98,14 +105,52 @@ mut attempts: 0
 attempts += 1
 show "Target [host] (attempt [attempts], buffer [TOTAL_BYTES] bytes)"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] &amp; [E001] &mdash; Immutability and Type Lock</strong>
-  Reassigning a binding declared without <code>mut</code> fails with <code>[E002]</code>. Assigning a <code>TEXT</code> value to a <code>NUMBER</code> variable fails with <code>[E001]</code>.
+<h3 id="retry-counter-in-pure-helper-bounded-state">Retry Counter in Pure Helper + Bounded State</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task backoff_ms(attempt: NUMBER, base_ms: NUMBER) -&gt; NUMBER:
+    return [attempt] * [base_ms]
+
+const BASE_MS: 250
+static_assert [BASE_MS] &gt;= 50, "Backoff base too low"
+mut step: 1
+step += 1
+wait: call backoff_ms([step], BASE_MS)
+show "Next retry delay: [wait]ms"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>No <code>i++</code> or <code>i--</code>:</strong> Post-increment operators are rejected at lex time; write <code>i += 1</code> or <code>i -= 1</code> so state transitions remain explicit.</li>
+  <li><strong>Same-scope shadowing lint:</strong> Declaring a local inside a <code>task</code> with the same name as a top-level variable triggers strict warning <code>[W005]</code>/<code>[W004]</code>.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Corrected Form</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td><code>limit: 10; limit = 20</code></td><td>Missing <code>mut</code> on binding</td><td><code>mut limit: 10; limit = 20</code></td></tr>
+      <tr><td><code>E001</code></td><td><code>mut n: 1; n = "a"</code></td><td>Strict type lock violation</td><td>Keep <code>NUMBER</code> or convert</td></tr>
+      <tr><td><code>E016</code></td><td><code>static_assert false, "bad"</code></td><td>Compile-time invariant failed</td><td>Adjust constant or bound</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">limit: 10
 limit = 20</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Form</th><th>Mutability</th><th>Evaluation Phase</th><th>C99 Representation</th></tr></thead>
+    <tbody>
+      <tr><td><code>x: expr</code></td><td>Immutable</td><td>Runtime</td><td>Read-only stack variable</td></tr>
+      <tr><td><code>mut x: expr</code></td><td>Mutable</td><td>Runtime</td><td>Mutable stack variable</td></tr>
+      <tr><td><code>const X: expr</code></td><td>Immutable</td><td>Compile-time</td><td>Inlined C constant</td></tr>
+      <tr><td><code>static_assert c, "m"</code></td><td>&mdash;</td><td>Compile-time</td><td>0 bytes (compile check)</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/04-lexical-structure-and-style.html">&larr; Prev: 04. Syntax &amp; Style</a>
@@ -118,10 +163,14 @@ limit = 20</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#immutable-bindings-strict-type-lock">Immutable Bindings &amp; Strict Type Lock</a></li>
-<li class="toc-h2"><a href="#explicit-mutability-mut">Explicit Mutability (mut)</a></li>
-<li class="toc-h2"><a href="#compile-time-constants-static-assert">Compile-Time Constants &amp; static_assert</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#compile-time-buffer-sizing-mutation">Compile-Time Buffer Sizing &amp; Mutation</a></li>
+<li class="toc-h3"><a href="#retry-counter-in-pure-helper-bounded-state">Retry Counter in Pure Helper + Bounded State</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

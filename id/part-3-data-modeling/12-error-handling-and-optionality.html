@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>12. Error, Option &amp; defer — Chant Documentation</title>
-  <meta name="description" content="Chant menghilangkan pointer null dan exception tersembunyi: ketiadaan nilai dimodelkan lewat Option, kegagalan terpulihkan memakai Result, dan pembersihan berja">
+  <meta name="description" content="Chant menggantikan pointer null dan exception dengan Option, Result bertipe, propagasi eksplisit (? / or return), dan pembersihan LIFO defer.">
   <meta property="og:title" content="12. Error, Option &amp; defer — Chant Documentation">
-  <meta property="og:description" content="Chant menghilangkan pointer null dan exception tersembunyi: ketiadaan nilai dimodelkan lewat Option, kegagalan terpulihkan memakai Result, dan pembersihan berja">
+  <meta property="og:description" content="Chant menggantikan pointer null dan exception dengan Option, Result bertipe, propagasi eksplisit (? / or return), dan pembersihan LIFO defer.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/12-error-handling-and-optionality.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/12-error-handling-and-optionality.html">
@@ -73,37 +73,32 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>12. Penanganan Error &amp; Opsionalitas</h1>
-<p class="lead">Chant menghilangkan pointer <code>null</code> dan exception tersembunyi: ketiadaan nilai dimodelkan lewat <code>Option&lt;T&gt;</code>, kegagalan terpulihkan memakai <code>Result&lt;T, E&gt;</code>, dan pembersihan berjalan deterministik lewat <code>defer</code>.</p>
+        <h1>12. Error, Opsionalitas &amp; <code>defer</code></h1>
+<p class="lead">Chant menggantikan pointer null dan exception dengan <code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code> bertipe, propagasi eksplisit (<code>?</code> / <code>or return</code>), dan pembersihan LIFO <code>defer</code>.</p>
 
-<h2 id="opsionalitas-tanpa-null-option">Opsionalitas Tanpa <code>null</code> (<code>Option&lt;T&gt;</code>)</h2>
-<p><code>Option&lt;T&gt;</code> bernilai <code>Some(value)</code> atau <code>None</code>. Ambil nilainya secara aman dengan fallback sebaris (<code>opt or "default"</code>), return dini (<code>val: [opt] or return None</code>), atau <code>match</code> lengkap.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">opt_type   = "Option" "&lt;" type_expr "&gt;" ;
+res_type   = "Result" "&lt;" type_expr "," type_expr "&gt;" ;
+unwrap_or  = expr "or" ( expr | "return" [ expr ] ) ;
+try_expr   = call_expr "?" [ "." "map_err" "(" expr ")" ] ;
+defer_stmt = ( "defer" | "errdefer" ) ( ":" block | stmt ) ;</code></pre></div>
 
-<h2 id="error-bertipe-result-propagasi">Error Bertipe (<code>Result&lt;T, E&gt;</code>) &amp; Propagasi <code>?</code></h2>
-<p>Task yang dapat gagal mengembalikan <code>Result&lt;T, E&gt;</code> melalui <code>Ok(val)</code> atau <code>Err(err)</code>. Gunakan operator <code>?</code> untuk propagasi error eksplisit, atau tangani langsung dengan <code>match</code> / <code>if let</code>.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p><code>Option&lt;T&gt;</code> diturunkan menjadi struct nilai di stack (dengan optimasi niche nol-overhead untuk <code>Option&lt;FLAG&gt;</code> dan <code>Option&lt;SLICE&gt;</code>). <code>Result&lt;T, E&gt;</code> menjadi struct bertag <code>.is_ok</code> dengan payload union. Blok <code>defer</code> dan <code>errdefer</code> dieksekusi dalam urutan LIFO sebelum setiap <code>return</code>.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Ekspansi Propagasi <code>?</code></strong>
+  <code>x: call f()?</code> diturunkan menjadi pengecekan <code>!res.is_ok</code>, mengeksekusi seluruh <code>errdefer</code> dan <code>defer</code> aktif terbalik, lalu mengembalikan <code>Err(res.err)</code>.
+</div>
 
-<h2 id="pembersihan-deterministik-defer-errdefer">Pembersihan Deterministik (<code>defer</code> &amp; <code>errdefer</code>)</h2>
-<p>Daftarkan pembersihan segera setelah membuka sumber daya memakai <code>defer:</code>. Compiler menurunkan blok <code>defer</code> dalam urutan LIFO sebelum setiap <code>return</code>; <code>errdefer:</code> berjalan khusus saat mengembalikan error.</p>
-
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="option-match-fallback-defer-lifo"><code>Option&lt;T&gt;</code> Match, Fallback &amp; <code>defer</code> LIFO</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant">enum ConfigErr:
-    MISSING_PORT
-
-# @pure
+<pre><code class="language-chant"># @pure
 task find_label(id: NUMBER) -&gt; Option&lt;TEXT&gt;:
     if [id] == 1:
         return Some("primary")
     return None
-
-# @pure
-task validate_port(p: NUMBER) -&gt; Result&lt;NUMBER, ConfigErr&gt;:
-    if [p] &lt;= 0:
-        return Err(ConfigErr.MISSING_PORT)
-    return Ok([p])
-
-task run_checked() -&gt; Result&lt;TEXT, ConfigErr&gt;:
-    p: call validate_port(8080)?
-    return Ok("ok:[p]")
 
 task run_job(id: NUMBER) -&gt; Option&lt;TEXT&gt;:
     defer:
@@ -115,20 +110,64 @@ chosen: (call find_label(2)) or "fallback"
 match call find_label(1):
     Some(lbl) -&gt; show "found=[lbl] fallback=[chosen]"
     None -&gt; show "missing"
-res: call run_checked()
-if [res].is_ok():
-    show "valid=[res].unwrap()"
 _r: call run_job(1)</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E013] &mdash; Percabangan <code>match</code> Tidak Lengkap</strong>
-  Melewatkan cabang <code>None</code> saat melakukan <code>match</code> pada <code>Option&lt;T&gt;</code> ditolak oleh compiler dengan kode <code>[E013]</code>.
+<h3 id="propagasi-result-dengan-dan-errdefer">Propagasi <code>Result&lt;T, E&gt;</code> dengan <code>?</code> dan <code>errdefer</code></h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum ConfigErr:
+    MISSING_PORT
+    OUT_OF_RANGE
+
+# @pure
+task parse_port(p: NUMBER) -&gt; Result&lt;NUMBER, ConfigErr&gt;:
+    if [p] == 0:
+        return Err(ConfigErr.MISSING_PORT)
+    if [p] &lt; 0 or [p] &gt; 65535:
+        return Err(ConfigErr.OUT_OF_RANGE)
+    return Ok([p])
+
+task start_listener(p: NUMBER) -&gt; Result&lt;TEXT, ConfigErr&gt;:
+    errdefer:
+        show "rolling back listener allocation"
+    valid_p: call parse_port([p])?
+    return Ok("listening:[valid_p]")
+
+res: call start_listener(8080)
+if [res].is_ok():
+    show "listener started"</code></pre></div>
+
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong><code>Result</code> tak tertangani (<code>[E013]</code>):</strong> Membuang kembalian <code>Result&lt;T, E&gt;</code> tanpa memeriksa <code>.is_ok()</code> atau <code>?</code> ditolak compiler.</li>
+  <li><strong>Lingkup <code>errdefer</code>:</strong> Hanya berjalan saat fungsi mengembalikan <code>Err(...)</code>, dilewati pada jalur sukses <code>Ok(...)</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Kode Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E012</code> / <code>E013</code></td><td><code>match [opt]: Some(v) -&gt; ...</code></td><td>Cabang <code>None</code> terlewat</td><td>Tambahkan <code>None -&gt; ...</code></td></tr>
+      <tr><td><code>E001</code></td><td><code>y: [opt] or return "wrong"</code></td><td>Tipe return tidak cocok</td><td>Samakan tipe fallback return</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E013)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">x: Some("ok")
 match [x]:
     Some(v) -&gt; show "[v]"</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Konstruksi</th><th>Tujuan</th><th>Cara Penanganan</th></tr></thead>
+    <tbody>
+      <tr><td><code>Some(v)</code> / <code>None</code></td><td>Konstruktor <code>Option&lt;T&gt;</code></td><td><code>or</code>, <code>or return</code>, <code>.unwrap_or(v)</code>, <code>match</code></td></tr>
+      <tr><td><code>Ok(v)</code> / <code>Err(e)</code></td><td>Konstruktor <code>Result&lt;T, E&gt;</code></td><td>Propagasi via <code>?</code> atau cek <code>.is_ok()</code></td></tr>
+      <tr><td><code>defer:</code> / <code>errdefer:</code></td><td>Cleanup deterministik</td><td>Urutan LIFO sebelum return</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">&larr; Sebelumnya: 11. Mutabilitas &amp; Memori</a>
@@ -141,10 +180,14 @@ match [x]:
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#opsionalitas-tanpa-null-option">Opsionalitas Tanpa null (Option)</a></li>
-<li class="toc-h2"><a href="#error-bertipe-result-propagasi">Error Bertipe (Result) &amp; Propagasi ?</a></li>
-<li class="toc-h2"><a href="#pembersihan-deterministik-defer-errdefer">Pembersihan Deterministik (defer &amp; errdefer)</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#option-match-fallback-defer-lifo">Option Match, Fallback &amp; defer LIFO</a></li>
+<li class="toc-h3"><a href="#propagasi-result-dengan-dan-errdefer">Propagasi Result dengan ? dan errdefer</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>25. Migration &amp; Changelog — Chant Documentation</title>
-  <meta name="description" content="Canonical formatting enforced by chant fmt, practical guidance for upgrading legacy Chant scripts, and release history grounded in chant-lang.">
+  <meta name="description" content="Canonical formatting enforced by chant fmt, deterministic migration rules for upgrading older .chs scripts, and release history aligned with chant-lang.">
   <meta property="og:title" content="25. Migration &amp; Changelog — Chant Documentation">
-  <meta property="og:description" content="Canonical formatting enforced by chant fmt, practical guidance for upgrading legacy Chant scripts, and release history grounded in chant-lang.">
+  <meta property="og:description" content="Canonical formatting enforced by chant fmt, deterministic migration rules for upgrading older .chs scripts, and release history aligned with chant-lang.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">
@@ -73,29 +73,77 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22d. Style Guide, Migration Notes &amp; Changelog</h1>
-<p class="lead">Canonical formatting enforced by <code>chant fmt</code>, practical guidance for upgrading legacy Chant scripts, and release history grounded in <code>chant-lang</code>.</p>
+        <h1>25. Style Guide, Migration Notes &amp; Changelog</h1>
+<p class="lead">Canonical formatting enforced by <code>chant fmt</code>, deterministic migration rules for upgrading older <code>.chs</code> scripts, and release history aligned with <code>chant-lang</code>.</p>
 
-<h2 id="canonical-style-guide-chant-fmt">Canonical Style Guide (<code>chant fmt</code>)</h2>
-<ul>
-  <li><strong>Indentation:</strong> Strictly 4 spaces per block; zero tab characters.</li>
-  <li><strong>Section Ordering:</strong> <code>import</code> &rarr; <code>const</code> / <code>static_assert</code> &rarr; <code>enum</code> / <code>record</code> &rarr; <code>task</code> definitions &rarr; top-level statements &rarr; <code>test</code> blocks.</li>
-  <li><strong>Naming:</strong> <code>snake_case</code> for variables/tasks, <code>PascalCase</code> for types/enums, <code>SCREAMING_SNAKE_CASE</code> for constants.</li>
-  <li><strong>Pure Annotations:</strong> Place <code># @pure</code> immediately above pure tasks and run <code>chant check --strict</code> in CI.</li>
-</ul>
+<h2 id="formal-style-rules">Formal Style Rules</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>canonical order</span></span></div>
+<pre><code class="language-ebnf">1. import "..." as alias
+2. const / static_assert
+3. enum / record / type / class / interface
+4. task definitions (# @pure first)
+5. top-level executable statements
+6. inline test "..." and bench "..." blocks</code></pre></div>
 
-<h2 id="migration-notes">Migration Notes</h2>
+<h2 id="semantics-migration-mechanics">Semantics &amp; Migration Mechanics</h2>
 <h3 id="1-legacy-bracketed-variables-outside-strings">1. Legacy Bracketed Variables Outside Strings</h3>
-<p>Older Chant scripts required brackets around every variable reference (<code>count + [delta]</code> vs. <code>[count] + [delta]</code>). Modern Chant supports bare identifiers directly in expressions while reserving <code>[var]</code> strictly for string interpolation (<code>"Total: [count]"</code>). Existing bracketed expressions remain backward-compatible during migration.</p>
+<p>Early Chant versions required square brackets around every variable reference (<code>[x] + 1</code>). Modern Chant supports bare identifiers directly in expressions (<code>x + 1</code>) and reserves <code>[var]</code> strictly for string interpolation (<code>"Total: [x]"</code>). Both parse compatibly today; prefer bare identifiers in new code.</p>
 
 <h3 id="2-loop-skip-keyword-skip-continue">2. Loop Skip Keyword (<code>skip</code> &rarr; <code>continue</code>)</h3>
-<p>Both <code>skip</code> and <code>continue</code> skip the current loop iteration; new codebases should standardize on <code>continue</code> (including labeled <code>continue outer</code>) while retaining <code>skip</code> solely for inline guard clauses such as <code>or skip</code> or <code>if [empty] -&gt; skip</code>.</p>
+<p>Standardize on <code>continue</code> (and <code>continue &lt;label&gt;</code>) for loop iteration advances. Retain <code>skip</code> solely for inline guard fallbacks such as <code>or skip</code> or <code>if [empty] -&gt; skip</code>.</p>
 
-<h2 id="changelog-versioning">Changelog &amp; Versioning</h2>
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="modern-formatted-style">Modern Formatted Style</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">const RETRY_LIMIT: 3
+static_assert [RETRY_LIMIT] &gt; 0, "positive retries"
+
+# @pure
+task next_step(step: NUMBER) -&gt; NUMBER:
+    return step + 1
+
+mut i: 0
+repeat while [i] &lt; RETRY_LIMIT:
+    i = call next_step([i])
+    if [i] == 2:
+        continue
+    show "step=[i]"</code></pre></div>
+
+<h3 id="automated-style-gate">Automated Style Gate</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant fmt main.chs
+chant fmt --check main.chs
+chant check --strict main.chs</code></pre></div>
+
+<h2 id="edge-cases-changelog">Edge Cases &amp; Changelog</h2>
 <ul>
-  <li><strong>v1.1.0 (Current Compiler Binary):</strong> Added <code>Option&lt;T&gt;</code> (<code>Some</code>/<code>None</code>, <code>or return</code>, <code>.unwrap_or()</code>), default task parameters &amp; named arguments, tuples <code>(T1, T2)</code> + destructuring, nominal <code>record</code> + <code>mut</code> parameters, module namespaces (<code>import ... as ...</code>, <code>pub</code>), <code>Result&lt;T, E&gt;</code> + <code>?</code>, <code>std/utf8.chs</code>, ASan arena redzones, and separate C object caching.</li>
+  <li><strong>v1.1.0 (Current Compiler Binary):</strong> Added <code>Option&lt;T&gt;</code> (<code>Some</code>/<code>None</code>, <code>or return</code>, <code>.unwrap_or()</code>), default parameters &amp; named arguments, tuples &amp; destructuring, nominal <code>record</code> + <code>mut</code> parameters, module namespaces (<code>import ... as ...</code>, <code>pub</code>), <code>Result&lt;T, E&gt;</code> + <code>?</code>, <code>#[derive(Debug, Eq, Clone)]</code>, <code>byte_at</code>, <code>std/utf8.chs</code>, ASan arena redzones, <code>BufWriter</code>, and separate C object caching.</li>
   <li><strong>v1.0.0:</strong> Initial stable release with unitless <code>enum</code>, exhaustive <code>match</code>, <code># @pure</code> enforcement (<code>[E014]</code>), incremental build cache, and Mentor Guardrail diagnostics.</li>
 </ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Issue</th><th>Legacy Pattern</th><th>Modern Canonical Form</th></tr></thead>
+    <tbody>
+      <tr><td>Style drift</td><td>2-space or tab indent</td><td>Run <code>chant fmt</code> (4 spaces)</td></tr>
+      <tr><td>Loop skip</td><td><code>skip</code> inside loop body</td><td>Write <code>continue</code></td></tr>
+      <tr><td>Expr verbosity</td><td><code>[count] + [delta]</code></td><td>Prefer <code>count + delta</code> outside strings</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Item</th><th>Convention</th><th>Check Command</th></tr></thead>
+    <tbody>
+      <tr><td>Indentation</td><td>4 ASCII spaces</td><td><code>chant fmt --check</code></td></tr>
+      <tr><td>Strict Lints</td><td>0 warnings allowed</td><td><code>chant check --strict</code></td></tr>
+      <tr><td>Sanitizers</td><td>ASan + UBSan + Redzone</td><td><code>chant test --sanitize</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">&larr; Prev: 24. Formal Grammar (EBNF)</a>
@@ -108,11 +156,16 @@
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#canonical-style-guide-chant-fmt">Canonical Style Guide (chant fmt)</a></li>
-<li class="toc-h2"><a href="#migration-notes">Migration Notes</a></li>
+<li class="toc-h2"><a href="#formal-style-rules">Formal Style Rules</a></li>
+<li class="toc-h2"><a href="#semantics-migration-mechanics">Semantics &amp; Migration Mechanics</a></li>
 <li class="toc-h3"><a href="#1-legacy-bracketed-variables-outside-strings">1. Legacy Bracketed Variables Outside Strings</a></li>
 <li class="toc-h3"><a href="#2-loop-skip-keyword-skip-continue">2. Loop Skip Keyword (skip → continue)</a></li>
-<li class="toc-h2"><a href="#changelog-versioning">Changelog &amp; Versioning</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#modern-formatted-style">Modern Formatted Style</a></li>
+<li class="toc-h3"><a href="#automated-style-gate">Automated Style Gate</a></li>
+<li class="toc-h2"><a href="#edge-cases-changelog">Edge Cases &amp; Changelog</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

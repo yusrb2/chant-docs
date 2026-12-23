@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>09. Koleksi, Slice &amp; Set — Chant Documentation</title>
-  <meta name="description" content="Chant memisahkan koleksi dinamis di heap (LIST, map bertipe) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap.">
+  <meta name="description" content="Chant memisahkan koleksi dinamis di heap (LIST, map bertipe, Set [Spec]) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap.">
   <meta property="og:title" content="09. Koleksi, Slice &amp; Set — Chant Documentation">
-  <meta property="og:description" content="Chant memisahkan koleksi dinamis di heap (LIST, map bertipe) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap.">
+  <meta property="og:description" content="Chant memisahkan koleksi dinamis di heap (LIST, map bertipe, Set [Spec]) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/09-collections-and-slices.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/09-collections-and-slices.html">
@@ -73,18 +73,25 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>9. Koleksi &amp; Slice</h1>
-<p class="lead">Chant memisahkan koleksi dinamis di heap (<code>LIST&lt;T&gt;</code>, map bertipe) dari view tanpa salinan (<code>SLICE</code>) yang meminjam rentang byte tanpa alokasi heap.</p>
+        <h1>09. Koleksi, Slice &amp; Set</h1>
+<p class="lead">Chant memisahkan koleksi dinamis di heap (<code>LIST&lt;T&gt;</code>, map bertipe, <code>Set&lt;T&gt;</code> <span class="spec-tag">[Spec]</span>) dari view tanpa salinan (<code>SLICE</code>) yang meminjam rentang byte tanpa alokasi heap.</p>
 
-<h2 id="list-inferensi-list-kosong"><code>LIST&lt;T&gt;</code> &amp; Inferensi List Kosong</h2>
-<p>List menyimpan elemen homogen (<code>TEXT</code>, <code>NUMBER</code>, atau <code>FLAG</code>). Saat mengembalikan <code>[]</code> dari task bertipe atau memberi anotasi <code>rows: LIST&lt;TEXT&gt; = []</code>, compiler menyimpulkan tipe elemen secara otomatis; <code>mut buf: []</code> mengunci tipe pada operasi <code>add</code> pertama.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">list_type  = "LIST" "&lt;" type_expr "&gt;" ;
+slice_expr = expr "[" [ num_expr ] ".." [ num_expr ] "]" ;
+map_init   = "mut" IDENT "=" "map" "of" ( "TEXT" | "NUMBER" ) ;
+set_type   = "Set" "&lt;" type_expr "&gt;" ;  (* Fase 8 [Spec] *)</code></pre></div>
 
-<h2 id="slice-zero-copy-s-start-end">Slice Zero-Copy (<code>s[start..end]</code>)</h2>
-<p>Mengiris <code>TEXT</code> atau <code>SLICE</code> (<code>s[0..4]</code>, <code>s[2..]</code>, <code>s[..5]</code>) menghasilkan struct 16-byte di stack (<code>ChantSlice { ptr, len }</code>) yang menunjuk langsung ke buffer asli tanpa menyalin string di heap.</p>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p><code>LIST&lt;T&gt;</code> diturunkan ke struct array dinamis C (<code>ChantTextList</code>, <code>ChantNumList</code>, <code>ChantFlagList</code>). Mengembalikan <code>[]</code> dari task bertipe menyimpulkan tipe elemen otomatis. Ekspresi irisan (<code>s[0..4]</code>) membentuk struct stack 16-byte <code>ChantSlice { const char *ptr; size_t len; }</code> tanpa menyalin string.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Loop BCE Zero-Copy</strong>
+  Iterasi <code>each ch in [s]:</code> menghasilkan loop C99 <code>for (size_t i = 0; i &lt; sl.len; i++)</code> dengan eliminasi pengecekan batas per iterasi (BCE).
+</div>
 
-<h2 id="map-bertipe-set">Map Bertipe &amp; <code>Set&lt;T&gt;</code></h2>
-<p>Map memetakan kunci <code>TEXT</code> ke nilai <code>NUMBER</code> atau <code>TEXT</code> (<code>mut counts = map of NUMBER</code>), dengan pembacaan aman melalui <code>get ... or &lt;fallback&gt; into [var]</code> dan pemeriksaan kunci lewat <code>has</code>.</p>
-
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="list-kosong-terinferensi-slice-header-http-map-counter">List Kosong Terinferensi, Slice Header HTTP &amp; Map Counter</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">task empty_logs(skip_all: FLAG) -&gt; LIST&lt;TEXT&gt;:
     if [skip_all]:
@@ -94,28 +101,66 @@
 rows: LIST&lt;TEXT&gt; = call empty_logs(false)
 n: count of [rows]
 
-header: "GET /health HTTP/1.1"
-method: header[0..3]
+req_line: "GET /healthz HTTP/1.1"
+method: req_line[0..3]
+path: req_line[4..12]
 
 mut counts = map of NUMBER
 set counts["GET"] = [n]
 get counts["GET"] or 0 into [hits]
 if [counts] has "GET":
-    show "method=[method] hits=[hits]"</code></pre></div>
+    show "method=[method] path=[path] hits=[hits]"</code></pre></div>
 
+<h3 id="pemecahan-csv-dengan-indeks-iterasi">Pemecahan CSV dengan Indeks Iterasi</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">raw_csv: "auth,metrics,health"
+parts: split [raw_csv] by ","
+total: count of [parts]
+each idx, seg in [parts]:
+    show "[[idx]] [seg] (total=[total])"</code></pre></div>
+
+<h3 id="deduplikasi-set-generik-spec">Deduplikasi <code>Set&lt;T&gt;</code> Generik <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-8 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Spesifikasi Fase 8: Set&lt;T&gt;
 seen: Set&lt;TEXT&gt; = Set.new()
 seen.add("127.0.0.1")
 if "127.0.0.1" in seen:
     show "Known IP"</code></pre></div>
-<p>Koleksi <code>Set&lt;T&gt;</code> merupakan bagian spesifikasi Fase 8; pada <code>chant 1.1.0</code> deduplikasi dapat memanfaatkan kunci <code>map of NUMBER</code>.</p>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Peringatan [W006] &amp; Error [E001] &mdash; Slice Menggantung dan Konsistensi Tipe</strong>
-  Mengembalikan <code>SLICE</code> ke buffer lokal di stack memicu peringatan <code>[W006]</code>. Memasukkan tipe berbeda ke list atau map terikat memicu <code>[E001]</code>.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Pembatasan indeks slice:</strong> <code>chant_slice_range</code> meng-clamp batas negatif atau berlebih ke rentang valid <code>[0, len]</code> secara aman.</li>
+  <li><strong>Slice menggantung (<code>[W006]</code>):</strong> Mengembalikan view ke buffer lokal stack memicu peringatan compiler.</li>
+  <li><strong>Kunci map tidak ada:</strong> Pembacaan map mewajibkan fallback <code>or</code> melalui <code>get m[k] or fallback into [v]</code>.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Kode Salah</th><th>Akar Masalah</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>add "x" to [nums]</code></td><td>Elemen berbeda tipe</td><td>Gunakan satu tipe homogen</td></tr>
+      <tr><td><code>E004</code></td><td><code>get m["k"] into [v]</code></td><td>Tanpa fallback <code>or</code></td><td>Tambahkan <code>or 0</code> / <code>or ""</code></td></tr>
+      <tr><td><code>W006</code></td><td>Return slice buffer lokal</td><td>View tak valid setelah return</td><td>Kembalikan <code>TEXT</code> milik pemanggil</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">mut nums: LIST&lt;NUMBER&gt; = [1, 2]
+add "bad" to [nums]</code></pre></div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Koleksi / View</th><th>Alokasi</th><th>Operasi Utama</th></tr></thead>
+    <tbody>
+      <tr><td><code>LIST&lt;T&gt;</code></td><td>Buffer Heap/Arena</td><td><code>add ... to</code>, <code>remove ... from</code>, <code>count of</code>, <code>each</code></td></tr>
+      <tr><td><code>SLICE</code></td><td>Struct stack 16 B</td><td><code>s[a..b]</code>, <code>s[a..]</code>, <code>s[..b]</code>, <code>byte_at(s, i)</code></td></tr>
+      <tr><td><code>map of TEXT|NUMBER</code></td><td>Tabel hash terbuka</td><td><code>set m[k] = v</code>, <code>get m[k] or def into [v]</code>, <code>has</code></td></tr>
+      <tr><td><code>Set&lt;T&gt;</code> <span class="spec-tag">[Spec]</span></td><td>Hash set (Fase 8)</td><td><code>Set.new()</code>, <code>add</code>, <code>in</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -129,10 +174,15 @@ if "127.0.0.1" in seen:
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#list-inferensi-list-kosong">LIST &amp; Inferensi List Kosong</a></li>
-<li class="toc-h2"><a href="#slice-zero-copy-s-start-end">Slice Zero-Copy (s[start..end])</a></li>
-<li class="toc-h2"><a href="#map-bertipe-set">Map Bertipe &amp; Set</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#list-kosong-terinferensi-slice-header-http-map-counter">List Kosong Terinferensi, Slice Header HTTP &amp; Map Counter</a></li>
+<li class="toc-h3"><a href="#pemecahan-csv-dengan-indeks-iterasi">Pemecahan CSV dengan Indeks Iterasi</a></li>
+<li class="toc-h3"><a href="#deduplikasi-set-generik-spec">Deduplikasi Set Generik [Spec]</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

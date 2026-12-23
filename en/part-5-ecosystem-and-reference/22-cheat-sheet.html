@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>22. 1-Page Cheat Sheet — Chant Documentation</title>
-  <meta name="description" content="Concise daily reference for Chant syntax, types, operators, loops, error propagation, and CLI commands.">
+  <meta name="description" content="Dense daily lookup covering Chant declarations, type constructors, loops, error guards, module exports, and CLI commands.">
   <meta property="og:title" content="22. 1-Page Cheat Sheet — Chant Documentation">
-  <meta property="og:description" content="Concise daily reference for Chant syntax, types, operators, loops, error propagation, and CLI commands.">
+  <meta property="og:description" content="Dense daily lookup covering Chant declarations, type constructors, loops, error guards, module exports, and CLI commands.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/22-cheat-sheet.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/22-cheat-sheet.html">
@@ -73,36 +73,71 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>22a. 1-Page Cheat Sheet</h1>
-<p class="lead">Concise daily reference for Chant syntax, types, operators, loops, error propagation, and CLI commands.</p>
+        <h1>22. 1-Page Cheat Sheet</h1>
+<p class="lead">Dense daily lookup covering Chant declarations, type constructors, loops, error guards, module exports, and CLI commands.</p>
 
-<h2 id="syntax-essentials">Syntax Essentials</h2>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">[mut] id: expr              task name(p: T = def) -&gt; R:       call name(arg) [?]
+[pub] record R: ...         [pub] enum E: A B               [pub] const K: val
+import "./p.chs" as m       match [v]: Pat -&gt; act           defer: block</code></pre></div>
+
+<h2 id="semantics-core-rules">Semantics &amp; Core Rules</h2>
+<p>Variables are immutable unless marked <code>mut</code>, conditions require strict <code>FLAG</code> expressions, function calls require explicit <code>call</code>, and errors return explicitly via <code>Option&lt;T&gt;</code> / <code>Result&lt;T, E&gt;</code> without exceptions.</p>
+
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="complete-minimal-cli-service-snippet">Complete Minimal CLI Service Snippet</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">const PORT: 8080
+static_assert [PORT] &gt; 0, "port required"
+
+record Status:
+    code: NUMBER
+    label: TEXT
+
+# @pure
+task format_status(s: Status) -&gt; TEXT:
+    return "[[s.code]] [s.label]"
+
+st: Status(code: 200, label: "OK")
+show call format_status([st])</code></pre></div>
+
+<h3 id="cli-workflow-summary">CLI Workflow Summary</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">chant check --strict app.chs
+chant run app.chs -- arg1
+chant build --release --strip app.chs -o app
+chant test --sanitize app.chs</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Bracket rules:</strong> Use bare <code>id</code> in expressions; reserve <code>[id]</code> strictly for string interpolation.</li>
+  <li><strong>Loop skips:</strong> Prefer <code>continue</code> in loop bodies and keep <code>skip</code> solely on <code>or skip</code> guards.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Concept</th><th>Canonical Form</th><th>Notes</th></tr></thead>
+    <thead><tr><th>Code</th><th>Trigger</th><th>Fix</th></tr></thead>
     <tbody>
-      <tr><td>Immutable / Mutable</td><td><code>x: 10</code> / <code>mut n: 0</code></td><td>Reassignment without <code>mut</code> is <code>[E002]</code></td></tr>
-      <tr><td>Explicit Type</td><td><code>host: TEXT = "localhost"</code></td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code>, <code>LIST&lt;T&gt;</code>, <code>SLICE</code></td></tr>
-      <tr><td>Conversions</td><td><code>to text [n] -&gt; [s]</code></td><td>Also <code>to number [s] -&gt; [n] or 0</code>, <code>to flag ...</code></td></tr>
-      <tr><td>Branch</td><td><code>if [x] &gt; 0: ... else if ... else: ...</code></td><td>Condition must be <code>FLAG</code></td></tr>
-      <tr><td>Loops</td><td><code>each i in 1..5:</code> / <code>repeat while [c]:</code></td><td><code>break</code>, <code>continue</code> / <code>skip</code>; <code>while</code>/<code>..=</code> in <span class="spec-tag">Spec</span></td></tr>
-      <tr><td>Task &amp; Call</td><td><code>task f(a: NUMBER = 1) -&gt; NUMBER:</code> / <code>call f(2)</code></td><td>Named args allowed; <code># @pure</code> for pure tasks</td></tr>
-      <tr><td>Tuple &amp; Record</td><td><code>(a, b): expr</code> / <code>Item(name: "x")</code></td><td>Mutate record params via <code>mut p: T</code> + <code>mut [v]</code></td></tr>
-      <tr><td>Errors &amp; Defer</td><td><code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or return</code>, <code>defer:</code></td><td><code>match [opt]: Some(v) -&gt; ... / None -&gt; ...</code></td></tr>
-      <tr><td>Modules</td><td><code>import "./mod.chs" as m</code> / <code>pub task ...</code></td><td>Private by default</td></tr>
-      <tr><td>Tests</td><td><code>test "desc": assert_eq a, b</code></td><td>Run via <code>chant test --sanitize</code></td></tr>
+      <tr><td><code>E001</code> / <code>E002</code></td><td>Type mismatch or immutable assign</td><td>Match locked type or add <code>mut</code></td></tr>
+      <tr><td><code>E004</code> / <code>E006</code></td><td>Missing <code>or</code> guard or tainted shell string</td><td>Add <code>or</code> / switch to <code>exec [...]</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="cli-commands">CLI Commands</h2>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash">chant check --strict app.chs       # Static check + lints as errors
-chant run app.chs -- arg1          # Compile &amp; execute immediately
-chant build --release --strip app.chs -o app
-chant test --sanitize app.chs      # ASan + UBSan test execution
-chant fmt app.chs                  # Canonical 4-space format
-chant explain E006                 # Inspect error manual</code></pre></div>
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Concept</th><th>Canonical Form</th><th>C99 Lowering</th></tr></thead>
+    <tbody>
+      <tr><td>Scalar primitives</td><td><code>TEXT</code>, <code>NUMBER</code>, <code>FLAG</code></td><td><code>const char*</code>, <code>double</code>, <code>bool</code></td></tr>
+      <tr><td>Slice / List / Map</td><td><code>s[a..b]</code>, <code>LIST&lt;T&gt;</code>, <code>map of T</code></td><td>16 B <code>ChantSlice</code> / arena buffer</td></tr>
+      <tr><td>Error &amp; Cleanup</td><td><code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>defer:</code></td><td>Stack struct + LIFO cleanup</td></tr>
+      <tr><td>OOP &amp; Closures <span class="spec-tag">[Spec]</span></td><td><code>class</code>, <code>interface</code>, <code>dyn</code>, <code>fn(...)</code></td><td><code>_base</code> struct, fat pointer, fn ptr</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">&larr; Prev: 21. C99 Lowering &amp; Internals</a>
@@ -115,8 +150,14 @@ chant explain E006                 # Inspect error manual</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#syntax-essentials">Syntax Essentials</a></li>
-<li class="toc-h2"><a href="#cli-commands">CLI Commands</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-core-rules">Semantics &amp; Core Rules</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#complete-minimal-cli-service-snippet">Complete Minimal CLI Service Snippet</a></li>
+<li class="toc-h3"><a href="#cli-workflow-summary">CLI Workflow Summary</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

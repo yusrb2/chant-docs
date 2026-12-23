@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>11. Mutability &amp; Memory — Chant Documentation</title>
-  <meta name="description" content="Chant passes parameters by read-only value (or read-only const T* for large records &gt; 16 bytes) by default; modifying caller state requires explicit mut at both">
+  <meta name="description" content="Chant passes parameters as read-only values (or const T* for records &gt; 16 bytes) by default; mutating caller data requires explicit mut at both the parameter de">
   <meta property="og:title" content="11. Mutability &amp; Memory — Chant Documentation">
-  <meta property="og:description" content="Chant passes parameters by read-only value (or read-only const T* for large records &gt; 16 bytes) by default; modifying caller state requires explicit mut at both">
+  <meta property="og:description" content="Chant passes parameters as read-only values (or const T* for records &gt; 16 bytes) by default; mutating caller data requires explicit mut at both the parameter de">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/11-value-vs-mut-semantics.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-3-data-modeling/11-value-vs-mut-semantics.html">
@@ -73,11 +73,17 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>11. Value vs. Reference Semantics (<code>mut</code> Parameters)</h1>
-<p class="lead">Chant passes parameters by read-only value (or read-only <code>const T*</code> for large records &gt; 16 bytes) by default; modifying caller state requires explicit <code>mut</code> at both declaration and call site.</p>
+        <h1>11. Mutability &amp; Memory Semantics</h1>
+<p class="lead">Chant passes parameters as read-only values (or <code>const T*</code> for records &gt; 16 bytes) by default; mutating caller data requires explicit <code>mut</code> at both the parameter declaration and call site.</p>
 
-<h2 id="stack-vs-heap-memory-model">Stack vs. Heap Memory Model</h2>
-<p>Fixed-size scalars, tuples, records, and <code>Option&lt;T&gt;</code> values live directly inside the caller's C99 stack frame with zero heap allocation or reference counting. Dynamic <code>LIST&lt;T&gt;</code> buffers and growing text concatenations allocate from Chant's arena/heap runtime.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">mut_param = "mut" IDENT ":" type_expr ;
+mut_arg   = "mut" "[" IDENT "]" ;
+mut_call  = "call" IDENT "(" mut_arg { "," expr } ")" ;</code></pre></div>
+
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Fixed-width scalars, tuples, records, and <code>Option&lt;T&gt;</code> live directly in the C99 stack frame. Read-only struct parameters larger than 16 bytes are passed automatically by <code>const T*</code> to avoid unnecessary stack copies. Parameters marked <code>mut</code> lower to non-aliasing <code>T * CHANT_RESTRICT</code> pointers so mutations happen in place while allowing C99 optimizers to assume distinct pointers.</p>
 
 <figure class="diagram">
   <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Stack vs Heap memory layout in Chant">
@@ -89,7 +95,6 @@
     <text x="38" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="12">Option&lt;NUMBER&gt; { bool is_some; double val; }</text>
     <rect x="28" y="130" width="276" height="28" fill="var(--bg)" stroke="var(--ac)"/>
     <text x="38" y="149" fill="var(--ink)" font-family="var(--fm)" font-size="12">LIST&lt;TEXT&gt; *items (stack ptr) ───────┐</text>
-
     <rect x="364" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
     <text x="376" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Arena / Heap Backing Buffer</text>
     <rect x="376" y="56" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
@@ -100,12 +105,11 @@
     <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Zero extra heap copies</text>
     <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
   </svg>
-  <figcaption>Figure 11.1 &mdash; Value types (<code>record</code>, tuple, <code>Option</code>) live inline on the C99 stack; <code>LIST</code> points to a growable buffer while <code>SLICE</code> borrows without copying.</figcaption>
+  <figcaption>Figure 11.1 &mdash; Value types live inline on the C99 stack; <code>LIST</code> points to a growable buffer while <code>SLICE</code> borrows without copying.</figcaption>
 </figure>
 
-<h2 id="explicit-mut-parameters-c99-pointer-lowering">Explicit <code>mut</code> Parameters &amp; C99 Pointer Lowering</h2>
-<p>To mutate an argument in place, declare the parameter as <code>mut p: Type</code> and pass <code>mut [arg]</code> at the call site. The C99 backend lowers <code>mut</code> parameters to non-aliasing restricted pointers (<code>Type * CHANT_RESTRICT</code>), making every cross-function mutation visually obvious and optimizer-friendly.</p>
-
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="in-place-counter-mutation-across-tasks">In-Place Counter Mutation Across Tasks</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">record Counter:
     label: TEXT
@@ -118,12 +122,44 @@ mut reqs: Counter(label: "http_ok", value: 0)
 call bump(mut [reqs], 3)
 show "[reqs.label]=[reqs.value]"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E002] / [E001] &mdash; Missing Call-Site <code>mut</code> or Immutable Binding</strong>
-  Passing an immutable variable to a <code>mut</code> parameter, or omitting <code>mut [...]</code> at the call site, is rejected statically so callers are never surprised by silent side effects.
+<h3 id="combined-read-only-dto-mutable-metrics-state">Combined Read-Only DTO + Mutable Metrics State</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record RequestMeta:
+    route: TEXT
+    status: NUMBER
+
+record Stats:
+    ok_count: NUMBER
+    err_count: NUMBER
+
+task record_metric(meta: RequestMeta, mut stats: Stats):
+    if [meta.status] &lt; 400:
+        stats.ok_count += 1
+    else:
+        stats.err_count += 1
+
+req: RequestMeta(route: "/api/items", status: 200)
+mut st: Stats(ok_count: 0, err_count: 0)
+call record_metric([req], mut [st])
+show "ok=[st.ok_count] err=[st.err_count]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Purity vs. <code>mut</code> params:</strong> Any task taking a <code>mut</code> parameter mutates external state and therefore cannot carry <code># @pure</code> (<code>[E014]</code>).</li>
+  <li><strong>Move semantics on owned handles:</strong> Owned handles (such as <code>#[must_close]</code> resources) reject use-after-move (<code>[E018]</code>).</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E002</code></td><td>Passing non-<code>mut</code> variable to <code>mut</code> param</td><td>Cannot mutate read-only binding</td><td>Declare caller binding with <code>mut</code></td></tr>
+      <tr><td><code>E018</code></td><td>Using moved owned handle twice</td><td>Use after move</td><td>Consume handle once or clone explicitly</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E002)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">record Counter:
     value: NUMBER
 
@@ -132,6 +168,17 @@ task bump(mut c: Counter):
 
 ro: Counter(value: 0)
 call bump(mut [ro])</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Parameter Form</th><th>Size &lt;= 16 B (C99)</th><th>Size &gt; 16 B (C99)</th><th>Caller Contract</th></tr></thead>
+    <tbody>
+      <tr><td><code>x: T</code></td><td>By value (<code>T</code>)</td><td><code>const T *</code></td><td>Read-only, zero side effects</td></tr>
+      <tr><td><code>mut x: T</code></td><td><code>T * CHANT_RESTRICT</code></td><td><code>T * CHANT_RESTRICT</code></td><td>Call site must write <code>mut [x]</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-3-data-modeling/10-tuples-and-records.html">&larr; Prev: 10. Tuples &amp; Records</a>
@@ -144,9 +191,14 @@ call bump(mut [ro])</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#stack-vs-heap-memory-model">Stack vs. Heap Memory Model</a></li>
-<li class="toc-h2"><a href="#explicit-mut-parameters-c99-pointer-lowering">Explicit mut Parameters &amp; C99 Pointer Lowering</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#in-place-counter-mutation-across-tasks">In-Place Counter Mutation Across Tasks</a></li>
+<li class="toc-h3"><a href="#combined-read-only-dto-mutable-metrics-state">Combined Read-Only DTO + Mutable Metrics State</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

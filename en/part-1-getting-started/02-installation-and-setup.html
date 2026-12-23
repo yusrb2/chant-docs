@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>02. Installation &amp; Toolchain — Chant Documentation</title>
-  <meta name="description" content="Chant compiles on Linux and POSIX environments using the Rust toolchain to build the compiler and a standard C99 compiler (gcc or clang) to link native binaries">
+  <meta name="description" content="Chant builds on Linux and POSIX hosts using the Rust compiler for chant itself and any ISO C99 backend compiler (gcc or clang) to emit native executables.">
   <meta property="og:title" content="02. Installation &amp; Toolchain — Chant Documentation">
-  <meta property="og:description" content="Chant compiles on Linux and POSIX environments using the Rust toolchain to build the compiler and a standard C99 compiler (gcc or clang) to link native binaries">
+  <meta property="og:description" content="Chant builds on Linux and POSIX hosts using the Rust compiler for chant itself and any ISO C99 backend compiler (gcc or clang) to emit native executables.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/02-installation-and-setup.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-1-getting-started/02-installation-and-setup.html">
@@ -73,42 +73,68 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>2. Installation &amp; Setup</h1>
-<p class="lead">Chant compiles on Linux and POSIX environments using the Rust toolchain to build the compiler and a standard C99 compiler (<code>gcc</code> or <code>clang</code>) to link native binaries.</p>
+        <h1>02. Installation &amp; C99 Toolchain</h1>
+<p class="lead">Chant builds on Linux and POSIX hosts using the Rust compiler for <code>chant</code> itself and any ISO C99 backend compiler (<code>gcc</code> or <code>clang</code>) to emit native executables.</p>
 
-<h2 id="prerequisites-toolchain-architecture">Prerequisites &amp; Toolchain Architecture</h2>
-<p>The <code>chant</code> binary itself is written in Rust and bundles the frontend, semantic checker, IR optimizer, and C99 code generator into a single executable. At compile time, <code>chant build</code> writes intermediate C99 source and invokes the system C compiler to emit an optimized ELF executable.</p>
-<ul>
-  <li><strong>Rust toolchain:</strong> Rust 1.78+ with <code>cargo</code> (only needed to build <code>chant</code> from source).</li>
-  <li><strong>C99 backend compiler:</strong> <code>gcc</code> or <code>clang</code> supporting <code>-std=c99</code>.</li>
-  <li><strong>Optional static libc:</strong> <code>musl-gcc</code> when passing <code>--musl</code> or <code>--libc=musl</code>.</li>
-</ul>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<p>Toolchain installation and verification use standard shell commands and the installed <code>chant</code> binary.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">cargo build --release
+./install.sh
+chant [--version | --help | lsp | fmt [--check] &lt;file.chs&gt;]</code></pre></div>
 
-<h2 id="building-installing-from-source">Building &amp; Installing from Source</h2>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>The <code>chant</code> executable embeds the frontend lexer, semantic checker, IR optimizer, and C99 emitter. During <code>chant build</code> or <code>chant run</code>, Chant generates C99 translation units, invokes the system C compiler (<code>gcc</code>/<code>clang</code>, or <code>musl-gcc</code> under <code>--musl</code> / <code>--libc=musl</code>), and links only against standard system libraries.</p>
+<div class="callout">
+  <strong class="callout-title">Note &mdash; Dual-Binary Layout</strong>
+  <code>install.sh</code> places the compiled release binary into <code>~/.local/bin/chant</code> so shebang scripts (<code>#!/usr/bin/env chant</code>) execute without hardcoding workspace paths.
+</div>
+
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="source-build-verification">Source Build &amp; Verification</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
 <pre><code class="language-bash">git clone https://github.com/yusrb2/chant-lang.git
 cd chant-lang
 cargo build --release
-./install.sh</code></pre></div>
+./install.sh
+chant --version</code></pre></div>
 
-<p>Verify that <code>chant</code> is on your <code>PATH</code> and inspect its version and compiler help:</p>
+<h3 id="formatter-language-server-integration">Formatter &amp; Language Server Integration</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash">chant --version
-chant --help</code></pre></div>
+<pre><code class="language-bash"># Check canonical 4-space style in CI (non-zero exit on diff)
+chant fmt --check src/main.chs
 
-<h2 id="editor-support-lsp-formatting">Editor Support (LSP &amp; Formatting)</h2>
-<p>Chant ships a built-in zero-dependency JSON-RPC Language Server (<code>chant lsp</code>) and canonical code formatter (<code>chant fmt</code>) directly inside the CLI binary.</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Format source files to canonical 4-space indentation
-chant fmt main.chs
+# Launch stdio JSON-RPC LSP for editor diagnostics and hover
+chant lsp</code></pre></div>
 
-# Verify formatting in CI without modifying files
-chant fmt --check main.chs</code></pre></div>
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Missing C toolchain:</strong> <code>chant check</code> runs purely in-memory without invoking <code>cc</code>, whereas <code>chant build</code>, <code>chant run</code>, and <code>chant test</code> fail if no C99 compiler exists in <code>PATH</code>.</li>
+  <li><strong>Static linking with musl:</strong> Passing <code>--libc=musl</code> fails cleanly with diagnostic <code>[E012]</code> if <code>musl-gcc</code> is absent on the host.</li>
+</ul>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Missing C Compiler Backend</strong>
-  Because Chant emits standard C99 rather than raw machine code directly, <code>chant build</code> and <code>chant run</code> require a working <code>cc</code> / <code>gcc</code> / <code>clang</code> in <code>PATH</code>. On Debian/Ubuntu install <code>build-essential</code>; on Fedora/RHEL install <code>gcc</code>.
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Condition</th><th>Observed Failure</th><th>Resolution</th></tr></thead>
+    <tbody>
+      <tr><td>No <code>gcc</code>/<code>clang</code></td><td><code>cc</code> spawn failure on build</td><td>Install <code>build-essential</code> / <code>gcc</code> or <code>clang</code></td></tr>
+      <tr><td><code>musl-gcc</code> missing</td><td>Diagnostic on <code>--libc=musl</code></td><td>Install <code>musl-tools</code> or omit <code>--musl</code></td></tr>
+      <tr><td>Outdated cache</td><td>Stale object reuse suspected</td><td>Pass <code>--no-cache</code> or run <code>chant pkg clean</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Component</th><th>Requirement</th><th>Verified Role</th></tr></thead>
+    <tbody>
+      <tr><td><code>cargo</code> / <code>rustc</code></td><td>Rust 1.78+</td><td>Builds <code>chant</code> compiler from source</td></tr>
+      <tr><td><code>gcc</code> / <code>clang</code></td><td>ISO C99 (<code>-std=c99</code>)</td><td>Compiles lowered C99 units and links ELF binaries</td></tr>
+      <tr><td><code>chant lsp</code></td><td>JSON-RPC 2.0 over stdio</td><td>Live diagnostics, go-to-definition, hover, formatting</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -122,10 +148,14 @@ chant fmt --check main.chs</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#prerequisites-toolchain-architecture">Prerequisites &amp; Toolchain Architecture</a></li>
-<li class="toc-h2"><a href="#building-installing-from-source">Building &amp; Installing from Source</a></li>
-<li class="toc-h2"><a href="#editor-support-lsp-formatting">Editor Support (LSP &amp; Formatting)</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#source-build-verification">Source Build &amp; Verification</a></li>
+<li class="toc-h3"><a href="#formatter-language-server-integration">Formatter &amp; Language Server Integration</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

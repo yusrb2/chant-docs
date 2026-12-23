@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>19. Web (chs-fwww) — Chant Documentation</title>
-  <meta name="description" content="chs-fwww adalah framework web SQL-first ringan untuk Chant yang memadukan routing CGI/HTTP eksplisit, query SQL terparameterisasi ?, rendering view berargumen b">
+  <meta name="description" content="chs-fwww adalah framework web SQL-first Chant untuk routing CGI/HTTP, query SQLite berparameter ?, rendering HTML berargumen bernama, dan penyajian CSS statis t">
   <meta property="og:title" content="19. Web (chs-fwww) — Chant Documentation">
-  <meta property="og:description" content="chs-fwww adalah framework web SQL-first ringan untuk Chant yang memadukan routing CGI/HTTP eksplisit, query SQL terparameterisasi ?, rendering view berargumen b">
+  <meta property="og:description" content="chs-fwww adalah framework web SQL-first Chant untuk routing CGI/HTTP, query SQLite berparameter ?, rendering HTML berargumen bernama, dan penyajian CSS statis t">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">
@@ -74,14 +74,23 @@
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>19. Pengembangan Web SQL-First (<code>chs-fwww</code>)</h1>
-<p class="lead"><code>chs-fwww</code> adalah framework web SQL-first ringan untuk Chant yang memadukan routing CGI/HTTP eksplisit, query SQL terparameterisasi <code>?</code>, rendering view berargumen bernama, dan CSS statis murni.</p>
+<p class="lead"><code>chs-fwww</code> adalah framework web SQL-first Chant untuk routing CGI/HTTP, query SQLite berparameter <code>?</code>, rendering HTML berargumen bernama, dan penyajian CSS statis tanpa refleksi runtime.</p>
 
-<h2 id="siklus-permintaan-arsitektur">Siklus Permintaan &amp; Arsitektur</h2>
-<p>Tanpa ORM berat maupun refleksi runtime, <code>chs-fwww</code> memproses request lewat jalur eksplisit: normalisasi metode dan path, pencocokan rute (<code>route_match</code> / <code>route_param</code>), validasi murni <code># @pure</code>, eksekusi SQL berparameter (<code>db_query_params</code> / <code>db_exec_params</code>), dan penulisan respons HTML ter-escape.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">route_check = "call" alias ".route_match(" STRING ")" ;
+sql_query   = "call" alias ".db_query_params(" sql_text "," param_list ")" ;
+page_render = "call" alias ".render_page(" "status:" NUM "," "view_path:" TEXT "," ... ")" ;</code></pre></div>
 
-<h2 id="routing-sql-multibaris-render-page">Routing, SQL Multibaris &amp; <code>render_page</code></h2>
-<p>String multibaris (<code>"""..."""</code>) menjaga query SQL tetap rapi sementara parameter dikirim eksplisit lewat <code>LIST&lt;TEXT&gt;</code>. Argumen bernama membuat pemanggilan <code>call render_page(status: 200, ...)</code> mudah diaudit.</p>
+<h2 id="semantik-siklus-permintaan">Semantik &amp; Siklus Permintaan</h2>
+<p>Setiap permintaan HTTP diproses dalam 5 tahap linear: (1) normalisasi metode dan path, (2) pencocokan rute zero-copy (<code>route_match</code> / <code>route_param</code>), (3) validasi input di validator <code># @pure</code>, (4) eksekusi SQL berparameter <code>?</code> (<code>db_query_params</code> / <code>db_exec_params</code>), dan (5) HTML-escape output lewat buffer stack.</p>
+<div class="callout">
+  <strong class="callout-title">Lowering C99 &mdash; Reset Arena Per Request</strong>
+  Mode server jangka panjang memisahkan konfigurasi tetap dengan arena per-request yang memanggil <code>arena_reset()</code> di akhir setiap respons.
+</div>
 
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="route-handler-dengan-sql-multibaris-render-page">Route Handler dengan SQL Multibaris &amp; <code>render_page</code></h3>
 <!-- doctest:skip-chs-fwww -->
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>main.chs (chs-fwww)</span></span></div>
 <pre><code class="language-chant doctest-skip">import "./lib/fwww.chs" as fwww
@@ -113,18 +122,40 @@ if call fwww.route_match("GET /items/:id"):
             value: [rows.0]
         )</code></pre></div>
 
-<h2 id="integrasi-css-statis-murni">Integrasi CSS Statis Murni</h2>
-<p>Aset statis disajikan dari <code>public/</code> dengan header cache dan perlindungan path traversal. Helper view secara bawaan meng-escape string lewat <code>html_escape</code> kecuali memakai <code>render_page_html</code> untuk markup terpercaya.</p>
-
+<h3 id="aset-css-statis-pengujian-cli">Aset CSS Statis &amp; Pengujian CLI</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Bangun biner CLI fwww dan jalankan server pengembangan
-chant build --no-cache cli.chs -o fwww
-./fwww dev --port 8080</code></pre></div>
+<pre><code class="language-bash">chant build --no-cache cli.chs -o fwww
+./fwww dev --port 8080
+./fwww test</code></pre></div>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Parameterisasi SQL &amp; Batas Body Request</strong>
-  Jangan pernah menginterpolasi input pengguna ke string SQL secara langsung; gunakan parameter <code>?</code> lewat <code>db_query_params</code> / <code>db_exec_params</code>.
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Pembatasan ukuran body:</strong> Periksa <code>is_body_too_large()</code> (kembalikan <code>413</code>) sebelum membaca payload <code>stdin</code>.</li>
+  <li><strong>Auto-escaping HTML:</strong> <code>render_page</code> otomatis meng-escape string <code>value</code>; gunakan <code>render_page_html</code> hanya untuk HTML terverifikasi.</li>
+</ul>
+
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Risiko / Error</th><th>Pola Salah</th><th>Penyebab</th><th>Perbaikan</th></tr></thead>
+    <tbody>
+      <tr><td>Injeksi SQL</td><td>Interpolasi <code>[id]</code> ke query SQL</td><td>Query tidak memakai parameter terikat</td><td>Gunakan <code>db_query_params([sql], [[id]])</code></td></tr>
+      <tr><td>Kebocoran XSS</td><td>Input pengguna ke <code>render_page_html</code></td><td>Jalur HTML tanpa escaping</td><td>Gunakan <code>render_page</code> standar</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Simbol API</th><th>Argumen</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>route_match</code> / <code>route_param</code></td><td><code>pattern: TEXT</code>, <code>name: TEXT</code></td><td>Pencocokan rute &amp; ekstraksi parameter zero-copy</td></tr>
+      <tr><td><code>db_query_params</code> / <code>db_exec_params</code></td><td><code>sql: TEXT</code>, <code>params: LIST&lt;TEXT&gt;</code></td><td>Eksekusi SQLite berparameter <code>?</code></td></tr>
+      <tr><td><code>render_page</code></td><td><code>status</code>, <code>view_path</code>, <code>title</code>, <code>key</code>, <code>value</code></td><td>Render view HTML aman dengan argumen bernama</td></tr>
+      <tr><td><code>db_exec_tx</code></td><td><code>statements: LIST&lt;TEXT&gt;</code></td><td>Transaksi database eksplisit</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -138,10 +169,14 @@ chant build --no-cache cli.chs -o fwww
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#siklus-permintaan-arsitektur">Siklus Permintaan &amp; Arsitektur</a></li>
-<li class="toc-h2"><a href="#routing-sql-multibaris-render-page">Routing, SQL Multibaris &amp; render_page</a></li>
-<li class="toc-h2"><a href="#integrasi-css-statis-murni">Integrasi CSS Statis Murni</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-siklus-permintaan">Semantik &amp; Siklus Permintaan</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#route-handler-dengan-sql-multibaris-render-page">Route Handler dengan SQL Multibaris &amp; render_page</a></li>
+<li class="toc-h3"><a href="#aset-css-statis-pengujian-cli">Aset CSS Statis &amp; Pengujian CLI</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

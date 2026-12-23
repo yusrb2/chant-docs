@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>04. Syntax &amp; Style — Chant Documentation</title>
-  <meta name="description" content="Chant enforces significant 4-space indentation, bare identifiers in expressions, and bracketed interpolation [var] strictly inside double-quoted strings.">
+  <meta name="description" content="Chant enforces significant 4-space indentation, bare variable identifiers in expressions, and bracketed interpolation [var] strictly inside string literals.">
   <meta property="og:title" content="04. Syntax &amp; Style — Chant Documentation">
-  <meta property="og:description" content="Chant enforces significant 4-space indentation, bare identifiers in expressions, and bracketed interpolation [var] strictly inside double-quoted strings.">
+  <meta property="og:description" content="Chant enforces significant 4-space indentation, bare variable identifiers in expressions, and bracketed interpolation [var] strictly inside string literals.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/04-lexical-structure-and-style.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/04-lexical-structure-and-style.html">
@@ -73,32 +73,31 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>4. Lexical Structure &amp; Canonical Style</h1>
-<p class="lead">Chant enforces significant 4-space indentation, bare identifiers in expressions, and bracketed interpolation <code>[var]</code> strictly inside double-quoted strings.</p>
+        <h1>04. Lexical Rules &amp; Canonical Style</h1>
+<p class="lead">Chant enforces significant 4-space indentation, bare variable identifiers in expressions, and bracketed interpolation <code>[var]</code> strictly inside string literals.</p>
 
-<h2 id="indentation-block-delimiters">Indentation &amp; Block Delimiters</h2>
-<p>Blocks open with a trailing colon (<code>:</code>) and increase indentation by exactly 4 spaces. Tabs are rejected at lex time (<code>[P001]</code>). Comments begin with <code>#</code> and extend to the end of the line; ChantDoc comments placed directly above a <code>task</code> use <code># @pure</code>, <code># @param</code>, and <code># @return</code>.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">indent_unit = "    " ;  (* exactly 4 ASCII spaces; tabs rejected *)
+comment     = "#" { ANY_CHAR_EXCEPT_NEWLINE } ;
+chantdoc    = "# @pure" | "# @param " IDENT TEXT | "# @return " TEXT ;
+number_lit  = DIGITS [ "." DIGITS ] ;  (* "_" separators in Phase 8 [Spec] *)</code></pre></div>
 
-<h2 id="naming-conventions-canonical-file-order">Naming Conventions &amp; Canonical File Order</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Entity</th><th>Convention</th><th>Example</th></tr></thead>
-    <tbody>
-      <tr><td>Variables, parameters, tasks, modules</td><td><code>snake_case</code></td><td><code>max_retries</code>, <code>parse_header</code></td></tr>
-      <tr><td>Records, enums, classes, interfaces</td><td><code>PascalCase</code></td><td><code>HttpMethod</code>, <code>ServerConfig</code></td></tr>
-      <tr><td>Compile-time constants</td><td><code>SCREAMING_SNAKE_CASE</code></td><td><code>MAX_POOL</code>, <code>PAGE_SIZE</code></td></tr>
-    </tbody>
-  </table>
+<h2 id="semantics-lexical-lowering">Semantics &amp; Lexical Lowering</h2>
+<p>The zero-copy lexer tracks an explicit indentation stack matching <code>INDENT</code> and <code>DEDENT</code> tokens deterministically. Outside strings, identifiers resolve directly as expressions; inside double-quoted strings, bracketed slots <code>[expr]</code> are parsed into interpolation segments lowered to stack-buffered C format operations.</p>
+<div class="callout">
+  <strong class="callout-title">Note &mdash; Canonical File Ordering</strong>
+  Order every module consistently: <code>import</code> &rarr; <code>const</code> / <code>static_assert</code> &rarr; <code>enum</code> / <code>record</code> &rarr; <code>task</code> definitions &rarr; top-level statements &rarr; <code>test</code> blocks.
 </div>
-<p>Canonical module ordering keeps top-level constructs predictable: <code>import</code> statements first, followed by <code>const</code> / <code>static_assert</code> declarations, type definitions (<code>enum</code>, <code>record</code>), helper <code>task</code> definitions, top-level execution statements, and inline <code>test</code> blocks at the bottom.</p>
 
-<h2 id="bare-identifiers-vs-string-interpolation">Bare Identifiers vs. String Interpolation</h2>
-<p>Outside strings, reference declared bindings directly as bare identifiers (for example <code>count + 1</code> or <code>[count] + 1</code> in legacy code). Inside string literals, wrap an expression in square brackets (<code>"[name]"</code>) or use <code>f"...{expr}..."</code> formatting.</p>
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="canonical-ordering-string-interpolation">Canonical Ordering &amp; String Interpolation</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant"># Canonical ordering: const -&gt; task -&gt; execution
-const DEFAULT_LIMIT: 1000
+<pre><code class="language-chant">const DEFAULT_LIMIT: 1000
 
 # @pure
+# @param used Active consumed quota
+# @return Status line
 task format_quota(used: NUMBER, limit: NUMBER) -&gt; TEXT:
     remaining: limit - used
     return "Quota: [remaining] / [limit] remaining"
@@ -106,17 +105,42 @@ task format_quota(used: NUMBER, limit: NUMBER) -&gt; TEXT:
 msg: call format_quota(250, DEFAULT_LIMIT)
 show "[msg]"</code></pre></div>
 
-<h2 id="numeric-digit-separators">Numeric Digit Separators</h2>
+<h3 id="digit-separators-spec">Digit Separators <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-8 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip">max_bytes: 1_048_576
 mask_bits: 0xFF_00</code></pre></div>
-<p>Numeric digit separators using <code>_</code> (such as <code>1_000_000</code>) improve literal readability in the language specification without altering numeric values; active <code>chant 1.1.0</code> currently accepts contiguous digits (<code>1048576</code>).</p>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P001] &mdash; Invalid Indentation</strong>
-  Using 2 spaces, 3 spaces, or tabs instead of 4 spaces raises a lexer/parser error. Run <code>chant fmt &lt;file.chs&gt;</code> to normalize indentation automatically.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Raw multiline strings:</strong> <code>"""..."""</code> preserves newlines verbatim without running <code>[var]</code> interpolation; use <code>f"..."</code> or regular strings when interpolating.</li>
+  <li><strong>ChantDoc placement:</strong> <code># @pure</code> must appear immediately above a <code>task</code> header to activate static purity enforcement and allow constant folding / CSE.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Input</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>P001</code></td><td>Leading tab character</td><td>Tab indentation forbidden</td><td>Run <code>chant fmt</code> (4 spaces)</td></tr>
+      <tr><td><code>L007</code></td><td><code>f"x={}"</code></td><td>Empty <code>{}</code> inside f-string</td><td>Insert expression or escape <code>{{}}</code></td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (P001)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">if true:
+	show "tab indent rejected"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Symbol Kind</th><th>Convention</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td>Variables, params, tasks</td><td><code>snake_case</code></td><td><code>max_retries</code>, <code>parse_header</code></td></tr>
+      <tr><td>Enums, records, classes</td><td><code>PascalCase</code></td><td><code>HttpMethod</code>, <code>ItemData</code></td></tr>
+      <tr><td>Constants</td><td><code>SCREAMING_SNAKE_CASE</code></td><td><code>MAX_POOL</code>, <code>PAGE_SIZE</code></td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -130,11 +154,14 @@ mask_bits: 0xFF_00</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#indentation-block-delimiters">Indentation &amp; Block Delimiters</a></li>
-<li class="toc-h2"><a href="#naming-conventions-canonical-file-order">Naming Conventions &amp; Canonical File Order</a></li>
-<li class="toc-h2"><a href="#bare-identifiers-vs-string-interpolation">Bare Identifiers vs. String Interpolation</a></li>
-<li class="toc-h2"><a href="#numeric-digit-separators">Numeric Digit Separators</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-lexical-lowering">Semantics &amp; Lexical Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#canonical-ordering-string-interpolation">Canonical Ordering &amp; String Interpolation</a></li>
+<li class="toc-h3"><a href="#digit-separators-spec">Digit Separators [Spec]</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

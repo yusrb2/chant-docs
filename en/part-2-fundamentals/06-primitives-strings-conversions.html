@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>06. Primitives &amp; Strings — Chant Documentation</title>
-  <meta name="description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions.">
+  <meta name="description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions, short-circuit boolean logic, and explicit conversion statements">
   <meta property="og:title" content="06. Primitives &amp; Strings — Chant Documentation">
-  <meta property="og:description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions.">
+  <meta property="og:description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions, short-circuit boolean logic, and explicit conversion statements">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/06-primitives-strings-conversions.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/06-primitives-strings-conversions.html">
@@ -73,29 +73,24 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>6. Primitive Types, Strings &amp; Conversions</h1>
-<p class="lead">Chant provides three scalar primitives&mdash;<code>TEXT</code>, <code>NUMBER</code>, and <code>FLAG</code>&mdash;with zero implicit type coercions and explicit conversion expressions.</p>
+        <h1>06. Primitive Types, Strings &amp; Conversions</h1>
+<p class="lead">Chant provides three scalar primitives&mdash;<code>TEXT</code>, <code>NUMBER</code>, and <code>FLAG</code>&mdash;with zero implicit type coercions, short-circuit boolean logic, and explicit conversion statements.</p>
 
-<h2 id="scalar-primitives-c99-mapping">Scalar Primitives &amp; C99 Mapping</h2>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Chant Type</th><th>Domain</th><th>C99 Lowering</th></tr></thead>
-    <tbody>
-      <tr><td><code>TEXT</code></td><td>Immutable UTF-8 string value</td><td><code>const char *</code></td></tr>
-      <tr><td><code>NUMBER</code></td><td>64-bit IEEE-754 floating-point</td><td><code>double</code></td></tr>
-      <tr><td><code>FLAG</code></td><td>Boolean truth value (<code>true</code> / <code>false</code>)</td><td><code>bool</code> (<code>_Bool</code>)</td></tr>
-    </tbody>
-  </table>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">conv_stmt = "to" "text" expr "-&gt;" var_target
+          | "to" ( "number" | "flag" ) expr "-&gt;" var_target [ "or" expr ] ;
+str_lit   = '"' { char | "[" expr "]" } '"' | '"""' { any_char } '"""' ;</code></pre></div>
+
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p><code>NUMBER</code> maps to IEEE-754 <code>double</code>, <code>FLAG</code> maps to C99 <code>bool</code>, and <code>TEXT</code> lowers to immutable <code>const char *</code> (deduplicated in <code>.rodata</code>). Arithmetic respects standard precedence (<code>*</code>, <code>/</code>, <code>%</code> bind tighter than <code>+</code>, <code>-</code>). Logical <code>and</code> and <code>or</code> short-circuit left-to-right; <code>not</code> negates a <code>FLAG</code>.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Checked Math vs. Release</strong>
+  In debug/test builds (<code>-DCHANT_CHECKED_MATH</code>), division and modulo lower through <code>chant_div_guard</code> / <code>chant_mod_guard</code> to panic cleanly on division by zero; <code>--release</code> defines <code>-DCHANT_FAST_MATH</code> for direct IEEE-754 instructions.
 </div>
 
-<h2 id="string-interpolation-multiline-strings">String Interpolation &amp; Multiline Strings</h2>
-<p>Inline interpolation evaluates <code>[expr]</code> inside <code>"..."</code> strings, while multiline string literals (<code>"""..."""</code>) preserve newlines cleanly for templates, SQL queries, or help text. No implicit runtime allocation happens when printing constant literals.</p>
-
-<h2 id="arithmetic-precedence-short-circuit-boolean-logic">Arithmetic Precedence &amp; Short-Circuit Boolean Logic</h2>
-<p>Multiplicative operators (<code>*</code>, <code>/</code>, <code>%</code>) bind tighter than additive operators (<code>+</code>, <code>-</code>). Logical <code>and</code> and <code>or</code> short-circuit left-to-right; <code>not</code> negates a <code>FLAG</code> value.</p>
-
-<h2 id="explicit-type-conversions">Explicit Type Conversions</h2>
-<p>Because Chant forbids implicit coercions, use conversion statements: <code>to text [expr] -&gt; [out]</code>, <code>to number [expr] -&gt; [out] or 0</code>, and <code>to flag [expr] -&gt; [out] or false</code>.</p>
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="explicit-conversions-multiline-block">Explicit Conversions &amp; Multiline Block</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">raw_port: "8080"
 to number [raw_port] -&gt; [port] or 80
@@ -106,19 +101,51 @@ rem: [port] % 100
 
 banner: """
 Service configuration
-multiline block
+multiline raw SQL/text block
 """
 show "[banner] port=[port_text] high=[flag_text] mod=[rem]"</code></pre></div>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E001] &mdash; No Implicit Coercion</strong>
-  Concatenating <code>"port=" + [port]</code> or passing a <code>NUMBER</code> to an <code>if</code> condition fails with <code>[E001]</code>. Convert explicitly using <code>to text</code> or compare numerically (<code>[n] &gt; 0</code>).
+<h3 id="environment-flag-parsing-with-guarded-fallback">Environment Flag Parsing With Guarded Fallback</h3>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">env "ENABLE_TLS" or "false" -&gt; [raw_tls]
+to flag [raw_tls] -&gt; [tls_on] or false
+env "MAX_CONNS" or "128" -&gt; [raw_conns]
+to number [raw_conns] -&gt; [conns] or 64
+to text [tls_on] -&gt; [tls_s]
+show "tls=[tls_s] max_conns=[conns]"</code></pre></div>
+
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Modulo on negative numbers / zero:</strong> <code>%</code> truncates operands to 64-bit integers in C (<code>long long</code>) and traps on <code>0</code> in debug mode.</li>
+  <li><strong>Float equality lint:</strong> Comparing two <code>NUMBER</code> expressions directly with <code>==</code> emits strict warning <code>[W014]</code> when integer constants are not statically known; prefer epsilon tolerance or range bounds.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Code</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>"n=" + [n]</code></td><td>No implicit <code>NUMBER</code> to <code>TEXT</code> coercion</td><td>Use <code>to text [n] -&gt; [s]</code> or <code>"[n]"</code></td></tr>
+      <tr><td><code>E004</code></td><td><code>to number [raw] -&gt; [x]</code></td><td>Fallible parse lacks <code>or</code> guard</td><td>Add <code>or 0</code> fallback</td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">n: 42
 bad: "value=" + [n]
 show "[bad]"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Chant Type</th><th>C99 Type</th><th>Alignment / Size</th><th>Literal / Conversion</th></tr></thead>
+    <tbody>
+      <tr><td><code>TEXT</code></td><td><code>const char *</code></td><td>8 B (64-bit pointer)</td><td><code>"utf-8"</code>, <code>to text [x] -&gt; [s]</code></td></tr>
+      <tr><td><code>NUMBER</code></td><td><code>double</code></td><td>8 B (IEEE-754 float)</td><td><code>42</code>, <code>3.14</code>, <code>to number [s] -&gt; [n] or 0</code></td></tr>
+      <tr><td><code>FLAG</code></td><td><code>bool</code></td><td>1 B (<code>_Bool</code>)</td><td><code>true</code> / <code>false</code>, <code>to flag [s] -&gt; [f] or false</code></td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/05-variables-mutability-constants.html">&larr; Prev: 05. Variables, mut &amp; const</a>
@@ -131,11 +158,14 @@ show "[bad]"</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#scalar-primitives-c99-mapping">Scalar Primitives &amp; C99 Mapping</a></li>
-<li class="toc-h2"><a href="#string-interpolation-multiline-strings">String Interpolation &amp; Multiline Strings</a></li>
-<li class="toc-h2"><a href="#arithmetic-precedence-short-circuit-boolean-logic">Arithmetic Precedence &amp; Short-Circuit Boolean Logic</a></li>
-<li class="toc-h2"><a href="#explicit-type-conversions">Explicit Type Conversions</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#explicit-conversions-multiline-block">Explicit Conversions &amp; Multiline Block</a></li>
+<li class="toc-h3"><a href="#environment-flag-parsing-with-guarded-fallback">Environment Flag Parsing With Guarded Fallback</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>02. Instalasi &amp; Toolchain — Chant Documentation</title>
-  <meta name="description" content="Chant dikompilasi di Linux dan lingkungan POSIX menggunakan toolchain Rust untuk membangun compiler serta compiler C99 standar (gcc atau clang) untuk menghasilk">
+  <meta name="description" content="Chant dibangun di Linux dan sistem POSIX menggunakan toolchain Rust untuk compiler chant serta compiler C99 standar (gcc atau clang) untuk linking biner native.">
   <meta property="og:title" content="02. Instalasi &amp; Toolchain — Chant Documentation">
-  <meta property="og:description" content="Chant dikompilasi di Linux dan lingkungan POSIX menggunakan toolchain Rust untuk membangun compiler serta compiler C99 standar (gcc atau clang) untuk menghasilk">
+  <meta property="og:description" content="Chant dibangun di Linux dan sistem POSIX menggunakan toolchain Rust untuk compiler chant serta compiler C99 standar (gcc atau clang) untuk linking biner native.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/02-installation-and-setup.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/02-installation-and-setup.html">
@@ -73,42 +73,68 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>2. Instalasi &amp; Pengaturan</h1>
-<p class="lead">Chant dikompilasi di Linux dan lingkungan POSIX menggunakan toolchain Rust untuk membangun compiler serta compiler C99 standar (<code>gcc</code> atau <code>clang</code>) untuk menghasilkan biner native.</p>
+        <h1>02. Instalasi &amp; Toolchain C99</h1>
+<p class="lead">Chant dibangun di Linux dan sistem POSIX menggunakan toolchain Rust untuk compiler <code>chant</code> serta compiler C99 standar (<code>gcc</code> atau <code>clang</code>) untuk linking biner native.</p>
 
-<h2 id="prasyarat-arsitektur-toolchain">Prasyarat &amp; Arsitektur Toolchain</h2>
-<p>Biner <code>chant</code> ditulis dalam Rust dan menggabungkan frontend, semantic checker, IR optimizer, serta C99 codegen dalam satu executable. Saat kompilasi, <code>chant build</code> menghasilkan kode C99 dan memanggil compiler C sistem untuk membangun executable ELF teroptimasi.</p>
-<ul>
-  <li><strong>Toolchain Rust:</strong> Rust 1.78+ dan <code>cargo</code> (hanya dibutuhkan saat membangun <code>chant</code> dari source).</li>
-  <li><strong>Compiler backend C99:</strong> <code>gcc</code> atau <code>clang</code> dengan dukungan <code>-std=c99</code>.</li>
-  <li><strong>Libc statis opsional:</strong> <code>musl-gcc</code> saat memakai flag <code>--musl</code> atau <code>--libc=musl</code>.</li>
-</ul>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<p>Pemasangan dan verifikasi toolchain memakai perintah shell standar berikut.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash">cargo build --release
+./install.sh
+chant [--version | --help | lsp | fmt [--check] &lt;file.chs&gt;]</code></pre></div>
 
-<h2 id="membangun-memasang-dari-source">Membangun &amp; Memasang dari Source</h2>
+<h2 id="semantik-lowering-c99">Semantik &amp; Lowering C99</h2>
+<p>Executable <code>chant</code> memuat frontend lexer, pemeriksa semantik, optimizer IR, dan emitter C99 dalam satu biner. Saat <code>chant build</code> atau <code>chant run</code> dijalankan, compiler menghasilkan unit C99 dan memanggil compiler C sistem (atau <code>musl-gcc</code> bila memakai <code>--musl</code>).</p>
+<div class="callout">
+  <strong class="callout-title">Catatan &mdash; Lokasi Instalasi</strong>
+  Skrip <code>install.sh</code> menyalin biner rilis ke <code>~/.local/bin/chant</code> agar skrip ber-shebang (<code>#!/usr/bin/env chant</code>) berjalan langsung tanpa path absolut.
+</div>
+
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="build-dari-source-verifikasi">Build dari Source &amp; Verifikasi</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
 <pre><code class="language-bash">git clone https://github.com/yusrb2/chant-lang.git
 cd chant-lang
 cargo build --release
-./install.sh</code></pre></div>
+./install.sh
+chant --version</code></pre></div>
 
-<p>Pastikan <code>chant</code> tersedia di <code>PATH</code> dan periksa versi aktifnya:</p>
+<h3 id="formatter-language-server">Formatter &amp; Language Server</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash">chant --version
-chant --help</code></pre></div>
+<pre><code class="language-bash"># Cek gaya 4 spasi di CI
+chant fmt --check src/main.chs
 
-<h2 id="dukungan-editor-lsp-formatter">Dukungan Editor (LSP &amp; Formatter)</h2>
-<p>Chant menyertakan Language Server JSON-RPC tanpa dependensi (<code>chant lsp</code>) dan formatter kanonis (<code>chant fmt</code>) langsung di dalam biner CLI.</p>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Format kode sumber ke indentasi kanonis 4 spasi
-chant fmt main.chs
+# Jalankan JSON-RPC LSP di stdio
+chant lsp</code></pre></div>
 
-# Periksa format di CI tanpa mengubah berkas
-chant fmt --check main.chs</code></pre></div>
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Tanpa compiler C:</strong> <code>chant check</code> berjalan tanpa memanggil <code>cc</code>, sedangkan <code>chant build</code>, <code>chant run</code>, dan <code>chant test</code> gagal bila <code>gcc</code>/<code>clang</code> tidak ada di <code>PATH</code>.</li>
+  <li><strong>Linking statis musl:</strong> Flag <code>--libc=musl</code> menolak build secara bersih jika <code>musl-gcc</code> belum terpasang.</li>
+</ul>
 
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-warn">
-  <strong class="callout-title">Compiler C Backend Tidak Ditemukan</strong>
-  Karena Chant menurunkan kode ke C99 standar, <code>chant build</code> dan <code>chant run</code> membutuhkan <code>gcc</code> atau <code>clang</code> di <code>PATH</code>. Di Debian/Ubuntu pasang paket <code>build-essential</code>.
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kondisi</th><th>Kegagalan</th><th>Solusi</th></tr></thead>
+    <tbody>
+      <tr><td><code>gcc</code>/<code>clang</code> absen</td><td>Gagal memanggil <code>cc</code></td><td>Pasang <code>build-essential</code> / <code>gcc</code> atau <code>clang</code></td></tr>
+      <tr><td><code>musl-gcc</code> absen</td><td>Error pada <code>--libc=musl</code></td><td>Pasang <code>musl-tools</code> atau hapus <code>--musl</code></td></tr>
+      <tr><td>Cache usang</td><td>Objek lama dipakai ulang</td><td>Gunakan <code>--no-cache</code> atau <code>chant pkg clean</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Komponen</th><th>Prasyarat</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>cargo</code> / <code>rustc</code></td><td>Rust 1.78+</td><td>Membangun compiler <code>chant</code> dari source</td></tr>
+      <tr><td><code>gcc</code> / <code>clang</code></td><td>ISO C99 (<code>-std=c99</code>)</td><td>Mengompilasi C99 dan menautkan biner ELF</td></tr>
+      <tr><td><code>chant lsp</code></td><td>JSON-RPC 2.0 via stdio</td><td>Diagnostik langsung, definisi, hover, format</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -122,10 +148,14 @@ chant fmt --check main.chs</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#prasyarat-arsitektur-toolchain">Prasyarat &amp; Arsitektur Toolchain</a></li>
-<li class="toc-h2"><a href="#membangun-memasang-dari-source">Membangun &amp; Memasang dari Source</a></li>
-<li class="toc-h2"><a href="#dukungan-editor-lsp-formatter">Dukungan Editor (LSP &amp; Formatter)</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-lowering-c99">Semantik &amp; Lowering C99</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#build-dari-source-verifikasi">Build dari Source &amp; Verifikasi</a></li>
+<li class="toc-h3"><a href="#formatter-language-server">Formatter &amp; Language Server</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

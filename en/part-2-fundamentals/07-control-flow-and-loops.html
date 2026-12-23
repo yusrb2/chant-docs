@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>07. Control Flow &amp; Loops — Chant Documentation</title>
-  <meta name="description" content="Chant enforces boolean FLAG conditions in branches and loops, eliminates fallthrough surprises, and lowers structured loops directly to zero-allocation C99 loop">
+  <meta name="description" content="Chant enforces strict FLAG boolean conditions on all branches and loops, provides labeled break/continue jumps, and lowers numeric ranges and slices directly to">
   <meta property="og:title" content="07. Control Flow &amp; Loops — Chant Documentation">
-  <meta property="og:description" content="Chant enforces boolean FLAG conditions in branches and loops, eliminates fallthrough surprises, and lowers structured loops directly to zero-allocation C99 loop">
+  <meta property="og:description" content="Chant enforces strict FLAG boolean conditions on all branches and loops, provides labeled break/continue jumps, and lowers numeric ranges and slices directly to">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/07-control-flow-and-loops.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/07-control-flow-and-loops.html">
@@ -73,15 +73,26 @@
       <article class="article">
         <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>7. Control Flow &amp; Loops</h1>
-<p class="lead">Chant enforces boolean <code>FLAG</code> conditions in branches and loops, eliminates fallthrough surprises, and lowers structured loops directly to zero-allocation C99 loops.</p>
+        <h1>07. Control Flow &amp; Loops</h1>
+<p class="lead">Chant enforces strict <code>FLAG</code> boolean conditions on all branches and loops, provides labeled break/continue jumps, and lowers numeric ranges and slices directly to zero-allocation C99 <code>for</code> loops.</p>
 
-<h2 id="conditional-branching-if-else-if-else">Conditional Branching (<code>if</code> / <code>else if</code> / <code>else</code>)</h2>
-<p>Condition expressions must evaluate strictly to <code>FLAG</code> (<code>[E001]</code> rejects numeric or string truthiness). Short single-line guards inside loops or scripts can also use <code>if &lt;cond&gt; -&gt; skip</code> or <code>if &lt;cond&gt; -&gt; stop "..."</code>.</p>
+<h2 id="formal-syntax">Formal Syntax</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>syntax</span></span></div>
+<pre><code class="language-ebnf">if_stmt   = "if" flag_expr ":" block { "else" "if" flag_expr ":" block } [ "else" ":" block ] ;
+loop_stmt = [ IDENT ":" ] ( "each" IDENT [ "," IDENT ] "in" iter ":" block
+                          | "repeat" ( "forever" | "while" flag_expr | num_expr "times" ) ":" block
+                          | "while" flag_expr ":" block ) ;    (* standalone while: [Spec] Ph 7 *)
+iter      = num_expr ( ".." | "..=" ) num_expr | expr ;        (* ..= inclusive: [Spec] Ph 7 *)</code></pre></div>
 
-<h2 id="range-iteration-repeat-while-break-continue">Range Iteration, <code>repeat while</code>, <code>break</code> &amp; <code>continue</code></h2>
-<p>The active compiler supports exclusive numeric ranges (<code>each i in 1..5:</code>), conditional loops (<code>repeat while &lt;cond&gt;:</code>), list iteration (<code>each item in [items]:</code>), loop exit via <code>break</code>, and iteration skip via <code>continue</code> (or <code>skip</code>). Nested loops can target outer loops by label (<code>outer: repeat while ...</code>).</p>
+<h2 id="semantics-c99-lowering">Semantics &amp; C99 Lowering</h2>
+<p>Exclusive ranges (<code>1..5</code>) iterate <code>1, 2, 3, 4</code> using a stack counter lowered directly to a C99 loop with zero heap lists. Read-only loops automatically emit <code>chant_arena_mark()</code> / <code>chant_arena_reset()</code> at iteration boundaries to keep RSS flat. Labeled loops (<code>outer: repeat while ...</code>) lower <code>break outer</code> / <code>continue outer</code> cleanly to C labels after running any scoped stream cleanups and defers.</p>
+<div class="callout">
+  <strong class="callout-title">C99 Lowering &mdash; Zero-Allocation Loop Bounds</strong>
+  <code>each i in 0..1000:</code> compiles to a plain C99 scalar counter loop (<code>0</code> bytes allocated), never materializing a 1000-element list in memory.
+</div>
 
+<h2 id="canonical-examples">Canonical Examples</h2>
+<h3 id="labeled-loops-ranges-break-continue">Labeled Loops, Ranges, <code>break</code> &amp; <code>continue</code></h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
 <pre><code class="language-chant">mut total: 0
 each page in 1..5:
@@ -90,21 +101,17 @@ each page in 1..5:
     total += [page]
 
 mut retries: 0
-repeat while [retries] &lt; 3:
+outer: repeat while [retries] &lt; 5:
     retries += 1
-    if [retries] == 2:
-        break
+    each probe in 0..3:
+        if [probe] == 1 and [retries] == 2:
+            break outer
 
-if [total] &gt; 5:
-    show "Sum [total], stopped at retry [retries]"
-else if [total] == 0:
-    show "Empty"
-else:
-    show "Small sum [total]"</code></pre></div>
+show "total=[total] stopped_retry=[retries]"</code></pre></div>
 
-<h2 id="standalone-while-inclusive-ranges-membership-in">Standalone <code>while</code>, Inclusive Ranges (<code>..=</code>) &amp; Membership <code>in</code></h2>
+<h3 id="standalone-while-inclusive-in-operator-spec">Standalone <code>while</code>, Inclusive <code>..=</code> &amp; <code>in</code> Operator <span class="spec-tag">[Spec]</span></h3>
 <!-- doctest:skip-pending-phase-7 -->
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">[Spec]</span></span></div>
 <pre><code class="language-chant doctest-skip"># Phase 7-8 syntax specification
 mut count: 0
 while [count] &lt; 3:
@@ -116,16 +123,41 @@ each code in 200..=204:
 methods: ["GET", "POST"]
 if "POST" in methods:
     show "Accepted"</code></pre></div>
-<p>Standalone <code>while</code>, inclusive <code>..=</code> bounds, and boolean <code>in</code> membership expressions compile under the Phase 7&ndash;8 evolution specification; active <code>chant 1.1.0</code> requires <code>repeat while</code> and exclusive <code>..</code> ranges.</p>
 
-<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [E001] &amp; [E009] &mdash; Non-FLAG Condition &amp; Loop Control Scope</strong>
-  Passing a number or string to <code>if</code> or <code>repeat while</code> raises <code>[E001]</code>. Placing <code>break</code> or <code>continue</code> outside an enclosing loop raises <code>[E009]</code>.
+<h2 id="edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</h2>
+<ul>
+  <li><strong>Empty or inverted ranges:</strong> If <code>start &gt;= end</code> on an exclusive range (for example <code>each i in 5..5:</code>), the loop body executes zero times safely.</li>
+  <li><strong>Complexity nesting depth guard (<code>[E005]</code>):</strong> Nesting more than 3 levels inside a block is rejected statically; extract inner bodies into named <code>task</code> helpers.</li>
+  <li><strong>Unthrottled <code>repeat forever:</code> (<code>[E026]</code>):</strong> Infinite loops without a yield/sleep or termination guard trigger diagnostic <code>[E026]</code>.</li>
+</ul>
+
+<h2 id="compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Invalid Pattern</th><th>Root Cause</th><th>Fix</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td><code>if 1:</code></td><td>Condition is <code>NUMBER</code> instead of <code>FLAG</code></td><td>Write <code>if [n] == 1:</code></td></tr>
+      <tr><td><code>E009</code></td><td><code>break</code> at top level</td><td>Loop jump outside any enclosing loop</td><td>Move inside <code>each</code> / <code>repeat</code></td></tr>
+      <tr><td><code>E005</code></td><td>4+ nested loops/ifs</td><td>Exceeds max control depth (3)</td><td>Extract helper <code>task</code></td></tr>
+    </tbody>
+  </table>
 </div>
-<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E001)</span></span></div>
 <pre><code class="language-chant doctest-compile-fail">if 1:
     show "not a FLAG"</code></pre></div>
+
+<h2 id="quick-reference">Quick Reference</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Construct</th><th>Status</th><th>Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><code>if / else if / else</code></td><td>Implemented</td><td>Exhaustive boolean branching</td></tr>
+      <tr><td><code>each i in a..b:</code></td><td>Implemented</td><td>Exclusive integer range loop (<code>a..=b</code> <span class="spec-tag">[Spec]</span>)</td></tr>
+      <tr><td><code>repeat while [c]:</code></td><td>Implemented</td><td>Pre-test loop (<code>while [c]:</code> <span class="spec-tag">[Spec]</span>)</td></tr>
+      <tr><td><code>break [lbl]</code> / <code>continue [lbl]</code></td><td>Implemented</td><td>Exits or advances innermost or labeled loop</td></tr>
+    </tbody>
+  </table>
+</div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <a href="../part-2-fundamentals/06-primitives-strings-conversions.html">&larr; Prev: 06. Primitives &amp; Strings</a>
@@ -138,10 +170,14 @@ if "POST" in methods:
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#conditional-branching-if-else-if-else">Conditional Branching (if / else if / else)</a></li>
-<li class="toc-h2"><a href="#range-iteration-repeat-while-break-continue">Range Iteration, repeat while, break &amp; continue</a></li>
-<li class="toc-h2"><a href="#standalone-while-inclusive-ranges-membership-in">Standalone while, Inclusive Ranges (..=) &amp; Membership in</a></li>
-<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+<li class="toc-h2"><a href="#formal-syntax">Formal Syntax</a></li>
+<li class="toc-h2"><a href="#semantics-c99-lowering">Semantics &amp; C99 Lowering</a></li>
+<li class="toc-h2"><a href="#canonical-examples">Canonical Examples</a></li>
+<li class="toc-h3"><a href="#labeled-loops-ranges-break-continue">Labeled Loops, Ranges, break &amp; continue</a></li>
+<li class="toc-h3"><a href="#standalone-while-inclusive-in-operator-spec">Standalone while, Inclusive ..= &amp; in Operator [Spec]</a></li>
+<li class="toc-h2"><a href="#edge-cases-subtle-behavior">Edge Cases &amp; Subtle Behavior</a></li>
+<li class="toc-h2"><a href="#compiler-diagnostics-fixes">Compiler Diagnostics &amp; Fixes</a></li>
+<li class="toc-h2"><a href="#quick-reference">Quick Reference</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>

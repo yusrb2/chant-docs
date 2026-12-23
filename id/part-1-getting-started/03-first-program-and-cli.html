@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>03. Memulai &amp; CLI — Chant Documentation</title>
-  <meta name="description" content="Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin">
+  <meta name="description" content="Berkas sumber Chant berekstensi .chs menjalankan kode tingkat atas secara langsung serta dapat dikompilasi menjadi biner ELF tercache lewat chant build.">
   <meta property="og:title" content="03. Memulai &amp; CLI — Chant Documentation">
-  <meta property="og:description" content="Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin">
+  <meta property="og:description" content="Berkas sumber Chant berekstensi .chs menjalankan kode tingkat atas secara langsung serta dapat dikompilasi menjadi biner ELF tercache lewat chant build.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/03-first-program-and-cli.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/03-first-program-and-cli.html">
@@ -73,54 +73,66 @@
       <article class="article">
         <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>3. Program Pertama &amp; Alur CLI</h1>
-<p class="lead">Setiap berkas sumber Chant memakai ekstensi <code>.chs</code> dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi biner native lewat <code>chant build</code>.</p>
+        <h1>03. Memulai &amp; Alur Kerja CLI</h1>
+<p class="lead">Berkas sumber Chant berekstensi <code>.chs</code> menjalankan kode tingkat atas secara langsung serta dapat dikompilasi menjadi biner ELF tercache lewat <code>chant build</code>.</p>
 
-<h2 id="menulis-menjalankan-program-pertama">Menulis &amp; Menjalankan Program Pertama</h2>
-<p>Buat berkas baru dengan <code>chant new hello.chs</code> atau tulis secara langsung. Pernyataan tingkat atas dieksekusi berurutan dari atas ke bawah di dalam fungsi <code>main()</code> C99 yang dihasilkan.</p>
+<h2 id="sintaks-formal">Sintaks Formal</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>cli</span></span></div>
+<pre><code class="language-bash">chant &lt;file.chs&gt; [ARGS...]
+chant check [--strict] [--audit] &lt;file.chs&gt;
+chant build &lt;file.chs&gt; [--release|--size|--debug] [--strip] [--split-debuginfo] [--emit-c] [--no-cache] [-o &lt;out&gt;]
+chant run &lt;file.chs&gt; [--dry-run|--no-cache|--sanitize] [-- args...]
+chant test [--sanitize] [--no-cache] &lt;file.chs&gt;</code></pre></div>
+
+<h2 id="semantik-cache-kompilasi">Semantik &amp; Cache Kompilasi</h2>
+<p>Chant menghitung hash isi sumber, modul impor, dan flag compiler untuk menyimpan berkas objek di direktori cache (<code>/tmp/chant-cache</code> atau <code>.chant-cache/</code>). Kompilasi C terpisah mencegah rekompilasi modul yang tidak berubah.</p>
+<div class="callout">
+  <strong class="callout-title">Catatan &mdash; Pembersihan Cache</strong>
+  Tambahkan <code>--no-cache</code> untuk melewati cache objek, jalankan <code>chant pkg clean</code> untuk cache paket, atau gunakan <code>chant clean</code> <span class="spec-tag">[Spec]</span> untuk cache proyek.
+</div>
+
+<h2 id="contoh-kanonis">Contoh Kanonis</h2>
+<h3 id="validasi-eksekusi-skrip-minimal">Validasi &amp; Eksekusi Skrip Minimal</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-<pre><code class="language-chant"># hello.chs — skrip Chant mandiri minimal
-service: "auth-gateway"
-port: 8080
-show "Starting [service] on port [port]"</code></pre></div>
+<pre><code class="language-chant">service: "metrics-agent"
+port: 9100
+show "Starting [service] on :[port]"</code></pre></div>
 
+<h3 id="build-rilis-audit-c99">Build Rilis &amp; Audit C99</h3>
 <div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
-<pre><code class="language-bash"># Validasi sintaks, tipe, dan guardrail strict
-chant check --strict hello.chs
+<pre><code class="language-bash">chant check --strict --audit agent.chs
+chant build --release --strip agent.chs -o agent
+chant build --no-cache --emit-c agent.chs   # meninjau agent.c</code></pre></div>
 
-# Jalankan langsung melalui biner cache sementara
-chant run hello.chs
+<h2 id="kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</h2>
+<ul>
+  <li><strong>Simbol debug default pada rilis:</strong> <code>--release</code> mempertahankan simbol dasar untuk stack trace; tambahkan <code>--strip</code> untuk menghapusnya atau <code>--split-debuginfo</code> untuk menulis <code>&lt;binary&gt;.debug</code>.</li>
+  <li><strong>Mode ketat:</strong> <code>--strict</code> menggagalkan kompilasi pada lint <code>W001</code>&ndash;<code>W014</code> kecuali ditekan lokal lewat <code>#[allow(W00X)]</code>.</li>
+</ul>
 
-# Kompilasi menjadi biner ELF teroptimasi
-chant build --release hello.chs -o hello</code></pre></div>
-
-<h2 id="referensi-cli-harian">Referensi CLI Harian</h2>
+<h2 id="diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</h2>
 <div class="table-wrap">
   <table>
-    <thead><tr><th>Perintah</th><th>Fungsi</th><th>Catatan</th></tr></thead>
+    <thead><tr><th>Kode</th><th>Pemicu</th><th>Akar Masalah</th><th>Perbaikan</th></tr></thead>
     <tbody>
-      <tr><td><code>chant run &lt;file.chs&gt; [-- args...]</code></td><td>Kompilasi &amp; jalankan skrip</td><td>Mendukung <code>--dry-run</code>, <code>--no-cache</code>, <code>--sanitize</code></td></tr>
-      <tr><td><code>chant build &lt;file.chs&gt; [flags]</code></td><td>Bangun biner ELF native</td><td>Mendukung <code>--release</code>, <code>--size</code>, <code>--debug</code>, <code>--strip</code>, <code>--emit-c</code></td></tr>
-      <tr><td><code>chant check [--strict] [--audit] &lt;file.chs&gt;</code></td><td>Pemeriksaan statis tanpa linking</td><td><code>--strict</code> menegakkan lint &amp; guardrail ketat</td></tr>
-      <tr><td><code>chant test [--sanitize] &lt;file.chs&gt;</code></td><td>Jalankan blok <code>test "..."</code></td><td><code>--sanitize</code> mengaktifkan ASan + UBSan</td></tr>
-      <tr><td><code>chant fmt [--check] &lt;file.chs&gt;</code></td><td>Terapkan gaya kanonis 4 spasi</td><td>Keluaran deterministik</td></tr>
-      <tr><td><code>chant explain &lt;CODE&gt;</code></td><td>Lihat penjelasan diagnostik What/Why/Fix</td><td>Contoh: <code>chant explain E001</code></td></tr>
-      <tr><td><code>chant pkg &lt;list|clean&gt;</code></td><td>Kelola cache paket</td><td>Lewati cache build dengan <code>--no-cache</code>; <code>chant clean</code> <span class="spec-tag">[Spec]</span></td></tr>
+      <tr><td><code>P001</code></td><td>Karakter tab</td><td>Lexer melarang tab</td><td>Jalankan <code>chant fmt file.chs</code></td></tr>
+      <tr><td><code>W001</code></td><td>Variabel tak terpakai</td><td>Dipromosikan oleh <code>--strict</code></td><td>Pakai variabel atau awali <code>_nama</code></td></tr>
     </tbody>
   </table>
 </div>
 
-<h2 id="perilaku-build-cache">Perilaku Build Cache</h2>
-<p>Pemanggilan berulang <code>chant build</code> dan <code>chant run</code> menyimpan objek terkompilasi di direktori cache sementara (seperti <code>/tmp/chant-cache</code>) berdasarkan hash sumber dan flag. Gunakan <code>--no-cache</code> untuk membangun ulang dari nol, atau <code>--emit-c</code> untuk meninjau keluaran C99.</p>
-<div class="callout">
-  <strong class="callout-title">Catatan Perintah Pembersihan Cache</strong>
-  Gunakan <code>chant pkg clean</code> untuk membersihkan cache paket usang, dan <code>--no-cache</code> untuk melewati cache kompilasi saat build.
-</div>
-
-<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
-<div class="callout callout-err">
-  <strong class="callout-title">Error [P001] &mdash; Indentasi Tab Ditolak</strong>
-  Mencampur tab dengan spasi menggagalkan parsing blok. Jalankan <code>chant fmt</code> atau atur editor ke 4 spasi per tingkat indentasi.
+<h2 id="referensi-cepat">Referensi Cepat</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Perintah</th><th>Flag</th><th>Perilaku</th></tr></thead>
+    <tbody>
+      <tr><td><code>chant new</code></td><td><code>&lt;file.chs&gt;</code></td><td>Membuat template skrip awal</td></tr>
+      <tr><td><code>chant check</code></td><td><code>--strict</code>, <code>--audit</code></td><td>Menjalankan parser, checker tipe/purity, audit taint</td></tr>
+      <tr><td><code>chant run</code></td><td><code>--sanitize</code>, <code>--dry-run</code></td><td>Mengompilasi sementara dan menjalankan dengan ASan/UBSan</td></tr>
+      <tr><td><code>chant build</code></td><td><code>--release</code>, <code>--size</code>, <code>--musl</code>, <code>--emit-c</code></td><td>Menghasilkan ELF optimal atau kode C99</td></tr>
+      <tr><td><code>chant explain</code></td><td><code>&lt;CODE&gt;</code></td><td>Menampilkan manual What/Why/Fix kode diagnostik</td></tr>
+    </tbody>
+  </table>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -134,10 +146,14 @@ chant build --release hello.chs -o hello</code></pre></div>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#menulis-menjalankan-program-pertama">Menulis &amp; Menjalankan Program Pertama</a></li>
-<li class="toc-h2"><a href="#referensi-cli-harian">Referensi CLI Harian</a></li>
-<li class="toc-h2"><a href="#perilaku-build-cache">Perilaku Build Cache</a></li>
-<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+<li class="toc-h2"><a href="#sintaks-formal">Sintaks Formal</a></li>
+<li class="toc-h2"><a href="#semantik-cache-kompilasi">Semantik &amp; Cache Kompilasi</a></li>
+<li class="toc-h2"><a href="#contoh-kanonis">Contoh Kanonis</a></li>
+<li class="toc-h3"><a href="#validasi-eksekusi-skrip-minimal">Validasi &amp; Eksekusi Skrip Minimal</a></li>
+<li class="toc-h3"><a href="#build-rilis-audit-c99">Build Rilis &amp; Audit C99</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-perilaku-khusus">Kasus Tepi &amp; Perilaku Khusus</a></li>
+<li class="toc-h2"><a href="#diagnostik-compiler-perbaikan">Diagnostik Compiler &amp; Perbaikan</a></li>
+<li class="toc-h2"><a href="#referensi-cepat">Referensi Cepat</a></li>
 </ul></aside>
   </div>
   <script src="../../assets/chant.js" defer></script>
