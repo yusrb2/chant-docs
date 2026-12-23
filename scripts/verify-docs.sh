@@ -15,5 +15,34 @@ if [ "$TOTAL_BYTES" -gt "$BUDGET" ]; then
   exit 1
 fi
 
+python3 - <<'PY'
+import re
+from pathlib import Path
+
+root = Path(".")
+banned = [
+    "delve", "tapestry", "leverage", "empower", "seamless", "seamlessly",
+    "effortlessly", "unlock", "unleash", "game-changer", "cutting-edge",
+    "robust", "comprehensive", "streamline", "elevate", "harness", "journey",
+    "landscape", "pivotal", "underscore", "foster", "realm", "embark",
+    "supercharge", "blazingly fast", "modern developers", "welcome to the world of",
+    "in this guide", "conclusion", "key takeaways"
+]
+pat = re.compile(r"\b(" + "|".join(re.escape(w) for w in banned) + r")\b", re.I)
+files = sorted(list(root.glob("*.html")) + list(root.glob("en/**/*.html")) + list(root.glob("id/**/*.html")) + [root / "README.md"])
+bad = []
+for f in files:
+    txt = f.read_text(encoding="utf-8")
+    for m in pat.finditer(txt):
+        bad.append(f"{f}: banned term {m.group(0)!r}")
+    for ch in txt:
+        if ord(ch) > 0x2600:
+            bad.append(f"{f}: high-unicode/emoji U+{ord(ch):04X}")
+if bad:
+    print("Editorial hygiene FAILED:\n  " + "\n  ".join(bad))
+    raise SystemExit(1)
+print(f"Editorial hygiene OK: {len(files)} files checked, 0 banned terms, 0 emojis.")
+PY
+
 python3 scripts/build_docs.py --check
 python3 scripts/doctest.py

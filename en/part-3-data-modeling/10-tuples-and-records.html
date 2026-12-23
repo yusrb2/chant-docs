@@ -19,16 +19,16 @@
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="../index.html">
-        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">v1.1.0</span>
+      <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Guide</a>
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Manual</a>
         <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Stdlib</a>
-        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Reference</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Cheat Sheet</a>
       </nav>
       <div class="search-wrap">
         <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
@@ -40,59 +40,38 @@
   </header>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="shell">
-    <aside class="sidebar" aria-label="Curriculum navigation">
-<div class="nav-part"><ul class="nav-list">
-<li><a href="../index.html">Documentation Home</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part I: Getting Started</button>
+    <aside class="sidebar" aria-label="Documentation index">
 <ul class="nav-list">
-<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Overview &amp; Philosophy</a></li>
-<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Installation &amp; Setup</a></li>
-<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. First Program &amp; CLI Workflow</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part II: Core Fundamentals</button>
-<ul class="nav-list">
-<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Lexical Structure &amp; Style</a></li>
-<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variables, Mutability &amp; Constants</a></li>
-<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Primitives, Strings &amp; Conversions</a></li>
-<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Control Flow &amp; Loops</a></li>
-<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Functions (task) &amp; Explicit call</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part III: Data Modeling &amp; Safety</button>
-<ul class="nav-list">
-<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Collections &amp; Slices</a></li>
+<li><a href="../index.html">00. Manual Index</a></li>
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">02. Installation &amp; Toolchain</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">03. Getting Started &amp; CLI</a></li>
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">04. Syntax &amp; Style</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">05. Variables, mut &amp; const</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitives &amp; Strings</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">07. Control Flow &amp; Loops</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">08. Tasks &amp; call</a></li>
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">09. Collections, Slices &amp; Set</a></li>
 <li><a href="../part-3-data-modeling/10-tuples-and-records.html" class="active" aria-current="page">10. Tuples &amp; Records</a></li>
-<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Value vs. mut Semantics</a></li>
-<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Error Handling &amp; Optionality</a></li>
-<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Unions &amp; Exhaustive match</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part IV: Architecture &amp; Hybrid OOP</button>
-<ul class="nav-list">
-<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility (pub)</a></li>
-<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. First-Class Functions &amp; Closures</a></li>
-<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (class, interface, dyn)</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part V: Ecosystem &amp; Reference</button>
-<ul class="nav-list">
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutability &amp; Memory</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Errors, Option &amp; defer</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Enums &amp; match</a></li>
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Functions as Values</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP</a></li>
 <li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></li>
-<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library Reference</a></li>
-<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web Development (chs-fwww)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints Reference</a></li>
-<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp; Performance</a></li>
-<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. 1-Page Cheat Sheet</a></li>
-<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Rosetta Stone (Py / C / Go)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Formal Grammar (EBNF)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Style Guide, Migration &amp; Changelog</a></li>
-</ul></div>
-</aside>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp; Internals</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22. 1-Page Cheat Sheet</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Rosetta Stone</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Formal Grammar (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migration &amp; Changelog</a></li>
+</ul></aside>
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">Part III: Data Modeling &amp; Safety</div>
+        <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
         <h1>10. Tuples &amp; Records (Pure Data DTOs)</h1>
 <p class="lead">Chant models composite value data through fixed positional tuples <code>(T1, T2)</code> and nominal <code>record</code> structs, both lowered directly to flat C99 <code>struct</code> types on the stack.</p>
@@ -139,13 +118,13 @@ show "[uid]: [name] = [price]"</code></pre></div>
   Mutating a non-<code>mut</code> record field raises <code>[E002]</code>, and a tuple pattern with the wrong arity fails type checking cleanly before codegen.
 </div>
         <!-- CHANT_ARTICLE_END -->
-        <nav class="pager" aria-label="Chapter navigation">
-          <a href="../part-3-data-modeling/09-collections-and-slices.html">&larr; Previous: 9. Collections &amp; Slices</a>
-          <a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">Next: 11. Value vs. mut Semantics &rarr;</a>
+        <nav class="pager" aria-label="Section navigation">
+          <a href="../part-3-data-modeling/09-collections-and-slices.html">&larr; Prev: 09. Collections, Slices &amp; Set</a>
+          <a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">Next: 11. Mutability &amp; Memory &rarr;</a>
         </nav>
         <footer class="site-footer">
           <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
-          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-3-data-modeling/10-tuples-and-records.html">Edit this page on GitHub</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-3-data-modeling/10-tuples-and-records.html">Edit on GitHub</a></span>
         </footer>
       </article>
     </main>

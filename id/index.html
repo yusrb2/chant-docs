@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ikhtisar Dokumentasi Chant — Chant Documentation</title>
-  <meta name="description" content="Manual berurutan lengkap untuk bahasa pemrograman Chant (Bagian I-V).">
-  <meta property="og:title" content="Ikhtisar Dokumentasi Chant — Chant Documentation">
-  <meta property="og:description" content="Manual berurutan lengkap untuk bahasa pemrograman Chant (Bagian I-V).">
+  <title>Manual Referensi Chant — Chant Documentation</title>
+  <meta name="description" content="Manual referensi lengkap untuk bahasa pemrograman Chant (.chs).">
+  <meta property="og:title" content="Manual Referensi Chant — Chant Documentation">
+  <meta property="og:description" content="Manual referensi lengkap untuk bahasa pemrograman Chant (.chs).">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/index.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/index.html">
@@ -19,16 +19,16 @@
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="index.html">
-        <img src="../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">v1.1.0</span>
+      <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="part-1-getting-started/01-overview-and-philosophy.html">Manual</a>
         <a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
-        <a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+        <a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">Contekan</a>
       </nav>
       <div class="search-wrap">
         <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
@@ -40,95 +40,88 @@
   </header>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="shell">
-    <aside class="sidebar" aria-label="Curriculum navigation">
-<div class="nav-part"><ul class="nav-list">
-<li><a href="index.html" class="active" aria-current="page">Beranda Dokumentasi</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+    <aside class="sidebar" aria-label="Documentation index">
 <ul class="nav-list">
-<li><a href="part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
-<li><a href="part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
-<li><a href="part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
-<ul class="nav-list">
-<li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
-<li><a href="part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
-<li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
-<li><a href="part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
-<li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
-<ul class="nav-list">
-<li><a href="part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="index.html" class="active" aria-current="page">00. Indeks Manual</a></li>
+<li><a href="part-1-getting-started/01-overview-and-philosophy.html">01. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="part-1-getting-started/02-installation-and-setup.html">02. Instalasi &amp; Toolchain</a></li>
+<li><a href="part-1-getting-started/03-first-program-and-cli.html">03. Memulai &amp; CLI</a></li>
+<li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">04. Sintaks &amp; Gaya</a></li>
+<li><a href="part-2-fundamentals/05-variables-mutability-constants.html">05. Variabel, mut &amp; const</a></li>
+<li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitif &amp; String</a></li>
+<li><a href="part-2-fundamentals/07-control-flow-and-loops.html">07. Alur Kontrol &amp; Loop</a></li>
+<li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">08. Task &amp; call</a></li>
+<li><a href="part-3-data-modeling/09-collections-and-slices.html">09. Koleksi, Slice &amp; Set</a></li>
 <li><a href="part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
-<li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
-<li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
-<li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
-<ul class="nav-list">
-<li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
-<li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
-<li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
-<ul class="nav-list">
+<li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutabilitas &amp; Memori</a></li>
+<li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Error, Option &amp; defer</a></li>
+<li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Enum &amp; match</a></li>
+<li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas</a></li>
+<li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi sebagai Nilai</a></li>
+<li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida</a></li>
 <li><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
-<li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
-<li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
-<li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
-<li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
-<li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
-<li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
-<li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
-<li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
-</ul></div>
-</aside>
+<li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Pustaka Standar</a></li>
+<li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
+<li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostik &amp; Lint</a></li>
+<li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Internal</a></li>
+<li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22. Lembar Contekan</a></li>
+<li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Batu Rosetta</a></li>
+<li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Tata Bahasa EBNF</a></li>
+<li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migrasi &amp; Riwayat</a></li>
+</ul></aside>
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">Dokumentasi</div>
+        <div class="breadcrumb">Manual Referensi Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>Dokumentasi Chant</h1>
-<p class="lead">Chant (<code>.chs</code>) mengompilasi skrip dan program modular yang diperiksa secara statis menjadi C99 portabel serta biner native ringkas (~200&ndash;500 KB) dengan alur kontrol eksplisit dan tanpa VM maupun garbage collector.</p>
+        <h1>Manual Referensi Chant</h1>
+<p class="lead">Chant (<code>.chs</code>) mengompilasi kode yang diperiksa secara statis menjadi C99 portabel serta biner native ringkas (~200&ndash;500 KB) tanpa VM maupun garbage collector.</p>
 
-<h2 id="kurikulum">Kurikulum Berurutan</h2>
-<p>Manual ini disusun berurutan dari instalasi hingga pemodelan sistem dan referensi formal.</p>
-<div class="table-wrap">
-  <table>
-    <thead><tr><th>Bagian</th><th>Bab</th><th>Cakupan</th></tr></thead>
-    <tbody>
-      <tr><td>Bagian I</td><td><a href="part-1-getting-started/01-overview-and-philosophy.html">Bab 1&ndash;3</a></td><td>Filosofi, instalasi, toolchain C99, alur kerja CLI</td></tr>
-      <tr><td>Bagian II</td><td><a href="part-2-fundamentals/04-lexical-structure-and-style.html">Bab 4&ndash;8</a></td><td>Struktur leksikal, variabel, tipe, perulangan, <code>call</code> eksplisit</td></tr>
-      <tr><td>Bagian III</td><td><a href="part-3-data-modeling/09-collections-and-slices.html">Bab 9&ndash;13</a></td><td>Koleksi, slice, record, semantik nilai vs. <code>mut</code>, error, union</td></tr>
-      <tr><td>Bagian IV</td><td><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">Bab 14&ndash;16</a></td><td>Modul, <code>pub</code>, closure, OOP hibrida (<code>class</code>/<code>dyn</code>)</td></tr>
-      <tr><td>Bagian V</td><td><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">Bab 17&ndash;22d</a></td><td>Pengujian, pustaka standar, <code>chs-fwww</code>, diagnostik, C99, EBNF</td></tr>
-    </tbody>
-  </table>
-</div>
+<h2 id="daftar-topik">Daftar Topik</h2>
+<ul class="toc-cols">
+  <li><a href="part-1-getting-started/01-overview-and-philosophy.html">01. Ikhtisar &amp; Filosofi</a></li>
+  <li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas</a></li>
+  <li><a href="part-1-getting-started/02-installation-and-setup.html">02. Instalasi &amp; Toolchain</a></li>
+  <li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi sebagai Nilai</a></li>
+  <li><a href="part-1-getting-started/03-first-program-and-cli.html">03. Memulai &amp; CLI</a></li>
+  <li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida</a></li>
+  <li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">04. Sintaks &amp; Gaya</a></li>
+  <li><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+  <li><a href="part-2-fundamentals/05-variables-mutability-constants.html">05. Variabel, mut &amp; const</a></li>
+  <li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Pustaka Standar</a></li>
+  <li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitif &amp; String</a></li>
+  <li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
+  <li><a href="part-2-fundamentals/07-control-flow-and-loops.html">07. Alur Kontrol &amp; Loop</a></li>
+  <li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostik &amp; Lint</a></li>
+  <li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">08. Task &amp; call</a></li>
+  <li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Internal</a></li>
+  <li><a href="part-3-data-modeling/09-collections-and-slices.html">09. Koleksi, Slice &amp; Set</a></li>
+  <li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22. Lembar Contekan</a></li>
+  <li><a href="part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+  <li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Batu Rosetta</a></li>
+  <li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutabilitas &amp; Memori</a></li>
+  <li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Tata Bahasa EBNF</a></li>
+  <li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Error, Option &amp; defer</a></li>
+  <li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migrasi &amp; Riwayat</a></li>
+  <li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Enum &amp; match</a></li>
+</ul>
 
 <div class="callout">
   <strong class="callout-title">Penanda Status Implementasi</strong>
-  Blok kode yang sesuai dengan biner compiler <code>chant</code> aktif diuji otomatis oleh <code>scripts/verify-docs.sh</code>. Fitur spesifikasi pada fase mendatang ditandai jelas dengan <code>[Spec]</code> dan dilewati secara jujur saat doctest.
+  Blok kode yang sesuai dengan biner <code>chant</code> aktif diuji otomatis oleh <code>scripts/verify-docs.sh</code>. Fitur spesifikasi pada fase mendatang ditandai <code>[Spec]</code> dan dilewati saat doctest.
 </div>
         <!-- CHANT_ARTICLE_END -->
-        <nav class="pager" aria-label="Chapter navigation">
+        <nav class="pager" aria-label="Section navigation">
           <span></span>
-          <a href="part-1-getting-started/01-overview-and-philosophy.html">Berikutnya: 1. Ikhtisar &amp; Filosofi &rarr;</a>
+          <a href="part-1-getting-started/01-overview-and-philosophy.html">Berikutnya: 01. Ikhtisar &amp; Filosofi &rarr;</a>
         </nav>
         <footer class="site-footer">
           <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
-          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/index.html">Sunting halaman ini di GitHub</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/index.html">Sunting di GitHub</a></span>
         </footer>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#kurikulum">Kurikulum Berurutan</a></li>
+<li class="toc-h2"><a href="#daftar-topik">Daftar Topik</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>

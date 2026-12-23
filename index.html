@@ -1,26 +1,29 @@
 <!DOCTYPE html>
 <html lang="en" data-root="./">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chant Programming Language Documentation</title>
-  <meta name="description" content="Official documentation for Chant (chant-lang): zero-magic C99 systems and scripting language with explicit control flow and static safety.">
-  <meta property="og:title" content="Chant Programming Language Documentation">
+  <title>The Chant Programming Language — Documentation</title>
+  <meta name="description"
+    content="Chant (.chs) compiles statically checked code directly to dependency-free C99 (~200-500 KB) without a GC or VM.">
+  <meta property="og:title" content="The Chant Programming Language">
   <meta property="og:description" content="Zero-magic C99 compilation, explicit control flow, and static safety.">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/index.html">
   <link rel="icon" type="image/svg+xml" href="./assets/chs-icon.svg">
-  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <script>(function () { try { var t = localStorage.getItem("chant-docs-theme"); if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches)) document.documentElement.setAttribute("data-theme", "dark"); } catch (_) { } })();</script>
   <link rel="stylesheet" href="./assets/chant.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-left">
       <a class="brand-link" href="./index.html">
-        <img src="./assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">v1.1.0</span>
+      <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
@@ -28,7 +31,8 @@
         <a href="./id/index.html">Bahasa Indonesia</a>
       </nav>
       <div class="search-wrap">
-        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )"
+          aria-label="Search documentation">
         <div id="search-results" class="search-results" role="listbox"></div>
       </div>
       <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
@@ -36,46 +40,98 @@
   </header>
 
   <main class="landing-main">
-    <h1>Chant Programming Language Documentation</h1>
+    <h1>The Chant Programming Language</h1>
     <p class="lead">
-      Chant (<code>.chs</code>) is a statically checked, zero-magic programming language that compiles directly to portable C99 and small native binaries (~200&ndash;500 KB) without a garbage collector or virtual machine.
+      Chant (<code>.chs</code>) compiles statically checked code directly to portable C99 without a garbage collector or
+      virtual machine, producing ~200&ndash;500 KB native binaries.
     </p>
 
     <p>
-      Select documentation language:
-      <a href="./en/index.html"><strong>English Manual (Parts I&ndash;V)</strong></a> &middot;
-      <a href="./id/index.html"><strong>Manual Bahasa Indonesia (Bagian I&ndash;V)</strong></a>
+      Manuals: <a href="./en/index.html"><strong>English Reference</strong></a> &middot;
+      <a href="./id/index.html"><strong>Manual Bahasa Indonesia</strong></a>
     </p>
 
-    <div class="code-wrap">
-      <div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
-      <pre><code class="language-chant">record Item:
+    <div class="split-pair">
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-meta"><span>chant source (app.chs)</span></span></div>
+        <pre><code class="language-chant">record Item:
     name: TEXT
     stock: NUMBER
 
-task restock(mut item: Item, amount: NUMBER):
-    item.stock += [amount]
+task restock(mut item: Item, delta: NUMBER):
+    item.stock += [delta]
 
 mut widget: Item(name: "sensor", stock: 10)
 call restock(mut [widget], 5)
-show "Stock for [widget.name]: [widget.stock]"</code></pre>
+show "[widget.name]: [widget.stock]"</code></pre>
+      </div>
+      <div class="code-wrap">
+        <div class="code-bar"><span class="code-meta"><span>C99 lowering (chant build --emit-c)</span></span></div>
+        <pre><code class="language-c">typedef struct {
+    const char * name;
+    double stock;
+} chant_rec_Item;
+
+static inline void chant_task_restock(
+    chant_rec_Item * CHANT_RESTRICT v_item,
+    double v_delta
+) {
+    v_item-&gt;stock += v_delta;
+}
+
+/* stack-allocated struct + restricted mut ptr */
+chant_rec_Item v_widget = { .name = "sensor", .stock = 10.0 };
+chant_task_restock(&amp;v_widget, 5.0);</code></pre>
+      </div>
     </div>
 
-    <h2>Curriculum Overview</h2>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Part</th><th>Focus</th><th>Start Reading</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>Part I</td><td>Philosophy, Installation, CLI Workflow</td><td><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></td></tr>
-          <tr><td>Part II</td><td>Syntax, Variables, Primitives, Loops, Tasks</td><td><a href="./en/part-2-fundamentals/04-lexical-structure-and-style.html">04. Lexical Structure &amp; Style</a></td></tr>
-          <tr><td>Part III</td><td>Slices, Records, Semantics, Errors, Unions</td><td><a href="./en/part-3-data-modeling/09-collections-and-slices.html">09. Collections &amp; Slices</a></td></tr>
-          <tr><td>Part IV</td><td>Modules, Closures, Hybrid OOP (<code>class</code>/<code>dyn</code>)</td><td><a href="./en/part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility</a></td></tr>
-          <tr><td>Part V</td><td>Tests, Stdlib, <code>chs-fwww</code>, Diagnostics, Grammar</td><td><a href="./en/part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></td></tr>
-        </tbody>
-      </table>
-    </div>
+    <h2>Manual Index</h2>
+    <ul class="toc-cols">
+      <li><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></li>
+      <li><a href="./en/part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility</a>
+      </li>
+      <li><a href="./en/part-1-getting-started/02-installation-and-setup.html">02. Installation &amp; C99 Toolchain</a>
+      </li>
+      <li><a href="./en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Functions as Values
+          (<code>fn(...)</code>)</a></li>
+      <li><a href="./en/part-1-getting-started/03-first-program-and-cli.html">03. Getting Started &amp; CLI</a></li>
+      <li><a href="./en/part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (<code>class</code>,
+          <code>interface</code>, <code>dyn</code>)</a></li>
+      <li><a href="./en/part-2-fundamentals/04-lexical-structure-and-style.html">04. Syntax &amp; 4-Space Style</a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp;
+          Verification</a></li>
+      <li><a href="./en/part-2-fundamentals/05-variables-mutability-constants.html">05. Variables, <code>mut</code>
+          &amp; <code>const</code></a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library &amp;
+          Built-ins</a></li>
+      <li><a href="./en/part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitives, Strings &amp;
+          Conversions</a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. SQL-First Web
+          (<code>chs-fwww</code>)</a></li>
+      <li><a href="./en/part-2-fundamentals/07-control-flow-and-loops.html">07. Control Flow &amp; Loops</a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints
+          (<code>E001</code>&ndash;<code>W014</code>)</a></li>
+      <li><a href="./en/part-2-fundamentals/08-functions-and-explicit-calls.html">08. Tasks &amp; Mandatory
+          <code>call</code></a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp;
+          Internals</a></li>
+      <li><a href="./en/part-3-data-modeling/09-collections-and-slices.html">09. Collections, Slices &amp;
+          <code>Set&lt;T&gt;</code></a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/22-cheat-sheet.html">22. 1-Page Cheat Sheet</a></li>
+      <li><a href="./en/part-3-data-modeling/10-tuples-and-records.html">10. Tuples, <code>record</code> &amp;
+          <code>type</code></a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Rosetta Stone (Chant / C / Go /
+          Py)</a></li>
+      <li><a href="./en/part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutability &amp; Memory Semantics</a>
+      </li>
+      <li><a href="./en/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Formal Grammar (EBNF)</a></li>
+      <li><a href="./en/part-3-data-modeling/12-error-handling-and-optionality.html">12. Errors, <code>Option</code>,
+          <code>Result</code> &amp; <code>defer</code></a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Style Guide,
+          Migration &amp; Changelog</a></li>
+      <li><a href="./en/part-3-data-modeling/13-tagged-unions-and-match.html">13. Enums &amp; Exhaustive
+          <code>match</code></a></li>
+    </ul>
 
     <footer class="site-footer">
       <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
@@ -84,4 +140,5 @@ show "Stock for [widget.name]: [widget.stock]"</code></pre>
   </main>
   <script src="./assets/chant.js" defer></script>
 </body>
+
 </html>

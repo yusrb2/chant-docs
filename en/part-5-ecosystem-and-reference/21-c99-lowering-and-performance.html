@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>21. C99 Lowering &amp; Performance — Chant Documentation</title>
-  <meta name="description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), predictable stack usage, and">
-  <meta property="og:title" content="21. C99 Lowering &amp; Performance — Chant Documentation">
-  <meta property="og:description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), predictable stack usage, and">
+  <title>21. C99 Lowering &amp; Internals — Chant Documentation</title>
+  <meta name="description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), deterministic stack usage, a">
+  <meta property="og:title" content="21. C99 Lowering &amp; Internals — Chant Documentation">
+  <meta property="og:description" content="Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), deterministic stack usage, a">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">
@@ -19,16 +19,16 @@
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="../index.html">
-        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">v1.1.0</span>
+      <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Guide</a>
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Manual</a>
         <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Stdlib</a>
-        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Reference</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Cheat Sheet</a>
       </nav>
       <div class="search-wrap">
         <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
@@ -40,62 +40,41 @@
   </header>
   <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
   <div class="shell">
-    <aside class="sidebar" aria-label="Curriculum navigation">
-<div class="nav-part"><ul class="nav-list">
-<li><a href="../index.html">Documentation Home</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part I: Getting Started</button>
+    <aside class="sidebar" aria-label="Documentation index">
 <ul class="nav-list">
-<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Overview &amp; Philosophy</a></li>
-<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Installation &amp; Setup</a></li>
-<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. First Program &amp; CLI Workflow</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part II: Core Fundamentals</button>
-<ul class="nav-list">
-<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Lexical Structure &amp; Style</a></li>
-<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variables, Mutability &amp; Constants</a></li>
-<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Primitives, Strings &amp; Conversions</a></li>
-<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Control Flow &amp; Loops</a></li>
-<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Functions (task) &amp; Explicit call</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part III: Data Modeling &amp; Safety</button>
-<ul class="nav-list">
-<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Collections &amp; Slices</a></li>
+<li><a href="../index.html">00. Manual Index</a></li>
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">02. Installation &amp; Toolchain</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">03. Getting Started &amp; CLI</a></li>
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">04. Syntax &amp; Style</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">05. Variables, mut &amp; const</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitives &amp; Strings</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">07. Control Flow &amp; Loops</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">08. Tasks &amp; call</a></li>
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">09. Collections, Slices &amp; Set</a></li>
 <li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuples &amp; Records</a></li>
-<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Value vs. mut Semantics</a></li>
-<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Error Handling &amp; Optionality</a></li>
-<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Unions &amp; Exhaustive match</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part IV: Architecture &amp; Hybrid OOP</button>
-<ul class="nav-list">
-<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility (pub)</a></li>
-<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. First-Class Functions &amp; Closures</a></li>
-<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (class, interface, dyn)</a></li>
-</ul></div>
-<div class="nav-part">
-<button class="nav-part-btn" type="button" aria-expanded="true">Part V: Ecosystem &amp; Reference</button>
-<ul class="nav-list">
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutability &amp; Memory</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Errors, Option &amp; defer</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Enums &amp; match</a></li>
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Functions as Values</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP</a></li>
 <li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></li>
-<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library Reference</a></li>
-<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web Development (chs-fwww)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints Reference</a></li>
-<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html" class="active" aria-current="page">21. C99 Lowering &amp; Performance</a></li>
-<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. 1-Page Cheat Sheet</a></li>
-<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Rosetta Stone (Py / C / Go)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Formal Grammar (EBNF)</a></li>
-<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Style Guide, Migration &amp; Changelog</a></li>
-</ul></div>
-</aside>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html" class="active" aria-current="page">21. C99 Lowering &amp; Internals</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22. 1-Page Cheat Sheet</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Rosetta Stone</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Formal Grammar (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migration &amp; Changelog</a></li>
+</ul></aside>
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">Part V: Ecosystem &amp; Reference</div>
+        <div class="breadcrumb">Chant Reference Manual</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>21. C99 Lowering &amp; Performance Model</h1>
-<p class="lead">Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200&ndash;500 KB), predictable stack usage, and aggressive C compiler optimization.</p>
+        <h1>21. C99 Lowering &amp; Internals</h1>
+<p class="lead">Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200&ndash;500 KB), deterministic stack usage, and aggressive C compiler optimization.</p>
 
 <h2 id="construct-to-c99-translation-table">Construct-to-C99 Translation Table</h2>
 <div class="table-wrap">
@@ -114,26 +93,110 @@
   </table>
 </div>
 
+<h2 id="memory-layout-architecture-diagrams">Memory Layout Architecture Diagrams</h2>
+<p>The four diagrams below summarize how Chant maps value DTOs, growable lists, inheritance, algebraic enums, and dynamic dispatch directly to standard C99 layouts.</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Stack vs Heap allocation in Chant">
+    <rect x="16" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="28" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">C99 Stack Frame (O(1) Scope)</text>
+    <rect x="28" y="50" width="276" height="32" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="38" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12">record Item { ptr name; double stock; }</text>
+    <rect x="28" y="90" width="276" height="32" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="38" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="12">Option&lt;NUMBER&gt; { bool is_some; double val; }</text>
+    <rect x="28" y="130" width="276" height="28" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="38" y="149" fill="var(--ink)" font-family="var(--fm)" font-size="12">LIST&lt;TEXT&gt; *items (stack ptr) ───────┐</text>
+    <rect x="364" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="376" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Arena / Heap Backing Buffer</text>
+    <rect x="376" y="56" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="386" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="12">ChantTextList { len, cap, char **data }</text>
+    <text x="386" y="91" fill="var(--im)" font-family="var(--fm)" font-size="11">Growable backing storage</text>
+    <rect x="376" y="112" width="276" height="42" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="386" y="130" fill="var(--ink)" font-family="var(--fm)" font-size="12">SLICE { ptr, len } -&gt; borrows view</text>
+    <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Zero extra heap copies</text>
+    <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
+  </svg>
+  <figcaption>Figure 21.1 &mdash; Stack-resident values (<code>record</code>, tuple, <code>Option</code>) vs. heap/arena-backed <code>LIST</code> and zero-copy <code>SLICE</code>.</figcaption>
+</figure>
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="C99 _base struct layout">
+    <rect x="16" y="14" width="628" height="126" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="30" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">struct ChildModel (Single Inheritance _base Layout)</text>
+    <rect x="30" y="48" width="290" height="76" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="42" y="70" fill="var(--ac)" font-family="var(--fm)" font-size="12" font-weight="700">ParentModel _base (offset 0)</text>
+    <text x="42" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">double id;</text>
+    <text x="42" y="108" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *created_at;</text>
+    <rect x="334" y="48" width="294" height="76" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="346" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">ChildModel Fields (appended)</text>
+    <text x="346" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *email;</text>
+    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child aligns at offset 0</text>
+  </svg>
+  <figcaption>Figure 21.2 &mdash; C99 single inheritance embeds <code>Parent _base</code> at offset 0 for zero-cost upcasting.</figcaption>
+</figure>
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tagged union C99 struct layout">
+    <rect x="16" y="16" width="628" height="122" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="30" y="38" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">typedef struct chant_enum_HttpEvent (Tagged Union)</text>
+    <rect x="30" y="52" width="160" height="68" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="42" y="76" fill="var(--ac)" font-family="var(--fm)" font-size="12" font-weight="700">int tag</text>
+    <text x="42" y="96" fill="var(--im)" font-family="var(--fm)" font-size="11">0 = Redirect</text>
+    <text x="42" y="111" fill="var(--im)" font-family="var(--fm)" font-size="11">1 = Body</text>
+    <rect x="206" y="52" width="424" height="68" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="220" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">union { ... } data</text>
+    <text x="220" y="94" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *url; double code; } Redirect;</text>
+    <text x="220" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *mime; double len; } Body;</text>
+  </svg>
+  <figcaption>Figure 21.3 &mdash; Tagged <code>enum</code> memory layout: inline discriminant <code>tag</code> paired with an overlaid <code>union</code>.</figcaption>
+</figure>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 175" width="680" height="175" role="img" aria-label="dyn fat pointer and vtable layout">
+    <rect x="16" y="14" width="300" height="146" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="28" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Static Dispatch (Concrete Class)</text>
+    <rect x="28" y="52" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="38" y="72" fill="var(--ink)" font-family="var(--fm)" font-size="11">call file_log.write("ok")</text>
+    <text x="38" y="88" fill="var(--im)" font-family="var(--fm)" font-size="11">-&gt; chant_FileLogger_write(&amp;file_log, "ok")</text>
+    <text x="28" y="122" fill="var(--im)" font-family="var(--fs)" font-size="12">Direct C call, zero indirection, inlinable.</text>
+    <rect x="336" y="14" width="328" height="146" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="348" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Explicit dyn Logger Fat Pointer (16 B)</text>
+    <rect x="348" y="50" width="144" height="42" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="358" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="11">void *data ───┐</text>
+    <rect x="500" y="50" width="152" height="42" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="510" y="74" fill="var(--ac)" font-family="var(--fm)" font-size="11">VTable *vtable ─┐</text>
+    <rect x="348" y="108" width="144" height="40" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="358" y="132" fill="var(--ink)" font-family="var(--fm)" font-size="11">FileLogger state</text>
+    <rect x="500" y="108" width="152" height="40" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="510" y="126" fill="var(--ink)" font-family="var(--fm)" font-size="11">.write = &amp;fn_write</text>
+    <text x="510" y="141" fill="var(--im)" font-family="var(--fm)" font-size="10">static const vtable</text>
+    <line x1="420" y1="92" x2="420" y2="108" stroke="var(--ac)"/>
+    <line x1="576" y1="92" x2="576" y2="108" stroke="var(--ac)"/>
+  </svg>
+  <figcaption>Figure 21.4 &mdash; Static dispatch vs. <code>dyn &lt;Interface&gt;</code> fat pointer (<code>void *data</code> + static <code>VTable *vtable</code>).</figcaption>
+</figure>
+
 <h2 id="arena-discipline-binary-size-engineering">Arena Discipline &amp; Binary Size Engineering</h2>
 <p>Chant's runtime bypasses heavy <code>stdio</code> initialization and relies on POSIX <code>mmap</code> / Win32 <code>VirtualAlloc</code> pages for demand-paged arena allocation. Read-only loops without outer mutations automatically emit <code>chant_arena_mark()</code> and <code>chant_arena_reset()</code> per iteration so long-running daemons maintain flat RSS.</p>
 <ul>
   <li><strong>Release builds (<code>--release</code>):</strong> Enable <code>-O3 -flto -ffunction-sections -fdata-sections -Wl,--gc-sections</code> and remove all <code>test</code> / <code>bench</code> blocks plus debug checked-math traps.</li>
   <li><strong>Static minimal binaries (<code>--size --strip --musl</code>):</strong> Optimize for minimal ELF footprint with musl libc when installed.</li>
-  <li><strong>Inspection:</strong> Pass <code>--emit-c &lt;out.c&gt;</code> to audit the generated C99 output line by line with <code>#line</code> directives preserved.</li>
+  <li><strong>Inspection:</strong> Pass <code>--emit-c &lt;file.chs&gt;</code> to audit generated C99 output line by line with <code>#line</code> directives preserved.</li>
 </ul>
         <!-- CHANT_ARTICLE_END -->
-        <nav class="pager" aria-label="Chapter navigation">
-          <a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">&larr; Previous: 20. Diagnostics &amp; Lints Reference</a>
-          <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Next: 22a. 1-Page Cheat Sheet &rarr;</a>
+        <nav class="pager" aria-label="Section navigation">
+          <a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">&larr; Prev: 20. Diagnostics &amp; Lints</a>
+          <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Next: 22. 1-Page Cheat Sheet &rarr;</a>
         </nav>
         <footer class="site-footer">
           <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
-          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">Edit this page on GitHub</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">Edit on GitHub</a></span>
         </footer>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
 <li class="toc-h2"><a href="#construct-to-c99-translation-table">Construct-to-C99 Translation Table</a></li>
+<li class="toc-h2"><a href="#memory-layout-architecture-diagrams">Memory Layout Architecture Diagrams</a></li>
 <li class="toc-h2"><a href="#arena-discipline-binary-size-engineering">Arena Discipline &amp; Binary Size Engineering</a></li>
 </ul></aside>
   </div>

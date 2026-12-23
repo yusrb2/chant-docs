@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Static documentation normalizer, indexer, sitemap generator, and link/anchor checker."""
+"""Static documentation normalizer, flat indexer, sitemap generator, and validator."""
 
 from html import escape, unescape
 from html.parser import HTMLParser
@@ -20,71 +20,33 @@ THEME_INIT_JS = (
     'document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>'
 )
 
-CURRICULUM = [
-    (
-        "Part I: Getting Started",
-        "Bagian I: Memulai",
-        [
-            ("part-1-getting-started/01-overview-and-philosophy.html", "1. Overview & Philosophy", "1. Ikhtisar & Filosofi"),
-            ("part-1-getting-started/02-installation-and-setup.html", "2. Installation & Setup", "2. Instalasi & Pengaturan"),
-            ("part-1-getting-started/03-first-program-and-cli.html", "3. First Program & CLI Workflow", "3. Program Pertama & Alur CLI"),
-        ],
-    ),
-    (
-        "Part II: Core Fundamentals",
-        "Bagian II: Dasar Bahasa",
-        [
-            ("part-2-fundamentals/04-lexical-structure-and-style.html", "4. Lexical Structure & Style", "4. Struktur Leksikal & Gaya"),
-            ("part-2-fundamentals/05-variables-mutability-constants.html", "5. Variables, Mutability & Constants", "5. Variabel, Mutabilitas & Konstanta"),
-            ("part-2-fundamentals/06-primitives-strings-conversions.html", "6. Primitives, Strings & Conversions", "6. Tipe Primitif, String & Konversi"),
-            ("part-2-fundamentals/07-control-flow-and-loops.html", "7. Control Flow & Loops", "7. Alur Kontrol & Perulangan"),
-            ("part-2-fundamentals/08-functions-and-explicit-calls.html", "8. Functions (task) & Explicit call", "8. Fungsi (task) & Pemanggilan call"),
-        ],
-    ),
-    (
-        "Part III: Data Modeling & Safety",
-        "Bagian III: Pemodelan Data & Keamanan",
-        [
-            ("part-3-data-modeling/09-collections-and-slices.html", "9. Collections & Slices", "9. Koleksi & Slice"),
-            ("part-3-data-modeling/10-tuples-and-records.html", "10. Tuples & Records", "10. Tuple & Record"),
-            ("part-3-data-modeling/11-value-vs-mut-semantics.html", "11. Value vs. mut Semantics", "11. Semantik Nilai vs. mut"),
-            ("part-3-data-modeling/12-error-handling-and-optionality.html", "12. Error Handling & Optionality", "12. Penanganan Error & Opsionalitas"),
-            ("part-3-data-modeling/13-tagged-unions-and-match.html", "13. Tagged Unions & Exhaustive match", "13. Tagged Union & Exhaustive match"),
-        ],
-    ),
-    (
-        "Part IV: Architecture & Hybrid OOP",
-        "Bagian IV: Arsitektur & OOP Hibrida",
-        [
-            ("part-4-architecture-and-oop/14-modules-and-visibility.html", "14. Modules & Visibility (pub)", "14. Modul & Visibilitas (pub)"),
-            ("part-4-architecture-and-oop/15-closures-and-first-class-fn.html", "15. First-Class Functions & Closures", "15. Fungsi First-Class & Closure"),
-            ("part-4-architecture-and-oop/16-hybrid-oop.html", "16. Hybrid OOP (class, interface, dyn)", "16. OOP Hibrida (class, interface, dyn)"),
-        ],
-    ),
-    (
-        "Part V: Ecosystem & Reference",
-        "Bagian V: Ekosistem & Referensi",
-        [
-            ("part-5-ecosystem-and-reference/17-testing-and-verification.html", "17. Testing & Verification", "17. Pengujian & Verifikasi"),
-            ("part-5-ecosystem-and-reference/18-standard-library-reference.html", "18. Standard Library Reference", "18. Referensi Pustaka Standar"),
-            ("part-5-ecosystem-and-reference/19-web-development-chs-fwww.html", "19. Web Development (chs-fwww)", "19. Pengembangan Web (chs-fwww)"),
-            ("part-5-ecosystem-and-reference/20-diagnostics-and-lints.html", "20. Diagnostics & Lints Reference", "20. Referensi Diagnostik & Lint"),
-            ("part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html", "21. C99 Lowering & Performance", "21. Lowering C99 & Performa"),
-            ("part-5-ecosystem-and-reference/22-cheat-sheet.html", "22a. 1-Page Cheat Sheet", "22a. Lembar Contekan 1 Halaman"),
-            ("part-5-ecosystem-and-reference/23-rosetta-stone.html", "22b. Rosetta Stone (Py / C / Go)", "22b. Batu Rosetta (Py / C / Go)"),
-            ("part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html", "22c. Formal Grammar (EBNF)", "22c. Tata Bahasa Formal (EBNF)"),
-            ("part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html", "22d. Style Guide, Migration & Changelog", "22d. Panduan Gaya, Migrasi & Riwayat"),
-        ],
-    ),
+DOCS = [
+    ("part-1-getting-started/01-overview-and-philosophy.html", "01. Overview & Philosophy", "01. Ikhtisar & Filosofi"),
+    ("part-1-getting-started/02-installation-and-setup.html", "02. Installation & Toolchain", "02. Instalasi & Toolchain"),
+    ("part-1-getting-started/03-first-program-and-cli.html", "03. Getting Started & CLI", "03. Memulai & CLI"),
+    ("part-2-fundamentals/04-lexical-structure-and-style.html", "04. Syntax & Style", "04. Sintaks & Gaya"),
+    ("part-2-fundamentals/05-variables-mutability-constants.html", "05. Variables, mut & const", "05. Variabel, mut & const"),
+    ("part-2-fundamentals/06-primitives-strings-conversions.html", "06. Primitives & Strings", "06. Primitif & String"),
+    ("part-2-fundamentals/07-control-flow-and-loops.html", "07. Control Flow & Loops", "07. Alur Kontrol & Loop"),
+    ("part-2-fundamentals/08-functions-and-explicit-calls.html", "08. Tasks & call", "08. Task & call"),
+    ("part-3-data-modeling/09-collections-and-slices.html", "09. Collections, Slices & Set", "09. Koleksi, Slice & Set"),
+    ("part-3-data-modeling/10-tuples-and-records.html", "10. Tuples & Records", "10. Tuple & Record"),
+    ("part-3-data-modeling/11-value-vs-mut-semantics.html", "11. Mutability & Memory", "11. Mutabilitas & Memori"),
+    ("part-3-data-modeling/12-error-handling-and-optionality.html", "12. Errors, Option & defer", "12. Error, Option & defer"),
+    ("part-3-data-modeling/13-tagged-unions-and-match.html", "13. Enums & match", "13. Enum & match"),
+    ("part-4-architecture-and-oop/14-modules-and-visibility.html", "14. Modules & Visibility", "14. Modul & Visibilitas"),
+    ("part-4-architecture-and-oop/15-closures-and-first-class-fn.html", "15. Functions as Values", "15. Fungsi sebagai Nilai"),
+    ("part-4-architecture-and-oop/16-hybrid-oop.html", "16. Hybrid OOP", "16. OOP Hibrida"),
+    ("part-5-ecosystem-and-reference/17-testing-and-verification.html", "17. Testing & Verification", "17. Pengujian & Verifikasi"),
+    ("part-5-ecosystem-and-reference/18-standard-library-reference.html", "18. Standard Library", "18. Pustaka Standar"),
+    ("part-5-ecosystem-and-reference/19-web-development-chs-fwww.html", "19. Web (chs-fwww)", "19. Web (chs-fwww)"),
+    ("part-5-ecosystem-and-reference/20-diagnostics-and-lints.html", "20. Diagnostics & Lints", "20. Diagnostik & Lint"),
+    ("part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html", "21. C99 Lowering & Internals", "21. Lowering C99 & Internal"),
+    ("part-5-ecosystem-and-reference/22-cheat-sheet.html", "22. 1-Page Cheat Sheet", "22. Lembar Contekan"),
+    ("part-5-ecosystem-and-reference/23-rosetta-stone.html", "23. Rosetta Stone", "23. Batu Rosetta"),
+    ("part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html", "24. Formal Grammar (EBNF)", "24. Tata Bahasa EBNF"),
+    ("part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html", "25. Migration & Changelog", "25. Migrasi & Riwayat"),
 ]
-
-
-def flat_chapters() -> list[tuple[str, str, str, str, str]]:
-    out = []
-    for part_en, part_id, items in CURRICULUM:
-        for rel, title_en, title_id in items:
-            out.append((rel, part_en, part_id, title_en, title_id))
-    return out
 
 
 class HtmlInspector(HTMLParser):
@@ -96,10 +58,7 @@ class HtmlInspector(HTMLParser):
         self._cur_h: int | None = None
         self._cur_id: str = ""
         self._h_buf: list[str] = []
-        self._in_title = False
-        self.title_buf: list[str] = []
         self._in_article = False
-        self.text_buf: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         amap = dict(attrs)
@@ -107,8 +66,6 @@ class HtmlInspector(HTMLParser):
             self.ids.add(amap["id"])
         if tag == "a" and amap.get("href"):
             self.links.append(amap["href"])
-        if tag == "title":
-            self._in_title = True
         if tag == "article":
             self._in_article = True
         if self._in_article and tag in ("h2", "h3"):
@@ -117,8 +74,6 @@ class HtmlInspector(HTMLParser):
             self._h_buf = []
 
     def handle_endtag(self, tag: str) -> None:
-        if tag == "title":
-            self._in_title = False
         if tag == "article":
             self._in_article = False
         if self._cur_h is not None and tag == f"h{self._cur_h}":
@@ -127,17 +82,12 @@ class HtmlInspector(HTMLParser):
             self._cur_h = None
 
     def handle_data(self, data: str) -> None:
-        if self._in_title:
-            self.title_buf.append(data)
         if self._cur_h is not None:
             self._h_buf.append(data)
-        if self._in_article:
-            self.text_buf.append(data)
 
 
 def slugify(text: str) -> str:
-    s = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
-    return s or "section"
+    return re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-") or "section"
 
 
 def ensure_heading_ids(article_html: str) -> tuple[str, list[tuple[int, str, str]]]:
@@ -159,19 +109,16 @@ def ensure_heading_ids(article_html: str) -> tuple[str, list[tuple[int, str, str
             k += 1
         used.add(hid)
         headings.append((lvl, hid, plain))
-        if id_m:
-            return m.group(0)
-        return f'<h{lvl}{attrs} id="{hid}">{inner}</h{lvl}>'
+        return m.group(0) if id_m else f'<h{lvl}{attrs} id="{hid}">{inner}</h{lvl}>'
 
     updated = re.sub(r"<h([23])([^>]*)>(.*?)</h\1>", repl, article_html, flags=re.DOTALL)
     return updated, headings
 
 
-def render_chapter_page(
+def render_page(
     lang: str,
     rel: str,
     title: str,
-    part_label: str,
     description: str,
     article_html: str,
     prev_item: tuple[str, str] | None,
@@ -189,27 +136,21 @@ def render_chapter_page(
     desc_esc = escape(description, quote=True)
     title_esc = escape(page_title, quote=True)
 
-    # Sidebar
-    sb_lines = ['<aside class="sidebar" aria-label="Curriculum navigation">']
-    sb_lines.append('<div class="nav-part"><ul class="nav-list">')
-    overview_lbl = "Documentation Home" if lang == "en" else "Beranda Dokumentasi"
+    # Flat, uncluttered sidebar navigation (no Part I-V groupings)
+    overview_lbl = "00. Manual Index" if lang == "en" else "00. Indeks Manual"
     ov_cls = ' class="active" aria-current="page"' if rel == "index.html" else ""
-    sb_lines.append(f'<li><a href="{cur_pfx}index.html"{ov_cls}>{escape(overview_lbl)}</a></li>')
-    sb_lines.append("</ul></div>")
-    for part_en, part_id, items in CURRICULUM:
-        p_lbl = part_en if lang == "en" else part_id
-        sb_lines.append('<div class="nav-part">')
-        sb_lines.append(f'<button class="nav-part-btn" type="button" aria-expanded="true">{escape(p_lbl)}</button>')
-        sb_lines.append('<ul class="nav-list">')
-        for item_rel, t_en, t_id in items:
-            t_lbl = t_en if lang == "en" else t_id
-            cls = ' class="active" aria-current="page"' if item_rel == rel else ""
-            sb_lines.append(f'<li><a href="{cur_pfx}{item_rel}"{cls}>{escape(t_lbl)}</a></li>')
-        sb_lines.append("</ul></div>")
-    sb_lines.append("</aside>")
+    sb_lines = [
+        '<aside class="sidebar" aria-label="Documentation index">',
+        '<ul class="nav-list">',
+        f'<li><a href="{cur_pfx}index.html"{ov_cls}>{escape(overview_lbl)}</a></li>',
+    ]
+    for item_rel, t_en, t_id in DOCS:
+        t_lbl = t_en if lang == "en" else t_id
+        cls = ' class="active" aria-current="page"' if item_rel == rel else ""
+        sb_lines.append(f'<li><a href="{cur_pfx}{item_rel}"{cls}>{escape(t_lbl)}</a></li>')
+    sb_lines.append("</ul></aside>")
     sidebar_html = "\n".join(sb_lines)
 
-    # TOC
     toc_title = "On This Page" if lang == "en" else "Di Halaman Ini"
     if headings:
         toc_items = "\n".join(
@@ -220,25 +161,17 @@ def render_chapter_page(
     else:
         toc_html = f'<aside class="toc" aria-label="{toc_title}"></aside>'
 
-    # Pager
-    prev_lbl = "Previous" if lang == "en" else "Sebelumnya"
+    prev_lbl = "Prev" if lang == "en" else "Sebelumnya"
     next_lbl = "Next" if lang == "en" else "Berikutnya"
-    prev_html = (
-        f'<a href="{cur_pfx}{prev_item[0]}">&larr; {prev_lbl}: {escape(prev_item[1])}</a>'
-        if prev_item
-        else "<span></span>"
-    )
-    next_html = (
-        f'<a href="{cur_pfx}{next_item[0]}">{next_lbl}: {escape(next_item[1])} &rarr;</a>'
-        if next_item
-        else "<span></span>"
-    )
+    prev_html = f'<a href="{cur_pfx}{prev_item[0]}">&larr; {prev_lbl}: {escape(prev_item[1])}</a>' if prev_item else "<span></span>"
+    next_html = f'<a href="{cur_pfx}{next_item[0]}">{next_lbl}: {escape(next_item[1])} &rarr;</a>' if next_item else "<span></span>"
 
-    guide_lbl = "Guide" if lang == "en" else "Panduan"
-    ref_lbl = "Reference" if lang == "en" else "Referensi"
+    guide_lbl = "Manual" if lang == "en" else "Manual"
     stdlib_lbl = "Stdlib" if lang == "en" else "Pustaka"
+    ref_lbl = "Cheat Sheet" if lang == "en" else "Contekan"
     search_ph = "Search ( / )" if lang == "en" else "Cari ( / )"
-    edit_lbl = "Edit this page on GitHub" if lang == "en" else "Sunting halaman ini di GitHub"
+    edit_lbl = "Edit on GitHub" if lang == "en" else "Sunting di GitHub"
+    crumb = "Chant Reference Manual" if lang == "en" else "Manual Referensi Chant"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-root="{root_pfx}">
@@ -261,10 +194,10 @@ def render_chapter_page(
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="{cur_pfx}index.html">
-        <img src="{root_pfx}assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">{VERSION}</span>
+      <span class="ver-note">{VERSION}</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
@@ -285,11 +218,11 @@ def render_chapter_page(
     {sidebar_html}
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">{escape(part_label)}</div>
+        <div class="breadcrumb">{crumb}</div>
         <!-- CHANT_ARTICLE_START -->
         {article_html.strip()}
         <!-- CHANT_ARTICLE_END -->
-        <nav class="pager" aria-label="Chapter navigation">
+        <nav class="pager" aria-label="Section navigation">
           {prev_html}
           {next_html}
         </nav>
@@ -308,7 +241,6 @@ def render_chapter_page(
 
 
 def rebuild_all() -> None:
-    chapters = flat_chapters()
     search_entries = []
     sitemap_urls = [
         f"{BASE_URL}/index.html",
@@ -320,57 +252,36 @@ def rebuild_all() -> None:
         idx_p = ROOT / lang / "index.html"
         if idx_p.exists():
             raw = idx_p.read_text(encoding="utf-8")
-            m = re.search(
-                r"<!-- CHANT_ARTICLE_START -->(.*?)<!-- CHANT_ARTICLE_END -->",
-                raw,
-                re.DOTALL,
-            )
+            m = re.search(r"<!-- CHANT_ARTICLE_START -->(.*?)<!-- CHANT_ARTICLE_END -->", raw, re.DOTALL)
             if m:
                 art = m.group(1).strip()
-                t = "Chant Documentation Overview" if lang == "en" else "Ikhtisar Dokumentasi Chant"
-                p_lbl = "Documentation" if lang == "en" else "Dokumentasi"
+                t = "Chant Reference Manual" if lang == "en" else "Manual Referensi Chant"
                 d = (
-                    "Complete sequential manual for the Chant programming language (Parts I-V)."
+                    "Complete reference manual for the Chant (.chs) programming language."
                     if lang == "en"
-                    else "Manual berurutan lengkap untuk bahasa pemrograman Chant (Bagian I-V)."
+                    else "Manual referensi lengkap untuk bahasa pemrograman Chant (.chs)."
                 )
-                first_ch = (chapters[0][0], chapters[0][3] if lang == "en" else chapters[0][4])
-                idx_p.write_text(
-                    render_chapter_page(lang, "index.html", t, p_lbl, d, art, None, first_ch),
-                    encoding="utf-8",
-                )
-        for idx, (rel, part_en, part_id, title_en, title_id) in enumerate(chapters):
+                first_ch = (DOCS[0][0], DOCS[0][1] if lang == "en" else DOCS[0][2])
+                idx_p.write_text(render_page(lang, "index.html", t, d, art, None, first_ch), encoding="utf-8")
+
+        for idx, (rel, title_en, title_id) in enumerate(DOCS):
             p = ROOT / lang / rel
             if not p.exists():
                 continue
             raw = p.read_text(encoding="utf-8")
-            m = re.search(
-                r"<!-- CHANT_ARTICLE_START -->(.*?)<!-- CHANT_ARTICLE_END -->",
-                raw,
-                re.DOTALL,
-            )
+            m = re.search(r"<!-- CHANT_ARTICLE_START -->(.*?)<!-- CHANT_ARTICLE_END -->", raw, re.DOTALL)
             if not m:
                 continue
             article_html = m.group(1).strip()
-            part_lbl = part_en if lang == "en" else part_id
             title = title_en if lang == "en" else title_id
-            # Extract lead or first paragraph for description
             lead_m = re.search(r'<p class="lead">(.*?)</p>', article_html, re.DOTALL)
             p_m = lead_m or re.search(r"<p>(.*?)</p>", article_html, re.DOTALL)
             desc = re.sub(r"<[^>]+>", "", unescape(p_m.group(1))) if p_m else title
             desc = re.sub(r"\s+", " ", desc).strip()[:160]
 
-            prev_item = (
-                (chapters[idx - 1][0], chapters[idx - 1][3] if lang == "en" else chapters[idx - 1][4])
-                if idx > 0
-                else None
-            )
-            next_item = (
-                (chapters[idx + 1][0], chapters[idx + 1][3] if lang == "en" else chapters[idx + 1][4])
-                if idx + 1 < len(chapters)
-                else None
-            )
-            rendered = render_chapter_page(lang, rel, title, part_lbl, desc, article_html, prev_item, next_item)
+            prev_item = (DOCS[idx - 1][0], DOCS[idx - 1][1] if lang == "en" else DOCS[idx - 1][2]) if idx > 0 else None
+            next_item = (DOCS[idx + 1][0], DOCS[idx + 1][1] if lang == "en" else DOCS[idx + 1][2]) if idx + 1 < len(DOCS) else None
+            rendered = render_page(lang, rel, title, desc, article_html, prev_item, next_item)
             p.write_text(rendered, encoding="utf-8")
 
             insp = HtmlInspector()
@@ -380,7 +291,7 @@ def rebuild_all() -> None:
                 "lang": lang,
                 "url": f"{lang}/{rel}",
                 "title": title,
-                "part": part_lbl,
+                "part": "Chant Manual" if lang == "en" else "Manual Chant",
                 "headings": headings_str,
                 "summary": desc,
             })
@@ -396,7 +307,7 @@ def rebuild_all() -> None:
         sm_lines.append(f"  <url><loc>{escape(u)}</loc></url>")
     sm_lines.append("</urlset>\n")
     (ROOT / "sitemap.xml").write_text("\n".join(sm_lines), encoding="utf-8")
-    print(f"Built {len(search_entries)} chapter search entries and {len(sitemap_urls)} sitemap URLs.")
+    print(f"Built {len(search_entries)} search entries and {len(sitemap_urls)} sitemap URLs.")
 
 
 def check_site() -> int:
@@ -447,7 +358,6 @@ def check_site() -> int:
             elif frag and frag not in page_ids.get(target, set()):
                 errors.append(f"Broken target anchor in {f.relative_to(ROOT)}: {href}")
 
-    # Mirror check EN <-> ID
     en_rels = {p.relative_to(ROOT / "en") for p in (ROOT / "en").rglob("*.html")}
     id_rels = {p.relative_to(ROOT / "id") for p in (ROOT / "id").rglob("*.html")}
     for missing in sorted(en_rels - id_rels):
@@ -455,7 +365,6 @@ def check_site() -> int:
     for missing in sorted(id_rels - en_rels):
         errors.append(f"Missing English mirror: en/{missing}")
 
-    # Validate search-index.json
     try:
         idx_data = json.loads((ROOT / "search-index.json").read_text(encoding="utf-8"))
         for entry in idx_data:
@@ -465,7 +374,6 @@ def check_site() -> int:
     except Exception as exc:
         errors.append(f"Invalid search-index.json: {exc}")
 
-    # Validate sitemap.xml
     try:
         ET.parse(ROOT / "sitemap.xml")
     except Exception as exc:
@@ -477,7 +385,7 @@ def check_site() -> int:
             print(f"  - {e}")
         return 1
 
-    print(f"Site check OK: {len(html_files)} HTML pages, {len(en_rels)} mirrored chapters, 0 broken links/anchors.")
+    print(f"Site check OK: {len(html_files)} HTML pages, {len(en_rels)} mirrored pages, 0 broken links/anchors.")
     return 0
 
 

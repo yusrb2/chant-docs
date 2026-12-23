@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en" data-root="./">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -9,17 +10,18 @@
   <meta property="og:description" content="Search Chant documentation or browse the curriculum.">
   <meta property="og:type" content="website">
   <link rel="icon" type="image/svg+xml" href="./assets/chs-icon.svg">
-  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <script>(function () { try { var t = localStorage.getItem("chant-docs-theme"); if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches)) document.documentElement.setAttribute("data-theme", "dark"); } catch (_) { } })();</script>
   <link rel="stylesheet" href="./assets/chant.css">
 </head>
+
 <body>
   <header class="site-header">
     <div class="header-left">
       <a class="brand-link" href="./index.html">
-        <img src="./assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
-      <span class="ver-badge">v1.1.0</span>
+      <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
@@ -35,18 +37,22 @@
     <p class="lead">The URL you requested does not match any page in this documentation release.</p>
 
     <div class="search-wrap" style="margin:1.25rem 0;">
-      <input id="search-404" class="search-input" style="width:100%;padding:0.55rem 0.75rem;" type="search" placeholder="Search chapters, stdlib symbols, or error codes (E001, mut, dyn)..." aria-label="Search documentation">
-      <div id="results-404" class="search-results" style="position:static;width:100%;margin-top:0.4rem;" role="listbox"></div>
+      <input id="search-404" class="search-input" style="width:100%;padding:0.55rem 0.75rem;" type="search"
+        placeholder="Search chapters, stdlib symbols, or error codes (E001, mut, dyn)..."
+        aria-label="Search documentation">
+      <div id="results-404" class="search-results" style="position:static;width:100%;margin-top:0.4rem;" role="listbox">
+      </div>
     </div>
 
     <h2>Quick Links</h2>
     <ul>
-      <li><a href="./en/index.html">English Curriculum Overview (Parts I&ndash;V)</a></li>
-      <li><a href="./id/index.html">Bahasa Indonesia &mdash; Ikhtisar Kurikulum (Bagian I&ndash;V)</a></li>
-      <li><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">Chapter 1: Overview &amp; Philosophy</a></li>
-      <li><a href="./en/part-5-ecosystem-and-reference/18-standard-library-reference.html">Chapter 18: Standard Library Reference</a></li>
-      <li><a href="./en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">Chapter 20: Diagnostics &amp; Lints Reference</a></li>
-      <li><a href="./en/part-5-ecosystem-and-reference/22-cheat-sheet.html">1-Page Cheat Sheet</a></li>
+      <li><a href="./en/index.html">English Reference Manual</a></li>
+      <li><a href="./id/index.html">Bahasa Indonesia &mdash; Manual Referensi</a></li>
+      <li><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library</a></li>
+      <li><a href="./en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints</a>
+      </li>
+      <li><a href="./en/part-5-ecosystem-and-reference/22-cheat-sheet.html">22. 1-Page Cheat Sheet</a></li>
     </ul>
 
     <footer class="site-footer">
@@ -55,4 +61,5 @@
   </main>
   <script src="./assets/chant.js" defer></script>
 </body>
+
 </html>
