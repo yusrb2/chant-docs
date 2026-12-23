@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15. Fungsi First-Class &amp; Closure — Chant Documentation</title>
+  <meta name="description" content="Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -&gt; RetType) yang diturunkan secara transparan ke funct">
+  <meta property="og:title" content="15. Fungsi First-Class &amp; Closure — Chant Documentation">
+  <meta property="og:description" content="Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -&gt; RetType) yang diturunkan secara transparan ke funct">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html" class="active" aria-current="page">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian IV: Arsitektur &amp; OOP Hibrida</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>15. Fungsi First-Class &amp; Closure (<code>fn(...)</code>)</h1>
+<p class="lead">Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (<code>fn(ArgTypes) -&gt; RetType</code>) yang diturunkan secara transparan ke function pointer C99.</p>
+
+<h2 id="referensi-task-signature-callback">Referensi Task &amp; Signature Callback</h2>
+<p>Tipe fungsi tanpa tangkapan variabel (<em>non-capturing</em>) diturunkan menjadi pointer fungsi C99 murni tanpa alokasi heap. Callback dikirim sebagai argumen ke router atau fungsi utilitas dan dipanggil eksplisit dengan <code>call handler(req)</code>.</p>
+
+<h2 id="closure-eksplisit-aturan-capture">Closure Eksplisit &amp; Aturan Capture</h2>
+<p>Saat closure menangkap variabel sekitar, compiler membentuk struct konteks <code>{ fn_ptr, env_ctx }</code>. Variabel imutabel disalin secara aman, sedangkan mutasi tetap eksplisit agar masa hidup state tidak melampaui lingkup aman.</p>
+
+<!-- doctest:skip-pending-phase-11 -->
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<pre><code class="language-chant doctest-skip"># Spesifikasi Fase 11: tipe fn first-class &amp; callback
+record Req:
+    path: TEXT
+    role: TEXT
+
+task require_role(expected: TEXT) -&gt; fn(Req) -&gt; FLAG:
+    return fn(r: Req) -&gt; FLAG:
+        return r.role == expected
+
+task dispatch(req: Req, guard: fn(Req) -&gt; FLAG, handler: fn(Req) -&gt; TEXT) -&gt; TEXT:
+    if not (call guard(req)):
+        return "403 Forbidden"
+    return call handler(req)
+
+task admin_home(r: Req) -&gt; TEXT:
+    return "Welcome to [r.path]"
+
+is_admin: call require_role("admin")
+req: Req(path: "/admin", role: "admin")
+show call dispatch(req, is_admin, admin_home)</code></pre></div>
+
+<h2 id="lowering-function-pointer-c99">Lowering Function Pointer C99</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Tipe Chant</th><th>Lowering C99</th><th>Biaya Heap</th></tr></thead>
+    <tbody>
+      <tr><td><code>fn(A) -&gt; B</code> tanpa capture</td><td>Pointer fungsi <code>B (*fn)(A)</code></td><td>0 byte</td></tr>
+      <tr><td>Closure <code>fn(A) -&gt; B</code></td><td><code>struct { B (*fn)(void *env, A); void *env; }</code></td><td>Struct stack (atau arena saat direturn)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-warn">
+  <strong class="callout-title">Catatan Fase Compiler Mendatang</strong>
+  Tipe <code>fn(...)</code> dan closure merupakan spesifikasi Fase 11. Di <code>chant 1.1.0</code> saat ini, gunakan varian <code>enum</code> dengan <code>match</code> lengkap untuk dispatch statis tanpa overhead.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">&larr; Sebelumnya: 14. Modul &amp; Visibilitas (pub)</a>
+          <a href="../part-4-architecture-and-oop/16-hybrid-oop.html">Berikutnya: 16. OOP Hibrida (class, interface, dyn) &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#referensi-task-signature-callback">Referensi Task &amp; Signature Callback</a></li>
+<li class="toc-h2"><a href="#closure-eksplisit-aturan-capture">Closure Eksplisit &amp; Aturan Capture</a></li>
+<li class="toc-h2"><a href="#lowering-function-pointer-c99">Lowering Function Pointer C99</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

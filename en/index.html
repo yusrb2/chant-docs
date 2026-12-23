@@ -1,185 +1,136 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="../">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Overview — Chant Documentation</title>
-  <meta name="description" content="Overview — Chant Documentation">
-  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
-  
-  
-  <link rel="stylesheet" href="../assets/style.css">
+  <title>Chant Documentation Overview — Chant Documentation</title>
+  <meta name="description" content="Complete sequential manual for the Chant programming language (Parts I-V).">
+  <meta property="og:title" content="Chant Documentation Overview — Chant Documentation">
+  <meta property="og:description" content="Complete sequential manual for the Chant programming language (Parts I-V).">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/index.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/index.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-left">
-      <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
       <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <img src="../assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-note">v1.1.0</span>
+      <span class="ver-badge">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="02-language-guide/lexical-structure.html">Guide</a>
-        <a href="08-reference/language-grammar.html">Reference</a>
-        <a href="07-ecosystem/chs-math.html">Library</a>
+        <a href="part-1-getting-started/01-overview-and-philosophy.html">Guide</a>
+        <a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">Stdlib</a>
+        <a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">Reference</a>
       </nav>
-      <div class="header-search">
-        <input id="nav-filter" type="search" placeholder="Filter ( / )" aria-label="Filter navigation">
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
       </div>
-      <div class="lang-switch">
-        <strong>EN</strong> | <a href="../id/index.html">ID</a>
-      </div>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/index.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
     </div>
   </header>
-
-  <div class="layout">
-    <aside class="sidebar" aria-label="Navigation">
-  <div class="nav-group">
-    <div class="nav-group-title">Overview</div>
-    <ul class="nav-list">
-      <li><a href="index.html" class="active">Overview</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">01. Getting Started</div>
-    <ul class="nav-list">
-      <li><a href="01-getting-started/installation.html">Installation</a></li>
-      <li><a href="01-getting-started/first-program.html">First Program</a></li>
-      <li><a href="01-getting-started/project-layout.html">Project Layout</a></li>
-      <li><a href="01-getting-started/editor-and-formatting.html">Editor &amp; Formatting</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">02. Language Guide</div>
-    <ul class="nav-list">
-      <li><a href="02-language-guide/lexical-structure.html">Lexical Structure</a></li>
-      <li><a href="02-language-guide/variables-and-types.html">Variables &amp; Types</a></li>
-      <li><a href="02-language-guide/operators-and-expressions.html">Operators &amp; Expressions</a></li>
-      <li><a href="02-language-guide/control-flow-and-guards.html">Control Flow &amp; Guards</a></li>
-      <li><a href="02-language-guide/functions-and-purity.html">Functions &amp; Purity</a></li>
-      <li><a href="02-language-guide/collections-and-strings.html">Collections &amp; Strings</a></li>
-      <li><a href="02-language-guide/enums-and-pattern-matching.html">Enums &amp; Pattern Matching</a></li>
-      <li><a href="02-language-guide/modules-and-imports.html">Modules &amp; Imports</a></li>
-      <li><a href="02-language-guide/from-oop-to-chant.html">From OOP to Chant</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">03. Error Handling &amp; Safety</div>
-    <ul class="nav-list">
-      <li><a href="03-error-handling-and-safety/explicit-errors.html">Explicit Errors</a></li>
-      <li><a href="03-error-handling-and-safety/purity-and-side-effects.html">Purity &amp; Side Effects</a></li>
-      <li><a href="03-error-handling-and-safety/safe-execution-and-io.html">Safe Execution &amp; I/O</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">04. Tooling &amp; CLI</div>
-    <ul class="nav-list">
-      <li><a href="04-tooling-and-cli/cli-reference.html">CLI Reference</a></li>
-      <li><a href="04-tooling-and-cli/diagnostics-and-strict-mode.html">Diagnostics &amp; Strict Mode</a></li>
-      <li><a href="04-tooling-and-cli/audit-and-inspection.html">Audit &amp; Inspection</a></li>
-      <li><a href="04-tooling-and-cli/incremental-build-cache.html">Incremental Build Cache</a></li>
-      <li><a href="04-tooling-and-cli/package-management.html">Package Management (chant pkg)</a></li>
-      <li><a href="04-tooling-and-cli/testing-and-sanitizers.html">Testing &amp; Sanitizers</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">05. C Interop &amp; Performance</div>
-    <ul class="nav-list">
-      <li><a href="05-c-interop-and-performance/c-ffi-overview.html">C Interop Overview</a></li>
-      <li><a href="05-c-interop-and-performance/zero-copy-slices.html">Zero-Copy Slices</a></li>
-      <li><a href="05-c-interop-and-performance/memory-and-codegen.html">Memory &amp; Codegen</a></li>
-      <li><a href="05-c-interop-and-performance/benchmarking.html">Benchmarking</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">06. Compiler Internals</div>
-    <ul class="nav-list">
-      <li><a href="06-compiler-internals/pipeline-overview.html">Pipeline Overview</a></li>
-      <li><a href="06-compiler-internals/frontend-lexer-parser-ast.html">Frontend: Lexer, Parser &amp; AST</a></li>
-      <li><a href="06-compiler-internals/semantic-checker-and-ir.html">Semantic Checker &amp; IR</a></li>
-      <li><a href="06-compiler-internals/c-backend-codegen.html">C Backend Codegen</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">07. Ecosystem</div>
-    <ul class="nav-list">
-      <li><a href="07-ecosystem/chs-fwww.html">Case Study: chs-fwww</a></li>
-      <li><a href="07-ecosystem/chs-math.html">Case Study: chs-math</a></li>
-      <li><a href="07-ecosystem/cookbook.html">Cookbook: Real Programs</a></li>
-    </ul>
-  </div>
-  <div class="nav-group">
-    <div class="nav-group-title">08. Reference</div>
-    <ul class="nav-list">
-      <li><a href="08-reference/language-grammar.html">Language Grammar (EBNF)</a></li>
-      <li><a href="08-reference/keywords-and-builtins.html">Keywords &amp; Built-ins</a></li>
-      <li><a href="08-reference/diagnostics-catalog.html">Diagnostics Catalog</a></li>
-      <li><a href="08-reference/troubleshooting.html">Troubleshooting</a></li>
-      <li><a href="08-reference/glossary.html">Glossary</a></li>
-    </ul>
-  </div>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="index.html" class="active" aria-current="page">Documentation Home</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part I: Getting Started</button>
+<ul class="nav-list">
+<li><a href="part-1-getting-started/01-overview-and-philosophy.html">1. Overview &amp; Philosophy</a></li>
+<li><a href="part-1-getting-started/02-installation-and-setup.html">2. Installation &amp; Setup</a></li>
+<li><a href="part-1-getting-started/03-first-program-and-cli.html">3. First Program &amp; CLI Workflow</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part II: Core Fundamentals</button>
+<ul class="nav-list">
+<li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">4. Lexical Structure &amp; Style</a></li>
+<li><a href="part-2-fundamentals/05-variables-mutability-constants.html">5. Variables, Mutability &amp; Constants</a></li>
+<li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">6. Primitives, Strings &amp; Conversions</a></li>
+<li><a href="part-2-fundamentals/07-control-flow-and-loops.html">7. Control Flow &amp; Loops</a></li>
+<li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">8. Functions (task) &amp; Explicit call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part III: Data Modeling &amp; Safety</button>
+<ul class="nav-list">
+<li><a href="part-3-data-modeling/09-collections-and-slices.html">9. Collections &amp; Slices</a></li>
+<li><a href="part-3-data-modeling/10-tuples-and-records.html">10. Tuples &amp; Records</a></li>
+<li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Value vs. mut Semantics</a></li>
+<li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Error Handling &amp; Optionality</a></li>
+<li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Unions &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part IV: Architecture &amp; Hybrid OOP</button>
+<ul class="nav-list">
+<li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility (pub)</a></li>
+<li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. First-Class Functions &amp; Closures</a></li>
+<li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part V: Ecosystem &amp; Reference</button>
+<ul class="nav-list">
+<li><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></li>
+<li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library Reference</a></li>
+<li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web Development (chs-fwww)</a></li>
+<li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints Reference</a></li>
+<li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp; Performance</a></li>
+<li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. 1-Page Cheat Sheet</a></li>
+<li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Rosetta Stone (Py / C / Go)</a></li>
+<li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Formal Grammar (EBNF)</a></li>
+<li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Style Guide, Migration &amp; Changelog</a></li>
+</ul></div>
 </aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Documentation</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>Chant Documentation</h1>
+<p class="lead">Chant (<code>.chs</code>) compiles statically checked scripts and modular programs into portable C99 and small native binaries (~200&ndash;500 KB) with explicit control flow and zero runtime VM or garbage collector.</p>
 
-    <main class="doc-main">
-      <article class="doc-content">
-        <div class="breadcrumb">Manual</div>
-        <h1>Chant</h1>
-        <p class="doc-purpose">A small compiled scripting language for CLI tools and lightweight services, compiled to C99 with zero VM or GC overhead.</p>
+<h2 id="curriculum">Sequential Curriculum</h2>
+<p>This manual is structured sequentially from installation to systems modeling and formal references.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Part</th><th>Chapters</th><th>Scope</th></tr></thead>
+    <tbody>
+      <tr><td>Part I</td><td><a href="part-1-getting-started/01-overview-and-philosophy.html">Ch. 1&ndash;3</a></td><td>Philosophy, installation, C99 toolchain, CLI workflow</td></tr>
+      <tr><td>Part II</td><td><a href="part-2-fundamentals/04-lexical-structure-and-style.html">Ch. 4&ndash;8</a></td><td>Lexical rules, variables, types, loops, explicit <code>call</code></td></tr>
+      <tr><td>Part III</td><td><a href="part-3-data-modeling/09-collections-and-slices.html">Ch. 9&ndash;13</a></td><td>Collections, slices, records, value vs. <code>mut</code>, errors, unions</td></tr>
+      <tr><td>Part IV</td><td><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">Ch. 14&ndash;16</a></td><td>Modules, <code>pub</code>, closures, hybrid OOP (<code>class</code>/<code>dyn</code>)</td></tr>
+      <tr><td>Part V</td><td><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">Ch. 17&ndash;22d</a></td><td>Tests, Stdlib, <code>chs-fwww</code>, diagnostics, C99 appendix, grammar</td></tr>
+    </tbody>
+  </table>
+</div>
 
-<p>We built Chant because shell scripts get fragile once they pass a hundred lines, while full systems languages often feel heavy for everyday tooling. Chant keeps scripts flat and readable, checks types and untrusted inputs upfront, and outputs a native binary that links only against <code>libc</code>.</p>
-
-<div class="code-block"><span class="code-lang">chant</span><pre><code>enum Mode:
-    FAST
-    STRICT
-
-# @pure
-task label(m: Mode) -&gt; TEXT:
-    match [m]:
-        Mode.FAST -&gt; return "fast"
-        Mode.STRICT -&gt; return "strict"
-
-arg 1 or "strict" -&gt; [raw]
-mut mode: Mode = Mode.STRICT
-if [raw] == "fast":
-    mode = Mode.FAST
-show "Running in [call label([mode])] mode"</code></pre></div>
-
-<blockquote>
-  <div class="callout-title">Why Chant works this way</div>
-  Variables are immutable unless you write <code>mut</code> (<code>[E002]</code>), nesting stops at 3 levels (<code>[E005]</code>), and anything coming from <code>arg</code>, <code>env</code>, or <code>read</code> is marked <code>[TAINTED]</code> so you cannot accidentally interpolate it into a shell command (<code>[E006]</code>). You pay those checks once at compile time instead of debugging them in production.
-</blockquote>
-
-<h2>Sections</h2>
-<ul>
-  <li><a href="01-getting-started/installation.html">Quick start</a> &mdash; install the compiler, run your first script, and set up <code>chant fmt</code> and LSP.</li>
-  <li><a href="02-language-guide/lexical-structure.html">Language guide</a> &mdash; types (<code>TEXT</code>, <code>NUMBER</code>, <code>SLICE</code>), <code># @pure</code> functions, <code>enum</code>, <code>match</code>, and data-oriented patterns without classes.</li>
-  <li><a href="03-error-handling-and-safety/explicit-errors.html">Error handling &amp; safety</a> &mdash; <code>or</code> guards, purity boundaries, and shell-free <code>exec</code>.</li>
-  <li><a href="07-ecosystem/chs-math.html">Libraries (<code>chs-*</code>)</a> &mdash; <code>chs-math</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, and the <code>chs-fwww</code> web framework.</li>
-  <li><a href="04-tooling-and-cli/cli-reference.html">CLI tooling</a> &mdash; <code>chant check --strict</code>, <code>chant pkg</code>, <code>chant lsp</code>, <code>chant doc</code>, and <code>chant test --sanitize</code>.</li>
-  <li><a href="05-c-interop-and-performance/c-ffi-overview.html">C interop &amp; internals</a> &mdash; <code>ChantSlice</code>, two-tier arenas, <code>ir_opt.rs</code>, and <code>c_backend.rs</code>.</li>
-</ul>
-
-<h2>Release notes &amp; current status</h2>
-<ul>
-  <li><strong>2026-12-18 (v1.1.0)</strong> &mdash; Completed <code>chs-str</code>, <code>chs-json</code>, and <code>chs-fs</code> libraries; added <code>chant pkg</code>, <code>chant lsp</code>, and <code>chant doc --format html</code>.</li>
-  <li><strong>2026-12-17 (v1.0.0)</strong> &mdash; Added <code>enum</code>, exhaustive <code>match</code>, <code># @pure</code> checks (<code>[E014]</code>), and incremental build cache in <code>$XDG_CACHE_HOME/chant</code>.</li>
-  <li><strong>Language freeze</strong> &mdash; No <code>class</code>, <code>extends</code>, or <code>vtable</code>; UFCS method sugar covers data-oriented chaining without runtime overhead.</li>
-</ul>
-
-        <nav class="page-nav" aria-label="Page navigation">
+<div class="callout">
+  <strong class="callout-title">Implementation Status Markers</strong>
+  Code blocks verified against the active <code>chant</code> compiler binary run automatically under <code>scripts/verify-docs.sh</code>. Language features belonging to pending compiler phases are clearly marked <code>[Spec]</code> and skipped deterministically during doctests.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
           <span></span>
-          <a href="01-getting-started/installation.html">Next: Installation &rarr;</a>
+          <a href="part-1-getting-started/01-overview-and-philosophy.html">Next: 1. Overview &amp; Philosophy &rarr;</a>
         </nav>
-        <footer class="site-footer"><span>Chant v1.1.0 Manual &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a> &middot; <a href="../id/index.html">Bahasa Indonesia</a></span><span><a href="https://github.com/yusrb2/chant-lang">chant-lang</a> &middot; <a href="https://github.com/yusrb2/chs-math">chs-math</a> &middot; <a href="https://github.com/yusrb2/chs-str">chs-str</a> &middot; <a href="https://github.com/yusrb2/chs-json">chs-json</a> &middot; <a href="https://github.com/yusrb2/chs-fs">chs-fs</a> &middot; <a href="https://github.com/yusrb2/chs-fwww">chs-fwww</a></span></footer>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/index.html">Edit this page on GitHub</a></span>
+        </footer>
       </article>
     </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#curriculum">Sequential Curriculum</a></li>
+</ul></aside>
   </div>
-
-  <script src="../assets/app.js"></script>
+  <script src="../assets/chant.js" defer></script>
 </body>
 </html>

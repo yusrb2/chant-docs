@@ -1,1 +1,402 @@
-[{"title":"Chant by Example","headings":"Chant by Example 1. Stack-Buffered Output Without stdio 2. Enum Derive, Pure Validation, & Error Propagation 3. Safe UTF-8 Slicing (std/utf8)","snippet":"Overview / 01. Getting Started / Chant by Example Chant by Example Every snippet below is automatically verified by our doc-test runner agai...","url":"en/01-getting-started/chant-by-example.html"},{"title":"Editor & Formatting","headings":"Editor & Formatting Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"01. Getting Started / Editor & Formatting Editor & Formatting Prerequisite: Project Layout Configure editor integrations shipped in editors/...","url":"en/01-getting-started/editor-and-formatting.html"},{"title":"First Program","headings":"First Program Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"01. Getting Started / First Program First Program Prerequisite: Installation Scaffold, type-check, execute, and compile your first standalon...","url":"en/01-getting-started/first-program.html"},{"title":"Installation","headings":"Installation Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"01. Getting Started / Installation Installation Prerequisite: Overview Install the Chant compiler toolchain from source, verify system C com...","url":"en/01-getting-started/installation.html"},{"title":"Project Layout","headings":"Project Layout Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"01. Getting Started / Project Layout Project Layout Prerequisite: First Program Organize multi-file Chant projects using pure library module...","url":"en/01-getting-started/project-layout.html"},{"title":"Collections & Strings","headings":"Collections & Strings Mental Model Specification & Examples Reference Table Performance & Security Implications Multi-Line Raw Strings (\"\"\" ... \"\"\") and Auto-Dedent Common Pitfalls Verification","snippet":"02. Language Guide / Collections & Strings Collections & Strings Prerequisite: Functions & Purity Manipulate LIST and MAP collections, split...","url":"en/02-language-guide/collections-and-strings.html"},{"title":"Control Flow & Guards","headings":"Control Flow & Guards Mental Model Specification & Examples Reference Table Performance & Security Implications repeat while, Ranges, Indexed Loops, and Labels Common Pitfalls Verification","snippet":"02. Language Guide / Control Flow & Guards Control Flow & Guards Prerequisite: Operators & Expressions Write flat, readable control flow usi...","url":"en/02-language-guide/control-flow-and-guards.html"},{"title":"Enums & Pattern Matching","headings":"Enums & Pattern Matching Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Enums & Pattern Matching Enums & Pattern Matching Prerequisite: Collections & Strings Replace magic strings with type-s...","url":"en/02-language-guide/enums-and-pattern-matching.html"},{"title":"From OOP to Chant","headings":"From OOP to Chant Mental Model OOP to Chant Mapping Why Chant Avoids Classes and Vtables Specification & Examples 1. Encapsulation & Method Chaining (Bank Account) 2. Static Polymorphism (Shapes) 3. Composition Over Inheritance (Game Entity) Common Pitfalls Verification","snippet":"02. Language Guide / From OOP to Chant From OOP to Chant Prerequisite: Modules & Imports Translate object-oriented design patterns (encapsul...","url":"en/02-language-guide/from-oop-to-chant.html"},{"title":"Functions & Purity","headings":"Functions & Purity Mental Model Specification & Examples Reference Table Pure Pipe Chains (|>) and Named Arguments Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Functions & Purity Functions & Purity Prerequisite: Control Flow & Guards Define typed tasks with explicit return value...","url":"en/02-language-guide/functions-and-purity.html"},{"title":"Lexical Structure","headings":"Lexical Structure Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Lexical Structure Lexical Structure Prerequisite: Editor & Formatting Understand Chant's zero-copy lexer rules: comment...","url":"en/02-language-guide/lexical-structure.html"},{"title":"Migration Guides (C, Go, PHP/Python)","headings":"Migration Guides (C, Go, PHP/Python) From C From Go From PHP / Python","snippet":"Overview / 02. Language Guide / Migration Guides Migration Guides (C, Go, PHP/Python) Direct concept mappings from C, Go, and PHP/Python int...","url":"en/02-language-guide/migration-guides.html"},{"title":"Modules & Imports","headings":"Modules & Imports Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Modules & Imports Modules & Imports Prerequisite: Enums & Pattern Matching Split Chant applications into reusable modul...","url":"en/02-language-guide/modules-and-imports.html"},{"title":"Operators & Expressions","headings":"Operators & Expressions Mental Model Specification & Examples Reference Table (Lowest to Highest Precedence) Bitwise Operators Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Operators & Expressions Operators & Expressions Prerequisite: Variables & Types Use arithmetic, comparison, string-pred...","url":"en/02-language-guide/operators-and-expressions.html"},{"title":"Variables & Types","headings":"Variables & Types Mental Model Specification & Examples Reference Table Compile-Time const vs Runtime Immutable Bindings Performance & Security Implications Common Pitfalls Verification","snippet":"02. Language Guide / Variables & Types Variables & Types Prerequisite: Lexical Structure Declare immutable and mutable bindings using Chant'...","url":"en/02-language-guide/variables-and-types.html"},{"title":"Explicit Errors","headings":"Explicit Errors Mental Model Specification & Examples Reference Table ? Propagation, defer:, errdefer:, and #[must_close] Performance & Security Implications Common Pitfalls Verification","snippet":"03. Error Handling & Safety / Explicit Errors Explicit Errors Prerequisite: From OOP to Chant Handle every fallible I/O, parsing, and lookup...","url":"en/03-error-handling-and-safety/explicit-errors.html"},{"title":"Purity & Side Effects","headings":"Purity & Side Effects Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"03. Error Handling & Safety / Purity & Side Effects Purity & Side Effects Prerequisite: Explicit Errors Enforce side-effect boundaries with ...","url":"en/03-error-handling-and-safety/purity-and-side-effects.html"},{"title":"Safe Execution & I/O","headings":"Safe Execution & I/O Mental Model Specification & Examples Reference Table Built-in Scripting & Automation Primitives Performance & Security Implications Common Pitfalls Verification","snippet":"03. Error Handling & Safety / Safe Execution & I/O Safe Execution & I/O Prerequisite: Purity & Side Effects Prevent command injection with s...","url":"en/03-error-handling-and-safety/safe-execution-and-io.html"},{"title":"Audit & Inspection","headings":"Audit & Inspection Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / Audit & Inspection Audit & Inspection Prerequisite: Diagnostics & Strict Mode Audit taint boundaries with chant check --...","url":"en/04-tooling-and-cli/audit-and-inspection.html"},{"title":"CLI Reference","headings":"CLI Reference Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / CLI Reference CLI Reference Prerequisite: Safe Execution & I/O Complete reference for all subcommands, flags, and execut...","url":"en/04-tooling-and-cli/cli-reference.html"},{"title":"Diagnostics & Strict Mode","headings":"Diagnostics & Strict Mode Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / Diagnostics & Strict Mode Diagnostics & Strict Mode Prerequisite: CLI Reference Read Chant's exact file:line:col diagnos...","url":"en/04-tooling-and-cli/diagnostics-and-strict-mode.html"},{"title":"Incremental Build Cache","headings":"Incremental Build Cache Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / Incremental Build Cache Incremental Build Cache Prerequisite: Audit & Inspection Understand how Chant hashes source tree...","url":"en/04-tooling-and-cli/incremental-build-cache.html"},{"title":"Package Management (chant pkg)","headings":"Package Management (chant pkg) Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / Package Management (chant pkg) Package Management (chant pkg) Prerequisite: Incremental Build Cache Manage Git-native de...","url":"en/04-tooling-and-cli/package-management.html"},{"title":"Testing & Sanitizers","headings":"Testing & Sanitizers Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"04. Tooling & CLI / Testing & Sanitizers Testing & Sanitizers Prerequisite: Package Management (chant pkg) Write embedded unit tests with te...","url":"en/04-tooling-and-cli/testing-and-sanitizers.html"},{"title":"Benchmarking","headings":"Benchmarking Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"05. C Interop & Performance / Benchmarking Benchmarking Prerequisite: Memory & Codegen Measure binary size, startup latency, and peak RSS (V...","url":"en/05-c-interop-and-performance/benchmarking.html"},{"title":"C Interop Overview","headings":"C Interop Overview Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"05. C Interop & Performance / C Interop Overview C Interop Overview Prerequisite: Testing & Sanitizers Understand how Chant compiles to C99,...","url":"en/05-c-interop-and-performance/c-ffi-overview.html"},{"title":"Memory & Codegen","headings":"Memory & Codegen Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"05. C Interop & Performance / Memory & Codegen Memory & Codegen Prerequisite: Zero-Copy Slices Understand Chant's two-tier lazy arena alloca...","url":"en/05-c-interop-and-performance/memory-and-codegen.html"},{"title":"Memory Model & Performance","headings":"Memory Model & Performance Demand-Paged Arena & arena_trim() ASan Redzones (--sanitize vs --release) BufWriter vs Raw Syscalls Section Splitting & Static --libc=musl","snippet":"Overview / 05. C Interop & Performance / Memory Model Memory Model & Performance Chant eliminates garbage collection and glibc stdio initial...","url":"en/05-c-interop-and-performance/memory-model.html"},{"title":"Open Benchmarks & Footprint","headings":"Open Benchmarks & Binary Footprint Micro-Benchmarks (chant bench) Binary Size Comparison (chs-fwww) Reproducing Locally","snippet":"Overview / 05. C Interop & Performance / Open Benchmarks Open Benchmarks & Binary Footprint Measured results on Linux x86_64 using chant 1.1...","url":"en/05-c-interop-and-performance/open-benchmarks.html"},{"title":"OS & Toolchain Compatibility Matrix","headings":"OS & Toolchain Compatibility Matrix Platform Matrix OS Behavior Differences","snippet":"Overview / 05. C Interop & Performance / OS Support OS & Toolchain Compatibility Matrix Verified target platforms, C compilers, and OS-speci...","url":"en/05-c-interop-and-performance/os-support.html"},{"title":"Zero-Copy Slices","headings":"Zero-Copy Slices Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"05. C Interop & Performance / Zero-Copy Slices Zero-Copy Slices Prerequisite: C Interop Overview Use SLICE and ChantSlice { const char *ptr;...","url":"en/05-c-interop-and-performance/zero-copy-slices.html"},{"title":"C Backend Codegen","headings":"C Backend Codegen Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"06. Compiler Internals / C Backend Codegen C Backend Codegen Prerequisite: Semantic Checker & IR Explore how c_backend.rs emits selective C9...","url":"en/06-compiler-internals/c-backend-codegen.html"},{"title":"Design Rationale & Architecture FAQ","headings":"Design Rationale & Architecture FAQ 1. Demand-Paged Arena + Static Guardrails vs GC / Borrow Checker 2. Bypassing stdio & glibc Heap + Stack BufWriter 3. Monomorphization & Static Contracts vs Vtables 4. Closed enum Middleware in chs-fwww","snippet":"Overview / 06. Compiler Internals / Design Rationale Design Rationale & Architecture FAQ Objective engineering rationale and transparent tra...","url":"en/06-compiler-internals/design-rationale.html"},{"title":"Frontend: Lexer, Parser & AST","headings":"Frontend: Lexer, Parser & AST Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"06. Compiler Internals / Frontend: Lexer, Parser & AST Frontend: Lexer, Parser & AST Prerequisite: Pipeline Overview Examine how lexer.rs, p...","url":"en/06-compiler-internals/frontend-lexer-parser-ast.html"},{"title":"Pipeline Overview","headings":"Pipeline Overview Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"06. Compiler Internals / Pipeline Overview Pipeline Overview Prerequisite: Benchmarking Trace the end-to-end Chant compilation pipeline from...","url":"en/06-compiler-internals/pipeline-overview.html"},{"title":"Semantic Checker & IR","headings":"Semantic Checker & IR Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"06. Compiler Internals / Semantic Checker & IR Semantic Checker & IR Prerequisite: Frontend: Lexer, Parser & AST Inspect checker.rs static e...","url":"en/06-compiler-internals/semantic-checker-and-ir.html"},{"title":"Library: chs-cli","headings":"Library: chs-cli Core Data Types Declaring Flags & Subcommands Parsing, Constraints, & Negation Shell Completions & BufWriter Output","snippet":"Overview / 07. Ecosystem / chs-cli Library: chs-cli chs-cli is a zero-bloat POSIX/GNU command-line argument and subcommand parser for Chant....","url":"en/07-ecosystem/chs-cli.html"},{"title":"Case Study: chs-fwww","headings":"Case Study: chs-fwww Mental Model Specification & Production Components Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"07. Ecosystem / Case Study: chs-fwww Case Study: chs-fwww Prerequisite: C Backend Codegen Examine chs-fwww as a production case study combin...","url":"en/07-ecosystem/chs-fwww.html"},{"title":"Library: chs-json","headings":"Library: chs-json Core Types & Memory Layout Zero-Copy Scanning & Checked Parsing","snippet":"Overview / 07. Ecosystem / chs-json Library: chs-json chs-json is a pure RFC 8259 JSON parser and serializer for Chant. Unescaped strings ar...","url":"en/07-ecosystem/chs-json.html"},{"title":"Case Study: chs-math","headings":"Case Study: chs-math Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"07. Ecosystem / Case Study: chs-math Case Study: chs-math Prerequisite: Case Study: chs-fwww Explore chs-math as a zero-bloat, # @pure numer...","url":"en/07-ecosystem/chs-math.html"},{"title":"Library: chs-str","headings":"Library: chs-str Zero-Copy & UTF-8 APIs Example","snippet":"Overview / 07. Ecosystem / chs-str Library: chs-str chs-str provides strictly pure (# @pure), zero-allocation string inspection, UTF-8 bound...","url":"en/07-ecosystem/chs-str.html"},{"title":"Cookbook: Real Programs","headings":"Cookbook: Real Programs 1. CLI Log Classifier (chs-str + SLICE + match) 2. JSON CGI Handler (chs-json + UFCS + Guard Clauses) Verification","snippet":"07. Ecosystem / Cookbook: Real Programs Cookbook: Real Programs Two complete, strict-checked Chant programs you can run today: a CLI log-lin...","url":"en/07-ecosystem/cookbook.html"},{"title":"Releases & Ecosystem Status","headings":"Releases & Ecosystem Status Repository Matrix","snippet":"Overview / 07. Ecosystem / Releases Releases & Ecosystem Status Current release status across the Chant compiler and official ecosystem pack...","url":"en/07-ecosystem/releases.html"},{"title":"Library Authoring Guide","headings":"Library Authoring Guide 1. Package Manifest (chant.toml) 2. API Conventions","snippet":"Overview / 07. Ecosystem / Library Authoring Guide Library Authoring Guide Standard conventions for writing idiomatic, zero-bloat chs-* pack...","url":"en/07-ecosystem/writing-libraries.html"},{"title":"One-Page Cheat Sheet","headings":"Chant One-Page Cheat Sheet Since v1.1.0 Syntax & Idioms Toolchain CLI Flags Verified Minimal Snippet","snippet":"Overview / 08. Reference / Cheat Sheet Chant One-Page Cheat Sheet Since v1.1.0 Print-ready quick reference for daily Chant development. Synt...","url":"en/08-reference/cheatsheet.html"},{"title":"Diagnostics Catalog","headings":"Diagnostics Catalog Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"08. Reference / Diagnostics Catalog Diagnostics Catalog Prerequisite: Keywords & Built-ins Reference catalog of Chant lexer, parser, semanti...","url":"en/08-reference/diagnostics-catalog.html"},{"title":"Error Code Encyclopedia","headings":"Error Code Encyclopedia E001 — Strict Type Lock & No Implicit Coercion E002 — Immutability Violation E014 — Purity Violation in @pure Task W006 — Dangling Stack Slice W009 — Dead Store & W014 — Direct Float Equality","snippet":"Overview / 08. Reference / Error Encyclopedia Error Code Encyclopedia Every diagnostic in chant check --strict follows a three-part structur...","url":"en/08-reference/error-encyclopedia.html"},{"title":"Glossary","headings":"Glossary Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"08. Reference / Glossary Glossary Prerequisite: Troubleshooting Definitions of core Chant language, safety, and compiler engineering terms u...","url":"en/08-reference/glossary.html"},{"title":"Grammar & Operator Precedence","headings":"Grammar & Operator Precedence Operator Precedence Formal EBNF Summary","snippet":"Overview / 08. Reference / Grammar & Precedence Grammar & Operator Precedence Operator precedence (highest to lowest) and EBNF grammar align...","url":"en/08-reference/grammar-spec.html"},{"title":"Keywords & Built-ins","headings":"Keywords & Built-ins Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"08. Reference / Keywords & Built-ins Keywords & Built-ins Prerequisite: Language Grammar (EBNF) Complete lookup table of reserved lexer keyw...","url":"en/08-reference/keywords-and-builtins.html"},{"title":"Language Grammar (EBNF)","headings":"Language Grammar (EBNF) Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"08. Reference / Language Grammar (EBNF) Language Grammar (EBNF) Prerequisite: ← Previous: Cookbook: Real Programs Formal EBNF summary of Cha...","url":"en/08-reference/language-grammar.html"},{"title":"Offline Documentation Bundle","headings":"Offline Documentation Bundle Local Static Mirror","snippet":"Overview / 08. Reference / Offline Bundle Offline Documentation Bundle The entire Chant reference is compiled into a self-contained single-f...","url":"en/08-reference/offline.html"},{"title":"Global Symbol Index","headings":"Global Symbol Index (A–Z) Memory Layouts (chant inspect) API Symbols (A–Z)","snippet":"Overview / 08. Reference / Global Symbol Index Global Symbol Index (A–Z) Structured reference of core stdlib and chs-* ecosystem symbols, pu...","url":"en/08-reference/symbol-index.html"},{"title":"Troubleshooting","headings":"Troubleshooting Mental Model Specification & Examples Reference Table Performance & Security Implications Common Pitfalls Verification","snippet":"08. Reference / Troubleshooting Troubleshooting Prerequisite: Diagnostics Catalog Diagnose common build, C compiler, static linking, cache, ...","url":"en/08-reference/troubleshooting.html"},{"title":"Overview","headings":"Chant Sections Release notes & current status","snippet":"Manual Chant A small compiled scripting language for CLI tools and lightweight services, compiled to C99 with zero VM or GC overhead. We bui...","url":"en/index.html"},{"title":"Chant by Example","headings":"Chant by Example 1. Output Stack-Buffered Tanpa stdio 2. Enum Derive, Validasi Murni, & Propagasi Error 3. Pemotongan UTF-8 Aman (std/utf8)","snippet":"Ringkasan / 01. Mulai Cepat / Chant by Example Chant by Example Seluruh cuplikan kode di halaman ini diverifikasi otomatis oleh doc-test run...","url":"id/01-getting-started/chant-by-example.html"},{"title":"Editor & Pemformatan","headings":"Editor & Pemformatan Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"01. Memulai / Editor & Pemformatan Editor & Pemformatan Prasyarat: Struktur Proyek Mengonfigurasi dukungan editor di direktori editors/ dan ...","url":"id/01-getting-started/editor-and-formatting.html"},{"title":"Program Pertama","headings":"Program Pertama Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"01. Memulai / Program Pertama Program Pertama Prasyarat: Instalasi Membuat kerangka skrip, memeriksa tipe secara statis, menjalankan, dan me...","url":"id/01-getting-started/first-program.html"},{"title":"Instalasi","headings":"Instalasi Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"01. Memulai / Instalasi Instalasi Prasyarat: Ringkasan Memasang toolchain compiler Chant dari kode sumber, memverifikasi prasyarat compiler ...","url":"id/01-getting-started/installation.html"},{"title":"Struktur Proyek","headings":"Struktur Proyek Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"01. Memulai / Struktur Proyek Struktur Proyek Prasyarat: Program Pertama Menata proyek Chant multi-berkas dengan modul pustaka murni, titik ...","url":"id/01-getting-started/project-layout.html"},{"title":"Koleksi & String","headings":"Koleksi & String Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan String Mentah Multi-Baris (\"\"\" ... \"\"\") dan Auto-Dedent Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Koleksi & String Koleksi & String Prasyarat: Fungsi & Kemurnian Mengelola koleksi LIST dan MAP, memecah dan mengekstrak...","url":"id/02-language-guide/collections-and-strings.html"},{"title":"Alur Kontrol & Guard","headings":"Alur Kontrol & Guard Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan repeat while, Rentang, Loop Berindeks, dan Label Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Alur Kontrol & Guard Alur Kontrol & Guard Prasyarat: Operator & Ekspresi Menulis alur kontrol datar memakai if/else, gu...","url":"id/02-language-guide/control-flow-and-guards.html"},{"title":"Enum & Pattern Matching","headings":"Enum & Pattern Matching Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Enum & Pattern Matching Enum & Pattern Matching Prasyarat: Koleksi & String Mengganti string ajaib dengan enum integer ...","url":"id/02-language-guide/enums-and-pattern-matching.html"},{"title":"Dari OOP ke Chant","headings":"Dari OOP ke Chant Mental Model Pemetaan Konsep OOP ke Chant Mengapa Chant Menghindari Class dan Vtable Spesifikasi & Contoh 1. Encapsulation & Method Chaining (Bank Account) 2. Polimorfisme Statis (Shapes) 3. Composition Over Inheritance (Game Entity) Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Dari OOP ke Chant Dari OOP ke Chant Prasyarat: Modul & Impor Menerjemahkan pola desain berorientasi objek (encapsulatio...","url":"id/02-language-guide/from-oop-to-chant.html"},{"title":"Fungsi & Kemurnian","headings":"Fungsi & Kemurnian Mental Model Spesifikasi & Contoh Tabel Referensi Pipeline Murni (|>) dan Named Arguments Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Fungsi & Kemurnian Fungsi & Kemurnian Prasyarat: Alur Kontrol & Guard Mendefinisikan task bertipe dengan return eksplis...","url":"id/02-language-guide/functions-and-purity.html"},{"title":"Struktur Leksikal","headings":"Struktur Leksikal Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Struktur Leksikal Struktur Leksikal Prasyarat: Editor & Pemformatan Memahami aturan lexer zero-copy Chant: komentar, in...","url":"id/02-language-guide/lexical-structure.html"},{"title":"Panduan Migrasi (C, Go, PHP/Python)","headings":"Panduan Migrasi (C, Go, PHP/Python) Dari C Dari Go Dari PHP / Python","snippet":"Ringkasan / 02. Panduan Bahasa / Panduan Migrasi Panduan Migrasi (C, Go, PHP/Python) Pemetaan konsep langsung dari C, Go, dan PHP/Python men...","url":"id/02-language-guide/migration-guides.html"},{"title":"Modul & Impor","headings":"Modul & Impor Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Modul & Impor Modul & Impor Prasyarat: Enum & Pattern Matching Memecah aplikasi Chant ke modul yang dapat dipakai ulang...","url":"id/02-language-guide/modules-and-imports.html"},{"title":"Operator & Ekspresi","headings":"Operator & Ekspresi Mental Model Spesifikasi & Contoh Tabel Referensi (Presedensi Terendah ke Tertinggi) Operator Bitwise Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Operator & Ekspresi Operator & Ekspresi Prasyarat: Variabel & Tipe Menggunakan operator aritmatika, perbandingan, predi...","url":"id/02-language-guide/operators-and-expressions.html"},{"title":"Variabel & Tipe","headings":"Variabel & Tipe Mental Model Spesifikasi & Contoh Tabel Referensi const Compile-Time vs Binding Immutable Runtime Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"02. Panduan Bahasa / Variabel & Tipe Variabel & Tipe Prasyarat: Struktur Leksikal Mendeklarasikan binding immutable dan mutable dengan siste...","url":"id/02-language-guide/variables-and-types.html"},{"title":"Error Eksplisit","headings":"Error Eksplisit Mental Model Spesifikasi & Contoh Tabel Referensi Propagasi ?, defer:, errdefer:, dan #[must_close] Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"03. Penanganan Error & Keamanan / Error Eksplisit Error Eksplisit Prasyarat: Dari OOP ke Chant Menangani setiap operasi I/O, parsing, dan pe...","url":"id/03-error-handling-and-safety/explicit-errors.html"},{"title":"Kemurnian & Efek Samping","headings":"Kemurnian & Efek Samping Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"03. Penanganan Error & Keamanan / Kemurnian & Efek Samping Kemurnian & Efek Samping Prasyarat: Error Eksplisit Menegakkan batas efek samping...","url":"id/03-error-handling-and-safety/purity-and-side-effects.html"},{"title":"Eksekusi Aman & I/O","headings":"Eksekusi Aman & I/O Mental Model Spesifikasi & Contoh Tabel Referensi Primitif Bawaan untuk Skrip & Otomasi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"03. Penanganan Error & Keamanan / Eksekusi Aman & I/O Eksekusi Aman & I/O Prasyarat: Kemurnian & Efek Samping Mencegah command injection den...","url":"id/03-error-handling-and-safety/safe-execution-and-io.html"},{"title":"Audit & Inspeksi","headings":"Audit & Inspeksi Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Audit & Inspeksi Audit & Inspeksi Prasyarat: Diagnostik & Mode Strict Mengaudit batas taint dengan chant check --audit ...","url":"id/04-tooling-and-cli/audit-and-inspection.html"},{"title":"Referensi CLI","headings":"Referensi CLI Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Referensi CLI Referensi CLI Prasyarat: Eksekusi Aman & I/O Referensi lengkap seluruh subperintah, flag, dan mode ekseku...","url":"id/04-tooling-and-cli/cli-reference.html"},{"title":"Diagnostik & Mode Strict","headings":"Diagnostik & Mode Strict Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Diagnostik & Mode Strict Diagnostik & Mode Strict Prasyarat: Referensi CLI Membaca format diagnostik file:line:col Chan...","url":"id/04-tooling-and-cli/diagnostics-and-strict-mode.html"},{"title":"Cache Build Inkremental","headings":"Cache Build Inkremental Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Cache Build Inkremental Cache Build Inkremental Prasyarat: Audit & Inspeksi Memahami cara Chant melakukan hashing pohon...","url":"id/04-tooling-and-cli/incremental-build-cache.html"},{"title":"Manajemen Paket (chant pkg)","headings":"Manajemen Paket (chant pkg) Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Manajemen Paket (chant pkg) Manajemen Paket (chant pkg) Prasyarat: Cache Build Inkremental Mengelola dependensi Git-nat...","url":"id/04-tooling-and-cli/package-management.html"},{"title":"Pengujian & Sanitizer","headings":"Pengujian & Sanitizer Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"04. Perkakas & CLI / Pengujian & Sanitizer Pengujian & Sanitizer Prasyarat: Manajemen Paket (chant pkg) Menulis unit test tersemat dengan bl...","url":"id/04-tooling-and-cli/testing-and-sanitizers.html"},{"title":"Benchmarking","headings":"Benchmarking Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"05. Interop C & Performa / Benchmarking Benchmarking Prasyarat: Memori & Codegen Mengukur ukuran binary, latensi startup, dan penggunaan mem...","url":"id/05-c-interop-and-performance/benchmarking.html"},{"title":"Ikhtisar Interop C","headings":"Ikhtisar Interop C Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"05. Interop C & Performa / Ikhtisar Interop C Ikhtisar Interop C Prasyarat: Pengujian & Sanitizer Memahami cara Chant dikompilasi ke C99, me...","url":"id/05-c-interop-and-performance/c-ffi-overview.html"},{"title":"Memori & Codegen","headings":"Memori & Codegen Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"05. Interop C & Performa / Memori & Codegen Memori & Codegen Prasyarat: Slice Zero-Copy Memahami alokator arena dua lapis lazy Chant, reset ...","url":"id/05-c-interop-and-performance/memory-and-codegen.html"},{"title":"Model Memori & Performa","headings":"Model Memori & Performa Demand-Paged Arena & arena_trim() Redzone ASan (--sanitize vs --release) BufWriter vs Syscall Terpisah Pemisahan Section & Static --libc=musl","snippet":"Ringkasan / 05. Interop C & Performa / Model Memori Model Memori & Performa Chant menghilangkan garbage collector dan overhead inisialisasi ...","url":"id/05-c-interop-and-performance/memory-model.html"},{"title":"Benchmark Terbuka & Footprint","headings":"Benchmark Terbuka & Ukuran Binary Micro-Benchmark (chant bench) Perbandingan Ukuran Binary (chs-fwww) Cara Mereproduksi Secara Lokal","snippet":"Ringkasan / 05. Interop C & Performa / Benchmark Terbuka Benchmark Terbuka & Ukuran Binary Hasil pengukuran aktual pada Linux x86_64 dengan ...","url":"id/05-c-interop-and-performance/open-benchmarks.html"},{"title":"Matriks Kompatibilitas OS & Toolchain","headings":"Matriks Kompatibilitas OS & Toolchain Matriks Platform Perbedaan Perilaku OS","snippet":"Ringkasan / 05. Interop C & Performa / Dukungan OS Matriks Kompatibilitas OS & Toolchain Platform target, compiler C, dan perbedaan perilaku...","url":"id/05-c-interop-and-performance/os-support.html"},{"title":"Slice Zero-Copy","headings":"Slice Zero-Copy Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"05. Interop C & Performa / Slice Zero-Copy Slice Zero-Copy Prasyarat: Ikhtisar Interop C Menggunakan semantik SLICE dan ChantSlice { const c...","url":"id/05-c-interop-and-performance/zero-copy-slices.html"},{"title":"Codegen Backend C","headings":"Codegen Backend C Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"06. Internal Compiler / Codegen Backend C Codegen Backend C Prasyarat: Pemeriksa Semantik & IR Menjelajahi cara c_backend.rs memancarkan hel...","url":"id/06-compiler-internals/c-backend-codegen.html"},{"title":"Design Rationale & FAQ Arsitektur","headings":"Design Rationale & FAQ Arsitektur 1. Arena Demand-Paged + Guardrail Statis vs GC / Borrow Checker 2. Bypass stdio & Heap glibc + BufWriter di Stack 3. Monomorfisasi & Kontrak Statis vs Vtable 4. Middleware enum Tertutup di chs-fwww","snippet":"Ringkasan / 06. Internal Compiler / Design Rationale Design Rationale & FAQ Arsitektur Penjelasan objektif dan trade-off di balik keputusan ...","url":"id/06-compiler-internals/design-rationale.html"},{"title":"Frontend: Lexer, Parser & AST","headings":"Frontend: Lexer, Parser & AST Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"06. Internal Compiler / Frontend: Lexer, Parser & AST Frontend: Lexer, Parser & AST Prasyarat: Ikhtisar Pipeline Mempelajari cara lexer.rs, ...","url":"id/06-compiler-internals/frontend-lexer-parser-ast.html"},{"title":"Ikhtisar Pipeline","headings":"Ikhtisar Pipeline Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"06. Internal Compiler / Ikhtisar Pipeline Ikhtisar Pipeline Prasyarat: Benchmarking Menelusuri pipeline kompilasi Chant secara menyeluruh da...","url":"id/06-compiler-internals/pipeline-overview.html"},{"title":"Pemeriksa Semantik & IR","headings":"Pemeriksa Semantik & IR Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"06. Internal Compiler / Pemeriksa Semantik & IR Pemeriksa Semantik & IR Prasyarat: Frontend: Lexer, Parser & AST Menelaah pass penegakan sta...","url":"id/06-compiler-internals/semantic-checker-and-ir.html"},{"title":"Library: chs-cli","headings":"Library: chs-cli Tipe Data Inti Mendeklarasikan Flag & Subcommand Parsing, Constraint, & Negasi Shell Completion & Output BufWriter","snippet":"Ringkasan / 07. Ekosistem / chs-cli Library: chs-cli chs-cli adalah parser argumen POSIX/GNU dan subcommand untuk Chant. Library ini menduku...","url":"id/07-ecosystem/chs-cli.html"},{"title":"Studi Kasus: chs-fwww","headings":"Studi Kasus: chs-fwww Mental Model Spesifikasi & Komponen Produksi Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"07. Ekosistem / Studi Kasus: chs-fwww Studi Kasus: chs-fwww Prasyarat: Codegen Backend C Menelaah chs-fwww sebagai studi kasus produksi yang...","url":"id/07-ecosystem/chs-fwww.html"},{"title":"Library: chs-json","headings":"Library: chs-json Tipe Inti & Layout Memori Pemindaian Zero-Copy & Parsing Tervalidasi","snippet":"Ringkasan / 07. Ekosistem / chs-json Library: chs-json chs-json adalah parser dan serializer JSON RFC 8259 murni untuk Chant. String polos t...","url":"id/07-ecosystem/chs-json.html"},{"title":"Studi Kasus: chs-math","headings":"Studi Kasus: chs-math Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"07. Ekosistem / Studi Kasus: chs-math Studi Kasus: chs-math Prasyarat: Studi Kasus: chs-fwww Menelaah chs-math sebagai pustaka matematika # ...","url":"id/07-ecosystem/chs-math.html"},{"title":"Library: chs-str","headings":"Library: chs-str API Zero-Copy & UTF-8 Contoh","snippet":"Ringkasan / 07. Ekosistem / chs-str Library: chs-str chs-str menyediakan fungsi inspeksi string murni (# @pure) nol-alokasi, pemotongan bata...","url":"id/07-ecosystem/chs-str.html"},{"title":"Cookbook: Program Nyata","headings":"Cookbook: Program Nyata 1. Pengklasifikasi Log CLI (chs-str + SLICE + match) 2. Handler CGI JSON (chs-json + UFCS + Guard Clause) Verifikasi","snippet":"07. Ekosistem / Cookbook: Program Nyata Cookbook: Program Nyata Dua contoh program Chant lengkap yang sudah lolos chant check --strict: peng...","url":"id/07-ecosystem/cookbook.html"},{"title":"Rilis & Status Ekosistem","headings":"Rilis & Status Ekosistem Matriks Repositori","snippet":"Ringkasan / 07. Ekosistem / Rilis Rilis & Status Ekosistem Status rilis terkini untuk compiler Chant dan paket ekosistem resmi. Matriks Repo...","url":"id/07-ecosystem/releases.html"},{"title":"Panduan Menulis Library","headings":"Panduan Menulis Library 1. Manifest Paket (chant.toml) 2. Konvensi API","snippet":"Ringkasan / 07. Ekosistem / Panduan Library Panduan Menulis Library Konvensi baku untuk membangun paket ekosistem chs-* yang idiomatis dan z...","url":"id/07-ecosystem/writing-libraries.html"},{"title":"Cheat Sheet Satu Halaman","headings":"Cheat Sheet Satu Halaman Since v1.1.0 Sintaks & Idiom Flag CLI Toolchain Cuplikan Terverifikasi","snippet":"Ringkasan / 08. Referensi / Cheat Sheet Cheat Sheet Satu Halaman Since v1.1.0 Referensi ringkas siap cetak untuk pengembangan Chant sehari-h...","url":"id/08-reference/cheatsheet.html"},{"title":"Katalog Diagnostik","headings":"Katalog Diagnostik Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"08. Referensi / Katalog Diagnostik Katalog Diagnostik Prasyarat: Kata Kunci & Bawaan Katalog rujukan kode diagnostik lexer, parser, semantic...","url":"id/08-reference/diagnostics-catalog.html"},{"title":"Ensiklopedia Kode Error","headings":"Ensiklopedia Kode Error E001 — Strict Type Lock & Larangan Coercion Implisit E002 — Pelanggaran Immutability E014 — Pelanggaran Kemurnian pada @pure Task W006 — Dangling Stack Slice W009 — Dead Store & W014 — Perbandingan Float Langsung","snippet":"Ringkasan / 08. Referensi / Ensiklopedia Error Ensiklopedia Kode Error Setiap diagnostik di chant check --strict mengikuti struktur 3 bagian...","url":"id/08-reference/error-encyclopedia.html"},{"title":"Glosarium","headings":"Glosarium Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"08. Referensi / Glosarium Glosarium Prasyarat: Pemecahan Masalah Definisi istilah inti bahasa, keamanan, dan rekayasa compiler Chant yang di...","url":"id/08-reference/glossary.html"},{"title":"Spesifikasi Grammar & Precedence","headings":"Spesifikasi Grammar & Precedence Prioritas Operator Ringkasan EBNF Formal","snippet":"Ringkasan / 08. Referensi / Grammar & Precedence Spesifikasi Grammar & Precedence Urutan prioritas operator (tertinggi ke terendah) dan ring...","url":"id/08-reference/grammar-spec.html"},{"title":"Kata Kunci & Bawaan","headings":"Kata Kunci & Bawaan Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"08. Referensi / Kata Kunci & Bawaan Kata Kunci & Bawaan Prasyarat: Tata Bahasa (EBNF) Tabel rujukan lengkap kata kunci cadangan lexer, kata ...","url":"id/08-reference/keywords-and-builtins.html"},{"title":"Tata Bahasa (EBNF)","headings":"Tata Bahasa (EBNF) Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"08. Referensi / Tata Bahasa (EBNF) Tata Bahasa (EBNF) Prasyarat: ← Sebelumnya: Cookbook: Program Nyata Ringkasan tata bahasa formal (EBNF) C...","url":"id/08-reference/language-grammar.html"},{"title":"Bundel Dokumentasi Offline","headings":"Bundel Dokumentasi Offline Menjalankan Mirror Lokal","snippet":"Ringkasan / 08. Referensi / Bundel Offline Bundel Dokumentasi Offline Seluruh referensi Chant dikemas ke dalam satu berkas HTML mandiri deng...","url":"id/08-reference/offline.html"},{"title":"Indeks Simbol Global","headings":"Indeks Simbol Global (A–Z) Layout Memori (chant inspect) Daftar Simbol API (A–Z)","snippet":"Ringkasan / 08. Referensi / Indeks Simbol Global Indeks Simbol Global (A–Z) Referensi terstruktur simbol inti stdlib dan ekosistem chs-* len...","url":"id/08-reference/symbol-index.html"},{"title":"Pemecahan Masalah","headings":"Pemecahan Masalah Mental Model Spesifikasi & Contoh Tabel Referensi Implikasi Performa & Keamanan Kesalahan Umum Verifikasi","snippet":"08. Referensi / Pemecahan Masalah Pemecahan Masalah Prasyarat: Katalog Diagnostik Mendiagnosis masalah umum pada build, compiler C, linking ...","url":"id/08-reference/troubleshooting.html"},{"title":"Ringkasan","headings":"Chant Daftar Bagian Catatan rilis & status saat ini","snippet":"Manual Chant Bahasa skrip terkompilasi untuk perkakas CLI dan layanan ringan, dikompilasi ke C99 tanpa VM maupun garbage collector. Chant di...","url":"id/index.html"}]
+[
+  {
+    "lang": "en",
+    "url": "en/part-1-getting-started/01-overview-and-philosophy.html",
+    "title": "1. Overview & Philosophy",
+    "part": "Part I: Getting Started",
+    "headings": "Zero-Magic Explicit Control Flow Direct C99 Compilation & Memory Discipline Canonical Example Edge Cases & Diagnostics",
+    "summary": "Chant (.chs) is a statically checked systems and scripting language that compiles directly to portable C99 and small native binaries without a garbage collector"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-1-getting-started/02-installation-and-setup.html",
+    "title": "2. Installation & Setup",
+    "part": "Part I: Getting Started",
+    "headings": "Prerequisites & Toolchain Architecture Building & Installing from Source Editor Support (LSP & Formatting) Edge Cases & Diagnostics",
+    "summary": "Chant compiles on Linux and POSIX environments using the Rust toolchain to build the compiler and a standard C99 compiler (gcc or clang) to link native binaries"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-1-getting-started/03-first-program-and-cli.html",
+    "title": "3. First Program & CLI Workflow",
+    "part": "Part I: Getting Started",
+    "headings": "Writing & Running Your First Program Daily CLI Reference Build Cache Behavior Edge Cases & Diagnostics",
+    "summary": "Every Chant source file uses the .chs extension and executes directly via top-level statements without mandatory boilerplate, scaling cleanly into multi-file ap"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-2-fundamentals/04-lexical-structure-and-style.html",
+    "title": "4. Lexical Structure & Style",
+    "part": "Part II: Core Fundamentals",
+    "headings": "Indentation & Block Delimiters Naming Conventions & Canonical File Order Bare Identifiers vs. String Interpolation Numeric Digit Separators Edge Cases & Diagnostics",
+    "summary": "Chant enforces significant 4-space indentation, bare identifiers in expressions, and bracketed interpolation [var] strictly inside double-quoted strings."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-2-fundamentals/05-variables-mutability-constants.html",
+    "title": "5. Variables, Mutability & Constants",
+    "part": "Part II: Core Fundamentals",
+    "headings": "Immutable Bindings & Strict Type Lock Explicit Mutability (mut) Compile-Time Constants & static_assert Edge Cases & Diagnostics",
+    "summary": "Every binding in Chant is immutable by default with strict type lock; reassignable state requires explicit mut, and compile-time invariants use const and static"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-2-fundamentals/06-primitives-strings-conversions.html",
+    "title": "6. Primitives, Strings & Conversions",
+    "part": "Part II: Core Fundamentals",
+    "headings": "Scalar Primitives & C99 Mapping String Interpolation & Multiline Strings Arithmetic Precedence & Short-Circuit Boolean Logic Explicit Type Conversions Edge Cases & Diagnostics",
+    "summary": "Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-2-fundamentals/07-control-flow-and-loops.html",
+    "title": "7. Control Flow & Loops",
+    "part": "Part II: Core Fundamentals",
+    "headings": "Conditional Branching (if / else if / else) Range Iteration, repeat while, break & continue Standalone while, Inclusive Ranges (..=) & Membership in Edge Cases & Diagnostics",
+    "summary": "Chant enforces boolean FLAG conditions in branches and loops, eliminates fallthrough surprises, and lowers structured loops directly to zero-allocation C99 loop"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-2-fundamentals/08-functions-and-explicit-calls.html",
+    "title": "8. Functions (task) & Explicit call",
+    "part": "Part II: Core Fundamentals",
+    "headings": "Why call Is Mandatory Default Parameters & Optional Named Arguments Purity Annotations & Recursion Edge Cases & Diagnostics",
+    "summary": "Chant declares functions with task and requires every call site to begin with call, keeping control transfers explicit while supporting default parameters, name"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-3-data-modeling/09-collections-and-slices.html",
+    "title": "9. Collections & Slices",
+    "part": "Part III: Data Modeling & Safety",
+    "headings": "LIST<T> & Empty List Type Inference Zero-Copy Slices (s[start..end]) Typed Maps & Set<T> Edge Cases & Diagnostics",
+    "summary": "Chant distinguishes heap-managed dynamic collections (LIST, typed maps) from zero-copy views (SLICE) that borrow byte ranges without heap allocation."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-3-data-modeling/10-tuples-and-records.html",
+    "title": "10. Tuples & Records",
+    "part": "Part III: Data Modeling & Safety",
+    "headings": "Tuples & Positional Destructuring Nominal record Definitions Record Destructuring & type Aliases Edge Cases & Diagnostics",
+    "summary": "Chant models composite value data through fixed positional tuples (T1, T2) and nominal record structs, both lowered directly to flat C99 struct types on the sta"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-3-data-modeling/11-value-vs-mut-semantics.html",
+    "title": "11. Value vs. mut Semantics",
+    "part": "Part III: Data Modeling & Safety",
+    "headings": "Stack vs. Heap Memory Model Explicit mut Parameters & C99 Pointer Lowering Edge Cases & Diagnostics",
+    "summary": "Chant passes parameters by read-only value (or read-only const T* for large records > 16 bytes) by default; modifying caller state requires explicit mut at both"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-3-data-modeling/12-error-handling-and-optionality.html",
+    "title": "12. Error Handling & Optionality",
+    "part": "Part III: Data Modeling & Safety",
+    "headings": "Optionality Without null (Option<T>) Typed Recoverable Errors (Result<T, E>) & ? Propagation Deterministic Cleanup (defer & errdefer) Edge Cases & Diagnostics",
+    "summary": "Chant eliminates null pointers and hidden exceptions: absence is modeled with Option, recoverable failures use Result, and cleanup runs deterministically via de"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-3-data-modeling/13-tagged-unions-and-match.html",
+    "title": "13. Tagged Unions & Exhaustive match",
+    "part": "Part III: Data Modeling & Safety",
+    "headings": "Unitless enum & Exhaustive match Tagged Unions & C99 Memory Layout Edge Cases & Diagnostics",
+    "summary": "Algebraic enums let you make illegal states unrepresentable by tying payloads strictly to specific state variants and verifying exhaustiveness at compile time."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-4-architecture-and-oop/14-modules-and-visibility.html",
+    "title": "14. Modules & Visibility (pub)",
+    "part": "Part IV: Architecture & Hybrid OOP",
+    "headings": "Private-by-Default Encapsulation Qualified Imports & C99 Name Mangling Single-File Visibility Check Edge Cases & Diagnostics",
+    "summary": "Chant files encapsulate all symbols privately by default; cross-module APIs require explicit pub exports and qualified namespace imports via import \"...\" as ."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-4-architecture-and-oop/15-closures-and-first-class-fn.html",
+    "title": "15. First-Class Functions & Closures",
+    "part": "Part IV: Architecture & Hybrid OOP",
+    "headings": "Task References & Callback Signatures Explicit Closures & Capture Rules C99 Function Pointer Lowering Edge Cases & Diagnostics",
+    "summary": "Chant models higher-order callbacks, route handlers, and middleware guards via typed function values (fn(ArgTypes) -> RetType) lowered transparently to C99 func"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-4-architecture-and-oop/16-hybrid-oop.html",
+    "title": "16. Hybrid OOP (class, interface, dyn)",
+    "part": "Part IV: Architecture & Hybrid OOP",
+    "headings": "Encapsulation: class, self & mut self Inheritance: extends, super & override Abstraction & Polymorphism: Static vs. dyn <Interface> Edge Cases & Diagnostics",
+    "summary": "Chant's Hybrid OOP model maps encapsulation, single inheritance, interfaces, and explicit dynamic dispatch directly onto deterministic C99 structs and static vt"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/17-testing-and-verification.html",
+    "title": "17. Testing & Verification",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Inline test Blocks & Zero Release Overhead Assertions & Edge-Case Coverage Edge Cases & Diagnostics",
+    "summary": "Chant embeds unit tests directly inside .chs files using test \"...\" blocks and assert_eq / assert, verified with AddressSanitizer and UndefinedBehaviorSanitizer"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/18-standard-library-reference.html",
+    "title": "18. Standard Library Reference",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Core Built-in Primitives Standard Library Modules (stdlib/std/) Ecosystem Libraries (chant-lib/) & Spec Collections Runnable Example",
+    "summary": "Chant pairs zero-bloat compiler built-ins (filesystem, environment, subprocess, text operations) with modular stdlib packages under stdlib/std/ and companion li"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html",
+    "title": "19. Web Development (chs-fwww)",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Request Lifecycle & Architecture Routing, Multiline SQL & render_page Static Vanilla CSS Assets Edge Cases & Diagnostics",
+    "summary": "chs-fwww is Chant's lightweight SQL-first web framework featuring explicit CGI/HTTP routing, ?-parameterized SQLite/network queries, view rendering via named ar"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html",
+    "title": "20. Diagnostics & Lints Reference",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Semantic & Safety Errors (E001–E026) Strict Lints (W001–W014) Broken → Explained → Fixed Examples [E006] Command Injection Shield Scoped Lint Suppression",
+    "summary": "Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html",
+    "title": "21. C99 Lowering & Performance",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Construct-to-C99 Translation Table Arena Discipline & Binary Size Engineering",
+    "summary": "Chant lowers high-level safety abstractions into transparent, dependency-free C99 code designed for compact binaries (~200–500 KB), predictable stack usage, and"
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/22-cheat-sheet.html",
+    "title": "22a. 1-Page Cheat Sheet",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Syntax Essentials CLI Commands",
+    "summary": "Concise daily reference for Chant syntax, types, operators, loops, error propagation, and CLI commands."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/23-rosetta-stone.html",
+    "title": "22b. Rosetta Stone (Py / C / Go)",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Side-by-Side Comparison Complete Program Comparison",
+    "summary": "Quick cross-language translation guide mapping familiar Python, C, and Go idioms to Chant's explicit, zero-magic C99 constructs."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html",
+    "title": "22c. Formal Grammar (EBNF)",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Top-Level Program & Declarations Tasks, Types & Statements Expressions & Operator Precedence",
+    "summary": "Extended Backus-Naur Form specification for Chant's canonical module structure, declarations, statements, types, and expressions."
+  },
+  {
+    "lang": "en",
+    "url": "en/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html",
+    "title": "22d. Style Guide, Migration & Changelog",
+    "part": "Part V: Ecosystem & Reference",
+    "headings": "Canonical Style Guide (chant fmt) Migration Notes 1. Legacy Bracketed Variables Outside Strings 2. Loop Skip Keyword (skip → continue) Changelog & Versioning",
+    "summary": "Canonical formatting enforced by chant fmt, practical guidance for upgrading legacy Chant scripts, and release history grounded in chant-lang."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-1-getting-started/01-overview-and-philosophy.html",
+    "title": "1. Ikhtisar & Filosofi",
+    "part": "Bagian I: Memulai",
+    "headings": "Alur Kontrol Eksplisit Tanpa Sihir Kompilasi C99 Langsung & Disiplin Memori Contoh Kanonis Kasus Tepi & Diagnostik",
+    "summary": "Chant (.chs) adalah bahasa pemrograman skrip dan sistem yang diperiksa secara statis dan dikompilasi langsung ke C99 portabel serta biner native berukuran ringk"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-1-getting-started/02-installation-and-setup.html",
+    "title": "2. Instalasi & Pengaturan",
+    "part": "Bagian I: Memulai",
+    "headings": "Prasyarat & Arsitektur Toolchain Membangun & Memasang dari Source Dukungan Editor (LSP & Formatter) Kasus Tepi & Diagnostik",
+    "summary": "Chant dikompilasi di Linux dan lingkungan POSIX menggunakan toolchain Rust untuk membangun compiler serta compiler C99 standar (gcc atau clang) untuk menghasilk"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-1-getting-started/03-first-program-and-cli.html",
+    "title": "3. Program Pertama & Alur CLI",
+    "part": "Bagian I: Memulai",
+    "headings": "Menulis & Menjalankan Program Pertama Referensi CLI Harian Perilaku Build Cache Kasus Tepi & Diagnostik",
+    "summary": "Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-2-fundamentals/04-lexical-structure-and-style.html",
+    "title": "4. Struktur Leksikal & Gaya",
+    "part": "Bagian II: Dasar Bahasa",
+    "headings": "Indentasi & Pembatas Blok Konvensi Penamaan & Urutan Berkas Kanonis Pengenal Polos vs. Interpolasi String Pemisah Digit Numerik Kasus Tepi & Diagnostik",
+    "summary": "Chant menerapkan indentasi signifikan 4 spasi, pengenal polos pada ekspresi, dan interpolasi kurung siku [var] secara ketat di dalam string."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-2-fundamentals/05-variables-mutability-constants.html",
+    "title": "5. Variabel, Mutabilitas & Konstanta",
+    "part": "Bagian II: Dasar Bahasa",
+    "headings": "Variabel Imutabel & Penguncian Tipe Ketat Mutabilitas Eksplisit (mut) Konstanta Kompilasi & static_assert Kasus Tepi & Diagnostik",
+    "summary": "Setiap pengikatan variabel di Chant bersifat imutabel secara bawaan dengan penguncian tipe ketat; state yang dapat diubah wajib memakai mut, sedangkan invarian "
+  },
+  {
+    "lang": "id",
+    "url": "id/part-2-fundamentals/06-primitives-strings-conversions.html",
+    "title": "6. Tipe Primitif, String & Konversi",
+    "part": "Bagian II: Dasar Bahasa",
+    "headings": "Tipe Primitif Skalar & Lowering C99 Interpolasi & String Multibaris Presedensi Aritmetika & Logika Short-Circuit Konversi Tipe Eksplisit Kasus Tepi & Diagnostik",
+    "summary": "Chant menyediakan tiga tipe skalar utama—TEXT, NUMBER, dan FLAG—tanpa koersi tipe implisit dan mewajibkan konversi eksplisit."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-2-fundamentals/07-control-flow-and-loops.html",
+    "title": "7. Alur Kontrol & Perulangan",
+    "part": "Bagian II: Dasar Bahasa",
+    "headings": "Percabangan (if / else if / else) Rentang, repeat while, break & continue while Mandiri, Rentang Inklusif (..=) & Operator in Kasus Tepi & Diagnostik",
+    "summary": "Chant mewajibkan kondisi bertipe FLAG pada percabangan dan perulangan, mencegah truthiness implisit, dan menurunkan loop ke C99 tanpa alokasi tambahan."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-2-fundamentals/08-functions-and-explicit-calls.html",
+    "title": "8. Fungsi (task) & Pemanggilan call",
+    "part": "Bagian II: Dasar Bahasa",
+    "headings": "Mengapa call Wajib Parameter Default & Argumen Bernama Anotasi Kemurnian & Rekursi Kasus Tepi & Diagnostik",
+    "summary": "Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-3-data-modeling/09-collections-and-slices.html",
+    "title": "9. Koleksi & Slice",
+    "part": "Bagian III: Pemodelan Data & Keamanan",
+    "headings": "LIST<T> & Inferensi List Kosong Slice Zero-Copy (s[start..end]) Map Bertipe & Set<T> Kasus Tepi & Diagnostik",
+    "summary": "Chant memisahkan koleksi dinamis di heap (LIST, map bertipe) dari view tanpa salinan (SLICE) yang meminjam rentang byte tanpa alokasi heap."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-3-data-modeling/10-tuples-and-records.html",
+    "title": "10. Tuple & Record",
+    "part": "Bagian III: Pemodelan Data & Keamanan",
+    "headings": "Tuple & Destrukturisasi Posisional Definisi record Nominal Destrukturisasi Record & Alias type Kasus Tepi & Diagnostik",
+    "summary": "Chant memodelkan data komposit melalui tuple posisional (T1, T2) dan record nominal; keduanya diturunkan langsung ke struct C99 datar di stack."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-3-data-modeling/11-value-vs-mut-semantics.html",
+    "title": "11. Semantik Nilai vs. mut",
+    "part": "Bagian III: Pemodelan Data & Keamanan",
+    "headings": "Model Memori Stack vs. Heap Parameter mut Eksplisit & Pointer C99 Kasus Tepi & Diagnostik",
+    "summary": "Chant mengirim argumen secara nilai read-only (atau const T* untuk record > 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-3-data-modeling/12-error-handling-and-optionality.html",
+    "title": "12. Penanganan Error & Opsionalitas",
+    "part": "Bagian III: Pemodelan Data & Keamanan",
+    "headings": "Opsionalitas Tanpa null (Option<T>) Error Bertipe (Result<T, E>) & Propagasi ? Pembersihan Deterministik (defer & errdefer) Kasus Tepi & Diagnostik",
+    "summary": "Chant menghilangkan pointer null dan exception tersembunyi: ketiadaan nilai dimodelkan lewat Option, kegagalan terpulihkan memakai Result, dan pembersihan berja"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-3-data-modeling/13-tagged-unions-and-match.html",
+    "title": "13. Tagged Union & Exhaustive match",
+    "part": "Bagian III: Pemodelan Data & Keamanan",
+    "headings": "enum Tanpa Payload & Exhaustive match Tagged Union & Tata Letak Memori C99 Kasus Tepi & Diagnostik",
+    "summary": "Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-4-architecture-and-oop/14-modules-and-visibility.html",
+    "title": "14. Modul & Visibilitas (pub)",
+    "part": "Bagian IV: Arsitektur & OOP Hibrida",
+    "headings": "Enkapsulasi Privat Secara Bawaan Impor Terkualifikasi & Mangling Nama C99 Contoh Ekspor Publik Tunggal Kasus Tepi & Diagnostik",
+    "summary": "Setiap berkas Chant menyembunyikan simbolnya secara privat secara bawaan; API lintas modul mewajibkan ekspor pub dan impor bernama lewat import \"...\" as ."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-4-architecture-and-oop/15-closures-and-first-class-fn.html",
+    "title": "15. Fungsi First-Class & Closure",
+    "part": "Bagian IV: Arsitektur & OOP Hibrida",
+    "headings": "Referensi Task & Signature Callback Closure Eksplisit & Aturan Capture Lowering Function Pointer C99 Kasus Tepi & Diagnostik",
+    "summary": "Chant memodelkan callback, route handler, dan middleware guard melalui nilai fungsi bertipe (fn(ArgTypes) -> RetType) yang diturunkan secara transparan ke funct"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-4-architecture-and-oop/16-hybrid-oop.html",
+    "title": "16. OOP Hibrida (class, interface, dyn)",
+    "part": "Bagian IV: Arsitektur & OOP Hibrida",
+    "headings": "Enkapsulasi: class, self & mut self Pewarisan: extends, super & override Abstraksi & Polimorfisme: Dispatch Statis vs. dyn <Interface> Kasus Tepi & Diagnostik",
+    "summary": "Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/17-testing-and-verification.html",
+    "title": "17. Pengujian & Verifikasi",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Blok test Inline & Nol Biaya Produksi Asersi & Cakupan Kasus Tepi Kasus Tepi & Diagnostik",
+    "summary": "Chant menyematkan unit test langsung di berkas .chs lewat blok test \"...\" dan assert_eq / assert, yang dapat diverifikasi dengan AddressSanitizer dan UBSan lewa"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/18-standard-library-reference.html",
+    "title": "18. Referensi Pustaka Standar",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Primitif Built-in Inti Modul Pustaka Standar (stdlib/std/) Pustaka Ekosistem (chant-lib/) & Spesifikasi Contoh Dapat Dijalankan",
+    "summary": "Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/19-web-development-chs-fwww.html",
+    "title": "19. Pengembangan Web (chs-fwww)",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Siklus Permintaan & Arsitektur Routing, SQL Multibaris & render_page Integrasi CSS Statis Murni Kasus Tepi & Diagnostik",
+    "summary": "chs-fwww adalah framework web SQL-first ringan untuk Chant yang memadukan routing CGI/HTTP eksplisit, query SQL terparameterisasi ?, rendering view berargumen b"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html",
+    "title": "20. Referensi Diagnostik & Lint",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Error Semantik & Keamanan (E001–E026) Lint Ketat (W001–W014) Contoh Salah → Penjelasan → Perbaikan [E006] Pelindung Injeksi Perintah Penekanan Lint Lokal",
+    "summary": "Diagnostik Chant melaporkan lokasi akurat file:line:col dengan struktur standar What / Why / Fix. Error keras (E001–E026) menghentikan kompilasi, sedangkan lint"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html",
+    "title": "21. Lowering C99 & Performa",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Tabel Pemetaan Konstruksi ke C99 Disiplin Arena & Ukuran Biner",
+    "summary": "Chant menurunkan abstraksi aman ke kode C99 yang transparan dan bebas dependensi eksternal demi biner ringkas (~200–500 KB), alokasi stack terprediksi, dan opti"
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/22-cheat-sheet.html",
+    "title": "22a. Lembar Contekan 1 Halaman",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Ringkasan Sintaks Perintah CLI",
+    "summary": "Referensi cepat harian untuk sintaks Chant, tipe data, operator, perulangan, penanganan error, dan perintah CLI."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/23-rosetta-stone.html",
+    "title": "22b. Batu Rosetta (Py / C / Go)",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Perbandingan Berdampingan Contoh Program Ringkas",
+    "summary": "Panduan perbandingan lintas bahasa dari idiom Python, C, dan Go menuju konstruksi C99 Chant yang eksplisit dan bebas sihir."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html",
+    "title": "22c. Tata Bahasa Formal (EBNF)",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Program & Deklarasi Tingkat Atas Task, Tipe & Pernyataan Ekspresi & Presedensi Operator",
+    "summary": "Spesifikasi Extended Backus-Naur Form untuk struktur modul kanonis, deklarasi, pernyataan, tipe, dan ekspresi bahasa Chant."
+  },
+  {
+    "lang": "id",
+    "url": "id/part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html",
+    "title": "22d. Panduan Gaya, Migrasi & Riwayat",
+    "part": "Bagian V: Ekosistem & Referensi",
+    "headings": "Panduan Gaya Kanonis (chant fmt) Catatan Migrasi 1. Variabel Kurung Siku di Luar String 2. Kata Kunci Pelompatan Loop (skip → continue) Riwayat Perubahan & Versi",
+    "summary": "Aturan pemformatan kanonis oleh chant fmt, panduan migrasi skrip Chant lama, serta catatan rilis sesuai repositori chant-lang."
+  }
+]

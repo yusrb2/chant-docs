@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>11. Semantik Nilai vs. mut — Chant Documentation</title>
+  <meta name="description" content="Chant mengirim argumen secara nilai read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus">
+  <meta property="og:title" content="11. Semantik Nilai vs. mut — Chant Documentation">
+  <meta property="og:description" content="Chant mengirim argumen secara nilai read-only (atau const T* untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan mut di deklarasi sekaligus">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/11-value-vs-mut-semantics.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/11-value-vs-mut-semantics.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-3-data-modeling/11-value-vs-mut-semantics.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html" class="active" aria-current="page">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian III: Pemodelan Data &amp; Keamanan</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>11. Semantik Nilai vs. Referensi (Parameter <code>mut</code>)</h1>
+<p class="lead">Chant mengirim argumen secara nilai read-only (atau <code>const T*</code> untuk record &gt; 16 byte) secara bawaan; mutasi state pemanggil mewajibkan <code>mut</code> di deklarasi sekaligus titik pemanggilan.</p>
+
+<h2 id="model-memori-stack-vs-heap">Model Memori Stack vs. Heap</h2>
+<p>Skalar berukuran tetap, tuple, record, dan <code>Option&lt;T&gt;</code> hidup langsung di frame stack C99 tanpa alokasi heap maupun penghitung referensi. Sebaliknya, <code>LIST&lt;T&gt;</code> dinamis memakai buffer runtime yang dapat tumbuh.</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 185" width="680" height="185" role="img" aria-label="Tata letak memori Stack vs Heap di Chant">
+    <rect x="16" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="28" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Frame Stack C99 (Lingkup O(1))</text>
+    <rect x="28" y="50" width="276" height="32" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="38" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12">record Item { ptr name; double stock; }</text>
+    <rect x="28" y="90" width="276" height="32" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="38" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="12">Option&lt;NUMBER&gt; { bool is_some; double val; }</text>
+    <rect x="28" y="130" width="276" height="28" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="38" y="149" fill="var(--ink)" font-family="var(--fm)" font-size="12">LIST&lt;TEXT&gt; *items (ptr stack) ───────┐</text>
+
+    <rect x="364" y="14" width="300" height="156" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="376" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">Buffer Pendukung Arena / Heap</text>
+    <rect x="376" y="56" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="386" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="12">ChantTextList { len, cap, char **data }</text>
+    <text x="386" y="91" fill="var(--im)" font-family="var(--fm)" font-size="11">Penyimpanan dinamis</text>
+    <rect x="376" y="112" width="276" height="42" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="386" y="130" fill="var(--ink)" font-family="var(--fm)" font-size="12">SLICE { ptr, len } -&gt; meminjam view</text>
+    <text x="386" y="146" fill="var(--im)" font-family="var(--fm)" font-size="11">Tanpa salinan heap ekstra</text>
+    <line x1="304" y1="144" x2="376" y2="78" stroke="var(--ac)" stroke-width="1.5"/>
+  </svg>
+  <figcaption>Gambar 11.1 &mdash; Tipe nilai (<code>record</code>, tuple, <code>Option</code>) berada di stack C99; <code>LIST</code> menunjuk buffer dinamis sementara <code>SLICE</code> meminjam view tanpa salinan.</figcaption>
+</figure>
+
+<h2 id="parameter-mut-eksplisit-pointer-c99">Parameter <code>mut</code> Eksplisit &amp; Pointer C99</h2>
+<p>Untuk mengubah argumen di tempat, deklarasikan <code>mut p: Type</code> dan kirim <code>mut [arg]</code> saat pemanggilan. Backend C99 menurunkannya menjadi pointer ber-qualifier <code>CHANT_RESTRICT</code> agar mutasi lintas fungsi selalu transparan.</p>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">record Counter:
+    label: TEXT
+    value: NUMBER
+
+task bump(mut c: Counter, delta: NUMBER):
+    c.value += [delta]
+
+mut reqs: Counter(label: "http_ok", value: 0)
+call bump(mut [reqs], 3)
+show "[reqs.label]=[reqs.value]"</code></pre></div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-err">
+  <strong class="callout-title">Error [E002] / [E001] &mdash; Variabel Imutabel Dikirim ke Parameter <code>mut</code></strong>
+  Mengirim variabel tanpa <code>mut</code> ke parameter <code>mut</code>, atau lupa menulis <code>mut [...]</code> di titik pemanggilan, ditolak secara statis.
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">record Counter:
+    value: NUMBER
+
+task bump(mut c: Counter):
+    c.value += 1
+
+ro: Counter(value: 0)
+call bump(mut [ro])</code></pre></div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-3-data-modeling/10-tuples-and-records.html">&larr; Sebelumnya: 10. Tuple &amp; Record</a>
+          <a href="../part-3-data-modeling/12-error-handling-and-optionality.html">Berikutnya: 12. Penanganan Error &amp; Opsionalitas &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-3-data-modeling/11-value-vs-mut-semantics.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#model-memori-stack-vs-heap">Model Memori Stack vs. Heap</a></li>
+<li class="toc-h2"><a href="#parameter-mut-eksplisit-pointer-c99">Parameter mut Eksplisit &amp; Pointer C99</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18. Referensi Pustaka Standar — Chant Documentation</title>
+  <meta name="description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/.">
+  <meta property="og:title" content="18. Referensi Pustaka Standar — Chant Documentation">
+  <meta property="og:description" content="Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul stdlib/std/ dan pustaka ekosistem di chant-lib/.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/18-standard-library-reference.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-5-ecosystem-and-reference/18-standard-library-reference.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-5-ecosystem-and-reference/18-standard-library-reference.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html" class="active" aria-current="page">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian V: Ekosistem &amp; Referensi</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>18. Referensi Pustaka Standar &amp; Built-in Inti</h1>
+<p class="lead">Chant memadukan built-in compiler ringan (sistem berkas, env, subprocess, manipulasi teks) dengan modul <code>stdlib/std/</code> dan pustaka ekosistem di <code>chant-lib/</code>.</p>
+
+<h2 id="primitif-built-in-inti">Primitif Built-in Inti</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kategori</th><th>Built-in / Sintaks</th><th>Signature / Kembalian</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Filesystem (<code>fs_*</code>)</strong></td><td><code>call fs_mkdir_all(path)</code>, <code>call fs_remove(path)</code>, <code>call fs_remove_all(path)</code>, <code>call fs_rename(src, dst)</code>, <code>call fs_is_file(path)</code>, <code>call fs_is_dir(path)</code>, <code>call fs_size(path)</code>, <code>call fs_mtime(path)</code>, <code>call fs_stat(path)</code>, <code>call fs_glob(pattern)</code></td><td>Mengembalikan <code>FLAG</code>, <code>NUMBER</code>, <code>TEXT</code>, atau <code>LIST&lt;TEXT&gt;</code></td></tr>
+      <tr><td><strong>Environment (<code>env</code>)</strong></td><td><code>env "KEY" or "default" -&gt; [var]</code>, <code>call env_get(key)</code>, <code>call env_set(key, val)</code></td><td>Membaca/mengatur variabel proses dengan pelacakan taint</td></tr>
+      <tr><td><strong>Subprocess</strong></td><td><code>call cmd_run(argv, cwd, timeout_ms)</code>, <code>capture exec [...] -&gt; [out] or ...</code></td><td>Eksekusi tanpa shell (<code>execvp</code>/<code>posix_spawn</code>)</td></tr>
+      <tr><td><strong>Teks &amp; Format</strong></td><td><code>f"...{expr}..."</code>, <code>trim [s]</code>, <code>parts: split [s] by [sep]</code>, <code>to text [x] -&gt; [s]</code>, <code>to number [s] -&gt; [n] or 0</code></td><td>Irisan zero-copy <code>s[a..b]</code></td></tr>
+      <tr><td><strong>List &amp; Map</strong></td><td><code>add [val] to [list]</code>, <code>remove [val] from [list]</code>, <code>count of [list]</code>, <code>set map[k] = v</code>, <code>get map[k] or def into [v]</code></td><td>Penyimpanan homogen bertipe</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="modul-pustaka-standar-stdlib-std">Modul Pustaka Standar (<code>stdlib/std/</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Modul</th><th>Simbol Utama</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td><code>std/io.chs</code></td><td><code>io_stdout_writer()</code>, <code>io_stderr_writer()</code>, <code>io_write_str(w, s)</code>, <code>io_flush(w)</code></td><td><code>BufWriter</code> 4096-byte tanpa <code>stdio</code> maupun alokasi heap (<code>#[must_close]</code>)</td></tr>
+      <tr><td><code>std/os.chs</code></td><td><code>os_home(fallback)</code>, <code>os_path_env(fallback)</code>, <code>os_exists(path)</code>, <code>os_cwd()</code>, <code>os_path_sep()</code></td><td>Utilitas path &amp; env lintas OS</td></tr>
+      <tr><td><code>std/time.chs</code></td><td><code>time_now_iso()</code>, <code>time_unix_sec()</code>, <code>time_sleep_sec(s)</code>, <code>time_elapsed_sec(a, b)</code>, <code>time_format_duration(s)</code></td><td>Timestamp epoch &amp; durasi murni</td></tr>
+      <tr><td><code>std/net.chs</code></td><td><code>net_open(host, port)</code>, <code>net_close(conn)</code>, <code>net_valid_port(port)</code>, <code>net_format_addr(host, port)</code></td><td>Validasi port TCP &amp; kontrak <code>#[must_close]</code></td></tr>
+      <tr><td><code>std/utf8.chs</code></td><td><code>utf8_is_cont(b)</code>, <code>utf8_char_width(b0)</code>, <code>Utf8Err</code></td><td>Validasi UTF-8 &amp; lebar codepoint tanpa alokasi</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="pustaka-ekosistem-chant-lib-spesifikasi">Pustaka Ekosistem (<code>chant-lib/</code>) &amp; Spesifikasi</h2>
+<ul>
+  <li><code>chs-str</code> &mdash; Inspeksi string, split, trim berbasis slice zero-copy.</li>
+  <li><code>chs-json</code> &mdash; Lexer/parser JSON zero-copy dan serialisasi ke <code>BufWriter</code>.</li>
+  <li><code>chs-fs</code> &mdash; Manipulasi path murni dan I/O berkas eksplisit.</li>
+  <li><code>chs-math</code> &mdash; Operasi numerik murni <code># @pure</code>, trigonometri, dan matriks.</li>
+  <li><code>chs-col</code> &mdash; Koleksi generik ramah stack dan arena (<code>RingBuf</code>, <code>HashMap</code>, <code>BitSet</code>).</li>
+  <li><code>chs-cli</code> &mdash; Parser argumen &amp; subcommand tanpa alokasi heap.</li>
+  <li><code>Set&lt;T&gt;</code> <span class="spec-tag">Spec</span> &mdash; Tipe himpunan generik pada spesifikasi Fase 8.</li>
+</ul>
+
+<h2 id="contoh-dapat-dijalankan">Contoh Dapat Dijalankan</h2>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">env "HOME" or "/tmp" -&gt; [home_dir]
+is_dir: call fs_is_dir([home_dir])
+ok: call fs_is_file("nonexistent_file.txt")
+to text [is_dir] -&gt; [dir_s]
+to text [ok] -&gt; [ok_s]
+raw_csv: "auth,metrics,health"
+services: split [raw_csv] by ","
+n: count of [services]
+show "home=[home_dir] dir=[dir_s] file=[ok_s] services=[n]"</code></pre></div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">&larr; Sebelumnya: 17. Pengujian &amp; Verifikasi</a>
+          <a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">Berikutnya: 19. Pengembangan Web (chs-fwww) &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-5-ecosystem-and-reference/18-standard-library-reference.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#primitif-built-in-inti">Primitif Built-in Inti</a></li>
+<li class="toc-h2"><a href="#modul-pustaka-standar-stdlib-std">Modul Pustaka Standar (stdlib/std/)</a></li>
+<li class="toc-h2"><a href="#pustaka-ekosistem-chant-lib-spesifikasi">Pustaka Ekosistem (chant-lib/) &amp; Spesifikasi</a></li>
+<li class="toc-h2"><a href="#contoh-dapat-dijalankan">Contoh Dapat Dijalankan</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

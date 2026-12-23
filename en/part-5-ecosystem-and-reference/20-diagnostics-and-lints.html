@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20. Diagnostics &amp; Lints Reference — Chant Documentation</title>
+  <meta name="description" content="Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints">
+  <meta property="og:title" content="20. Diagnostics &amp; Lints Reference — Chant Documentation">
+  <meta property="og:description" content="Chant diagnostics report exact file:line:col spans with a standardized What / Why / Fix structure. Hard errors (E001–E026) block compilation, while strict lints">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Guide</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Stdlib</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../../id/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Documentation Home</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part I: Getting Started</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Overview &amp; Philosophy</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Installation &amp; Setup</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. First Program &amp; CLI Workflow</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part II: Core Fundamentals</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Lexical Structure &amp; Style</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variables, Mutability &amp; Constants</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Primitives, Strings &amp; Conversions</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Control Flow &amp; Loops</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Functions (task) &amp; Explicit call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part III: Data Modeling &amp; Safety</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Collections &amp; Slices</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuples &amp; Records</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Value vs. mut Semantics</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Error Handling &amp; Optionality</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Unions &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part IV: Architecture &amp; Hybrid OOP</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. First-Class Functions &amp; Closures</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part V: Ecosystem &amp; Reference</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library Reference</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web Development (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html" class="active" aria-current="page">20. Diagnostics &amp; Lints Reference</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp; Performance</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. 1-Page Cheat Sheet</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Rosetta Stone (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Formal Grammar (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Style Guide, Migration &amp; Changelog</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Part V: Ecosystem &amp; Reference</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>20. Compiler Diagnostics &amp; Lints Reference</h1>
+<p class="lead">Chant diagnostics report exact <code>file:line:col</code> spans with a standardized What / Why / Fix structure. Hard errors (<code>E001</code>&ndash;<code>E026</code>) block compilation, while strict lints (<code>W001</code>&ndash;<code>W014</code>) become errors under <code>chant check --strict</code>.</p>
+
+<h2 id="semantic-safety-errors-e001-e026">Semantic &amp; Safety Errors (<code>E001</code>&ndash;<code>E026</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Compiler Title</th><th>Inspect Command</th></tr></thead>
+    <tbody>
+      <tr><td><code>E001</code></td><td>Strict Type Lock Violation</td><td><code>chant explain E001</code></td></tr>
+      <tr><td><code>E002</code></td><td>Immutability Violation</td><td><code>chant explain E002</code></td></tr>
+      <tr><td><code>E003</code></td><td>Boolean Condition Required</td><td><code>chant explain E003</code></td></tr>
+      <tr><td><code>E004</code></td><td>Missing Mandatory <code>or</code> Guard</td><td><code>chant explain E004</code></td></tr>
+      <tr><td><code>E005</code></td><td>Complexity Depth Limit Exceeded (Max Depth 3)</td><td><code>chant explain E005</code></td></tr>
+      <tr><td><code>E006</code></td><td>Command Injection Shield (Tainted Shell Input)</td><td><code>chant explain E006</code></td></tr>
+      <tr><td><code>E007</code></td><td>Undefined Symbol</td><td><code>chant explain E007</code></td></tr>
+      <tr><td><code>E008</code></td><td>Duplicate Definition</td><td><code>chant explain E008</code></td></tr>
+      <tr><td><code>E009</code></td><td>Invalid Loop Control or Label</td><td><code>chant explain E009</code></td></tr>
+      <tr><td><code>E010</code></td><td>Declaration Must Be Top-Level</td><td><code>chant explain E010</code></td></tr>
+      <tr><td><code>E011</code></td><td>Module Import or Resolution Error</td><td><code>chant explain E011</code></td></tr>
+      <tr><td><code>E012</code></td><td>Non-Exhaustive <code>match</code> Statement</td><td><code>chant explain E012</code></td></tr>
+      <tr><td><code>E013</code></td><td>Unresolved <code>Result&lt;T, E&gt;</code> Value</td><td><code>chant explain E013</code></td></tr>
+      <tr><td><code>E014</code></td><td>Purity Violation in <code># @pure</code> or <code>|&gt;</code> Pipe</td><td><code>chant explain E014</code></td></tr>
+      <tr><td><code>E015</code></td><td>Resource Leak (<code>#[must_close]</code> Handle Not Closed)</td><td><code>chant explain E015</code></td></tr>
+      <tr><td><code>E016</code></td><td>Compile-Time <code>const</code> or <code>static_assert</code> Error</td><td><code>chant explain E016</code></td></tr>
+      <tr><td><code>E017</code></td><td>Dangling Escape / Stack Lifetime Error</td><td><code>chant explain E017</code></td></tr>
+      <tr><td><code>E018</code></td><td>Use After Move</td><td><code>chant explain E018</code></td></tr>
+      <tr><td><code>E019</code></td><td>Definite Assignment or Cleanup Control-Flow Error</td><td><code>chant explain E019</code></td></tr>
+      <tr><td><code>E020</code></td><td>Infinite Generic Instantiation</td><td><code>chant explain E020</code></td></tr>
+      <tr><td><code>E026</code></td><td>Unthrottled <code>repeat forever</code> Loop</td><td><code>chant explain E026</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="strict-lints-w001-w014">Strict Lints (<code>W001</code>&ndash;<code>W014</code>)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Code</th><th>Lint Title</th><th>Notes</th></tr></thead>
+    <tbody>
+      <tr><td><code>W001</code></td><td>Unused Variable or Dead <code>mut</code> Binding</td><td>Prefix intentionally unused names with <code>_</code></td></tr>
+      <tr><td><code>W002</code></td><td>Unused Task / Unreachable Code</td><td>Remove dead branches or mark entry helpers cleanly</td></tr>
+      <tr><td><code>W003</code></td><td>Redundant Self-Assignment</td><td>Remove <code>x = [x]</code></td></tr>
+      <tr><td><code>W004</code></td><td>Variable Shadowing in Same Scope</td><td>Rename shadowed bindings</td></tr>
+      <tr><td><code>W005</code></td><td>Unbounded Recursion Without Clear Base Case</td><td>Add <code>if</code> / <code>return</code> before recursive call</td></tr>
+      <tr><td><code>W006</code></td><td>Potential Dangling Slice View</td><td>Avoid returning slice of local stack buffer</td></tr>
+      <tr><td><code>W007</code></td><td>Suboptimal Struct Memory Layout</td><td>Order largest fields first to save padding</td></tr>
+      <tr><td><code>W008</code></td><td>Loop-Invariant Allocation</td><td>Hoist arena allocations outside loops</td></tr>
+      <tr><td><code>W009</code></td><td>Dead Store</td><td>Remove overwritten unread assignments</td></tr>
+      <tr><td><code>W010</code></td><td>Dead <code>[pure]</code> Call</td><td>Use or remove pure calls whose result is discarded</td></tr>
+      <tr><td><code>W011</code></td><td>Large Stack Buffer Allocation</td><td>Use heap/arena for large buffers</td></tr>
+      <tr><td><code>W012</code></td><td>Suspicious Empty Statement / Branch</td><td>Fill or remove no-op branch</td></tr>
+      <tr><td><code>W013</code></td><td>Constant Condition</td><td>Simplify tautological <code>if</code> checks</td></tr>
+      <tr><td><code>W014</code></td><td>Direct Float Equality Comparison</td><td>Use epsilon tolerance (<code>abs(a - b) &lt; 1e-9</code>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="broken-explained-fixed-examples">Broken &rarr; Explained &rarr; Fixed Examples</h2>
+<h3 id="e006-command-injection-shield"><code>[E006]</code> Command Injection Shield</h3>
+<p>Concatenating user/env tainted variables into a shell string passes unsanitized shell metacharacters. Switch to <code>run exec [...]</code> or <code>capture exec [...]</code> with an argv list so the OS spawns the process directly without <code>/bin/sh</code>.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail (E006)</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">env "USER_ARG" or "test" -&gt; [arg]
+run "echo [arg]" or stop "exec failed"</code></pre></div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>fixed</span></span></div>
+<pre><code class="language-chant">env "USER_ARG" or "test" -&gt; [arg]
+run exec ["echo", [arg]] or stop "exec failed"</code></pre></div>
+
+<h3 id="scoped-lint-suppression">Scoped Lint Suppression</h3>
+<p>Strict warnings (<code>W001</code>&ndash;<code>W014</code>) may be scoped cleanly on a specific task via <code>#[allow(W001)]</code>. Global <code>#[allow(all)]</code> and suppressing <code>E*</code> hard errors are rejected by design.</p>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">&larr; Previous: 19. Web Development (chs-fwww)</a>
+          <a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">Next: 21. C99 Lowering &amp; Performance &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">Edit this page on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#semantic-safety-errors-e001-e026">Semantic &amp; Safety Errors (E001–E026)</a></li>
+<li class="toc-h2"><a href="#strict-lints-w001-w014">Strict Lints (W001–W014)</a></li>
+<li class="toc-h2"><a href="#broken-explained-fixed-examples">Broken → Explained → Fixed Examples</a></li>
+<li class="toc-h3"><a href="#e006-command-injection-shield">[E006] Command Injection Shield</a></li>
+<li class="toc-h3"><a href="#scoped-lint-suppression">Scoped Lint Suppression</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

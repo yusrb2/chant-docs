@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6. Primitives, Strings &amp; Conversions — Chant Documentation</title>
+  <meta name="description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions.">
+  <meta property="og:title" content="6. Primitives, Strings &amp; Conversions — Chant Documentation">
+  <meta property="og:description" content="Chant provides three scalar primitives—TEXT, NUMBER, and FLAG—with zero implicit type coercions and explicit conversion expressions.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/06-primitives-strings-conversions.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/part-2-fundamentals/06-primitives-strings-conversions.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Guide</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Stdlib</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../../id/part-2-fundamentals/06-primitives-strings-conversions.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Documentation Home</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part I: Getting Started</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Overview &amp; Philosophy</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Installation &amp; Setup</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. First Program &amp; CLI Workflow</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part II: Core Fundamentals</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Lexical Structure &amp; Style</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variables, Mutability &amp; Constants</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html" class="active" aria-current="page">6. Primitives, Strings &amp; Conversions</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Control Flow &amp; Loops</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Functions (task) &amp; Explicit call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part III: Data Modeling &amp; Safety</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Collections &amp; Slices</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuples &amp; Records</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Value vs. mut Semantics</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Error Handling &amp; Optionality</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Unions &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part IV: Architecture &amp; Hybrid OOP</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. First-Class Functions &amp; Closures</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. Hybrid OOP (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Part V: Ecosystem &amp; Reference</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library Reference</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web Development (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints Reference</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. C99 Lowering &amp; Performance</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. 1-Page Cheat Sheet</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Rosetta Stone (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Formal Grammar (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Style Guide, Migration &amp; Changelog</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Part II: Core Fundamentals</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>6. Primitive Types, Strings &amp; Conversions</h1>
+<p class="lead">Chant provides three scalar primitives&mdash;<code>TEXT</code>, <code>NUMBER</code>, and <code>FLAG</code>&mdash;with zero implicit type coercions and explicit conversion expressions.</p>
+
+<h2 id="scalar-primitives-c99-mapping">Scalar Primitives &amp; C99 Mapping</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Chant Type</th><th>Domain</th><th>C99 Lowering</th></tr></thead>
+    <tbody>
+      <tr><td><code>TEXT</code></td><td>Immutable UTF-8 string value</td><td><code>const char *</code></td></tr>
+      <tr><td><code>NUMBER</code></td><td>64-bit IEEE-754 floating-point</td><td><code>double</code></td></tr>
+      <tr><td><code>FLAG</code></td><td>Boolean truth value (<code>true</code> / <code>false</code>)</td><td><code>bool</code> (<code>_Bool</code>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="string-interpolation-multiline-strings">String Interpolation &amp; Multiline Strings</h2>
+<p>Inline interpolation evaluates <code>[expr]</code> inside <code>"..."</code> strings, while multiline string literals (<code>"""..."""</code>) preserve newlines cleanly for templates, SQL queries, or help text. No implicit runtime allocation happens when printing constant literals.</p>
+
+<h2 id="arithmetic-precedence-short-circuit-boolean-logic">Arithmetic Precedence &amp; Short-Circuit Boolean Logic</h2>
+<p>Multiplicative operators (<code>*</code>, <code>/</code>, <code>%</code>) bind tighter than additive operators (<code>+</code>, <code>-</code>). Logical <code>and</code> and <code>or</code> short-circuit left-to-right; <code>not</code> negates a <code>FLAG</code> value.</p>
+
+<h2 id="explicit-type-conversions">Explicit Type Conversions</h2>
+<p>Because Chant forbids implicit coercions, use conversion statements: <code>to text [expr] -&gt; [out]</code>, <code>to number [expr] -&gt; [out] or 0</code>, and <code>to flag [expr] -&gt; [out] or false</code>.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">raw_port: "8080"
+to number [raw_port] -&gt; [port] or 80
+is_high: [port] &gt;= 1024 and not ([port] == 0)
+to text [port] -&gt; [port_text]
+to text [is_high] -&gt; [flag_text]
+rem: [port] % 100
+
+banner: """
+Service configuration
+multiline block
+"""
+show "[banner] port=[port_text] high=[flag_text] mod=[rem]"</code></pre></div>
+
+<h2 id="edge-cases-diagnostics">Edge Cases &amp; Diagnostics</h2>
+<div class="callout callout-err">
+  <strong class="callout-title">Error [E001] &mdash; No Implicit Coercion</strong>
+  Concatenating <code>"port=" + [port]</code> or passing a <code>NUMBER</code> to an <code>if</code> condition fails with <code>[E001]</code>. Convert explicitly using <code>to text</code> or compare numerically (<code>[n] &gt; 0</code>).
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">n: 42
+bad: "value=" + [n]
+show "[bad]"</code></pre></div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-2-fundamentals/05-variables-mutability-constants.html">&larr; Previous: 5. Variables, Mutability &amp; Constants</a>
+          <a href="../part-2-fundamentals/07-control-flow-and-loops.html">Next: 7. Control Flow &amp; Loops &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/part-2-fundamentals/06-primitives-strings-conversions.html">Edit this page on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#scalar-primitives-c99-mapping">Scalar Primitives &amp; C99 Mapping</a></li>
+<li class="toc-h2"><a href="#string-interpolation-multiline-strings">String Interpolation &amp; Multiline Strings</a></li>
+<li class="toc-h2"><a href="#arithmetic-precedence-short-circuit-boolean-logic">Arithmetic Precedence &amp; Short-Circuit Boolean Logic</a></li>
+<li class="toc-h2"><a href="#explicit-type-conversions">Explicit Type Conversions</a></li>
+<li class="toc-h2"><a href="#edge-cases-diagnostics">Edge Cases &amp; Diagnostics</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

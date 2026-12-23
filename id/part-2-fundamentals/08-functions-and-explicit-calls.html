@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8. Fungsi (task) &amp; Pemanggilan call — Chant Documentation</title>
+  <meta name="description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs">
+  <meta property="og:title" content="8. Fungsi (task) &amp; Pemanggilan call — Chant Documentation">
+  <meta property="og:description" content="Chant mendeklarasikan fungsi dengan task dan mewajibkan kata kunci call pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekurs">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/08-functions-and-explicit-calls.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-2-fundamentals/08-functions-and-explicit-calls.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-2-fundamentals/08-functions-and-explicit-calls.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html" class="active" aria-current="page">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian II: Dasar Bahasa</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>8. Fungsi (<code>task</code>) &amp; Pemanggilan Eksplisit (<code>call</code>)</h1>
+<p class="lead">Chant mendeklarasikan fungsi dengan <code>task</code> dan mewajibkan kata kunci <code>call</code> pada setiap pemanggilan, sambil mendukung parameter default, argumen bernama, dan rekursi aman.</p>
+
+<h2 id="mengapa-call-wajib">Mengapa <code>call</code> Wajib</h2>
+<p>Memisahkan pembacaan data dari eksekusi fungsi mencegah ambiguitas saat meninjau kode. Kata kunci <code>call fn(...)</code> memastikan setiap lompatan kontrol terlihat jelas baik pada statement maupun ekspresi.</p>
+
+<h2 id="parameter-default-argumen-bernama">Parameter Default &amp; Argumen Bernama</h2>
+<p>Parameter ber nilai default (<code>param: TYPE = &lt;default&gt;</code>) wajib ditempatkan setelah parameter wajib. Pemanggil dapat mengirim argumen secara posisional maupun berdasarkan nama (misalnya <code>call render_page(status: 200, title: "Home")</code>); compiler menyusun ulang argumen dan mengisi nilai default secara statis saat kompilasi.</p>
+
+<h2 id="anotasi-kemurnian-rekursi">Anotasi Kemurnian &amp; Rekursi</h2>
+<p>Fungsi deterministik tanpa I/O atau mutasi global ditandai <code># @pure</code> (diverifikasi oleh <code>chant check --audit</code> dan aturan <code>[E014]</code>). Semua <code>task</code> memiliki deklarasi maju di C99 sehingga mendukung rekursi langsung maupun saling memanggil (<em>mutual recursion</em>); rekursi ekor (<em>tail recursion</em>) diturunkan menjadi loop tanpa pertumbuhan stack.</p>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># @pure
+task render_page(
+    title: TEXT,
+    status: NUMBER = 200,
+    content_type: TEXT = "text/html"
+) -&gt; TEXT:
+    to text [status] -&gt; [st]
+    return "[[st] [content_type]] [title]"
+
+# @pure
+task sum_down(n: NUMBER, acc: NUMBER = 0) -&gt; NUMBER:
+    if [n] &lt;= 0:
+        return [acc]
+    return call sum_down([n] - 1, [acc] + [n])
+
+p1: call render_page("Dashboard")
+p2: call render_page(status: 404, title: "Missing")
+s: call sum_down(5)
+show "[p1] | [p2] | [s]"</code></pre></div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-warn">
+  <strong class="callout-title">Peringatan [W011] &mdash; Rekursi Tanpa Kasus Dasar</strong>
+  Jika <code>task</code> rekursif memanggil dirinya sendiri tanpa percabangan penghenti (<code>if</code>/<code>match</code>/<code>return</code>) sebelumnya, compiler mengeluarkan peringatan <code>[W011]</code>.
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<pre><code class="language-chant doctest-compile-fail"># @pure
+task bad_pure() -&gt; TEXT:
+    show "side effect inside pure task"
+    return "err"</code></pre></div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-2-fundamentals/07-control-flow-and-loops.html">&larr; Sebelumnya: 7. Alur Kontrol &amp; Perulangan</a>
+          <a href="../part-3-data-modeling/09-collections-and-slices.html">Berikutnya: 9. Koleksi &amp; Slice &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-2-fundamentals/08-functions-and-explicit-calls.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#mengapa-call-wajib">Mengapa call Wajib</a></li>
+<li class="toc-h2"><a href="#parameter-default-argumen-bernama">Parameter Default &amp; Argumen Bernama</a></li>
+<li class="toc-h2"><a href="#anotasi-kemurnian-rekursi">Anotasi Kemurnian &amp; Rekursi</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

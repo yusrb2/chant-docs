@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16. OOP Hibrida (class, interface, dyn) — Chant Documentation</title>
+  <meta name="description" content="Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a">
+  <meta property="og:title" content="16. OOP Hibrida (class, interface, dyn) — Chant Documentation">
+  <meta property="og:description" content="Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa a">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/16-hybrid-oop.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-4-architecture-and-oop/16-hybrid-oop.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-4-architecture-and-oop/16-hybrid-oop.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html" class="active" aria-current="page">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian IV: Arsitektur &amp; OOP Hibrida</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>16. OOP Hibrida (<code>class</code>, <code>interface</code>, <code>dyn</code>)</h1>
+<p class="lead">Model OOP Hibrida Chant memetakan enkapsulasi, pewarisan tunggal, interface, dan poliformisme dinamis eksplisit langsung ke struct C99 dan vtable statis tanpa alokasi heap tersembunyi maupun GC.</p>
+
+<h2 id="enkapsulasi-class-self-mut-self">Enkapsulasi: <code>class</code>, <code>self</code> &amp; <code>mut self</code></h2>
+<p>Berbeda dengan DTO <code>record</code>, <code>class</code> menggabungkan field privat (field tanpa <code>pub</code> hanya diakses method internal) dengan method eksplisit. Method read-only menerima <code>self</code> (<code>const T *self</code>), sedangkan mutasi mewajibkan <code>mut self</code> (<code>T *self</code>).</p>
+
+<h2 id="pewarisan-extends-super-override">Pewarisan: <code>extends</code>, <code>super</code> &amp; <code>override</code></h2>
+<p>Pewarisan tunggal di C99 menyematkan struct induk sebagai anggota pertama (<code>_base</code>) pada offset byte 0. Karena standar C99 menjamin nol padding sebelum anggota pertama, konversi pointer anak ke induk bernilai biaya nol.</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tata letak pewarisan struct _base C99">
+    <rect x="16" y="14" width="628" height="126" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="30" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">struct ChildModel (Pewarisan Tunggal di C99)</text>
+    <rect x="30" y="48" width="290" height="76" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="42" y="70" fill="var(--ac)" font-family="var(--fm)" font-size="12" font-weight="700">ParentModel _base (offset 0)</text>
+    <text x="42" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">double id;</text>
+    <text x="42" y="108" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *created_at;</text>
+    <rect x="334" y="48" width="294" height="76" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="346" y="70" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Field ChildModel (tambahan)</text>
+    <text x="346" y="90" fill="var(--ink)" font-family="var(--fm)" font-size="11">const char *email;</text>
+    <text x="346" y="108" fill="var(--im)" font-family="var(--fm)" font-size="11">(BaseModel *)&amp;child aman di offset 0</text>
+  </svg>
+  <figcaption>Gambar 16.1 &mdash; Pewarisan tunggal C99 meletakkan <code>Parent _base</code> di offset 0 agar pointer induk tetap sejajar tanpa biaya runtime.</figcaption>
+</figure>
+
+<h2 id="abstraksi-polimorfisme-dispatch-statis-vs-dyn">Abstraksi &amp; Polimorfisme: Dispatch Statis vs. <code>dyn &lt;Interface&gt;</code></h2>
+<p>Pemanggilan method pada kelas konkret diselesaikan secara <strong>statis</strong> saat kompilasi (tanpa vtable). Untuk polimorfisme heterogen saat runtime, tandai parameter atau koleksi secara eksplisit dengan <code>dyn &lt;Interface&gt;</code> yang diturunkan menjadi <em>fat pointer</em> 2-kata <code>{ void *data; const VTable *vtable; }</code>.</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 680 175" width="680" height="175" role="img" aria-label="Fat pointer dyn Interface vs dispatch statis">
+    <rect x="16" y="14" width="300" height="146" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="28" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Dispatch Statis (Kelas Konkret)</text>
+    <rect x="28" y="52" width="276" height="44" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="38" y="72" fill="var(--ink)" font-family="var(--fm)" font-size="11">call file_log.write("ok")</text>
+    <text x="38" y="88" fill="var(--im)" font-family="var(--fm)" font-size="11">-&gt; chant_FileLogger_write(&amp;file_log, "ok")</text>
+    <text x="28" y="122" fill="var(--im)" font-family="var(--fs)" font-size="12">Panggilan C langsung, dapat di-inline.</text>
+
+    <rect x="336" y="14" width="328" height="146" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="348" y="36" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">Fat Pointer dyn Logger (16 B)</text>
+    <rect x="348" y="50" width="144" height="42" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="358" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="11">void *data ───┐</text>
+    <rect x="500" y="50" width="152" height="42" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="510" y="74" fill="var(--ac)" font-family="var(--fm)" font-size="11">VTable *vtable ─┐</text>
+    <rect x="348" y="108" width="144" height="40" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="358" y="132" fill="var(--ink)" font-family="var(--fm)" font-size="11">Data FileLogger</text>
+    <rect x="500" y="108" width="152" height="40" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="510" y="126" fill="var(--ink)" font-family="var(--fm)" font-size="11">.write = &amp;fn_write</text>
+    <text x="510" y="141" fill="var(--im)" font-family="var(--fm)" font-size="10">vtable static const</text>
+    <line x1="420" y1="92" x2="420" y2="108" stroke="var(--ac)"/>
+    <line x1="576" y1="92" x2="576" y2="108" stroke="var(--ac)"/>
+  </svg>
+  <figcaption>Gambar 16.2 &mdash; Kelas konkret memakai dispatch statis; <code>dyn &lt;Interface&gt;</code> membuat lookup vtable eksplisit via fat pointer.</figcaption>
+</figure>
+
+<!-- doctest:skip-pending-phase-14 -->
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<pre><code class="language-chant doctest-skip"># Spesifikasi Fase 14: OOP Hibrida
+interface Serializable:
+    task to_json(self) -&gt; TEXT
+
+class BaseEntity:
+    pub id: NUMBER
+    task label(self) -&gt; TEXT:
+        return "entity#[self.id]"
+
+class UserAccount extends BaseEntity implements Serializable:
+    email: TEXT
+    pub mut active: FLAG
+
+    task init(id: NUMBER, email: TEXT) -&gt; UserAccount:
+        super.init(id)
+        return UserAccount(id: id, email: email, active: true)
+
+    override task label(self) -&gt; TEXT:
+        return "[super.label()] &lt;[self.email]&gt;"
+
+    task deactivate(mut self):
+        self.active = false
+
+    task to_json(self) -&gt; TEXT:
+        return "{\"email\":\"[self.email]\"}"
+
+task dump_dyn(obj: dyn Serializable):
+    show call obj.to_json()
+
+mut acc: call UserAccount.init(10, "ops@chant.local")
+call acc.deactivate()
+call dump_dyn(acc)</code></pre></div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-warn">
+  <strong class="callout-title">Catatan Fase &amp; Akses Field Privat</strong>
+  Mengakses field privat di luar kelas atau memanggil <code>mut self</code> pada variabel imutabel ditolak statis. Selama Fase 14 belum aktif di biner, gunakan <code>record</code> bersama <code>task</code> bebas dan dispatch <code>enum</code>.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">&larr; Sebelumnya: 15. Fungsi First-Class &amp; Closure</a>
+          <a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">Berikutnya: 17. Pengujian &amp; Verifikasi &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-4-architecture-and-oop/16-hybrid-oop.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#enkapsulasi-class-self-mut-self">Enkapsulasi: class, self &amp; mut self</a></li>
+<li class="toc-h2"><a href="#pewarisan-extends-super-override">Pewarisan: extends, super &amp; override</a></li>
+<li class="toc-h2"><a href="#abstraksi-polimorfisme-dispatch-statis-vs-dyn">Abstraksi &amp; Polimorfisme: Dispatch Statis vs. dyn</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

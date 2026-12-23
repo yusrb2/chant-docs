@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>13. Tagged Union &amp; Exhaustive match — Chant Documentation</title>
+  <meta name="description" content="Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.">
+  <meta property="og:title" content="13. Tagged Union &amp; Exhaustive match — Chant Documentation">
+  <meta property="og:description" content="Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/13-tagged-unions-and-match.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-3-data-modeling/13-tagged-unions-and-match.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-3-data-modeling/13-tagged-unions-and-match.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html" class="active" aria-current="page">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian III: Pemodelan Data &amp; Keamanan</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>13. Tagged Union (<code>enum</code> Berpayload) &amp; Exhaustive <code>match</code></h1>
+<p class="lead">Enum aljabar membuat state ilegal mustahil direpresentasikan dengan mengikat payload khusus ke setiap varian dan memeriksa kelengkapan cabang saat kompilasi.</p>
+
+<h2 id="enum-tanpa-payload-exhaustive-match"><code>enum</code> Tanpa Payload &amp; Exhaustive <code>match</code></h2>
+<p>Di compiler aktif (<code>chant 1.1.0</code>), <code>enum</code> tanpa payload dikompilasi menjadi integer ringkas (otomatis diperkecil menjadi <code>uint8_t</code> jika varian &lt; 256) dan mewajibkan seluruh varian atau wildcard <code>_</code> ditangani di <code>match</code> (<code>[E013]</code>).</p>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant">enum ConnState:
+    IDLE
+    OPEN
+    CLOSED
+
+# @pure
+task state_code(s: ConnState) -&gt; NUMBER:
+    match [s]:
+        ConnState.IDLE -&gt; return 0
+        ConnState.OPEN -&gt; return 1
+        ConnState.CLOSED -&gt; return 2
+
+code: call state_code(ConnState.OPEN)
+show "state_code=[code]"</code></pre></div>
+
+<h2 id="tagged-union-tata-letak-memori-c99">Tagged Union &amp; Tata Letak Memori C99</h2>
+<p>Varian <code>enum</code> berpayload mengikat field bertipe ke setiap tag. Chant menurunkannya menjadi <code>struct { int tag; union { ... } data; }</code> datar di stack C99 tanpa alokasi objek terpisah per varian.</p>
+
+<figure class="diagram">
+  <svg viewBox="0 0 660 155" width="660" height="155" role="img" aria-label="Tata letak struct tagged union C99">
+    <rect x="16" y="16" width="628" height="122" fill="var(--ba)" stroke="var(--rl)"/>
+    <text x="30" y="38" fill="var(--ink)" font-family="var(--fm)" font-size="13" font-weight="700">typedef struct chant_enum_HttpEvent (Alokasi Stack)</text>
+    <rect x="30" y="52" width="160" height="68" fill="var(--bg)" stroke="var(--ac)"/>
+    <text x="42" y="76" fill="var(--ac)" font-family="var(--fm)" font-size="12" font-weight="700">int tag</text>
+    <text x="42" y="96" fill="var(--im)" font-family="var(--fm)" font-size="11">0 = Redirect</text>
+    <text x="42" y="111" fill="var(--im)" font-family="var(--fm)" font-size="11">1 = Body</text>
+    <rect x="206" y="52" width="424" height="68" fill="var(--bg)" stroke="var(--rl)"/>
+    <text x="220" y="74" fill="var(--ink)" font-family="var(--fm)" font-size="12" font-weight="700">union { ... } data (memori berbagi)</text>
+    <text x="220" y="94" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *url; double code; } Redirect;</text>
+    <text x="220" y="110" fill="var(--ink)" font-family="var(--fm)" font-size="11">struct { const char *mime; double len; } Body;</text>
+  </svg>
+  <figcaption>Gambar 13.1 &mdash; Lowering C99 untuk <code>enum</code> berpayload: diskriminan <code>tag</code> disertai <code>union</code> inline di stack.</figcaption>
+</figure>
+
+<!-- doctest:skip-pending-phase-13 -->
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span class="spec-tag">Spec</span></span></div>
+<pre><code class="language-chant doctest-skip"># Spesifikasi Fase 13: tagged union
+enum HttpEvent:
+    Redirect(url: TEXT, code: NUMBER)
+    Body(mime: TEXT, bytes: NUMBER)
+
+ev: HttpEvent.Redirect(url: "/login", code: 302)
+match ev:
+    HttpEvent.Redirect(url, code) -&gt; show "Redirect [[code]] -&gt; [url]"
+    HttpEvent.Body(mime, bytes) -&gt; show "Body [mime] ([bytes] bytes)"</code></pre></div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-err">
+  <strong class="callout-title">Error [E013] &mdash; Match Tidak Lengkap</strong>
+  Menambah varian baru ke <code>enum</code> langsung menandai semua blok <code>match</code> yang lupa menangani varian tersebut.
+</div>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span><span>compile-fail</span></span></div>
+<pre><code class="language-chant doctest-compile-fail">enum State:
+    READY
+    BUSY
+
+s: State.READY
+match [s]:
+    State.READY -&gt; show "ready"</code></pre></div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-3-data-modeling/12-error-handling-and-optionality.html">&larr; Sebelumnya: 12. Penanganan Error &amp; Opsionalitas</a>
+          <a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">Berikutnya: 14. Modul &amp; Visibilitas (pub) &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-3-data-modeling/13-tagged-unions-and-match.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#enum-tanpa-payload-exhaustive-match">enum Tanpa Payload &amp; Exhaustive match</a></li>
+<li class="toc-h2"><a href="#tagged-union-tata-letak-memori-c99">Tagged Union &amp; Tata Letak Memori C99</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

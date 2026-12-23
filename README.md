@@ -4,18 +4,15 @@ Static bilingual (English / Bahasa Indonesia) technical documentation website fo
 
 ## Structure
 
-- `index.html` — Language selector landing page.
-- `en/` — Technical English documentation (35 pages across 8 sections).
-- `id/` — Bahasa Indonesia documentation (1:1 mirror of `en/`).
-- `assets/` — Flat monochrome CSS (`style.css`) and zero-dependency vanilla JS (`app.js`).
-- `.github/workflows/pages.yml` — GitHub Actions workflow for deploying to GitHub Pages on push to `main`.
+- `index.html` & `404.html` — Entry landing page and search-enabled 404 fallback.
+- `en/` & `id/` — 25 mirrored sequential chapters organized into Parts I–V (50 chapter pages + 2 language landing pages).
+- `assets/` — Swiss Technical Ink + Cobalt stylesheet (`chant.css`) and zero-dependency client script (`chant.js`, including custom `.chs` syntax tokenizer and search).
+- `scripts/` — `build_docs.py` (page normalizer, TOC/search-index/sitemap builder, link/anchor validator), `doctest.py`, and `verify-docs.sh`.
+- `.github/workflows/deploy.yml` — Automated verification and GitHub Pages deployment.
 
-## Local Preview
-
-Serve the repository root with any static HTTP server using relative paths:
+## Local Preview & Verification
 
 ```bash
+bash scripts/verify-docs.sh
 python3 -m http.server 8080
 ```
-
-Then open `http://localhost:8080/` in a browser.

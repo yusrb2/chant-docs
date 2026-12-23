@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3. Program Pertama &amp; Alur CLI — Chant Documentation</title>
+  <meta name="description" content="Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin">
+  <meta property="og:title" content="3. Program Pertama &amp; Alur CLI — Chant Documentation">
+  <meta property="og:description" content="Setiap berkas sumber Chant memakai ekstensi .chs dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi bin">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/03-first-program-and-cli.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/part-1-getting-started/03-first-program-and-cli.html">
+  <link rel="icon" type="image/svg+xml" href="../../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../../assets/chant.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="../index.html">
+        <img src="../../assets/chs-icon.svg" width="24" height="24" alt="chs">
+        <span>Chant</span>
+      </a>
+      <span class="ver-badge">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="../part-1-getting-started/01-overview-and-philosophy.html">Panduan</a>
+        <a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
+        <a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../../en/part-1-getting-started/03-first-program-and-cli.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Curriculum navigation">
+<div class="nav-part"><ul class="nav-list">
+<li><a href="../index.html">Beranda Dokumentasi</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian I: Memulai</button>
+<ul class="nav-list">
+<li><a href="../part-1-getting-started/01-overview-and-philosophy.html">1. Ikhtisar &amp; Filosofi</a></li>
+<li><a href="../part-1-getting-started/02-installation-and-setup.html">2. Instalasi &amp; Pengaturan</a></li>
+<li><a href="../part-1-getting-started/03-first-program-and-cli.html" class="active" aria-current="page">3. Program Pertama &amp; Alur CLI</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian II: Dasar Bahasa</button>
+<ul class="nav-list">
+<li><a href="../part-2-fundamentals/04-lexical-structure-and-style.html">4. Struktur Leksikal &amp; Gaya</a></li>
+<li><a href="../part-2-fundamentals/05-variables-mutability-constants.html">5. Variabel, Mutabilitas &amp; Konstanta</a></li>
+<li><a href="../part-2-fundamentals/06-primitives-strings-conversions.html">6. Tipe Primitif, String &amp; Konversi</a></li>
+<li><a href="../part-2-fundamentals/07-control-flow-and-loops.html">7. Alur Kontrol &amp; Perulangan</a></li>
+<li><a href="../part-2-fundamentals/08-functions-and-explicit-calls.html">8. Fungsi (task) &amp; Pemanggilan call</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian III: Pemodelan Data &amp; Keamanan</button>
+<ul class="nav-list">
+<li><a href="../part-3-data-modeling/09-collections-and-slices.html">9. Koleksi &amp; Slice</a></li>
+<li><a href="../part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
+<li><a href="../part-3-data-modeling/11-value-vs-mut-semantics.html">11. Semantik Nilai vs. mut</a></li>
+<li><a href="../part-3-data-modeling/12-error-handling-and-optionality.html">12. Penanganan Error &amp; Opsionalitas</a></li>
+<li><a href="../part-3-data-modeling/13-tagged-unions-and-match.html">13. Tagged Union &amp; Exhaustive match</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian IV: Arsitektur &amp; OOP Hibrida</button>
+<ul class="nav-list">
+<li><a href="../part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas (pub)</a></li>
+<li><a href="../part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi First-Class &amp; Closure</a></li>
+<li><a href="../part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida (class, interface, dyn)</a></li>
+</ul></div>
+<div class="nav-part">
+<button class="nav-part-btn" type="button" aria-expanded="true">Bagian V: Ekosistem &amp; Referensi</button>
+<ul class="nav-list">
+<li><a href="../part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
+<li><a href="../part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="../part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Pengembangan Web (chs-fwww)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Referensi Diagnostik &amp; Lint</a></li>
+<li><a href="../part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Performa</a></li>
+<li><a href="../part-5-ecosystem-and-reference/22-cheat-sheet.html">22a. Lembar Contekan 1 Halaman</a></li>
+<li><a href="../part-5-ecosystem-and-reference/23-rosetta-stone.html">22b. Batu Rosetta (Py / C / Go)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">22c. Tata Bahasa Formal (EBNF)</a></li>
+<li><a href="../part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">22d. Panduan Gaya, Migrasi &amp; Riwayat</a></li>
+</ul></div>
+</aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Bagian I: Memulai</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>3. Program Pertama &amp; Alur CLI</h1>
+<p class="lead">Setiap berkas sumber Chant memakai ekstensi <code>.chs</code> dan berjalan langsung dari pernyataan tingkat atas tanpa boilerplate wajib, serta dapat dikompilasi menjadi biner native lewat <code>chant build</code>.</p>
+
+<h2 id="menulis-menjalankan-program-pertama">Menulis &amp; Menjalankan Program Pertama</h2>
+<p>Buat berkas baru dengan <code>chant new hello.chs</code> atau tulis secara langsung. Pernyataan tingkat atas dieksekusi berurutan dari atas ke bawah di dalam fungsi <code>main()</code> C99 yang dihasilkan.</p>
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+<pre><code class="language-chant"># hello.chs — skrip Chant mandiri minimal
+service: "auth-gateway"
+port: 8080
+show "Starting [service] on port [port]"</code></pre></div>
+
+<div class="code-wrap"><div class="code-bar"><span class="code-meta"><span>bash</span></span></div>
+<pre><code class="language-bash"># Validasi sintaks, tipe, dan guardrail strict
+chant check --strict hello.chs
+
+# Jalankan langsung melalui biner cache sementara
+chant run hello.chs
+
+# Kompilasi menjadi biner ELF teroptimasi
+chant build --release hello.chs -o hello</code></pre></div>
+
+<h2 id="referensi-cli-harian">Referensi CLI Harian</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Perintah</th><th>Fungsi</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td><code>chant run &lt;file.chs&gt; [-- args...]</code></td><td>Kompilasi &amp; jalankan skrip</td><td>Mendukung <code>--dry-run</code>, <code>--no-cache</code>, <code>--sanitize</code></td></tr>
+      <tr><td><code>chant build &lt;file.chs&gt; [flags]</code></td><td>Bangun biner ELF native</td><td>Mendukung <code>--release</code>, <code>--size</code>, <code>--debug</code>, <code>--strip</code>, <code>--emit-c</code></td></tr>
+      <tr><td><code>chant check [--strict] [--audit] &lt;file.chs&gt;</code></td><td>Pemeriksaan statis tanpa linking</td><td><code>--strict</code> menegakkan lint &amp; guardrail ketat</td></tr>
+      <tr><td><code>chant test [--sanitize] &lt;file.chs&gt;</code></td><td>Jalankan blok <code>test "..."</code></td><td><code>--sanitize</code> mengaktifkan ASan + UBSan</td></tr>
+      <tr><td><code>chant fmt [--check] &lt;file.chs&gt;</code></td><td>Terapkan gaya kanonis 4 spasi</td><td>Keluaran deterministik</td></tr>
+      <tr><td><code>chant explain &lt;CODE&gt;</code></td><td>Lihat penjelasan diagnostik What/Why/Fix</td><td>Contoh: <code>chant explain E001</code></td></tr>
+      <tr><td><code>chant pkg &lt;list|clean&gt;</code></td><td>Kelola cache paket</td><td>Lewati cache build dengan <code>--no-cache</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="perilaku-build-cache">Perilaku Build Cache</h2>
+<p>Pemanggilan berulang <code>chant build</code> dan <code>chant run</code> menyimpan objek terkompilasi di direktori cache sementara (seperti <code>/tmp/chant-cache</code>) berdasarkan hash sumber dan flag. Gunakan <code>--no-cache</code> untuk membangun ulang dari nol, atau <code>--emit-c</code> untuk meninjau keluaran C99.</p>
+<div class="callout">
+  <strong class="callout-title">Catatan Perintah Pembersihan Cache</strong>
+  Gunakan <code>chant pkg clean</code> untuk membersihkan cache paket usang, dan <code>--no-cache</code> untuk melewati cache kompilasi saat build.
+</div>
+
+<h2 id="kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</h2>
+<div class="callout callout-err">
+  <strong class="callout-title">Error [P001] &mdash; Indentasi Tab Ditolak</strong>
+  Mencampur tab dengan spasi menggagalkan parsing blok. Jalankan <code>chant fmt</code> atau atur editor ke 4 spasi per tingkat indentasi.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Chapter navigation">
+          <a href="../part-1-getting-started/02-installation-and-setup.html">&larr; Sebelumnya: 2. Instalasi &amp; Pengaturan</a>
+          <a href="../part-2-fundamentals/04-lexical-structure-and-style.html">Berikutnya: 4. Struktur Leksikal &amp; Gaya &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/part-1-getting-started/03-first-program-and-cli.html">Sunting halaman ini di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#menulis-menjalankan-program-pertama">Menulis &amp; Menjalankan Program Pertama</a></li>
+<li class="toc-h2"><a href="#referensi-cli-harian">Referensi CLI Harian</a></li>
+<li class="toc-h2"><a href="#perilaku-build-cache">Perilaku Build Cache</a></li>
+<li class="toc-h2"><a href="#kasus-tepi-diagnostik">Kasus Tepi &amp; Diagnostik</a></li>
+</ul></aside>
+  </div>
+  <script src="../../assets/chant.js" defer></script>
+</body>
+</html>

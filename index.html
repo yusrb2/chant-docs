@@ -1,78 +1,87 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chant</title>
-  <meta name="description" content="Chant">
-  <link rel="icon" type="image/svg+xml" href="assets/chs-icon.svg">
-  
-  
-  <link rel="stylesheet" href="assets/style.css">
+  <title>Chant Programming Language Documentation</title>
+  <meta name="description" content="Official documentation for Chant (chant-lang): zero-magic C99 systems and scripting language with explicit control flow and static safety.">
+  <meta property="og:title" content="Chant Programming Language Documentation">
+  <meta property="og:description" content="Zero-magic C99 compilation, explicit control flow, and static safety.">
+  <meta property="og:type" content="website">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/index.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="./assets/chant.css">
 </head>
 <body>
   <header class="site-header">
     <div class="header-left">
-      <a class="brand-link" href="index.html">
-        <img class="brand-icon" src="assets/chs-icon.svg" width="24" height="24" alt="chs">
+      <a class="brand-link" href="./index.html">
+        <img src="./assets/chs-icon.svg" width="24" height="24" alt="chs">
         <span>Chant</span>
       </a>
-      <span class="version-note">v1.1.0</span>
+      <span class="ver-badge">v1.1.0</span>
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="en/index.html">English</a>
-        <a href="id/index.html">Bahasa Indonesia</a>
+        <a href="./en/index.html">English</a>
+        <a href="./id/index.html">Bahasa Indonesia</a>
       </nav>
-      <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Toggle color theme">Dark</button>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
     </div>
   </header>
 
-  <main class="landing-wrap">
-    <h1>Chant</h1>
-    <p>
-      Chant (<code>.chs</code>) is a small compiled scripting language written in Rust. It checks your
-      script statically—enforcing immutable bindings, shallow control flow, and shell injection safety—and
-      compiles it to C99 and a standalone 64-bit ELF binary linked only against <code>libc</code>.
-    </p>
-    <p>
-      Read the manual in <a href="en/index.html"><strong>English</strong></a> or
-      <a href="id/index.html"><strong>Bahasa Indonesia</strong></a>.
+  <main class="landing-main">
+    <h1>Chant Programming Language Documentation</h1>
+    <p class="lead">
+      Chant (<code>.chs</code>) is a statically checked, zero-magic programming language that compiles directly to portable C99 and small native binaries (~200&ndash;500 KB) without a garbage collector or virtual machine.
     </p>
 
-    <div class="code-block"><span class="code-lang">chant</span><pre><code>enum Mode:
-    FAST
-    STRICT
+    <p>
+      Select documentation language:
+      <a href="./en/index.html"><strong>English Manual (Parts I&ndash;V)</strong></a> &middot;
+      <a href="./id/index.html"><strong>Manual Bahasa Indonesia (Bagian I&ndash;V)</strong></a>
+    </p>
 
-# @pure
-task label(m: Mode) -&gt; TEXT:
-    match [m]:
-        Mode.FAST -&gt; return "fast"
-        Mode.STRICT -&gt; return "strict"
+    <div class="code-wrap">
+      <div class="code-bar"><span class="code-meta"><span>chant</span></span></div>
+      <pre><code class="language-chant">record Item:
+    name: TEXT
+    stock: NUMBER
 
-mode: Mode = Mode.STRICT
-show "Running in [call label([mode])] mode"</code></pre></div>
+task restock(mut item: Item, amount: NUMBER):
+    item.stock += [amount]
 
-    <h2>Where to start</h2>
-    <ul>
-      <li><a href="en/01-getting-started/installation.html">Quick start</a> &mdash; build <code>chant</code> and compile your first binary (<a href="id/01-getting-started/installation.html">ID</a>)</li>
-      <li><a href="en/02-language-guide/lexical-structure.html">Language guide</a> &mdash; types, <code># @pure</code>, <code>enum</code>, and exhaustive <code>match</code> (<a href="id/02-language-guide/lexical-structure.html">ID</a>)</li>
-      <li><a href="en/07-ecosystem/chs-math.html">Standard libraries (chs-*)</a> &mdash; <code>chs-math</code>, <code>chs-str</code>, <code>chs-json</code>, <code>chs-fs</code>, <code>chs-fwww</code> (<a href="id/07-ecosystem/chs-math.html">ID</a>)</li>
-      <li><a href="en/04-tooling-and-cli/cli-reference.html">CLI tooling</a> &mdash; <code>chant check --strict</code>, <code>pkg</code>, <code>lsp</code>, <code>doc</code> (<a href="id/04-tooling-and-cli/cli-reference.html">ID</a>)</li>
-    </ul>
+mut widget: Item(name: "sensor", stock: 10)
+call restock(mut [widget], 5)
+show "Stock for [widget.name]: [widget.stock]"</code></pre>
+    </div>
 
-    <h2>Release notes</h2>
-    <ul>
-      <li><strong>2026-12-18 (v1.1.0)</strong> &mdash; Added <code>chs-str</code>, <code>chs-json</code>, and <code>chs-fs</code> standard libraries; completed <code>chant pkg</code>, <code>chant lsp</code>, and <code>chant doc --format html</code>.</li>
-      <li><strong>2026-12-17 (v1.0.0)</strong> &mdash; Added <code>enum</code>, exhaustive <code>match</code>, <code># @pure</code> enforcement (<code>[E014]</code>), and incremental build caching.</li>
-    </ul>
+    <h2>Curriculum Overview</h2>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Part</th><th>Focus</th><th>Start Reading</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Part I</td><td>Philosophy, Installation, CLI Workflow</td><td><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></td></tr>
+          <tr><td>Part II</td><td>Syntax, Variables, Primitives, Loops, Tasks</td><td><a href="./en/part-2-fundamentals/04-lexical-structure-and-style.html">04. Lexical Structure &amp; Style</a></td></tr>
+          <tr><td>Part III</td><td>Slices, Records, Semantics, Errors, Unions</td><td><a href="./en/part-3-data-modeling/09-collections-and-slices.html">09. Collections &amp; Slices</a></td></tr>
+          <tr><td>Part IV</td><td>Modules, Closures, Hybrid OOP (<code>class</code>/<code>dyn</code>)</td><td><a href="./en/part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modules &amp; Visibility</a></td></tr>
+          <tr><td>Part V</td><td>Tests, Stdlib, <code>chs-fwww</code>, Diagnostics, Grammar</td><td><a href="./en/part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Testing &amp; Verification</a></td></tr>
+        </tbody>
+      </table>
+    </div>
 
     <footer class="site-footer">
-      <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">MIT License</a></span>
-      <span><a href="https://github.com/yusrb2/chant-lang">GitHub</a></span>
+      <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+      <span><a href="https://github.com/yusrb2/chant-docs">Documentation Repository</a></span>
     </footer>
   </main>
-  <script src="assets/app.js"></script>
+  <script src="./assets/chant.js" defer></script>
 </body>
 </html>
