@@ -179,7 +179,9 @@ def render_page(
   <meta property="og:url" content="{canonical}">
   <link rel="canonical" href="{canonical}">
   <link rel="icon" type="image/svg+xml" href="{root_pfx}assets/chs-icon.svg">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..700&amp;display=swap">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/selawik/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/selawik/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/selawik/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fantasque-sans-mono/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fantasque-sans-mono/700.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/fantasque-sans-mono/400-italic.css">
