@@ -73,10 +73,10 @@
 <p class="lead">Diagnostik compiler dirancang untuk menangkap kelas bug tertentu sebelum program dijalankan. Bagian ini menampilkan kode yang ditolak compiler beserta perbaikan yang benar.</p>
 
 <h2 id="l001-indentasi-tidak-valid">L001 &mdash; Indentasi Tidak Valid</h2>
-<p>Chant mewajibkan indentasi tepat 4 spasi dan menolak karakter <code>Tab</code>. Jalankan <code>chant fmt file.chs</code> untuk merapikan otomatis.</p>
+<p>Chant mewajibkan indentasi tepat 4 spasi dan menolak karakter <code>Tab</code>. Jalankan <code>chant fmt file.chs</code> untuk merapikan otomatis. Lihat <a href="03-syntax-and-visual-roles.html">Bab 03: Aturan Tulis &amp; Identitas Visual</a>.</p>
 
 <h2 id="e001-strict-type-lock">E001 &mdash; Strict Type Lock</h2>
-<p>Tipe yang berbeda tidak pernah dikonversi otomatis. Contoh di bawah mencampur <code>INT</code> dan <code>NUMBER</code>:</p>
+<p>Tipe yang berbeda tidak pernah dikonversi otomatis. Lihat <a href="05-types-numbers-and-text.html">Bab 05: Tipe Data, Angka &amp; Teks</a>. Contoh di bawah mencampur <code>INT</code> dan <code>NUMBER</code>:</p>
 <!-- doctest:expect-fail=E001 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Salah</span></div>
@@ -93,7 +93,7 @@ show "{c}"</code></pre>
 </div>
 
 <h2 id="e002-mutasi-pada-nilai-imm">E002 &mdash; Mutasi pada Nilai <code>imm</code></h2>
-<p>Variabel <code>imm</code> dan parameter non-<code>mut</code> tidak dapat diubah. Method <code>mut self</code> juga menolak receiver <code>imm</code>:</p>
+<p>Variabel <code>imm</code> dan parameter non-<code>mut</code> tidak dapat diubah. Method <code>mut self</code> juga menolak receiver <code>imm</code>. Lihat <a href="04-variables-imm-mut-const.html">Bab 04: Variabel imm, mut &amp; const</a>:</p>
 <!-- doctest:expect-fail=E002 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Salah</span></div>
@@ -108,7 +108,7 @@ show "{total}"</code></pre>
 </div>
 
 <h2 id="e005-batas-kedalaman-blok-maksimal-3">E005 &mdash; Batas Kedalaman Blok (Maksimal 3)</h2>
-<p>Blok bersarang lebih dari 3 tingkat ditolak agar alur kontrol tetap terbaca. Ganti <code>if</code> bersarang dengan guard datar <code>-&gt;</code>:</p>
+<p>Blok bersarang lebih dari 3 tingkat ditolak agar alur kontrol tetap terbaca. Ganti <code>if</code> bersarang dengan guard datar <code>-&gt;</code>. Lihat <a href="06-control-flow-guards-loops.html">Bab 06: Keputusan, Guard &amp; Perulangan</a>:</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Benar (Guard Datar)</span></div>
   <pre><code class="language-chant">task cek(a: NUMBER, b: NUMBER) -> TEXT:
@@ -120,7 +120,7 @@ show cek(1, 2)</code></pre>
 </div>
 
 <h2 id="e006-taint-shield-command-injection">E006 &mdash; Taint Shield (Command Injection)</h2>
-<p>Nilai dari <code>arg</code>, <code>env</code>, <code>read</code>, dan <code>capture</code> diberi tanda <code>TAINTED</code>. Memasukkannya ke string shell <code>run</code> ditolak. Gunakan array argumen <code>capture exec [...]</code>:</p>
+<p>Nilai dari <code>arg</code>, <code>env</code>, <code>read</code>, dan <code>capture</code> diberi tanda <code>TAINTED</code>. Memasukkannya ke string shell <code>run</code> ditolak. Gunakan array argumen <code>capture exec [...]</code>. Lihat <a href="12-taint-and-system-automation.html">Bab 12: Keamanan Taint &amp; Otomasi Sistem</a>:</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Benar (Bebas Shell)</span></div>
   <pre><code class="language-chant">arg 1 or "status" = mode
@@ -129,7 +129,7 @@ show out</code></pre>
 </div>
 
 <h2 id="e011-akses-simbol-atau-field-priv">E011 &mdash; Akses Simbol atau Field <code>priv</code></h2>
-<p>Field <code>priv</code> di dalam <code>record</code> hanya dapat dibaca, ditulis, diinisialisasi, atau di-destructure dari dalam blok <code>impl Type:</code>. Dari luar, gunakan constructor atau method publik:</p>
+<p>Field <code>priv</code> di dalam <code>record</code> hanya dapat dibaca, ditulis, diinisialisasi, atau di-destructure dari dalam blok <code>impl Type:</code>. Dari luar, gunakan constructor atau method publik. Lihat <a href="10-value-oop-impl-and-priv.html">Bab 10: OOP di Chant</a>:</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Benar</span></div>
   <pre><code class="language-chant">record Token:
@@ -147,7 +147,7 @@ show tok.get()</code></pre>
 </div>
 
 <h2 id="e013-match-belum-lengkap">E013 &mdash; <code>match</code> Belum Lengkap</h2>
-<p>Setiap varian <code>enum</code> wajib ditangani di dalam <code>match</code> (atau ditutup cabang <code>_</code>). Gunakan varian <code>PascalCase</code> sesuai aturan <code>W015</code>:</p>
+<p>Setiap varian <code>enum</code> wajib ditangani di dalam <code>match</code> (atau ditutup cabang <code>_</code>). Gunakan varian <code>PascalCase</code> sesuai aturan <code>W015</code>. Lihat <a href="09-tuples-records-and-enums.html">Bab 09: Tuple, Record &amp; Enum</a>:</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Benar</span></div>
   <pre><code class="language-chant">enum Level:
@@ -165,7 +165,7 @@ show tag(Level.Warn)</code></pre>
 </div>
 
 <h2 id="w015-w016-konvensi-penamaan">W015 &amp; W016 &mdash; Konvensi Penamaan</h2>
-<p>Pada mode <code>chant check --strict</code>, peringatan penamaan diperlakukan sebagai error: <code>snake_case</code> untuk variabel/task/field, <code>PascalCase</code> untuk <code>record</code>/<code>enum</code>/varian enum/<code>contract</code>, dan <code>SCREAMING_SNAKE_CASE</code> untuk <code>const</code>.</p>
+<p>Pada mode <code>chant check --strict</code>, peringatan penamaan diperlakukan sebagai error: <code>snake_case</code> untuk variabel/task/field, <code>PascalCase</code> untuk <code>record</code>/<code>enum</code>/varian enum/<code>contract</code>, dan <code>SCREAMING_SNAKE_CASE</code> untuk <code>const</code>. Lihat <a href="03-syntax-and-visual-roles.html">Bab 03: Aturan Tulis &amp; Identitas Visual</a>.</p>
 <p>Untuk penjelasan resmi kode lain dari compiler, jalankan <code>chant explain &lt;KODE&gt;</code> di terminal.</p>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

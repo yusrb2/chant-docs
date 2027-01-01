@@ -46,3 +46,13 @@ PY
 
 python3 scripts/build_docs.py --check
 python3 scripts/doctest.py
+
+CHANT_EXEC="${CHANT_BIN:-$(command -v chant || true)}"
+if [ -n "$CHANT_EXEC" ] && [ -d examples ]; then
+  for ex in examples/*.chs; do
+    [ -f "$ex" ] || continue
+    "$CHANT_EXEC" check --strict "$ex"
+    "$CHANT_EXEC" test "$ex"
+  done
+  echo "Examples check OK."
+fi

@@ -73,9 +73,10 @@
 <p class="lead">Compiler diagnostics stop specific bug classes at compile time. This page pairs common rejected patterns with their valid fixes.</p>
 
 <h2 id="l001-invalid-indentation">L001 &mdash; Invalid Indentation</h2>
-<p>Chant requires exact 4-space indentation and rejects tabs. Run <code>chant fmt file.chs</code> to normalize formatting.</p>
+<p>Chant requires exact 4-space indentation and rejects tabs. Run <code>chant fmt file.chs</code> to normalize formatting. See <a href="03-syntax-and-visual-roles.html">Chapter 03: Syntax &amp; Visual Roles</a>.</p>
 
 <h2 id="e001-strict-type-lock">E001 &mdash; Strict Type Lock</h2>
+<p>See <a href="05-types-numbers-and-text.html">Chapter 05: Types, Numbers &amp; Text</a> for explicit conversions.</p>
 <!-- doctest:expect-fail=E001 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Wrong</span></div>
@@ -92,6 +93,7 @@ show "{c}"</code></pre>
 </div>
 
 <h2 id="e002-immutable-mutation">E002 &mdash; Immutable Mutation</h2>
+<p>See <a href="04-variables-imm-mut-const.html">Chapter 04: Variables (imm, mut &amp; const)</a>.</p>
 <!-- doctest:expect-fail=E002 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Wrong</span></div>
@@ -106,6 +108,7 @@ show "{total}"</code></pre>
 </div>
 
 <h2 id="e005-nesting-depth-limit-max-3">E005 &mdash; Nesting Depth Limit (Max 3)</h2>
+<p>Replace deep nesting with flat guard clauses. See <a href="06-control-flow-guards-loops.html">Chapter 06: Control Flow, Guards &amp; Loops</a>.</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Right (Flat Guards)</span></div>
   <pre><code class="language-chant">task check_pair(a: NUMBER, b: NUMBER) -> TEXT:
@@ -117,6 +120,7 @@ show check_pair(1, 2)</code></pre>
 </div>
 
 <h2 id="e006-taint-shield-command-injection">E006 &mdash; Taint Shield (Command Injection)</h2>
+<p>Avoid shell interpolation for external input. See <a href="12-taint-and-system-automation.html">Chapter 12: Taint Safety &amp; Automation</a>.</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Right (No Shell)</span></div>
   <pre><code class="language-chant">arg 1 or "status" = mode
@@ -125,6 +129,7 @@ show out</code></pre>
 </div>
 
 <h2 id="e011-private-field-access">E011 &mdash; Private Field Access</h2>
+<p>Private fields can only be accessed inside <code>impl Type:</code>. See <a href="10-value-oop-impl-and-priv.html">Chapter 10: Value OOP (impl &amp; priv)</a>.</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Right</span></div>
   <pre><code class="language-chant">record Token:
@@ -142,6 +147,7 @@ show tok.get()</code></pre>
 </div>
 
 <h2 id="e013-non-exhaustive-match-w015-naming">E013 &mdash; Non-Exhaustive Match &amp; W015 Naming</h2>
+<p>See <a href="09-tuples-records-and-enums.html">Chapter 09: Tuples, Records &amp; Enums</a> and <a href="03-syntax-and-visual-roles.html">Chapter 03: Syntax &amp; Visual Roles</a>.</p>
 <div class="code-wrap">
   <div class="code-bar"><span>Right</span></div>
   <pre><code class="language-chant">enum Level:
