@@ -69,45 +69,145 @@
     <main class="main-col">
       <article class="article">
         <!-- CHANT_ARTICLE_START -->
-        <h1>Chant Language Curriculum Index</h1>
-<p class="lead">A 16-chapter progressive handbook taking readers from absolute programming fundamentals to C99 systems engineering, grounded in cognitive psychology and verified against the live <code>chant</code> compiler.</p>
-
+        <h1>The Chant Tutorial</h1>
 <div class="note-brain">
-  <strong class="callout-title">How to Study This Manual (Spaced Practice &amp; Active Recall)</strong>
-  Human working memory holds roughly four active chunks at a time (Cowan, 2001). Study one or two chapters per session, type the examples yourself, and answer the <strong>Active Recall</strong> prompt at the end of each chapter before moving forward.
+  <strong class="callout-title">Tip</strong>
+  This tutorial is designed for both programmers new to Chant and beginners learning programming from the ground up. Every example is checked directly against the <code>chant</code> compiler and can be read offline.
 </div>
-
-<h2 id="stage-1-foundations-core-syntax-chapters-01-06">Stage 1: Foundations &amp; Core Syntax (Chapters 01–06)</h2>
-<ul>
-  <li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a> — how computers execute instructions, the C99 pipeline, and Chant philosophy.</li>
-  <li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a> — cross-OS installers, first script, and core CLI commands.</li>
-  <li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a> — 4-space indentation (<code>L001</code>) and naming roles (<code>W015</code>/<code>W016</code>).</li>
-  <li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a> — immutable-by-default bindings, compile-time constants, and <code>static_assert</code>.</li>
-  <li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a> — <code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>TEXT</code>, <code>{var}</code> interpolation, and raw strings.</li>
-  <li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a> — <code>if</code>/<code>elif</code>/<code>else</code>, flat guards <code>-&gt;</code>, 3-level nesting limit <code>E005</code>, <code>for</code>, and <code>while</code>.</li>
-</ul>
-
-<h2 id="stage-2-data-modeling-architecture-chapters-07-11">Stage 2: Data Modeling &amp; Architecture (Chapters 07–11)</h2>
-<ul>
-  <li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a> — functions, defaults, UFCS, multi-line <code>|&gt;</code> pipelines, and purity.</li>
-  <li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a> — <code>LIST</code>, <code>MAP</code>, zero-copy <code>SLICE</code>, and stack arrays <code>[T; N]</code>.</li>
-  <li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a> — structured data, destructuring, and exhaustive <code>match</code> (<code>E013</code>).</li>
-  <li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a> — <code>impl Type:</code>, <code>Self</code>, <code>mut self</code>, <code>priv</code> fields (<code>E011</code>), and <code>contract</code>.</li>
-  <li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a> — <code>?</code>, <code>or err -&gt;:</code>, <code>defer</code>/<code>errdefer</code>, and <code>#[must_close]</code>.</li>
-</ul>
-
-<h2 id="stage-3-automation-systems-performance-chapters-12-16">Stage 3: Automation, Systems &amp; Performance (Chapters 12–16)</h2>
-<ul>
-  <li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a> — static taint tracking <code>E006</code>, <code>run exec</code>, <code>cmd_run</code>, files, and signals.</li>
-  <li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a> — <code>import ... as</code>, <code>test</code>, <code>bench</code>, <code>--sanitize</code>, and <code>chant inspect</code>.</li>
-  <li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a> — <code>extern "C"</code>, <code>PTR</code>, <code>#[link]</code>, OS threads, <code>Mutex</code>, and <code>AtomicInt</code>.</li>
-  <li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a> — <code>Arena</code>, <code>BufWriter</code>, release/musl flags, and emitted C99 anatomy.</li>
-  <li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a> — 1-page cheat sheet, diagnostic catalog, CLI, and <code>stdlib/std/</code>.</li>
-  <li><a href="17-error-guide.html">17. Error Guide (Wrong vs Right)</a> — concrete fixes for <code>L001</code>, <code>E001</code>, <code>E002</code>, <code>E005</code>, <code>E006</code>, <code>E011</code>, <code>E013</code>, and <code>W015</code>.</li>
-  <li><a href="18-stdlib-reference.html">18. Standard Library Reference</a> — actual function signatures for <code>std/io</code>, <code>std/net</code>, <code>std/os</code>, <code>std/time</code>, and <code>std/utf8</code>.</li>
-  <li><a href="19-rosetta-and-project.html">19. Rosetta Stone &amp; CLI Project</a> — mapping from Python/Go/JS/Rust/C and a complete expense-tracker example.</li>
-  <li><a href="20-glossary.html">20. Technical Glossary</a> — concise definitions of systems, memory, and compiler terms (A&ndash;Z).</li>
-  <li><a href="21-changelog-and-stability.html">21. Release Status &amp; Changelog</a> — <code>v1.1.0</code> stability matrix and heterogeneous dispatch pattern.</li>
+<p>Chant (<code>.chs</code>) is a compiled, statically typed language that lowers source code to portable, dependency-free C99 binaries. It combines readable 4-space syntax and explicit error handling with predictable memory layout, fixed-size stack arrays, compile-time taint tracking, and value-oriented OOP via <code>record</code>, <code>impl</code>, and <code>priv</code>&mdash;without a garbage collector or hidden runtime overhead.</p>
+<p>This tutorial introduces Chant step by step, starting from how a program works and moving through control flow, data structures, error handling, modules, testing, C FFI, concurrency, and C99 lowering. It helps to have the <code>chant</code> binary installed so you can try examples as you go, and every snippet stands on its own so you can read the manual straight through.</p>
+<p>For direct lookups alongside the tutorial, see <a href="18-stdlib-reference.html">Standard Library Reference</a>, <a href="16-reference-diagnostics-cli.html">Quick Reference, CLI &amp; Diagnostics</a>, and <a href="17-error-guide.html">Error Guide (Wrong vs Right)</a>. To call existing C libraries or run OS threads, read <a href="14-ffi-pointers-and-concurrency.html">C FFI, Pointers &amp; Threads</a>. The <a href="20-glossary.html">Technical Glossary</a> is also worth keeping nearby.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<ul class="tutorial-toc">
+  <li><a href="01-getting-started.html">1. What Is Programming &amp; Chant</a>
+    <ul>
+      <li><a href="01-getting-started.html#how-a-program-works">1.1. How a Program Works</a>
+      <li><a href="01-getting-started.html#first-glimpse-of-chant">1.2. First Glimpse of Chant</a>
+    </ul>
+  </li>
+  <li><a href="02-install-and-first-program.html">2. Install &amp; First Program</a>
+    <ul>
+      <li><a href="02-install-and-first-program.html#installation">2.1. Installation</a>
+      <li><a href="02-install-and-first-program.html#your-first-program">2.2. Your First Program</a>
+      <li><a href="02-install-and-first-program.html#five-everyday-cli-commands">2.3. Five Everyday CLI Commands</a>
+    </ul>
+  </li>
+  <li><a href="03-syntax-and-visual-roles.html">3. Syntax &amp; Visual Role Encoding</a>
+    <ul>
+      <li><a href="03-syntax-and-visual-roles.html#strict-4-space-indentation-l001">3.1. Strict 4-Space Indentation (L001)</a>
+      <li><a href="03-syntax-and-visual-roles.html#visual-role-encoding-w015-w016">3.2. Visual Role Encoding (W015 &amp; W016)</a>
+    </ul>
+  </li>
+  <li><a href="04-variables-imm-mut-const.html">4. Variables: imm, mut &amp; const</a>
+    <ul>
+      <li><a href="04-variables-imm-mut-const.html#imm-vs-mut">4.1. imm vs mut</a>
+      <li><a href="04-variables-imm-mut-const.html#compile-time-constants-static-assert">4.2. Compile-Time Constants &amp; static_assert</a>
+    </ul>
+  </li>
+  <li><a href="05-types-numbers-and-text.html">5. Data Types, Numbers &amp; Text</a>
+    <ul>
+      <li><a href="05-types-numbers-and-text.html#five-core-primitive-types">5.1. Five Core Primitive Types</a>
+    </ul>
+  </li>
+  <li><a href="06-control-flow-guards-loops.html">6. Decisions, Guards &amp; Loops</a>
+    <ul>
+      <li><a href="06-control-flow-guards-loops.html#branching-flat-guard-clauses">6.1. Branching &amp; Flat Guard Clauses</a>
+      <li><a href="06-control-flow-guards-loops.html#range-loops-while-and-labeled-control">6.2. Range Loops, while, and Labeled Control</a>
+    </ul>
+  </li>
+  <li><a href="07-tasks-ufcs-and-pipes.html">7. Tasks, UFCS &amp; Pipelines</a>
+    <ul>
+      <li><a href="07-tasks-ufcs-and-pipes.html#tasks-defaults-pipelines">7.1. Tasks, Defaults &amp; Pipelines</a>
+      <li><a href="07-tasks-ufcs-and-pipes.html#explicit-mut-parameters">7.2. Explicit mut Parameters</a>
+    </ul>
+  </li>
+  <li><a href="08-collections-slices-arrays.html">8. Lists, Maps, Slices &amp; Arrays</a>
+    <ul>
+      <li><a href="08-collections-slices-arrays.html#lists-maps-zero-copy-slices">8.1. Lists, Maps &amp; Zero-Copy Slices</a>
+      <li><a href="08-collections-slices-arrays.html#fixed-size-stack-arrays-t-n">8.2. Fixed-Size Stack Arrays ([T; N])</a>
+    </ul>
+  </li>
+  <li><a href="09-tuples-records-and-enums.html">9. Tuples, Records &amp; Enums</a>
+    <ul>
+      <li><a href="09-tuples-records-and-enums.html#tuples-records">9.1. Tuples &amp; Records</a>
+      <li><a href="09-tuples-records-and-enums.html#enums-exhaustive-match-e013">9.2. Enums &amp; Exhaustive match (E013)</a>
+    </ul>
+  </li>
+  <li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a>
+    <ul>
+      <li><a href="10-value-oop-impl-and-priv.html#methods-constructors-encapsulation-priv">10.1. Methods, Constructors &amp; Encapsulation (priv)</a>
+    </ul>
+  </li>
+  <li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a>
+    <ul>
+      <li><a href="11-errors-option-result-defer.html#option-result-structured-or-err">11.1. Option, Result &amp; Structured or err -&gt;:</a>
+      <li><a href="11-errors-option-result-defer.html#deterministic-cleanup-with-defer">11.2. Deterministic Cleanup with defer:</a>
+    </ul>
+  </li>
+  <li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a>
+    <ul>
+      <li><a href="12-taint-and-system-automation.html#static-taint-tracking-e006-safe-subprocesses">12.1. Static Taint Tracking (E006) &amp; Safe Subprocesses</a>
+    </ul>
+  </li>
+  <li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a>
+    <ul>
+      <li><a href="13-modules-testing-and-tooling.html#embedded-unit-tests">13.1. Embedded Unit Tests</a>
+    </ul>
+  </li>
+  <li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a>
+    <ul>
+      <li><a href="14-ffi-pointers-and-concurrency.html#direct-c-ffi-ptr">14.1. Direct C FFI &amp; PTR</a>
+      <li><a href="14-ffi-pointers-and-concurrency.html#os-threads-mutexes-atomics">14.2. OS Threads, Mutexes &amp; Atomics</a>
+    </ul>
+  </li>
+  <li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a>
+    <ul>
+      <li><a href="15-memory-c99-and-performance.html#arena-demand-paging-bufwriter">15.1. Arena Demand Paging &amp; BufWriter</a>
+      <li><a href="15-memory-c99-and-performance.html#build-flags">15.2. Build Flags</a>
+    </ul>
+  </li>
+  <li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a>
+    <ul>
+      <li><a href="16-reference-diagnostics-cli.html#canonical-syntax-summary">16.1. Canonical Syntax Summary</a>
+      <li><a href="16-reference-diagnostics-cli.html#core-diagnostics-chant-explain">16.2. Core Diagnostics (chant explain &lt;CODE&gt;)</a>
+      <li><a href="16-reference-diagnostics-cli.html#standard-library-stdlib-std">16.3. Standard Library (stdlib/std/)</a>
+    </ul>
+  </li>
+  <li><a href="17-error-guide.html">17. Error Guide (Wrong vs Right)</a>
+    <ul>
+      <li><a href="17-error-guide.html#l001-invalid-indentation">17.1. L001 — Invalid Indentation</a>
+      <li><a href="17-error-guide.html#e001-strict-type-lock">17.2. E001 — Strict Type Lock</a>
+      <li><a href="17-error-guide.html#e002-immutable-mutation">17.3. E002 — Immutable Mutation</a>
+      <li><a href="17-error-guide.html#e005-nesting-depth-limit-max-3">17.4. E005 — Nesting Depth Limit (Max 3)</a>
+      <li><a href="17-error-guide.html#e006-taint-shield-command-injection">17.5. E006 — Taint Shield (Command Injection)</a>
+      <li><a href="17-error-guide.html#e011-private-field-access">17.6. E011 — Private Field Access</a>
+      <li><a href="17-error-guide.html#e013-non-exhaustive-match-w015-naming">17.7. E013 — Non-Exhaustive Match &amp; W015 Naming</a>
+    </ul>
+  </li>
+  <li><a href="18-stdlib-reference.html">18. Standard Library Reference</a>
+    <ul>
+      <li><a href="18-stdlib-reference.html#std-io-chs">18.1. std/io.chs</a>
+      <li><a href="18-stdlib-reference.html#std-net-chs">18.2. std/net.chs</a>
+      <li><a href="18-stdlib-reference.html#std-os-chs">18.3. std/os.chs</a>
+      <li><a href="18-stdlib-reference.html#std-time-chs">18.4. std/time.chs</a>
+      <li><a href="18-stdlib-reference.html#std-utf8-chs">18.5. std/utf8.chs</a>
+    </ul>
+  </li>
+  <li><a href="19-rosetta-and-project.html">19. Rosetta Stone &amp; CLI Project</a>
+    <ul>
+      <li><a href="19-rosetta-and-project.html#language-mapping">19.1. Language Mapping</a>
+      <li><a href="19-rosetta-and-project.html#complete-program-expense-ledger">19.2. Complete Program: Expense Ledger</a>
+    </ul>
+  </li>
+  <li><a href="20-glossary.html">20. Technical Glossary</a>
+  </li>
+  <li><a href="21-changelog-and-stability.html">21. Release Status &amp; Changelog</a>
+    <ul>
+      <li><a href="21-changelog-and-stability.html#stability-matrix-v1-1-0">21.1. Stability Matrix (v1.1.0)</a>
+      <li><a href="21-changelog-and-stability.html#heterogeneous-dispatch-no-vtables">21.2. Heterogeneous Dispatch (No Vtables)</a>
+      <li><a href="21-changelog-and-stability.html#changelog-highlights">21.3. Changelog Highlights</a>
+    </ul>
+  </li>
 </ul>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -121,9 +221,7 @@
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#stage-1-foundations-core-syntax-chapters-01-06">Stage 1: Foundations &amp; Core Syntax (Chapters 01–06)</a></li>
-<li class="toc-h2"><a href="#stage-2-data-modeling-architecture-chapters-07-11">Stage 2: Data Modeling &amp; Architecture (Chapters 07–11)</a></li>
-<li class="toc-h2"><a href="#stage-3-automation-systems-performance-chapters-12-16">Stage 3: Automation, Systems &amp; Performance (Chapters 12–16)</a></li>
+<li class="toc-h2"><a href="#table-of-contents">Table of Contents</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>

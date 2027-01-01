@@ -69,48 +69,177 @@
     <main class="main-col">
       <article class="article">
         <!-- CHANT_ARTICLE_START -->
-        <h1>Peta Belajar Bahasa Pemrograman Chant</h1>
-<p class="lead">Kurikulum 16 bab yang disusun berurutan dari konsep paling dasar bagi orang awam hingga pemrograman sistem C99, konkurensi, dan arsitektur memori. Setiap contoh kode <code>.chs</code> diuji langsung terhadap compiler <code>chant</code> terbaru.</p>
-
+        <h1>Tutorial Chant</h1>
 <div class="note-brain">
-  <strong class="callout-title">Cara Terbaik Membaca Panduan Ini (Prinsip Spaced Practice &amp; Active Recall)</strong>
-  Jangan membaca 16 bab sekaligus dalam satu duduk. Otak memindahkan konsep dari memori kerja ke memori jangka panjang melalui konsolidasi bertahap (Ebbinghaus; Roediger &amp; Karpicke, 2006). Pelajari 1 sampai 2 bab per sesi, ketik ulang contoh kode di terminal Anda, lalu jawab kotak <strong>Latihan Mental</strong> di akhir bab sebelum lanjut.
+  <strong class="callout-title">Petunjuk</strong>
+  Tutorial ini ditulis untuk programmer yang baru mengenal Chant sekaligus pemula yang baru mulai belajar pemrograman dari nol. Setiap contoh kode diperiksa langsung terhadap compiler <code>chant</code> dan tetap mudah dibaca secara offline.
 </div>
-
-<h2 id="tahap-1-fondasi-berpikir-sintaks-dasar-bab-01-06">Tahap 1: Fondasi Berpikir &amp; Sintaks Dasar (Bab 01–06)</h2>
-<p>Cocok untuk pemula mutlak yang belum pernah menulis satu baris kode pun.</p>
-<ul>
-  <li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a> — cara kerja komputer, alur <code>.chs</code> ke C99, dan filosofi kejelasan.</li>
-  <li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a> — memasang <code>chant</code> di Linux, macOS, dan Windows serta menjalankan program pertama.</li>
-  <li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a> — indentasi 4 spasi (<code>L001</code>) dan Visual Role Encoding (<code>W015</code>/<code>W016</code>).</li>
-  <li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a> — membedakan data tetap, data berubah, konstanta, dan <code>static_assert</code>.</li>
-  <li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a> — <code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>TEXT</code>, interpolasi <code>{x}</code>, dan <code>r"..."</code>.</li>
-  <li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a> — <code>if</code>/<code>elif</code>/<code>else</code>, guard datar <code>-&gt;</code>, batas nesting <code>E005</code>, <code>for</code>, dan <code>while</code>.</li>
-</ul>
-
-<h2 id="tahap-2-struktur-data-arsitektur-kode-bab-07-11">Tahap 2: Struktur Data &amp; Arsitektur Kode (Bab 07–11)</h2>
-<p>Membangun program yang terorganisasi rapi, aman dari kegagalan, dan mudah dibaca ulang.</p>
-<ul>
-  <li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a> — memecah logika, parameter default, UFCS, dan alur pipa multi-baris.</li>
-  <li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a> — <code>LIST</code>, <code>MAP</code>, <code>SLICE</code> zero-copy, dan array stack <code>[T; N]</code>.</li>
-  <li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a> — pemodelan data terstruktur dan exhaustive <code>match</code> (<code>E013</code>).</li>
-  <li><a href="10-value-oop-impl-and-priv.html">10. OOP di Chant (impl &amp; priv)</a> — <code>impl Type:</code>, <code>Self</code>, <code>mut self</code>, enkapsulasi <code>priv</code> (<code>E011</code>), dan <code>contract</code>.</li>
-  <li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a> — menangani kegagalan dengan <code>?</code>, <code>or err -&gt;:</code>, <code>defer</code>, dan <code>#[must_close]</code>.</li>
-</ul>
-
-<h2 id="tahap-3-otomasi-sistem-performa-tinggi-bab-12-16">Tahap 3: Otomasi, Sistem &amp; Performa Tinggi (Bab 12–16)</h2>
-<p>Menulis skrip otomasi aman, modul multi-file, FFI ke pustaka C, multithreading, dan optimasi biner.</p>
-<ul>
-  <li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a> — taint tracking <code>E006</code>, <code>run exec</code>, <code>cmd_run</code>, file, dan sinyal.</li>
-  <li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a> — <code>import ... as</code>, <code>test</code>, <code>bench</code>, <code>--sanitize</code>, dan <code>chant inspect</code>.</li>
-  <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a> — <code>extern "C"</code>, <code>PTR</code>, <code>#[link]</code>, thread OS, <code>Mutex</code>, dan <code>AtomicInt</code>.</li>
-  <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a> — <code>Arena</code>, <code>BufWriter</code>, optimasi <code>--release</code>/<code>--musl</code>, dan anatomi C99.</li>
-  <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a> — contekan 1 halaman, kode error, CLI, dan <code>stdlib/std/</code>.</li>
-  <li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a> — studi kasus perbaikan <code>L001</code>, <code>E001</code>, <code>E002</code>, <code>E005</code>, <code>E006</code>, <code>E011</code>, <code>E013</code>, dan <code>W015</code>.</li>
-  <li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a> — daftar fungsi aktual di <code>std/io</code>, <code>std/net</code>, <code>std/os</code>, <code>std/time</code>, dan <code>std/utf8</code>.</li>
-  <li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a> — tabel Python/Go/JS/Rust/C ke Chant dan contoh utuh pencatat pengeluaran.</li>
-  <li><a href="20-glossary.html">20. Glosarium Teknis</a> — definisi singkat istilah sistem, memori, dan compiler (A&ndash;Z).</li>
-  <li><a href="21-changelog-and-stability.html">21. Status Rilis &amp; Changelog</a> — matriks stabilitas fitur <code>v1.1.0</code> dan pola dispatch heterogen.</li>
+<p>Chant (<code>.chs</code>) adalah bahasa terkompilasi bertipe statis yang menerjemahkan kode sumber menjadi biner C99 mandiri tanpa ketergantungan runtime berat. Chant memadukan sintaks 4 spasi yang rapi dan penanganan error eksplisit dengan tata letak memori terprediksi, array stack berukuran tetap, pelacakan taint saat kompilasi, dan OOP berorientasi nilai melalui <code>record</code>, <code>impl</code>, serta <code>priv</code>&mdash;tanpa garbage collector maupun vtable tersembunyi.</p>
+<p>Tutorial ini mengenalkan Chant secara bertahap, mulai dari cara kerja program dasar hingga kontrol alur, struktur data, penanganan error, modul, pengujian, FFI C, konkurensi, dan lowering C99. Anda disarankan memasang binary <code>chant</code> agar bisa langsung mencoba setiap contoh, namun seluruh potongan kode bersifat mandiri sehingga tetap nyaman dibaca berurutan.</p>
+<p>Untuk rujukan cepat saat membaca tutorial, buka <a href="18-stdlib-reference.html">Referensi Pustaka Standar</a>, <a href="16-reference-diagnostics-cli.html">Referensi Cepat, CLI &amp; Diagnostik</a>, dan <a href="17-error-guide.html">Panduan Error (Salah vs Benar)</a>. Untuk memanggil pustaka C atau menjalankan thread OS, baca <a href="14-ffi-pointers-and-concurrency.html">FFI C, Pointer &amp; Konkurensi</a>. <a href="20-glossary.html">Glosarium Teknis</a> juga berguna sebagai pendamping.</p>
+<h2 id="daftar-isi">Daftar Isi</h2>
+<ul class="tutorial-toc">
+  <li><a href="01-getting-started.html">1. Mengenal Pemrograman &amp; Chant</a>
+    <ul>
+      <li><a href="01-getting-started.html#apa-itu-program-komputer">1.1. Apa Itu Program Komputer?</a>
+      <li><a href="01-getting-started.html#bagaimana-chant-bekerja-di-balik-layar">1.2. Bagaimana Chant Bekerja di Balik Layar</a>
+      <li><a href="01-getting-started.html#mengapa-chant-terasa-berbeda">1.3. Mengapa Chant Terasa Berbeda?</a>
+      <li><a href="01-getting-started.html#melihat-contoh-kode-chant-pertama">1.4. Melihat Contoh Kode Chant Pertama</a>
+    </ul>
+  </li>
+  <li><a href="02-install-and-first-program.html">2. Instalasi &amp; Program Pertama</a>
+    <ul>
+      <li><a href="02-install-and-first-program.html#memasang-chant-di-sistem-anda">2.1. Memasang Chant di Sistem Anda</a>
+        <ul>
+          <li><a href="02-install-and-first-program.html#linux-dan-macos">2.1.1. Linux dan macOS</a></li>
+          <li><a href="02-install-and-first-program.html#windows-powershell">2.1.2. Windows (PowerShell)</a></li>
+      </ul></li>
+      <li><a href="02-install-and-first-program.html#membuat-menjalankan-program-pertama">2.2. Membuat &amp; Menjalankan Program Pertama</a>
+      <li><a href="02-install-and-first-program.html#lima-perintah-cli-harian-yang-perlu-anda-kenal">2.3. Lima Perintah CLI Harian yang Perlu Anda Kenal</a>
+    </ul>
+  </li>
+  <li><a href="03-syntax-and-visual-roles.html">3. Aturan Tulis &amp; Identitas Visual</a>
+    <ul>
+      <li><a href="03-syntax-and-visual-roles.html#indentasi-tepat-4-spasi-aturan-l001">3.1. Indentasi Tepat 4 Spasi (Aturan L001)</a>
+      <li><a href="03-syntax-and-visual-roles.html#komentar-biasa-komentar-dokumentasi">3.2. Komentar Biasa &amp; Komentar Dokumentasi</a>
+      <li><a href="03-syntax-and-visual-roles.html#visual-role-encoding-w015-w016">3.3. Visual Role Encoding (W015 &amp; W016)</a>
+    </ul>
+  </li>
+  <li><a href="04-variables-imm-mut-const.html">4. Variabel: imm, mut &amp; const</a>
+    <ul>
+      <li><a href="04-variables-imm-mut-const.html#imm-vs-mut-sama-sama-tiga-huruf-beda-makna">4.1. imm vs mut: Sama-Sama Tiga Huruf, Beda Makna</a>
+      <li><a href="04-variables-imm-mut-const.html#operator-penugasan-gabungan">4.2. Operator Penugasan Gabungan</a>
+      <li><a href="04-variables-imm-mut-const.html#const-static-assert-evaluasi-saat-kompilasi">4.3. const &amp; static_assert (Evaluasi Saat Kompilasi)</a>
+      <li><a href="04-variables-imm-mut-const.html#variabel-anonim">4.4. Variabel Anonim (_)</a>
+    </ul>
+  </li>
+  <li><a href="05-types-numbers-and-text.html">5. Tipe Data, Angka &amp; Teks</a>
+    <ul>
+      <li><a href="05-types-numbers-and-text.html#lima-tipe-primitif-inti-di-chant">5.1. Lima Tipe Primitif Inti di Chant</a>
+      <li><a href="05-types-numbers-and-text.html#bekerja-dengan-number-int-dan-byte">5.2. Bekerja dengan NUMBER, INT, dan BYTE</a>
+      <li><a href="05-types-numbers-and-text.html#teks-interpolasi-var-dan-raw-string">5.3. Teks, Interpolasi {var}, dan Raw String</a>
+      <li><a href="05-types-numbers-and-text.html#logika-boolean-flag">5.4. Logika Boolean (FLAG)</a>
+    </ul>
+  </li>
+  <li><a href="06-control-flow-guards-loops.html">6. Keputusan, Guard &amp; Perulangan</a>
+    <ul>
+      <li><a href="06-control-flow-guards-loops.html#percabangan-if-elif-dan-else">6.1. Percabangan if, elif, dan else</a>
+      <li><a href="06-control-flow-guards-loops.html#flat-guard-clauses-kondisi-aksi-batas-nesting-e005">6.2. Flat Guard Clauses (kondisi -&gt; aksi) &amp; Batas Nesting E005</a>
+      <li><a href="06-control-flow-guards-loops.html#perulangan-for-rentang-dan-while">6.3. Perulangan for, Rentang .. / ..=, dan while</a>
+      <li><a href="06-control-flow-guards-loops.html#label-loop-untuk-loop-bersarang">6.4. Label Loop untuk Loop Bersarang</a>
+    </ul>
+  </li>
+  <li><a href="07-tasks-ufcs-and-pipes.html">7. Fungsi (task), UFCS &amp; Pipa |&gt;</a>
+    <ul>
+      <li><a href="07-tasks-ufcs-and-pipes.html#mendefinisikan-dan-memanggil-task">7.1. Mendefinisikan dan Memanggil task</a>
+      <li><a href="07-tasks-ufcs-and-pipes.html#ufcs-memanggil-fungsi-seperti-method">7.2. UFCS: Memanggil Fungsi Seperti Method</a>
+      <li><a href="07-tasks-ufcs-and-pipes.html#pipeline-multi-baris">7.3. Pipeline Multi-Baris (|&gt;)</a>
+      <li><a href="07-tasks-ufcs-and-pipes.html#parameter-mut-pass-by-reference-eksplisit">7.4. Parameter mut (Pass-by-Reference Eksplisit)</a>
+      <li><a href="07-tasks-ufcs-and-pipes.html#atribut-optimizer-inline-cold">7.5. Atribut Optimizer: #[inline] &amp; #[cold]</a>
+    </ul>
+  </li>
+  <li><a href="08-collections-slices-arrays.html">8. Koleksi, Slice &amp; Array Stack</a>
+    <ul>
+      <li><a href="08-collections-slices-arrays.html#1-daftar-dinamis-list">8.1. Daftar Dinamis (LIST&lt;T&gt;)</a>
+      <li><a href="08-collections-slices-arrays.html#2-kamus-kunci-nilai-map">8.2. Kamus Kunci-Nilai (MAP&lt;TEXT, V&gt;)</a>
+      <li><a href="08-collections-slices-arrays.html#3-jendela-tanpa-salin-slice">8.3. Jendela Tanpa Salin (SLICE)</a>
+      <li><a href="08-collections-slices-arrays.html#4-array-stack-berukuran-tetap-t-n">8.4. Array Stack Berukuran Tetap ([T; N])</a>
+    </ul>
+  </li>
+  <li><a href="09-tuples-records-and-enums.html">9. Tuple, Record &amp; Enum</a>
+    <ul>
+      <li><a href="09-tuples-records-and-enums.html#1-tuple-mengembalikan-lebih-dari-satu-nilai">9.1. Tuple: Mengembalikan Lebih dari Satu Nilai</a>
+      <li><a href="09-tuples-records-and-enums.html#2-record-kumpulan-field-bernama">9.2. Record: Kumpulan Field Bernama</a>
+      <li><a href="09-tuples-records-and-enums.html#3-enum-exhaustive-match-aturan-e013">9.3. Enum &amp; Exhaustive match (Aturan E013)</a>
+    </ul>
+  </li>
+  <li><a href="10-value-oop-impl-and-priv.html">10. OOP di Chant (impl &amp; priv)</a>
+    <ul>
+      <li><a href="10-value-oop-impl-and-priv.html#menempelkan-method-pada-tipe-dengan-impl-type">10.1. Menempelkan Method pada Tipe dengan impl Type:</a>
+      <li><a href="10-value-oop-impl-and-priv.html#enkapsulasi-field-dengan-priv-aturan-e011">10.2. Enkapsulasi Field dengan priv (Aturan E011)</a>
+      <li><a href="10-value-oop-impl-and-priv.html#polimorfisme-statis-dengan-contract">10.3. Polimorfisme Statis dengan contract</a>
+    </ul>
+  </li>
+  <li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a>
+    <ul>
+      <li><a href="11-errors-option-result-defer.html#1-option-nilai-yang-mungkin-kosong">11.1. Option&lt;T&gt;: Nilai yang Mungkin Kosong</a>
+      <li><a href="11-errors-option-result-defer.html#2-result-operator-dan-blok-or-err">11.2. Result&lt;T, E&gt;, Operator ?, dan Blok or err -&gt;:</a>
+      <li><a href="11-errors-option-result-defer.html#3-defer-errdefer-dan-must-close">11.3. defer:, errdefer:, dan #[must_close]</a>
+    </ul>
+  </li>
+  <li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a>
+    <ul>
+      <li><a href="12-taint-and-system-automation.html#mengapa-skrip-shell-tradisional-berbahaya">12.1. Mengapa Skrip Shell Tradisional Berbahaya?</a>
+      <li><a href="12-taint-and-system-automation.html#eksekusi-proses-aman-run-exec-capture-exec">12.2. Eksekusi Proses Aman: run exec [...] &amp; capture exec [...]</a>
+      <li><a href="12-taint-and-system-automation.html#operasi-berkas-path-lingkungan-dan-sinyal">12.3. Operasi Berkas, Path, Lingkungan, dan Sinyal</a>
+    </ul>
+  </li>
+  <li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a>
+    <ul>
+      <li><a href="13-modules-testing-and-tooling.html#1-modul-bernama-visibilitas-pub">13.1. Modul Bernama &amp; Visibilitas pub</a>
+      <li><a href="13-modules-testing-and-tooling.html#2-pengujian-tersemat-test-bench">13.2. Pengujian Tersemat: test &quot;...&quot; &amp; bench &quot;...&quot;</a>
+    </ul>
+  </li>
+  <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a>
+    <ul>
+      <li><a href="14-ffi-pointers-and-concurrency.html#1-memanggil-pustaka-c-langsung-extern-c-link">14.1. Memanggil Pustaka C Langsung (extern &quot;C&quot; &amp; #[link])</a>
+      <li><a href="14-ffi-pointers-and-concurrency.html#2-konkurensi-os-thread-mutex-atomicint">14.2. Konkurensi OS Thread, Mutex, &amp; AtomicInt</a>
+    </ul>
+  </li>
+  <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a>
+    <ul>
+      <li><a href="15-memory-c99-and-performance.html#1-model-memori-stack-arena-demand-paging">15.1. Model Memori: Stack + Arena Demand Paging</a>
+      <li><a href="15-memory-c99-and-performance.html#2-output-massal-tanpa-lonjakan-syscall-bufwriter">15.2. Output Massal Tanpa Lonjakan Syscall: BufWriter</a>
+      <li><a href="15-memory-c99-and-performance.html#3-flag-build-untuk-produksi-pengembangan-cepat">15.3. Flag Build untuk Produksi &amp; Pengembangan Cepat</a>
+      <li><a href="15-memory-c99-and-performance.html#4-melihat-kode-c99-hasil-lowering">15.4. Melihat Kode C99 Hasil Lowering</a>
+    </ul>
+  </li>
+  <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a>
+    <ul>
+      <li><a href="16-reference-diagnostics-cli.html#1-contekan-sintaks-kanonis">16.1. Contekan Sintaks Kanonis</a>
+      <li><a href="16-reference-diagnostics-cli.html#2-modul-pustaka-standar-stdlib-std">16.2. Modul Pustaka Standar (stdlib/std/)</a>
+      <li><a href="16-reference-diagnostics-cli.html#3-kode-diagnostik-compiler-utama">16.3. Kode Diagnostik Compiler Utama</a>
+      <li><a href="16-reference-diagnostics-cli.html#4-perintah-cli-lengkap">16.4. Perintah CLI Lengkap</a>
+    </ul>
+  </li>
+  <li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a>
+    <ul>
+      <li><a href="17-error-guide.html#l001-indentasi-tidak-valid">17.1. L001 — Indentasi Tidak Valid</a>
+      <li><a href="17-error-guide.html#e001-strict-type-lock">17.2. E001 — Strict Type Lock</a>
+      <li><a href="17-error-guide.html#e002-mutasi-pada-nilai-imm">17.3. E002 — Mutasi pada Nilai imm</a>
+      <li><a href="17-error-guide.html#e005-batas-kedalaman-blok-maksimal-3">17.4. E005 — Batas Kedalaman Blok (Maksimal 3)</a>
+      <li><a href="17-error-guide.html#e006-taint-shield-command-injection">17.5. E006 — Taint Shield (Command Injection)</a>
+      <li><a href="17-error-guide.html#e011-akses-simbol-atau-field-priv">17.6. E011 — Akses Simbol atau Field priv</a>
+      <li><a href="17-error-guide.html#e013-match-belum-lengkap">17.7. E013 — match Belum Lengkap</a>
+      <li><a href="17-error-guide.html#w015-w016-konvensi-penamaan">17.8. W015 &amp; W016 — Konvensi Penamaan</a>
+    </ul>
+  </li>
+  <li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a>
+    <ul>
+      <li><a href="18-stdlib-reference.html#std-io-chs-buffered-i-o-tanpa-stdio">18.1. std/io.chs — Buffered I/O (Tanpa stdio)</a>
+      <li><a href="18-stdlib-reference.html#std-net-chs-endpoint-tcp">18.2. std/net.chs — Endpoint TCP</a>
+      <li><a href="18-stdlib-reference.html#std-os-chs-environment-path-direktori">18.3. std/os.chs — Environment, Path &amp; Direktori</a>
+      <li><a href="18-stdlib-reference.html#std-time-chs-waktu-durasi">18.4. std/time.chs — Waktu &amp; Durasi</a>
+      <li><a href="18-stdlib-reference.html#std-utf8-chs-validasi-slicing-utf-8">18.5. std/utf8.chs — Validasi &amp; Slicing UTF-8</a>
+      <li><a href="18-stdlib-reference.html#contoh-pakai">18.6. Contoh Pakai</a>
+    </ul>
+  </li>
+  <li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a>
+    <ul>
+      <li><a href="19-rosetta-and-project.html#padanan-dari-bahasa-lain-ke-chant">19.1. Padanan dari Bahasa Lain ke Chant</a>
+      <li><a href="19-rosetta-and-project.html#kebiasaan-lama-yang-ditolak-compiler">19.2. Kebiasaan Lama yang Ditolak Compiler</a>
+      <li><a href="19-rosetta-and-project.html#proyek-utuh-pencatat-pengeluaran-sederhana">19.3. Proyek Utuh: Pencatat Pengeluaran Sederhana</a>
+    </ul>
+  </li>
+  <li><a href="20-glossary.html">20. Glosarium Teknis</a>
+  </li>
+  <li><a href="21-changelog-and-stability.html">21. Status Rilis &amp; Changelog</a>
+    <ul>
+      <li><a href="21-changelog-and-stability.html#matriks-stabilitas-v1-1-0">21.1. Matriks Stabilitas (v1.1.0)</a>
+      <li><a href="21-changelog-and-stability.html#pola-resmi-koleksi-heterogen-tanpa-vtable">21.2. Pola Resmi Koleksi Heterogen (Tanpa Vtable)</a>
+      <li><a href="21-changelog-and-stability.html#riwayat-perubahan-utama">21.3. Riwayat Perubahan Utama</a>
+    </ul>
+  </li>
 </ul>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
@@ -124,9 +253,7 @@
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#tahap-1-fondasi-berpikir-sintaks-dasar-bab-01-06">Tahap 1: Fondasi Berpikir &amp; Sintaks Dasar (Bab 01–06)</a></li>
-<li class="toc-h2"><a href="#tahap-2-struktur-data-arsitektur-kode-bab-07-11">Tahap 2: Struktur Data &amp; Arsitektur Kode (Bab 07–11)</a></li>
-<li class="toc-h2"><a href="#tahap-3-otomasi-sistem-performa-tinggi-bab-12-16">Tahap 3: Otomasi, Sistem &amp; Performa Tinggi (Bab 12–16)</a></li>
+<li class="toc-h2"><a href="#daftar-isi">Daftar Isi</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>
