@@ -60,6 +60,9 @@
 <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
 <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
 <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -143,8 +146,9 @@ show "7 ada di 1..=10: {di_rentang}"</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
-  (1) Apa perbedaan antara <code>for i in 0..5:</code> dan <code>for i in 0..=5:</code>? (2) Mengapa menulis <code>umur &lt; 0 -&gt; return "tidak valid"</code> lebih ringan bagi memori kerja dibanding menumpuk <code>if/else</code> bersarang?
+  <strong class="callout-title">Latihan</strong>
+  <p>(1) Apa beda <code>0..5</code> dan <code>0..=5</code>? (2) Mengapa guard datar <code>-&gt;</code> membantu menghindari error <code>E005</code>?</p>
+  <details><summary>Lihat jawaban</summary><p>(1) <code>0..5</code> menghasilkan 0, 1, 2, 3, 4 (batas atas eksklusif); <code>0..=5</code> menyertakan 5 (inklusif). (2) Guard <code>-&gt;</code> langsung keluar di tingkat indentasi yang sama tanpa menambah blok <code>if</code> bersarang.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

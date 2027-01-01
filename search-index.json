@@ -128,6 +128,30 @@
     "summary": "One-page retrieval cue sheet covering Chant v1.1.0 canonical syntax, stdlib/std/ modules, CLI commands, and core compiler diagnostics."
   },
   {
+    "lang": "en",
+    "url": "en/17-error-guide.html",
+    "title": "17. Error Guide (Wrong vs Right)",
+    "part": "Chant Manual",
+    "headings": "L001 — Invalid Indentation E001 — Strict Type Lock E002 — Immutable Mutation E005 — Nesting Depth Limit (Max 3) E006 — Taint Shield (Command Injection) E011 — Private Field Access E013 — Non-Exhaustive Match & W015 Naming",
+    "summary": "Compiler diagnostics stop specific bug classes at compile time. This page pairs common rejected patterns with their valid fixes."
+  },
+  {
+    "lang": "en",
+    "url": "en/18-stdlib-reference.html",
+    "title": "18. Standard Library Reference",
+    "part": "Chant Manual",
+    "headings": "std/io.chs std/net.chs std/os.chs std/time.chs std/utf8.chs",
+    "summary": "The five standard modules under chant-lang/stdlib/std/ cover buffered fd I/O without stdio, TCP endpoint validation, cross-OS paths and env vars, time utilities"
+  },
+  {
+    "lang": "en",
+    "url": "en/19-rosetta-and-project.html",
+    "title": "19. Rosetta Stone & CLI Project",
+    "part": "Chant Manual",
+    "headings": "Language Mapping Complete Program: Expense Ledger",
+    "summary": "A direct comparison of Chant syntax against Python/JS, Go, Rust, and C, followed by a complete ledger program combining enums, private record fields, impl metho"
+  },
+  {
     "lang": "id",
     "url": "id/01-getting-started.html",
     "title": "01. Mengenal Pemrograman & Chant",
@@ -254,5 +278,29 @@
     "part": "Panduan Chant",
     "headings": "1. Contekan Sintaks Kanonis 2. Modul Pustaka Standar (stdlib/std/) 3. Kode Diagnostik Compiler Utama 4. Perintah CLI Lengkap",
     "summary": "Lembar contekan satu halaman berisi seluruh sintaks kanonis Chant v1.1.0, daftar modul stdlib/std/, perintah CLI, dan tabel kode diagnostik compiler."
+  },
+  {
+    "lang": "id",
+    "url": "id/17-error-guide.html",
+    "title": "17. Panduan Error (Salah vs Benar)",
+    "part": "Panduan Chant",
+    "headings": "L001 — Indentasi Tidak Valid E001 — Strict Type Lock E002 — Mutasi pada Nilai imm E005 — Batas Kedalaman Blok (Maksimal 3) E006 — Taint Shield (Command Injection) E011 — Akses Simbol atau Field priv E013 — match Belum Lengkap W015 & W016 — Konvensi Penamaan",
+    "summary": "Diagnostik compiler dirancang untuk menangkap kelas bug tertentu sebelum program dijalankan. Bagian ini menampilkan kode yang ditolak compiler beserta perbaikan"
+  },
+  {
+    "lang": "id",
+    "url": "id/18-stdlib-reference.html",
+    "title": "18. Referensi Pustaka Standar",
+    "part": "Panduan Chant",
+    "headings": "std/io.chs — Buffered I/O (Tanpa stdio) std/net.chs — Endpoint TCP std/os.chs — Environment, Path & Direktori std/time.chs — Waktu & Durasi std/utf8.chs — Validasi & Slicing UTF-8 Contoh Pakai",
+    "summary": "Lima modul standar di chant-lang/stdlib/std/ menyediakan helper I/O tanpa stdio, validasi endpoint TCP, utilitas OS lintas platform, waktu, dan validasi UTF-8 n"
+  },
+  {
+    "lang": "id",
+    "url": "id/19-rosetta-and-project.html",
+    "title": "19. Padanan Bahasa & Proyek CLI",
+    "part": "Panduan Chant",
+    "headings": "Padanan dari Bahasa Lain ke Chant Kebiasaan Lama yang Ditolak Compiler Proyek Utuh: Pencatat Pengeluaran Sederhana",
+    "summary": "Bagian pertama memetakan fitur Chant ke bahasa lain yang mungkin sudah Anda kenal. Bagian kedua menggabungkan seluruh konsep buku ini menjadi satu program CLI p"
   }
 ]

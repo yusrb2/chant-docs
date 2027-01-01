@@ -60,6 +60,9 @@
 <li><a href="14-ffi-pointers-and-concurrency.html" class="active" aria-current="page">14. FFI C, Pointer &amp; Konkurensi</a></li>
 <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
 <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -125,8 +128,9 @@ show "Total aman lintas thread: {total}"</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
-  (1) Mengapa <code>atomic_free</code> dan <code>mutex_free</code> sebaiknya diletakkan di dalam blok <code>defer:</code>? (2) Apa signature parameter yang wajib dimiliki oleh <code>task</code> yang dikirim ke <code>thread_spawn</code>?
+  <strong class="callout-title">Latihan</strong>
+  <p>(1) Mengapa <code>atomic_free</code> dan <code>mutex_free</code> diletakkan di <code>defer:</code>? (2) Parameter apa yang wajib dimiliki <code>task</code> pekerja pada <code>thread_spawn</code>?</p>
+  <details><summary>Lihat jawaban</summary><p>(1) Keduanya berstatus <code>#[must_close]</code> dan <code>defer:</code> menjamin memori serta handle OS dilepas di semua jalur keluar. (2) Tepat satu parameter bertipe <code>PTR</code>, misalnya <code>task pekerja(arg: PTR):</code>.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

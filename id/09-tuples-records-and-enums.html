@@ -60,6 +60,9 @@
 <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
 <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
 <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -126,8 +129,9 @@ show label_status(st)</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
-  Jika Anda menambahkan varian <code>SHIPPED</code> ke <code>enum StatusPesanan</code> tetapi lupa memperbarui <code>task label_status</code>, kode error apa yang muncul dan mengapa itu menguntungkan?
+  <strong class="callout-title">Latihan</strong>
+  <p>Jika varian <code>Shipped</code> ditambahkan ke <code>enum StatusPesanan</code> tetapi <code>match</code> di <code>label_status</code> belum diperbarui, kode error apa yang muncul?</p>
+  <details><summary>Lihat jawaban</summary><p><code>E013</code> (Non-Exhaustive Match). Compiler menolak kompilasi sampai varian <code>StatusPesanan.Shipped</code> atau cabang <code>_</code> ditangani.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

@@ -60,6 +60,9 @@
 <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
 <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
 <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -141,8 +144,9 @@ show cetak_ringkasan(s)</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
-  (1) Mengapa di Chant <code>impl</code> tidak memakai vtable seperti OOP dinamis? (2) Sebutkan 4 operasi yang akan ditolak dengan <code>E011</code> jika sebuah field ditandai <code>priv</code> dan diakses di luar <code>impl Type:</code>.
+  <strong class="callout-title">Latihan</strong>
+  <p>Sebutkan empat operasi pada field <code>priv</code> yang ditolak compiler dengan <code>E011</code> di luar blok <code>impl Type:</code>.</p>
+  <details><summary>Lihat jawaban</summary><p>(1) Membaca <code>obj.field</code>, (2) mengubah <code>obj.field = ...</code>, (3) menginisialisasi langsung lewat literal <code>Type(field: ...)</code>, dan (4) membongkar lewat destructuring <code>imm { field } = obj</code>.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

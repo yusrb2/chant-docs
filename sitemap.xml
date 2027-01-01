@@ -19,6 +19,9 @@
   <url><loc>https://yusrb2.github.io/chant-docs/en/14-ffi-pointers-and-concurrency.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/en/15-memory-c99-and-performance.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/en/16-reference-diagnostics-cli.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/en/17-error-guide.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/en/18-stdlib-reference.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/en/19-rosetta-and-project.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/id/01-getting-started.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/id/02-install-and-first-program.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/id/03-syntax-and-visual-roles.html</loc></url>
@@ -35,4 +38,7 @@
   <url><loc>https://yusrb2.github.io/chant-docs/id/14-ffi-pointers-and-concurrency.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/id/15-memory-c99-and-performance.html</loc></url>
   <url><loc>https://yusrb2.github.io/chant-docs/id/16-reference-diagnostics-cli.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/id/17-error-guide.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/id/18-stdlib-reference.html</loc></url>
+  <url><loc>https://yusrb2.github.io/chant-docs/id/19-rosetta-and-project.html</loc></url>
 </urlset>

@@ -37,6 +37,9 @@ DOCS = [
     ("14-ffi-pointers-and-concurrency.html", "14. C FFI, Pointers & Threads", "14. FFI C, Pointer & Konkurensi"),
     ("15-memory-c99-and-performance.html", "15. Memory, C99 & Performance", "15. Memori, Lowering C99 & Performa"),
     ("16-reference-diagnostics-cli.html", "16. Quick Reference, CLI & Errors", "16. Referensi Cepat, CLI & Diagnostik"),
+    ("17-error-guide.html", "17. Error Guide (Wrong vs Right)", "17. Panduan Error (Salah vs Benar)"),
+    ("18-stdlib-reference.html", "18. Standard Library Reference", "18. Referensi Pustaka Standar"),
+    ("19-rosetta-and-project.html", "19. Rosetta Stone & CLI Project", "19. Padanan Bahasa & Proyek CLI"),
 ]
 
 

@@ -60,6 +60,9 @@
 <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
 <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
 <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -124,8 +127,9 @@ show "Alokasi aman: {TOTAL_BYTES} byte"</code></pre>
 <p>Saat Anda hanya ingin membuang sebuah nilai dengan sengaja, gunakan garis bawah <code>_</code> agar tidak memicu peringatan variabel tidak terpakai.</p>
 
 <div class="note-try">
-  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
-  Anda sedang membuat program kasir. Mana yang seharusnya memakai <code>const</code>, <code>imm</code>, dan <code>mut</code> dari tiga data berikut: (1) persentase PPN nasional yang tetap, (2) nama pelanggan yang dimasukkan saat transaksi dimulai, (3) total harga keranjang yang terus bertambah saat barang dipindai?
+  <strong class="callout-title">Latihan</strong>
+  <p>Tentukan apakah masing-masing data berikut memakai <code>const</code>, <code>imm</code>, atau <code>mut</code>: (1) tarif PPN tetap, (2) nama pelanggan untuk transaksi saat ini, (3) total keranjang yang terus bertambah.</p>
+  <details><summary>Lihat jawaban</summary><p>(1) <code>const</code> (diketahui saat kompilasi), (2) <code>imm</code> (diisi sekali saat runtime lalu tetap), (3) <code>mut</code> (berubah tiap kali barang ditambahkan).</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18. Referensi Pustaka Standar — Chant Documentation</title>
+  <meta name="description" content="Lima modul standar di chant-lang/stdlib/std/ menyediakan helper I/O tanpa stdio, validasi endpoint TCP, utilitas OS lintas platform, waktu, dan validasi UTF-8 n">
+  <meta property="og:title" content="18. Referensi Pustaka Standar — Chant Documentation">
+  <meta property="og:description" content="Lima modul standar di chant-lang/stdlib/std/ menyediakan helper I/O tanpa stdio, validasi endpoint TCP, utilitas OS lintas platform, waktu, dan validasi UTF-8 n">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/18-stdlib-reference.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/18-stdlib-reference.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/18-stdlib-reference.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP di Chant (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html" class="active" aria-current="page">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <!-- CHANT_ARTICLE_START -->
+        <h1>18. Referensi Pustaka Standar</h1>
+<p class="lead">Lima modul standar di <code>chant-lang/stdlib/std/</code> menyediakan helper I/O tanpa <code>stdio</code>, validasi endpoint TCP, utilitas OS lintas platform, waktu, dan validasi UTF-8 nol alokasi.</p>
+
+<h2 id="std-io-chs-buffered-i-o-tanpa-stdio"><code>std/io.chs</code> &mdash; Buffered I/O (Tanpa <code>stdio</code>)</h2>
+<p>Membungkus <code>BufWriter</code> 4096 byte untuk stdout (fd 1) dan stderr (fd 2). Handle wajib ditutup dengan <code>defer io_close(w)</code> (<code>#[must_close]</code>).</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Tanda Tangan</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>io_stdout_writer</code></td><td><code>() -&gt; NUMBER</code></td><td>Buka <code>BufWriter</code> stdout (<code>#[must_close]</code>)</td></tr>
+      <tr><td><code>io_stderr_writer</code></td><td><code>() -&gt; NUMBER</code></td><td>Buka <code>BufWriter</code> stderr (<code>#[must_close]</code>)</td></tr>
+      <tr><td><code>io_write_str</code></td><td><code>(w: NUMBER, s: SLICE) -&gt; Result&lt;(), IoErr&gt;</code></td><td>Tulis slice teks ke buffer</td></tr>
+      <tr><td><code>io_write_bytes</code></td><td><code>(w: NUMBER, data: SLICE) -&gt; Result&lt;(), IoErr&gt;</code></td><td>Tulis byte mentah sebagai <code>SLICE</code></td></tr>
+      <tr><td><code>io_flush</code></td><td><code>(w: NUMBER) -&gt; Result&lt;(), IoErr&gt;</code></td><td>Kirim seluruh isi buffer ke file descriptor OS</td></tr>
+      <tr><td><code>io_close</code></td><td><code>(w: NUMBER)</code></td><td>Flush dan tutup handle buffer</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="std-net-chs-endpoint-tcp"><code>std/net.chs</code> &mdash; Endpoint TCP</h2>
+<p>Primitif soket lintas OS (POSIX <code>close</code> / Win32 <code>closesocket</code>) berada di runtime C; <code>std/net.chs</code> menyediakan validasi port dan kontrak lifecycle <code>#[must_close]</code>.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Tanda Tangan</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>net_open</code></td><td><code>(host: TEXT, port: NUMBER) -&gt; TEXT</code></td><td>Buat deskriptor <code>host:port</code> (<code>#[must_close]</code>)</td></tr>
+      <tr><td><code>net_close</code></td><td><code>(conn: TEXT)</code></td><td>Tutup deskriptor endpoint</td></tr>
+      <tr><td><code>net_valid_port</code></td><td><code>(port: NUMBER) -&gt; FLAG</code></td><td>Benar jika port berada di rentang 1..=65535 (<code>@pure</code>)</td></tr>
+      <tr><td><code>net_format_addr</code></td><td><code>(host: TEXT, port: NUMBER) -&gt; TEXT</code></td><td>Format alamat <code>host:port</code> (<code>@pure</code>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="std-os-chs-environment-path-direktori"><code>std/os.chs</code> &mdash; Environment, Path &amp; Direktori</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Tanda Tangan</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>os_home</code></td><td><code>(fallback: TEXT) -&gt; TEXT</code></td><td>Baca variabel environment <code>HOME</code></td></tr>
+      <tr><td><code>os_path_env</code></td><td><code>(fallback: TEXT) -&gt; TEXT</code></td><td>Baca variabel environment <code>PATH</code></td></tr>
+      <tr><td><code>os_exists</code></td><td><code>(file_path: TEXT) -&gt; FLAG</code></td><td>Cek keberadaan berkas atau direktori</td></tr>
+      <tr><td><code>os_cwd</code></td><td><code>() -&gt; TEXT</code></td><td>Direktori kerja saat ini lewat <code>capture exec</code></td></tr>
+      <tr><td><code>os_path_sep</code></td><td><code>() -&gt; TEXT</code></td><td>Pemisah path native (<code>\</code> di Windows, <code>/</code> di POSIX)</td></tr>
+      <tr><td><code>os_join_path</code></td><td><code>(dir: TEXT, file: TEXT) -&gt; TEXT</code></td><td>Gabung direktori dan nama berkas secara aman</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="std-time-chs-waktu-durasi"><code>std/time.chs</code> &mdash; Waktu &amp; Durasi</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Tanda Tangan</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>time_now_iso</code></td><td><code>() -&gt; TEXT</code></td><td>Timestamp lokal format <code>YYYY-MM-DD HH:MM:SS</code></td></tr>
+      <tr><td><code>time_unix_sec</code></td><td><code>() -&gt; NUMBER</code></td><td>Unix epoch saat ini dalam detik</td></tr>
+      <tr><td><code>time_sleep_sec</code></td><td><code>(seconds: NUMBER)</code></td><td>Tunda eksekusi selama <code>seconds</code> detik</td></tr>
+      <tr><td><code>time_elapsed_sec</code></td><td><code>(start_sec: NUMBER, end_sec: NUMBER) -&gt; NUMBER</code></td><td>Selisih detik non-negatif (<code>@pure</code>)</td></tr>
+      <tr><td><code>time_format_duration</code></td><td><code>(seconds: NUMBER) -&gt; TEXT</code></td><td>Format ringkas mis. <code>2m 5s</code>, <code>1h 1m</code> (<code>@pure</code>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="std-utf8-chs-validasi-slicing-utf-8"><code>std/utf8.chs</code> &mdash; Validasi &amp; Slicing UTF-8</h2>
+<p>Seluruh fungsi bersifat <code>@pure</code> dan nol alokasi. Error memakai <code>enum Utf8Err</code> (<code>INVALID_BYTE</code>, <code>OVERLONG</code>, <code>SURROGATE</code>, <code>TRUNCATED</code>, <code>NOT_CHAR_BOUNDARY</code>, <code>OUT_OF_BOUNDS</code>).</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fungsi</th><th>Tanda Tangan</th><th>Keterangan</th></tr></thead>
+    <tbody>
+      <tr><td><code>utf8_is_cont</code></td><td><code>(b: NUMBER) -&gt; FLAG</code></td><td>Cek byte lanjutan UTF-8 (0x80..0xBF)</td></tr>
+      <tr><td><code>utf8_char_width</code></td><td><code>(b0: NUMBER) -&gt; NUMBER</code></td><td>Lebar karakter (1..4 byte) dari byte pertama, atau 0 jika invalid</td></tr>
+      <tr><td><code>utf8_is_valid</code></td><td><code>(s: SLICE) -&gt; FLAG</code></td><td>Validasi keutuhan UTF-8 (tolak overlong &amp; surrogate)</td></tr>
+      <tr><td><code>utf8_is_char_boundary</code></td><td><code>(s: SLICE, idx: NUMBER) -&gt; FLAG</code></td><td>Cek apakah indeks byte tepat di batas karakter</td></tr>
+      <tr><td><code>utf8_slice_checked</code></td><td><code>(s: SLICE, start: NUMBER, end: NUMBER) -&gt; Result&lt;SLICE, Utf8Err&gt;</code></td><td>Slice zero-copy yang terjamin di batas karakter</td></tr>
+      <tr><td><code>utf8_next_codepoint</code></td><td><code>(s: SLICE, offset: NUMBER) -&gt; Result&lt;NUMBER, Utf8Err&gt;</code></td><td>Decode satu scalar value Unicode di <code>offset</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="contoh-pakai">Contoh Pakai</h2>
+<p>Gunakan <code>chant test</code> pada berkas modul langsung di repositori <code>chant-lang</code> untuk menjalankan unit test bawaan tiap modul:</p>
+<div class="code-wrap">
+  <div class="code-bar"><span>Terminal</span></div>
+  <pre><code class="language-bash">$ chant test stdlib/std/io.chs
+$ chant test stdlib/std/utf8.chs
+$ chant test stdlib/std/os.chs</code></pre>
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="17-error-guide.html">&larr; Sebelumnya: 17. Panduan Error (Salah vs Benar)</a>
+          <a href="19-rosetta-and-project.html">Berikutnya: 19. Padanan Bahasa &amp; Proyek CLI &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/18-stdlib-reference.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#std-io-chs-buffered-i-o-tanpa-stdio">std/io.chs — Buffered I/O (Tanpa stdio)</a></li>
+<li class="toc-h2"><a href="#std-net-chs-endpoint-tcp">std/net.chs — Endpoint TCP</a></li>
+<li class="toc-h2"><a href="#std-os-chs-environment-path-direktori">std/os.chs — Environment, Path &amp; Direktori</a></li>
+<li class="toc-h2"><a href="#std-time-chs-waktu-durasi">std/time.chs — Waktu &amp; Durasi</a></li>
+<li class="toc-h2"><a href="#std-utf8-chs-validasi-slicing-utf-8">std/utf8.chs — Validasi &amp; Slicing UTF-8</a></li>
+<li class="toc-h2"><a href="#contoh-pakai">Contoh Pakai</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>
