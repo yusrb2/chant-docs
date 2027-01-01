@@ -36,7 +36,7 @@
     "url": "en/05-types-numbers-and-text.html",
     "title": "05. Data Types, Numbers & Text",
     "part": "Chant Manual",
-    "headings": "Five Core Primitive Types E001",
+    "headings": "Five Core Primitive Types Working with NUMBER, INT, and BYTE Text, {var} Interpolation, and Raw Strings Boolean Logic (FLAG) E001",
     "summary": "Chant enforces a strict type lock (E001): no silent coercions between numbers, integers, bytes, booleans, and text."
   },
   {
@@ -44,7 +44,7 @@
     "url": "en/06-control-flow-guards-loops.html",
     "title": "06. Decisions, Guards & Loops",
     "part": "Chant Manual",
-    "headings": "Branching & Flat Guard Clauses Range Loops, while, and Labeled Control E005",
+    "headings": "if, elif, and else Branching Flat Guard Clauses (cond -> action) & E005 for Ranges and while Loops E005",
     "summary": "Chant keeps control flow flat and readable with if/elif/else, inline if ... then ... else ..., flat guard clauses (cond -> action), a 3-level nesting cap (E005)"
   },
   {
@@ -100,7 +100,7 @@
     "url": "en/13-modules-testing-and-tooling.html",
     "title": "13. Modules, Testing & Tooling",
     "part": "Chant Manual",
-    "headings": "Embedded Unit Tests",
+    "headings": "Embedded Unit Tests E011",
     "summary": "Split growing projects with namespaced import ... as modules and verify correctness with built-in test blocks, bench blocks, and --sanitize (ASan + UBSan)."
   },
   {
@@ -228,7 +228,7 @@
     "url": "id/08-collections-slices-arrays.html",
     "title": "08. Koleksi, Slice & Array Stack",
     "part": "Panduan Chant",
-    "headings": "1. Daftar Dinamis (LIST<T>) 2. Kamus Kunci-Nilai (MAP<TEXT, V>) 3. Jendela Tanpa Salin (SLICE) 4. Array Stack Berukuran Tetap ([T; N])",
+    "headings": "1. Daftar Dinamis (LIST<T>) 2. Kamus Kunci-Nilai (MAP<TEXT, V>) 3. Jendela Tanpa Salin (SLICE) 4. Array Stack Berukuran Tetap ([T; N]) E002",
     "summary": "Program nyata jarang hanya mengolah satu angka. Chant memberi empat alat koleksi dengan karakteristik memori yang sangat jujur: LIST (daftar dinamis), MAP (kamu"
   },
   {

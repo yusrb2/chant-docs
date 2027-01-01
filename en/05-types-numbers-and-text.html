@@ -87,18 +87,42 @@
   </table>
 </div>
 
+<h2 id="working-with-number-int-and-byte">Working with <code>NUMBER</code>, <code>INT</code>, and <code>BYTE</code></h2>
+<p>Chant uses standard arithmetic precedence (<code>*</code>, <code>/</code>, <code>%</code> before <code>+</code>, <code>-</code>, with parentheses to group). Mixing <code>INT</code> and <code>NUMBER</code> in one expression fails at compile time with <code>E001</code> so precision changes stay explicit. Integer <code>INT</code> also supports bitwise operators (<code>&amp;</code>, <code>|</code>, <code>^</code>, <code>&lt;&lt;</code>, <code>&gt;&gt;</code>, <code>~</code>).</p>
+
 <div class="code-wrap">
   <div class="code-bar"><span class="code-meta"><span>primitives.chs</span><span class="spec-tag">Chant</span></span></div>
   <pre><code class="language-chant">imm price: NUMBER = 19.5
+imm subtotal = (price + 0.5) * 2
 mut count: INT = 100
 count += 28
 imm shifted: INT = count &lt;&lt; 2
 mut b: BYTE = 200
 b -= 1
+show "{subtotal}:{shifted}:{b}"</code></pre>
+</div>
 
-imm city = "Bandung"
+<h2 id="text-interpolation-and-raw-strings">Text, <code>{var}</code> Interpolation, and Raw Strings</h2>
+<p>Double-quoted strings interpolate variables with <code>{name}</code>. Use raw strings (<code>r"..."</code> or <code>r"""..."""</code>) when you want backslashes or braces stored literally without escaping, such as SQL queries or regular expressions.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>strings.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm city = "Bandung"
+imm greeting = "Hello from {city}"
 imm raw_sql = r"""SELECT name FROM users WHERE city = '{city}'"""
-show "{city}:{price}:{shifted}:{b}:{raw_sql}"</code></pre>
+show greeting
+show raw_sql</code></pre>
+</div>
+
+<h2 id="boolean-logic-flag">Boolean Logic (<code>FLAG</code>)</h2>
+<p>Comparisons (<code>==</code>, <code>!=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>) evaluate to <code>FLAG</code>. Combine them with short-circuiting <code>and</code>, <code>or</code>, and <code>not</code>: the right-hand side is never evaluated if the left-hand side already decides the result.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>logic.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm age = 22
+imm has_license = true
+imm can_drive = age &gt;= 17 and has_license
+show "can_drive={can_drive}"</code></pre>
 </div>
 
 <div class="note-brain">
@@ -124,6 +148,9 @@ show "{city}:{price}:{shifted}:{b}:{raw_sql}"</code></pre>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
 <li class="toc-h2"><a href="#five-core-primitive-types">Five Core Primitive Types</a></li>
+<li class="toc-h2"><a href="#working-with-number-int-and-byte">Working with NUMBER, INT, and BYTE</a></li>
+<li class="toc-h2"><a href="#text-interpolation-and-raw-strings">Text, {var} Interpolation, and Raw Strings</a></li>
+<li class="toc-h2"><a href="#boolean-logic-flag">Boolean Logic (FLAG)</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>

@@ -73,7 +73,26 @@
 <div class="step-meta"><span>Stage 1: Absolute Beginner</span><span>Reading time: 8 min</span><span>Prerequisites: Chapter 05</span></div>
 <p class="lead">Chant keeps control flow flat and readable with <code>if</code>/<code>elif</code>/<code>else</code>, inline <code>if ... then ... else ...</code>, flat guard clauses (<code>cond -&gt; action</code>), a 3-level nesting cap (<code>E005</code>), and zero-allocation <code>for</code>/<code>while</code> loops.</p>
 
-<h2 id="branching-flat-guard-clauses">Branching &amp; Flat Guard Clauses</h2>
+<h2 id="if-elif-and-else-branching"><code>if</code>, <code>elif</code>, and <code>else</code> Branching</h2>
+<p>Chant uses flat <code>if</code> / <code>elif</code> / <code>else</code> blocks with 4-space indentation, plus an inline expression form <code>if cond then a else b</code> when picking between two values.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>branching.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm score = 82
+if score &gt;= 90:
+    show "A"
+elif score &gt;= 75:
+    show "B"
+else:
+    show "C"
+
+imm label = if 22 &gt;= 18 then "ok" else "no"
+show label</code></pre>
+</div>
+
+<h2 id="flat-guard-clauses-and-e005">Flat Guard Clauses (<code>cond -&gt; action</code>) &amp; <code>E005</code></h2>
+<p>When a condition should immediately exit or skip, use a flat guard clause instead of wrapping the rest of the function in an extra indentation level. Chant caps nesting depth at 3 levels (<code>E005</code>) so control flow stays scannable.</p>
+
 <div class="code-wrap">
   <div class="code-bar"><span class="code-meta"><span>guards.chs</span><span class="spec-tag">Chant</span></span></div>
   <pre><code class="language-chant">task age_group(age: NUMBER) -> TEXT:
@@ -82,8 +101,7 @@
     age &lt; 20 -> return "teen"
     return "adult"
 
-imm label = if 22 &gt;= 18 then "ok" else "no"
-show "{age_group(16)}:{label}"</code></pre>
+show age_group(16)</code></pre>
 </div>
 
 <div class="note-brain">
@@ -91,7 +109,9 @@ show "{age_group(16)}:{label}"</code></pre>
   Each nested block occupies a mental context frame. Because human working memory holds roughly 4 chunks, Chant's 3-level nesting cap (<code>E005</code>) and flat guard syntax (<code>-&gt;</code>) prevent deeply nested logic that overloads comprehension.
 </div>
 
-<h2 id="range-loops-while-and-labeled-control">Range Loops, while, and Labeled Control</h2>
+<h2 id="for-ranges-and-while-loops"><code>for</code> Ranges and <code>while</code> Loops</h2>
+<p>Range loops (<code>0..5</code> exclusive, <code>0..=5</code> inclusive) lower directly to C99 <code>for</code> loops with zero temporary list allocation. Use <code>continue</code> to skip an iteration, <code>break</code> to exit early, and <code>in</code> to check range membership.</p>
+
 <div class="code-wrap">
   <div class="code-bar"><span class="code-meta"><span>loops.chs</span><span class="spec-tag">Chant</span></span></div>
   <pre><code class="language-chant">for i in 0..5:
@@ -124,8 +144,9 @@ show "inside={inside}, n={n}"</code></pre>
       </article>
     </main>
     <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
-<li class="toc-h2"><a href="#branching-flat-guard-clauses">Branching &amp; Flat Guard Clauses</a></li>
-<li class="toc-h2"><a href="#range-loops-while-and-labeled-control">Range Loops, while, and Labeled Control</a></li>
+<li class="toc-h2"><a href="#if-elif-and-else-branching">if, elif, and else Branching</a></li>
+<li class="toc-h2"><a href="#flat-guard-clauses-and-e005">Flat Guard Clauses (cond -&gt; action) &amp; E005</a></li>
+<li class="toc-h2"><a href="#for-ranges-and-while-loops">for Ranges and while Loops</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>
