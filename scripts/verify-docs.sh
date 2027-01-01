@@ -54,5 +54,16 @@ if [ -n "$CHANT_EXEC" ] && [ -d examples ]; then
     "$CHANT_EXEC" check --strict "$ex"
     "$CHANT_EXEC" test "$ex"
   done
+  python3 - <<'PY'
+from pathlib import Path
+html_text = "\n".join(
+    p.read_text(encoding="utf-8")
+    for p in list(Path("id").glob("*.html")) + list(Path("en").glob("*.html"))
+) + Path("README.md").read_text(encoding="utf-8")
+orphans = [str(p) for p in sorted(Path("examples").glob("*.chs")) if p.name not in html_text]
+if orphans:
+    print("Orphan examples not linked in docs:\n  " + "\n  ".join(orphans))
+    raise SystemExit(1)
+PY
   echo "Examples check OK."
 fi

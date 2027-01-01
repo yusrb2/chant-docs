@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>12. Taint Safety &amp; Automation — Chant Documentation</title>
-  <meta name="description" content="Chant tracks untrusted external input at compile time (E006) and executes OS subprocesses via argument arrays (execvp) with zero shell-injection surface.">
+  <meta name="description" content="User input from CLI arguments, environment variables, or files can become dangerous if passed straight into a shell command. Chant catches this at compile time ">
   <meta property="og:title" content="12. Taint Safety &amp; Automation — Chant Documentation">
-  <meta property="og:description" content="Chant tracks untrusted external input at compile time (E006) and executes OS subprocesses via argument arrays (execvp) with zero shell-injection surface.">
+  <meta property="og:description" content="User input from CLI arguments, environment variables, or files can become dangerous if passed straight into a shell command. Chant catches this at compile time ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/12-taint-and-system-automation.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/12-taint-and-system-automation.html">
@@ -71,7 +71,7 @@
         <!-- CHANT_ARTICLE_START -->
         <h1>12. Taint Safety &amp; Automation</h1>
 <div class="step-meta"><span>Stage 3: Automation &amp; Security</span><span>Reading time: 7 min</span><span>Prerequisites: Chapter 11</span></div>
-<p class="lead">Chant tracks untrusted external input at compile time (<code>E006</code>) and executes OS subprocesses via argument arrays (<code>execvp</code>) with zero shell-injection surface.</p>
+<p class="lead">User input from CLI arguments, environment variables, or files can become dangerous if passed straight into a shell command. Chant catches this at compile time with <code>TAINTED</code> tracking (<code>E006</code>) and safe argument arrays (<code>exec [...]</code>). See the runnable example in <a href="../examples/taint_safe_exec.chs"><code>examples/taint_safe_exec.chs</code></a>.</p>
 
 <h2 id="static-taint-tracking-e006-safe-subprocesses">Static Taint Tracking (E006) &amp; Safe Subprocesses</h2>
 <p>Values originating from <code>arg</code>, <code>env</code>, <code>read</code>, or <code>capture</code> are marked <code>TAINTED</code> and cannot flow into shell-interpreted <code>run</code> strings. Always pass dynamic arguments through <code>run exec [...]</code> or <code>capture exec [...]</code>:</p>

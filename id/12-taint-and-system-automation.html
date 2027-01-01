@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>12. Keamanan Taint &amp; Otomasi Sistem — Chant Documentation</title>
-  <meta name="description" content="Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki">
+  <meta name="description" content="Input dari luar (argumen CLI, environment, atau berkas) tidak selalu aman jika langsung dikirim ke perintah shell. Chant membantu mencegah celah tersebut sejak ">
   <meta property="og:title" content="12. Keamanan Taint &amp; Otomasi Sistem — Chant Documentation">
-  <meta property="og:description" content="Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki">
+  <meta property="og:description" content="Input dari luar (argumen CLI, environment, atau berkas) tidak selalu aman jika langsung dikirim ke perintah shell. Chant membantu mencegah celah tersebut sejak ">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/12-taint-and-system-automation.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/12-taint-and-system-automation.html">
@@ -71,7 +71,7 @@
         <!-- CHANT_ARTICLE_START -->
         <h1>12. Keamanan Taint &amp; Otomasi Sistem</h1>
 <div class="step-meta"><span>Tahap 3: Otomasi &amp; Keamanan</span><span>Estimasi: 11 menit</span><span>Prasyarat: Bab 11</span></div>
-<p class="lead">Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas <strong>Static Taint Tracking (<code>E006</code>)</strong>, eksekusi proses aman tanpa shell injection, serta operasi berkas dan sinyal OS.</p>
+<p class="lead">Input dari luar (argumen CLI, environment, atau berkas) tidak selalu aman jika langsung dikirim ke perintah shell. Chant membantu mencegah celah tersebut sejak saat kompilasi lewat pelacakan <code>TAINTED</code> (<code>E006</code>) dan eksekusi array argumen <code>exec [...]</code>. Lihat contoh siap jalannya di <a href="../examples/taint_safe_exec.chs"><code>examples/taint_safe_exec.chs</code></a>.</p>
 
 <h2 id="mengapa-skrip-shell-tradisional-berbahaya">Mengapa Skrip Shell Tradisional Berbahaya?</h2>
 <p>Ketika program mengambil input dari pengguna (<code>arg</code>, <code>env</code>, atau <code>read</code>) lalu memasukkannya ke perintah shell biasa, input jahat seperti <code>"; rm -rf /"</code> dapat dieksekusi oleh sistem operasi. Di banyak bahasa, programmer harus selalu ingat melakukan <em>escaping</em> manual.</p>

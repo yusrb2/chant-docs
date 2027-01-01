@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>11. Errors, Option, Result &amp; defer — Chant Documentation</title>
-  <meta name="description" content="Chant has no null and no hidden exceptions. Missing values use Option, fallible operations use Result, and resource cleanup uses defer:, errdefer:, and #[must_c">
+  <meta name="description" content="Real programs run into missing files, empty inputs, and invalid values. Instead of null or hidden exceptions, Chant makes absence and failure explicit with Opti">
   <meta property="og:title" content="11. Errors, Option, Result &amp; defer — Chant Documentation">
-  <meta property="og:description" content="Chant has no null and no hidden exceptions. Missing values use Option, fallible operations use Result, and resource cleanup uses defer:, errdefer:, and #[must_c">
+  <meta property="og:description" content="Real programs run into missing files, empty inputs, and invalid values. Instead of null or hidden exceptions, Chant makes absence and failure explicit with Opti">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/11-errors-option-result-defer.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/11-errors-option-result-defer.html">
@@ -71,7 +71,7 @@
         <!-- CHANT_ARTICLE_START -->
         <h1>11. Errors, Option, Result &amp; defer</h1>
 <div class="step-meta"><span>Stage 2: Reliability</span><span>Reading time: 8 min</span><span>Prerequisites: Chapter 10</span></div>
-<p class="lead">Chant has no <code>null</code> and no hidden exceptions. Missing values use <code>Option&lt;T&gt;</code>, fallible operations use <code>Result&lt;T, E&gt;</code>, and resource cleanup uses <code>defer:</code>, <code>errdefer:</code>, and <code>#[must_close]</code>.</p>
+<p class="lead">Real programs run into missing files, empty inputs, and invalid values. Instead of <code>null</code> or hidden exceptions, Chant makes absence and failure explicit with <code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>or</code> fallbacks, and <code>defer:</code> cleanup. Try the runnable example in <a href="../examples/guards_and_errors.chs"><code>examples/guards_and_errors.chs</code></a>.</p>
 
 <h2 id="option-result-structured-or-err">Option, Result &amp; Structured <code>or err -&gt;:</code></h2>
 <div class="code-wrap">

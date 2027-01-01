@@ -77,7 +77,7 @@
     "title": "10. Value-Oriented OOP (impl & priv)",
     "part": "Chant Manual",
     "headings": "Methods, Constructors & Encapsulation (priv) E002 E011",
-    "summary": "Chant delivers encapsulation, methods, constructors, and static polymorphism through record + priv, impl Type: with Self/mut self, and monomorphized contract bo"
+    "summary": "OOP does not have to mean deep inheritance trees. In Chant, you group data in a record, attach behavior with impl Type:, protect internal fields with priv, and "
   },
   {
     "lang": "en",
@@ -85,7 +85,7 @@
     "title": "11. Errors, Option, Result & defer",
     "part": "Chant Manual",
     "headings": "Option, Result & Structured or err ->: Deterministic Cleanup with defer:",
-    "summary": "Chant has no null and no hidden exceptions. Missing values use Option, fallible operations use Result, and resource cleanup uses defer:, errdefer:, and #[must_c"
+    "summary": "Real programs run into missing files, empty inputs, and invalid values. Instead of null or hidden exceptions, Chant makes absence and failure explicit with Opti"
   },
   {
     "lang": "en",
@@ -93,7 +93,7 @@
     "title": "12. Taint Safety & Automation",
     "part": "Chant Manual",
     "headings": "Static Taint Tracking (E006) & Safe Subprocesses E006",
-    "summary": "Chant tracks untrusted external input at compile time (E006) and executes OS subprocesses via argument arrays (execvp) with zero shell-injection surface."
+    "summary": "User input from CLI arguments, environment variables, or files can become dangerous if passed straight into a shell command. Chant catches this at compile time "
   },
   {
     "lang": "en",
@@ -245,7 +245,7 @@
     "title": "10. OOP di Chant (impl & priv)",
     "part": "Panduan Chant",
     "headings": "Menempelkan Method pada Tipe dengan impl Type: Enkapsulasi Field dengan priv (Aturan E011) Polimorfisme Statis dengan contract E002 E011",
-    "summary": "Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r"
+    "summary": "Di banyak bahasa, OOP sering terasa berat karena penuh pewarisan class yang berlapis. Di Chant, idenya lebih sederhana: simpan data di record, tulis perilaku di"
   },
   {
     "lang": "id",
@@ -253,7 +253,7 @@
     "title": "11. Error, Option, Result & defer",
     "part": "Panduan Chant",
     "headings": "1. Option<T>: Nilai yang Mungkin Kosong 2. Result<T, E>, Operator ?, dan Blok or err ->: 3. defer:, errdefer:, dan #[must_close]",
-    "summary": "Di dunia nyata, berkas bisa hilang, jaringan bisa putus, dan data bisa kosong. Chant tidak memiliki null maupun exception tersembunyi. Sebagai gantinya, ketiada"
+    "summary": "Program nyata selalu bertemu data kosong, berkas yang tidak ada, atau input yang keliru. Chant tidak memakai null maupun error tersembunyi, sehingga Anda selalu"
   },
   {
     "lang": "id",
@@ -261,7 +261,7 @@
     "title": "12. Keamanan Taint & Otomasi Sistem",
     "part": "Panduan Chant",
     "headings": "Mengapa Skrip Shell Tradisional Berbahaya? Eksekusi Proses Aman: run exec [...] & capture exec [...] Operasi Berkas, Path, Lingkungan, dan Sinyal E006",
-    "summary": "Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki"
+    "summary": "Input dari luar (argumen CLI, environment, atau berkas) tidak selalu aman jika langsung dikirim ke perintah shell. Chant membantu mencegah celah tersebut sejak "
   },
   {
     "lang": "id",

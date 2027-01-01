@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>10. OOP di Chant (impl &amp; priv) — Chant Documentation</title>
-  <meta name="description" content="Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r">
+  <meta name="description" content="Di banyak bahasa, OOP sering terasa berat karena penuh pewarisan class yang berlapis. Di Chant, idenya lebih sederhana: simpan data di record, tulis perilaku di">
   <meta property="og:title" content="10. OOP di Chant (impl &amp; priv) — Chant Documentation">
-  <meta property="og:description" content="Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r">
+  <meta property="og:description" content="Di banyak bahasa, OOP sering terasa berat karena penuh pewarisan class yang berlapis. Di Chant, idenya lebih sederhana: simpan data di record, tulis perilaku di">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/10-value-oop-impl-and-priv.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/10-value-oop-impl-and-priv.html">
@@ -71,7 +71,7 @@
         <!-- CHANT_ARTICLE_START -->
         <h1>10. OOP di Chant (impl &amp; priv)</h1>
 <div class="step-meta"><span>Tahap 2: Arsitektur Kode</span><span>Estimasi: 14 menit</span><span>Prasyarat: Bab 09</span></div>
-<p class="lead">Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan <code>class</code> yang rumit dan lambat. Chant menerapkan <strong>Value-Oriented OOP</strong>: data (<code>record</code>), perilaku (<code>impl</code>), enkapsulasi (<code>priv</code>), dan polimorfisme statis (<code>contract</code>)&mdash;tanpa pewarisan kelas, tanpa Garbage Collector, dan tanpa vtable tersembunyi.</p>
+<p class="lead">Di banyak bahasa, OOP sering terasa berat karena penuh pewarisan <code>class</code> yang berlapis. Di Chant, idenya lebih sederhana: simpan data di <code>record</code>, tulis perilaku di <code>impl</code>, lindungi field penting dengan <code>priv</code>, dan samakan kontrak lewat <code>contract</code>. Contoh utuh yang siap dijalankan ada di <a href="../examples/oop_token.chs"><code>examples/oop_token.chs</code></a>.</p>
 
 <h2 id="menempelkan-method-pada-tipe-dengan-impl-type">Menempelkan Method pada Tipe dengan <code>impl Type:</code></h2>
 <p>Gunakan blok <code>impl NamaTipe:</code> untuk mengelompokkan constructor dan method milik sebuah <code>record</code> atau <code>enum</code>. Di dalam blok <code>impl</code>:</p>

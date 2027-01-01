@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>11. Error, Option, Result &amp; defer — Chant Documentation</title>
-  <meta name="description" content="Di dunia nyata, berkas bisa hilang, jaringan bisa putus, dan data bisa kosong. Chant tidak memiliki null maupun exception tersembunyi. Sebagai gantinya, ketiada">
+  <meta name="description" content="Program nyata selalu bertemu data kosong, berkas yang tidak ada, atau input yang keliru. Chant tidak memakai null maupun error tersembunyi, sehingga Anda selalu">
   <meta property="og:title" content="11. Error, Option, Result &amp; defer — Chant Documentation">
-  <meta property="og:description" content="Di dunia nyata, berkas bisa hilang, jaringan bisa putus, dan data bisa kosong. Chant tidak memiliki null maupun exception tersembunyi. Sebagai gantinya, ketiada">
+  <meta property="og:description" content="Program nyata selalu bertemu data kosong, berkas yang tidak ada, atau input yang keliru. Chant tidak memakai null maupun error tersembunyi, sehingga Anda selalu">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/11-errors-option-result-defer.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/11-errors-option-result-defer.html">
@@ -71,7 +71,7 @@
         <!-- CHANT_ARTICLE_START -->
         <h1>11. Error, Option, Result &amp; defer</h1>
 <div class="step-meta"><span>Tahap 2: Keandalan Program</span><span>Estimasi: 13 menit</span><span>Prasyarat: Bab 10</span></div>
-<p class="lead">Di dunia nyata, berkas bisa hilang, jaringan bisa putus, dan data bisa kosong. Chant tidak memiliki <code>null</code> maupun <em>exception</em> tersembunyi. Sebagai gantinya, ketiadaan dan kegagalan dinyatakan eksplisit melalui <code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, operator <code>or</code>, dan pembersihan otomatis <code>defer</code>.</p>
+<p class="lead">Program nyata selalu bertemu data kosong, berkas yang tidak ada, atau input yang keliru. Chant tidak memakai <code>null</code> maupun error tersembunyi, sehingga Anda selalu tahu bagian mana yang bisa gagal. Coba contoh langsungnya di <a href="../examples/guards_and_errors.chs"><code>examples/guards_and_errors.chs</code></a>.</p>
 
 <h2 id="1-option-nilai-yang-mungkin-kosong">1. <code>Option&lt;T&gt;</code>: Nilai yang Mungkin Kosong</h2>
 <p>Alih-alih mengembalikan <code>null</code> yang menyebabkan crash mendadak, Chant memakai <code>Option&lt;T&gt;</code> dengan dua kemungkinan: <code>Some(nilai)</code> atau <code>None</code>.</p>
