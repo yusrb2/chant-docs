@@ -63,6 +63,8 @@
 <li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
 <li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
 <li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
+<li><a href="20-glossary.html">20. Glosarium Teknis</a></li>
+<li><a href="21-changelog-and-stability.html">21. Status Rilis &amp; Changelog</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -79,6 +81,16 @@
   <li><strong><code>arena_trim()</code>:</strong> Mengembalikan halaman memori yang sudah idle kembali ke sistem operasi melalui <code>madvise(MADV_DONTNEED)</code> / <code>MEM_RESET</code>.</li>
   <li><strong>ASan Redzone:</strong> Pada mode <code>--sanitize</code>, arena menyisipkan racun memori (<em>poisoning</em>) untuk mendeteksi <em>buffer overflow</em> dan <em>use-after-reset</em> dengan 0 byte overhead di mode <code>--release</code>.</li>
 </ul>
+
+<figure class="diagram">
+<pre>  [ STACK CPU ]                           [ ARENA (mmap / VirtualAlloc) ]
+  NUMBER, INT, BYTE, FLAG, SLICE          +------------+------------+------------+
+  [T; N], tuple, record                   | terpakai   | idle       | belum ada  |
+  -&gt; otomatis hilang saat return          | (4 KB RSS) | -&gt; trim()  | (0 B RSS)  |
+                                          +------------+------------+------------+
+                                          ^ reset O(1) per iterasi loop</pre>
+  <figcaption>Pembagian memori Stack dan Arena demand paging pada runtime C99 Chant.</figcaption>
+</figure>
 
 <h2 id="2-output-massal-tanpa-lonjakan-syscall-bufwriter">2. Output Massal Tanpa Lonjakan Syscall: <code>BufWriter</code></h2>
 <p>Untuk output bervolume tinggi tanpa menarik pustaka <code>stdio</code> berat, Chant menyediakan <code>buf_writer_new(fd)</code>, <code>buf_writer_write(w, slice)</code>, dan <code>buf_writer_flush(w)</code> yang membungkus buffer di stack sebelum memanggil syscall <code>write()</code>.</p>

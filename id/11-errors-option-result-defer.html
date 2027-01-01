@@ -63,6 +63,8 @@
 <li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
 <li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
 <li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
+<li><a href="20-glossary.html">20. Glosarium Teknis</a></li>
+<li><a href="21-changelog-and-stability.html">21. Status Rilis &amp; Changelog</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -122,6 +124,16 @@ show "Port aktif: {muat_konfig(3000)}"</code></pre>
 
 proses_data()</code></pre>
 </div>
+
+<figure class="diagram">
+<pre>  buka A --&gt; defer tutup A
+  buka B --&gt; defer tutup B
+  errdefer rollback
+  ...logika utama...
+  keluar normal : tutup B --&gt; tutup A              (urutan LIFO)
+  keluar error  : rollback --&gt; tutup B --&gt; tutup A (errdefer + defer LIFO)</pre>
+  <figcaption>Urutan eksekusi blok defer dan errdefer saat keluar dari scope.</figcaption>
+</figure>
 
 <div class="note-brain">
   <strong class="callout-title">Catatan Kognitif &mdash; Kegagalan Memori Prospektif (Einstein &amp; McDaniel, 1990)</strong>

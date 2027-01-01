@@ -63,6 +63,8 @@
 <li><a href="17-error-guide.html" class="active" aria-current="page">17. Panduan Error (Salah vs Benar)</a></li>
 <li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
 <li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
+<li><a href="20-glossary.html">20. Glosarium Teknis</a></li>
+<li><a href="21-changelog-and-stability.html">21. Status Rilis &amp; Changelog</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -75,7 +77,7 @@
 
 <h2 id="e001-strict-type-lock">E001 &mdash; Strict Type Lock</h2>
 <p>Tipe yang berbeda tidak pernah dikonversi otomatis. Contoh di bawah mencampur <code>INT</code> dan <code>NUMBER</code>:</p>
-<!-- doctest:skip-example -->
+<!-- doctest:expect-fail=E001 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Salah</span></div>
   <pre><code class="language-chant">imm a: INT = 10
@@ -92,7 +94,7 @@ show "{c}"</code></pre>
 
 <h2 id="e002-mutasi-pada-nilai-imm">E002 &mdash; Mutasi pada Nilai <code>imm</code></h2>
 <p>Variabel <code>imm</code> dan parameter non-<code>mut</code> tidak dapat diubah. Method <code>mut self</code> juga menolak receiver <code>imm</code>:</p>
-<!-- doctest:skip-example -->
+<!-- doctest:expect-fail=E002 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Salah</span></div>
   <pre><code class="language-chant">imm total = 10

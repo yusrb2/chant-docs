@@ -63,6 +63,8 @@
 <li><a href="17-error-guide.html">17. Error Guide (Wrong vs Right)</a></li>
 <li><a href="18-stdlib-reference.html">18. Standard Library Reference</a></li>
 <li><a href="19-rosetta-and-project.html">19. Rosetta Stone &amp; CLI Project</a></li>
+<li><a href="20-glossary.html">20. Technical Glossary</a></li>
+<li><a href="21-changelog-and-stability.html">21. Release Status &amp; Changelog</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -98,6 +100,16 @@ show "active={boot(0)}:{boot(3000)}"</code></pre>
 
 run_job()</code></pre>
 </div>
+
+<figure class="diagram">
+<pre>  open A --&gt; defer close A
+  open B --&gt; defer close B
+  errdefer rollback
+  ...body...
+  normal exit : close B --&gt; close A              (LIFO)
+  error exit  : rollback --&gt; close B --&gt; close A (errdefer + defer LIFO)</pre>
+  <figcaption>Execution order of defer and errdefer on scope exit.</figcaption>
+</figure>
 
 <div class="note-brain">
   <strong class="callout-title">Cognitive Note &mdash; Prospective Memory (Einstein &amp; McDaniel, 1990)</strong>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>21. Status Rilis &amp; Changelog — Chant Documentation</title>
+  <meta name="description" content="Ringkasan status stabilitas fitur pada Chant v1.1.0, batasan saat ini, serta pola resmi koleksi heterogen tanpa vtable.">
+  <meta property="og:title" content="21. Status Rilis &amp; Changelog — Chant Documentation">
+  <meta property="og:description" content="Ringkasan status stabilitas fitur pada Chant v1.1.0, batasan saat ini, serta pola resmi koleksi heterogen tanpa vtable.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/21-changelog-and-stability.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/21-changelog-and-stability.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/21-changelog-and-stability.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP di Chant (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+<li><a href="17-error-guide.html">17. Panduan Error (Salah vs Benar)</a></li>
+<li><a href="18-stdlib-reference.html">18. Referensi Pustaka Standar</a></li>
+<li><a href="19-rosetta-and-project.html">19. Padanan Bahasa &amp; Proyek CLI</a></li>
+<li><a href="20-glossary.html">20. Glosarium Teknis</a></li>
+<li><a href="21-changelog-and-stability.html" class="active" aria-current="page">21. Status Rilis &amp; Changelog</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <!-- CHANT_ARTICLE_START -->
+        <h1>21. Status Rilis &amp; Changelog</h1>
+<p class="lead">Ringkasan status stabilitas fitur pada Chant <code>v1.1.0</code>, batasan saat ini, serta pola resmi koleksi heterogen tanpa vtable.</p>
+
+<h2 id="matriks-stabilitas-v1-1-0">Matriks Stabilitas (v1.1.0)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Fitur</th><th>Status</th><th>Catatan</th></tr></thead>
+    <tbody>
+      <tr><td>Binding <code>imm</code> / <code>mut</code> / <code>const</code> / <code>static_assert</code></td><td>Stabil</td><td>Sintaks kanonis v1.1.0, tanpa <code>let</code></td></tr>
+      <tr><td>Indentasi 4 spasi (<code>L001</code>) &amp; Visual Role (<code>W015</code>/<code>W016</code>)</td><td>Stabil</td><td>Diperiksa ketat pada <code>chant check --strict</code></td></tr>
+      <tr><td>Tipe <code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>TEXT</code>, <code>SLICE</code>, <code>PTR</code></td><td>Stabil</td><td>Strict type lock (<code>E001</code>)</td></tr>
+      <tr><td>Guard datar <code>-&gt;</code>, <code>or err -&gt;:</code>, pipa multi-baris <code>|&gt;</code></td><td>Stabil</td><td>Diturunkan tanpa overhead C99</td></tr>
+      <tr><td>Array stack <code>[T; N]</code>, <code>[val; N]</code>, loop <code>for</code></td><td>Stabil</td><td>Nol alokasi heap + bounds check otomatis</td></tr>
+      <tr><td><code>record</code>, <code>priv</code> (<code>E011</code>), <code>impl</code>, <code>Self</code>, <code>mut self</code></td><td>Stabil</td><td>Static dispatch, mangling bebas konflik</td></tr>
+      <tr><td><code>extern "C"</code>, <code>#[link("...")]</code>, <code>ptr_*</code>, <code>c_str</code></td><td>Stabil</td><td>Panggilan C99 langsung tanpa prefix</td></tr>
+      <tr><td>OS threads, <code>Mutex</code>, <code>AtomicInt</code></td><td>Stabil</td><td>POSIX <code>pthread</code> / Win32 + <code>#[must_close]</code></td></tr>
+      <tr><td>Generics pada <code>task&lt;T: Contract&gt;</code></td><td>Stabil</td><td>Monomorphization di checker/IR</td></tr>
+      <tr><td>Generics pada <code>record Box&lt;T&gt;</code> / <code>impl&lt;T&gt;</code></td><td>Direncanakan</td><td>Struktur AST siap, monomorphization belum aktif</td></tr>
+      <tr><td>Marker <code>Send</code> / <code>Sync</code> lintas thread</td><td>Direncanakan</td><td>Keamanan data saat ini memakai disiplin <code>Mutex</code>/<code>AtomicInt</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="pola-resmi-koleksi-heterogen-tanpa-vtable">Pola Resmi Koleksi Heterogen (Tanpa Vtable)</h2>
+<p>Chant menangani ragam perilaku berbeda dengan <code>enum</code> tertutup dan exhaustive <code>match</code> (<code>E013</code>), seperti pada berkas <code>examples/heterogeneous_dispatch.chs</code>:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span>middleware.chs</span></div>
+  <pre><code class="language-chant">#[derive(Debug, Eq, Clone)]
+enum MiddlewareKind:
+    Auth
+    RateLimit
+    Logger
+
+task run_middleware(kind: MiddlewareKind, req_id: TEXT) -> TEXT:
+    match kind:
+        MiddlewareKind.Auth -> return "{req_id}:auth_ok"
+        MiddlewareKind.RateLimit -> return "{req_id}:rate_ok"
+        MiddlewareKind.Logger -> return "{req_id}:logged"
+
+mut state = "req#1"
+state = run_middleware(MiddlewareKind.Auth, state)
+state = run_middleware(MiddlewareKind.RateLimit, state)
+state = run_middleware(MiddlewareKind.Logger, state)
+show state</code></pre>
+</div>
+
+<h2 id="riwayat-perubahan-utama">Riwayat Perubahan Utama</h2>
+<ul>
+  <li><strong>v1.1.0 &mdash; Value-Oriented OOP:</strong> Blok <code>impl Type:</code>, alias <code>Self</code>, receiver <code>mut self</code>, enkapsulasi <code>priv</code> (<code>E011</code>), dan integrasi <code>contract</code>.</li>
+  <li><strong>v1.1.0 &mdash; General-Purpose Systems (GP1&ndash;GP3):</strong> <code>extern "C"</code> / <code>PTR</code> / <code>#[link]</code>, stack arrays <code>[T; N]</code>, serta OS threads / <code>Mutex</code> / <code>AtomicInt</code>.</li>
+  <li><strong>v1.1.0 &mdash; Cross-OS &amp; Lisensi:</strong> Installer <code>install.sh</code> / <code>install.ps1</code> lintas OS dan lisensi <code>GPL-3.0-only</code>.</li>
+  <li><strong>v1.1.0 &mdash; Canonical Lock &amp; Signature Idioms:</strong> Migrasi <code>let</code> &rarr; <code>imm</code>, guard datar <code>-&gt;</code>, blok <code>or err -&gt;:</code>, pipa multi-baris <code>|&gt;</code>, dan pembersihan sintaks ganda V0.1.</li>
+</ul>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="20-glossary.html">&larr; Sebelumnya: 20. Glosarium Teknis</a>
+          <span></span>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/21-changelog-and-stability.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#matriks-stabilitas-v1-1-0">Matriks Stabilitas (v1.1.0)</a></li>
+<li class="toc-h2"><a href="#pola-resmi-koleksi-heterogen-tanpa-vtable">Pola Resmi Koleksi Heterogen (Tanpa Vtable)</a></li>
+<li class="toc-h2"><a href="#riwayat-perubahan-utama">Riwayat Perubahan Utama</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

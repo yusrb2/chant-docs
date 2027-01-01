@@ -152,6 +152,22 @@
     "summary": "A direct comparison of Chant syntax against Python/JS, Go, Rust, and C, followed by a complete ledger program combining enums, private record fields, impl metho"
   },
   {
+    "lang": "en",
+    "url": "en/20-glossary.html",
+    "title": "20. Technical Glossary",
+    "part": "Chant Manual",
+    "headings": "",
+    "summary": "Concise definitions for programming, memory, and compiler terms used across this manual."
+  },
+  {
+    "lang": "en",
+    "url": "en/21-changelog-and-stability.html",
+    "title": "21. Release Status & Changelog",
+    "part": "Chant Manual",
+    "headings": "Stability Matrix (v1.1.0) Heterogeneous Dispatch (No Vtables) Changelog Highlights",
+    "summary": "Feature stability matrix for Chant v1.1.0, known boundaries, and the closed-enum heterogeneous dispatch pattern."
+  },
+  {
     "lang": "id",
     "url": "id/01-getting-started.html",
     "title": "01. Mengenal Pemrograman & Chant",
@@ -302,5 +318,21 @@
     "part": "Panduan Chant",
     "headings": "Padanan dari Bahasa Lain ke Chant Kebiasaan Lama yang Ditolak Compiler Proyek Utuh: Pencatat Pengeluaran Sederhana",
     "summary": "Bagian pertama memetakan fitur Chant ke bahasa lain yang mungkin sudah Anda kenal. Bagian kedua menggabungkan seluruh konsep buku ini menjadi satu program CLI p"
+  },
+  {
+    "lang": "id",
+    "url": "id/20-glossary.html",
+    "title": "20. Glosarium Teknis",
+    "part": "Panduan Chant",
+    "headings": "",
+    "summary": "Definisi singkat istilah pemrograman, memori, dan compiler yang muncul di seluruh buku ini."
+  },
+  {
+    "lang": "id",
+    "url": "id/21-changelog-and-stability.html",
+    "title": "21. Status Rilis & Changelog",
+    "part": "Panduan Chant",
+    "headings": "Matriks Stabilitas (v1.1.0) Pola Resmi Koleksi Heterogen (Tanpa Vtable) Riwayat Perubahan Utama",
+    "summary": "Ringkasan status stabilitas fitur pada Chant v1.1.0, batasan saat ini, serta pola resmi koleksi heterogen tanpa vtable."
   }
 ]

@@ -62,8 +62,10 @@ def run_doctests() -> int:
             for m in re.finditer(r'<code class="([^"]*language-(?:chant|chs)[^"]*)">(.*?)</code>', txt, re.DOTALL):
                 cls = m.group(1)
                 raw_code = html.unescape(m.group(2)).strip()
-                prefix = txt[max(0, m.start() - 320):m.start()]
+                prefix = txt[max(pos, m.start() - 320):m.start()]
+                pos = m.end()
                 skip_m = re.findall(r'<!--\s*(doctest:skip[^\s>]*)\s*-->', prefix)
+                fail_m = re.findall(r'<!--\s*doctest:expect-fail=([A-Z]\d{3})\s*-->', prefix)
                 if not raw_code:
                     continue
                 if "doctest-skip" in cls or "doctest-ignore" in cls or skip_m:
@@ -77,7 +79,22 @@ def run_doctests() -> int:
                 chs_file = tmp_path / f"doc_{idx}.chs"
                 chs_file.write_text(raw_code + "\n", encoding="utf-8")
 
-                if "doctest-compile-fail" in cls:
+                if fail_m:
+                    expect_code = fail_m[-1]
+                    res = subprocess.run(
+                        [str(chant_bin), "check", "--strict", str(chs_file)],
+                        capture_output=True,
+                        text=True,
+                    )
+                    combined = res.stdout + res.stderr
+                    if res.returncode != 0 and f"[{expect_code}]" in combined:
+                        passed += 1
+                    else:
+                        failed += 1
+                        failures.append(
+                            f"{page.relative_to(ROOT)} (expected fail [{expect_code}], rc={res.returncode}):\n{combined}"
+                        )
+                elif "doctest-compile-fail" in cls:
                     res = subprocess.run(
                         [str(chant_bin), "check", str(chs_file)],
                         capture_output=True,

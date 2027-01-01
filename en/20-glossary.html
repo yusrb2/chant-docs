@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>20. Technical Glossary — Chant Documentation</title>
+  <meta name="description" content="Concise definitions for programming, memory, and compiler terms used across this manual.">
+  <meta property="og:title" content="20. Technical Glossary — Chant Documentation">
+  <meta property="og:description" content="Concise definitions for programming, memory, and compiler terms used across this manual.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/20-glossary.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/20-glossary.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/20-glossary.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+<li><a href="17-error-guide.html">17. Error Guide (Wrong vs Right)</a></li>
+<li><a href="18-stdlib-reference.html">18. Standard Library Reference</a></li>
+<li><a href="19-rosetta-and-project.html">19. Rosetta Stone &amp; CLI Project</a></li>
+<li><a href="20-glossary.html" class="active" aria-current="page">20. Technical Glossary</a></li>
+<li><a href="21-changelog-and-stability.html">21. Release Status &amp; Changelog</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <!-- CHANT_ARTICLE_START -->
+        <h1>20. Technical Glossary</h1>
+<p class="lead">Concise definitions for programming, memory, and compiler terms used across this manual.</p>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Term</th><th>Definition</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Arena</strong></td><td>Memory allocator backed by OS pages (<code>mmap</code>/<code>VirtualAlloc</code>) reset in constant <code>O(1)</code> time.</td></tr>
+      <tr><td><strong>ASan / UBSan</strong></td><td>AddressSanitizer and UndefinedBehaviorSanitizer enabled with <code>--sanitize</code> to catch memory and UB bugs.</td></tr>
+      <tr><td><strong>Atomic</strong></td><td>Indivisible CPU-level read/write/add operations safe across concurrent OS threads.</td></tr>
+      <tr><td><strong>Bounds Check</strong></td><td>Runtime verification that an array index stays within <code>0..N</code> before accessing memory.</td></tr>
+      <tr><td><strong>Contract</strong></td><td>Static interface constraint (<code>&lt;T: Contract&gt;</code>) resolved at compile time via monomorphization.</td></tr>
+      <tr><td><strong>Demand Paging</strong></td><td>OS behavior allocating physical 4 KB RAM pages only when a program first touches them.</td></tr>
+      <tr><td><strong>FFI</strong></td><td>Foreign Function Interface for calling C libraries directly using <code>extern "C"</code> and <code>PTR</code>.</td></tr>
+      <tr><td><strong>Guard Clause</strong></td><td>Single-line early exit check (<code>cond -&gt; action</code>) that avoids nested blocks.</td></tr>
+      <tr><td><strong>LIFO</strong></td><td>Last In, First Out: execution order of <code>defer:</code> blocks on scope exit.</td></tr>
+      <tr><td><strong>Monomorphization</strong></td><td>Generating a specialized C99 function for each concrete type passed to a generic task.</td></tr>
+      <tr><td><strong>Mutex</strong></td><td>Mutual-exclusion lock ensuring only one thread enters a critical section at a time.</td></tr>
+      <tr><td><strong>RSS</strong></td><td>Resident Set Size: physical RAM actually occupied by a running process.</td></tr>
+      <tr><td><strong>Slice</strong></td><td>Zero-copy read-only view (<code>ptr + len</code>) into an existing string or buffer.</td></tr>
+      <tr><td><strong>Stack</strong></td><td>Fast call-frame memory holding locals, tuples, records, and fixed-size arrays <code>[T; N]</code>.</td></tr>
+      <tr><td><strong>Taint</strong></td><td>Compile-time marker on external inputs (<code>arg</code>, <code>env</code>, <code>read</code>, <code>capture</code>) blocking shell injection (<code>E006</code>).</td></tr>
+      <tr><td><strong>UFCS</strong></td><td>Uniform Function Call Syntax: writing <code>f(a, b)</code> as <code>a.f(b)</code> with zero runtime cost.</td></tr>
+      <tr><td><strong>Vtable</strong></td><td>Hidden function-pointer table used for dynamic dispatch in classic OOP; absent in Chant.</td></tr>
+    </tbody>
+  </table>
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="19-rosetta-and-project.html">&larr; Prev: 19. Rosetta Stone &amp; CLI Project</a>
+          <a href="21-changelog-and-stability.html">Next: 21. Release Status &amp; Changelog &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/20-glossary.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

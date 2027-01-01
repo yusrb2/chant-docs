@@ -63,6 +63,8 @@
 <li><a href="17-error-guide.html" class="active" aria-current="page">17. Error Guide (Wrong vs Right)</a></li>
 <li><a href="18-stdlib-reference.html">18. Standard Library Reference</a></li>
 <li><a href="19-rosetta-and-project.html">19. Rosetta Stone &amp; CLI Project</a></li>
+<li><a href="20-glossary.html">20. Technical Glossary</a></li>
+<li><a href="21-changelog-and-stability.html">21. Release Status &amp; Changelog</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
@@ -74,7 +76,7 @@
 <p>Chant requires exact 4-space indentation and rejects tabs. Run <code>chant fmt file.chs</code> to normalize formatting.</p>
 
 <h2 id="e001-strict-type-lock">E001 &mdash; Strict Type Lock</h2>
-<!-- doctest:skip-example -->
+<!-- doctest:expect-fail=E001 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Wrong</span></div>
   <pre><code class="language-chant">imm a: INT = 10
@@ -90,7 +92,7 @@ show "{c}"</code></pre>
 </div>
 
 <h2 id="e002-immutable-mutation">E002 &mdash; Immutable Mutation</h2>
-<!-- doctest:skip-example -->
+<!-- doctest:expect-fail=E002 -->
 <div class="code-wrap">
   <div class="code-bar"><span>Wrong</span></div>
   <pre><code class="language-chant">imm total = 10

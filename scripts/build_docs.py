@@ -40,6 +40,8 @@ DOCS = [
     ("17-error-guide.html", "17. Error Guide (Wrong vs Right)", "17. Panduan Error (Salah vs Benar)"),
     ("18-stdlib-reference.html", "18. Standard Library Reference", "18. Referensi Pustaka Standar"),
     ("19-rosetta-and-project.html", "19. Rosetta Stone & CLI Project", "19. Padanan Bahasa & Proyek CLI"),
+    ("20-glossary.html", "20. Technical Glossary", "20. Glosarium Teknis"),
+    ("21-changelog-and-stability.html", "21. Release Status & Changelog", "21. Status Rilis & Changelog"),
 ]
 
 
