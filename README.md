@@ -1,18 +1,17 @@
 # chant-docs
 
-Static bilingual (English / Bahasa Indonesia) technical documentation website for `chant-lang` (`.chs`).
+Static bilingual (Bahasa Indonesia / English) programming handbook and technical manual for `chant-lang` (`.chs`, v1.1.0).
 
 ## Structure
 
-- `index.html` & `404.html` — Entry landing page and search-enabled 404 fallback.
-- `en/` & `id/` — 25 mirrored sequential documentation pages (plus 2 language index pages) with a flat navigation layout.
-- `assets/` — Swiss Technical Ink + Cobalt stylesheet (`chant.css`) and zero-dependency client script (`chant.js`, including custom `.chs` syntax tokenizer and search).
-- `scripts/` — `build_docs.py` (page normalizer, TOC/search-index/sitemap builder, link/anchor validator), `doctest.py`, and `verify-docs.sh`.
-- `.github/workflows/deploy.yml` — Automated verification and GitHub Pages deployment.
+- `index.html` & `404.html` — Warm editorial landing page and search-enabled 404 page.
+- `id/` & `en/` — 16 mirrored progressive chapters (plus curriculum index pages) taking readers from absolute programming fundamentals to C99 systems engineering, grounded in cognitive psychology and neuroscience.
+- `assets/` — Warm Academic Editorial stylesheet (`chant.css`) and zero-dependency client script (`chant.js`, including updated `.chs` syntax highlighting, reading progress bar, and instant search).
+- `scripts/` — `build_docs.py`, `doctest.py`, and `verify-docs.sh`.
 
 ## Local Preview & Verification
 
 ```bash
-bash scripts/verify-docs.sh
+REQUIRE_CHANT=1 CHANT_BIN=/home/yusrTix/Projects/chant-lang/target/debug/chant bash scripts/verify-docs.sh
 python3 -m http.server 8080
 ```

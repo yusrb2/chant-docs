@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02. Install &amp; First Program — Chant Documentation</title>
+  <meta name="description" content="Install the chant compiler on Linux, macOS, or Windows, write your first .chs file, and run it from your terminal.">
+  <meta property="og:title" content="02. Install &amp; First Program — Chant Documentation">
+  <meta property="og:description" content="Install the chant compiler on Linux, macOS, or Windows, write your first .chs file, and run it from your terminal.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/02-install-and-first-program.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/02-install-and-first-program.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/02-install-and-first-program.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html" class="active" aria-current="page">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Chant Language Manual</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>02. Install &amp; First Program</h1>
+<div class="step-meta"><span>Stage 1: Absolute Beginner</span><span>Reading time: 6 min</span><span>Prerequisites: Chapter 01</span></div>
+<p class="lead">Install the <code>chant</code> compiler on Linux, macOS, or Windows, write your first <code>.chs</code> file, and run it from your terminal.</p>
+
+<h2 id="installation">Installation</h2>
+<p>The official installers detect and install missing prerequisites (<code>rustup</code> and a C compiler) and add <code>chant</code> to your <code>PATH</code>.</p>
+<div class="split-pair">
+  <div class="code-wrap">
+    <div class="code-bar"><span class="code-meta"><span>Linux / macOS</span></span></div>
+    <pre><code class="language-bash">git clone https://github.com/yusrb2/chant-chs.git
+cd chant-chs
+./install.sh</code></pre>
+  </div>
+  <div class="code-wrap">
+    <div class="code-bar"><span class="code-meta"><span>Windows (PowerShell)</span></span></div>
+    <pre><code class="language-powershell">git clone https://github.com/yusrb2/chant-chs.git
+cd chant-chs
+.\install.ps1</code></pre>
+  </div>
+</div>
+
+<h2 id="your-first-program">Your First Program</h2>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>hello.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant"># Your first Chant program
+imm author = "Budi"
+imm year = 2027
+
+show "Hello world from {author} in {year}!"</code></pre>
+</div>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>Terminal</span></span></div>
+  <pre><code class="language-bash">$ chant run hello.chs
+Hello world from Budi in 2027!</code></pre>
+</div>
+
+<h2 id="five-everyday-cli-commands">Five Everyday CLI Commands</h2>
+<ul>
+  <li><code>chant run file.chs</code> &mdash; compile and execute immediately.</li>
+  <li><code>chant check file.chs</code> &mdash; verify types and safety rules without executing.</li>
+  <li><code>chant fmt file.chs</code> &mdash; format to canonical 4-space indentation.</li>
+  <li><code>chant build file.chs --release -o app</code> &mdash; build an optimized native binary.</li>
+  <li><code>chant explain E001</code> &mdash; print a clear explanation for any compiler diagnostic code.</li>
+</ul>
+
+<div class="note-try">
+  <strong class="callout-title">Active Recall</strong>
+  Run <code>chant explain E001</code> in your terminal and compare what <code>chant check</code> does versus <code>chant run</code>.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="01-getting-started.html">&larr; Prev: 01. What Is Programming &amp; Chant</a>
+          <a href="03-syntax-and-visual-roles.html">Next: 03. Syntax &amp; Visual Role Encoding &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/02-install-and-first-program.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#installation">Installation</a></li>
+<li class="toc-h2"><a href="#your-first-program">Your First Program</a></li>
+<li class="toc-h2"><a href="#five-everyday-cli-commands">Five Everyday CLI Commands</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

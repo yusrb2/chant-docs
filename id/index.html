@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manual Referensi Chant — Chant Documentation</title>
-  <meta name="description" content="Manual referensi lengkap untuk bahasa pemrograman Chant (.chs).">
-  <meta property="og:title" content="Manual Referensi Chant — Chant Documentation">
-  <meta property="og:description" content="Manual referensi lengkap untuk bahasa pemrograman Chant (.chs).">
+  <title>Buku Panduan Bahasa Chant — Chant Documentation</title>
+  <meta name="description" content="Panduan belajar pemrograman Chant (.chs) bertahap dari dasar hingga sistem, berbasis psikologi kognitif.">
+  <meta property="og:title" content="Buku Panduan Bahasa Chant — Chant Documentation">
+  <meta property="og:description" content="Panduan belajar pemrograman Chant (.chs) bertahap dari dasar hingga sistem, berbasis psikologi kognitif.">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/index.html">
   <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/index.html">
@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="../assets/chant.css">
 </head>
 <body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
@@ -26,9 +27,9 @@
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="part-1-getting-started/01-overview-and-philosophy.html">Manual</a>
-        <a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">Pustaka</a>
-        <a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">Contekan</a>
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
       </nav>
       <div class="search-wrap">
         <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
@@ -42,86 +43,81 @@
   <div class="shell">
     <aside class="sidebar" aria-label="Documentation index">
 <ul class="nav-list">
-<li><a href="index.html" class="active" aria-current="page">00. Indeks Manual</a></li>
-<li><a href="part-1-getting-started/01-overview-and-philosophy.html">01. Ikhtisar &amp; Filosofi</a></li>
-<li><a href="part-1-getting-started/02-installation-and-setup.html">02. Instalasi &amp; Toolchain</a></li>
-<li><a href="part-1-getting-started/03-first-program-and-cli.html">03. Memulai &amp; CLI</a></li>
-<li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">04. Sintaks &amp; Gaya</a></li>
-<li><a href="part-2-fundamentals/05-variables-mutability-constants.html">05. Variabel, mut &amp; const</a></li>
-<li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitif &amp; String</a></li>
-<li><a href="part-2-fundamentals/07-control-flow-and-loops.html">07. Alur Kontrol &amp; Loop</a></li>
-<li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">08. Task &amp; call</a></li>
-<li><a href="part-3-data-modeling/09-collections-and-slices.html">09. Koleksi, Slice &amp; Set</a></li>
-<li><a href="part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
-<li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutabilitas &amp; Memori</a></li>
-<li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Error, Option &amp; defer</a></li>
-<li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Enum &amp; match</a></li>
-<li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas</a></li>
-<li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi sebagai Nilai</a></li>
-<li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida</a></li>
-<li><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
-<li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Pustaka Standar</a></li>
-<li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
-<li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostik &amp; Lint</a></li>
-<li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Internal</a></li>
-<li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22. Lembar Contekan</a></li>
-<li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Batu Rosetta</a></li>
-<li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Tata Bahasa EBNF</a></li>
-<li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migrasi &amp; Riwayat</a></li>
+<li><a href="index.html" class="active" aria-current="page">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
 </ul></aside>
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">Manual Referensi Chant</div>
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
         <!-- CHANT_ARTICLE_START -->
-        <h1>Manual Referensi Chant</h1>
-<p class="lead">Chant (<code>.chs</code>) mengompilasi kode yang diperiksa secara statis menjadi C99 portabel serta biner native ringkas (~200&ndash;500 KB) tanpa VM maupun garbage collector.</p>
+        <h1>Peta Belajar Bahasa Pemrograman Chant</h1>
+<p class="lead">Kurikulum 16 bab yang disusun berurutan dari konsep paling dasar bagi orang awam hingga pemrograman sistem C99, konkurensi, dan arsitektur memori. Setiap contoh kode <code>.chs</code> diuji langsung terhadap compiler <code>chant</code> terbaru.</p>
 
-<h2 id="daftar-topik">Daftar Topik</h2>
-<ul class="toc-cols">
-  <li><a href="part-1-getting-started/01-overview-and-philosophy.html">01. Ikhtisar &amp; Filosofi</a></li>
-  <li><a href="part-4-architecture-and-oop/14-modules-and-visibility.html">14. Modul &amp; Visibilitas</a></li>
-  <li><a href="part-1-getting-started/02-installation-and-setup.html">02. Instalasi &amp; Toolchain</a></li>
-  <li><a href="part-4-architecture-and-oop/15-closures-and-first-class-fn.html">15. Fungsi sebagai Nilai</a></li>
-  <li><a href="part-1-getting-started/03-first-program-and-cli.html">03. Memulai &amp; CLI</a></li>
-  <li><a href="part-4-architecture-and-oop/16-hybrid-oop.html">16. OOP Hibrida</a></li>
-  <li><a href="part-2-fundamentals/04-lexical-structure-and-style.html">04. Sintaks &amp; Gaya</a></li>
-  <li><a href="part-5-ecosystem-and-reference/17-testing-and-verification.html">17. Pengujian &amp; Verifikasi</a></li>
-  <li><a href="part-2-fundamentals/05-variables-mutability-constants.html">05. Variabel, mut &amp; const</a></li>
-  <li><a href="part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Pustaka Standar</a></li>
-  <li><a href="part-2-fundamentals/06-primitives-strings-conversions.html">06. Primitif &amp; String</a></li>
-  <li><a href="part-5-ecosystem-and-reference/19-web-development-chs-fwww.html">19. Web (chs-fwww)</a></li>
-  <li><a href="part-2-fundamentals/07-control-flow-and-loops.html">07. Alur Kontrol &amp; Loop</a></li>
-  <li><a href="part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostik &amp; Lint</a></li>
-  <li><a href="part-2-fundamentals/08-functions-and-explicit-calls.html">08. Task &amp; call</a></li>
-  <li><a href="part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html">21. Lowering C99 &amp; Internal</a></li>
-  <li><a href="part-3-data-modeling/09-collections-and-slices.html">09. Koleksi, Slice &amp; Set</a></li>
-  <li><a href="part-5-ecosystem-and-reference/22-cheat-sheet.html">22. Lembar Contekan</a></li>
-  <li><a href="part-3-data-modeling/10-tuples-and-records.html">10. Tuple &amp; Record</a></li>
-  <li><a href="part-5-ecosystem-and-reference/23-rosetta-stone.html">23. Batu Rosetta</a></li>
-  <li><a href="part-3-data-modeling/11-value-vs-mut-semantics.html">11. Mutabilitas &amp; Memori</a></li>
-  <li><a href="part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html">24. Tata Bahasa EBNF</a></li>
-  <li><a href="part-3-data-modeling/12-error-handling-and-optionality.html">12. Error, Option &amp; defer</a></li>
-  <li><a href="part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html">25. Migrasi &amp; Riwayat</a></li>
-  <li><a href="part-3-data-modeling/13-tagged-unions-and-match.html">13. Enum &amp; match</a></li>
+<div class="note-brain">
+  <strong class="callout-title">Cara Terbaik Membaca Panduan Ini (Prinsip Spaced Practice &amp; Active Recall)</strong>
+  Jangan membaca 16 bab sekaligus dalam satu duduk. Otak memindahkan konsep dari memori kerja ke memori jangka panjang melalui konsolidasi bertahap (Ebbinghaus; Roediger &amp; Karpicke, 2006). Pelajari 1 sampai 2 bab per sesi, ketik ulang contoh kode di terminal Anda, lalu jawab kotak <strong>Latihan Mental</strong> di akhir bab sebelum lanjut.
+</div>
+
+<h2 id="tahap-1-fondasi-berpikir-sintaks-dasar-bab-01-06">Tahap 1: Fondasi Berpikir &amp; Sintaks Dasar (Bab 01–06)</h2>
+<p>Cocok untuk pemula mutlak yang belum pernah menulis satu baris kode pun.</p>
+<ul>
+  <li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a> — cara kerja komputer, alur <code>.chs</code> ke C99, dan filosofi kejelasan.</li>
+  <li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a> — memasang <code>chant</code> di Linux, macOS, dan Windows serta menjalankan program pertama.</li>
+  <li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a> — indentasi 4 spasi (<code>L001</code>) dan Visual Role Encoding (<code>W015</code>/<code>W016</code>).</li>
+  <li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a> — membedakan data tetap, data berubah, konstanta, dan <code>static_assert</code>.</li>
+  <li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a> — <code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>TEXT</code>, interpolasi <code>{x}</code>, dan <code>r"..."</code>.</li>
+  <li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a> — <code>if</code>/<code>elif</code>/<code>else</code>, guard datar <code>-&gt;</code>, batas nesting <code>E005</code>, <code>for</code>, dan <code>while</code>.</li>
 </ul>
 
-<div class="callout">
-  <strong class="callout-title">Penanda Status Implementasi</strong>
-  Blok kode yang sesuai dengan biner <code>chant</code> aktif diuji otomatis oleh <code>scripts/verify-docs.sh</code>. Fitur spesifikasi pada fase mendatang ditandai <code>[Spec]</code> dan dilewati saat doctest.
-</div>
+<h2 id="tahap-2-struktur-data-arsitektur-kode-bab-07-11">Tahap 2: Struktur Data &amp; Arsitektur Kode (Bab 07–11)</h2>
+<p>Membangun program yang terorganisasi rapi, aman dari kegagalan, dan mudah dibaca ulang.</p>
+<ul>
+  <li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a> — memecah logika, parameter default, UFCS, dan alur pipa multi-baris.</li>
+  <li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a> — <code>LIST</code>, <code>MAP</code>, <code>SLICE</code> zero-copy, dan array stack <code>[T; N]</code>.</li>
+  <li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a> — pemodelan data terstruktur dan exhaustive <code>match</code> (<code>E013</code>).</li>
+  <li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a> — <code>impl Type:</code>, <code>Self</code>, <code>mut self</code>, enkapsulasi <code>priv</code> (<code>E011</code>), dan <code>contract</code>.</li>
+  <li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a> — menangani kegagalan dengan <code>?</code>, <code>or err -&gt;:</code>, <code>defer</code>, dan <code>#[must_close]</code>.</li>
+</ul>
+
+<h2 id="tahap-3-otomasi-sistem-performa-tinggi-bab-12-16">Tahap 3: Otomasi, Sistem &amp; Performa Tinggi (Bab 12–16)</h2>
+<p>Menulis skrip otomasi aman, modul multi-file, FFI ke pustaka C, multithreading, dan optimasi biner.</p>
+<ul>
+  <li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a> — taint tracking <code>E006</code>, <code>run exec</code>, <code>cmd_run</code>, file, dan sinyal.</li>
+  <li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a> — <code>import ... as</code>, <code>test</code>, <code>bench</code>, <code>--sanitize</code>, dan <code>chant inspect</code>.</li>
+  <li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a> — <code>extern "C"</code>, <code>PTR</code>, <code>#[link]</code>, thread OS, <code>Mutex</code>, dan <code>AtomicInt</code>.</li>
+  <li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a> — <code>Arena</code>, <code>BufWriter</code>, optimasi <code>--release</code>/<code>--musl</code>, dan anatomi C99.</li>
+  <li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a> — contekan 1 halaman, kode error, CLI, dan <code>stdlib/std/</code>.</li>
+</ul>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
           <span></span>
-          <a href="part-1-getting-started/01-overview-and-philosophy.html">Berikutnya: 01. Ikhtisar &amp; Filosofi &rarr;</a>
+          <a href="01-getting-started.html">Berikutnya: 01. Mengenal Pemrograman &amp; Chant &rarr;</a>
         </nav>
         <footer class="site-footer">
-          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
           <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/index.html">Sunting di GitHub</a></span>
         </footer>
       </article>
     </main>
     <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
-<li class="toc-h2"><a href="#daftar-topik">Daftar Topik</a></li>
+<li class="toc-h2"><a href="#tahap-1-fondasi-berpikir-sintaks-dasar-bab-01-06">Tahap 1: Fondasi Berpikir &amp; Sintaks Dasar (Bab 01–06)</a></li>
+<li class="toc-h2"><a href="#tahap-2-struktur-data-arsitektur-kode-bab-07-11">Tahap 2: Struktur Data &amp; Arsitektur Kode (Bab 07–11)</a></li>
+<li class="toc-h2"><a href="#tahap-3-otomasi-sistem-performa-tinggi-bab-12-16">Tahap 3: Otomasi, Sistem &amp; Performa Tinggi (Bab 12–16)</a></li>
 </ul></aside>
   </div>
   <script src="../assets/chant.js" defer></script>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01. What Is Programming &amp; Chant — Chant Documentation</title>
+  <meta name="description" content="Programming is writing exact, step-by-step instructions for a machine that cannot guess. This chapter explains how Chant turns readable .chs source code into st">
+  <meta property="og:title" content="01. What Is Programming &amp; Chant — Chant Documentation">
+  <meta property="og:description" content="Programming is writing exact, step-by-step instructions for a machine that cannot guess. This chapter explains how Chant turns readable .chs source code into st">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/01-getting-started.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/01-getting-started.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/01-getting-started.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html" class="active" aria-current="page">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Chant Language Manual</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>01. What Is Programming &amp; Chant</h1>
+<div class="step-meta"><span>Stage 1: Absolute Beginner</span><span>Reading time: 6 min</span><span>Prerequisites: None</span></div>
+<p class="lead">Programming is writing exact, step-by-step instructions for a machine that cannot guess. This chapter explains how Chant turns readable <code>.chs</code> source code into standalone native binaries via C99, and why its rules align with human cognition.</p>
+
+<h2 id="how-a-program-works">How a Program Works</h2>
+<p>Computers execute instructions literally from top to bottom. A Chant program lives in a plain text file ending in <code>.chs</code>. The <code>chant</code> compiler checks your logic for type and safety mistakes, lowers it to clean C99, and invokes your system C compiler (<code>gcc</code>, <code>clang</code>, or <code>musl-gcc</code>) to build a fast native executable.</p>
+
+<figure class="diagram">
+<pre>  program.chs
+        |
+        v  1. Lexer   : tokenizes text, enforces 4-space indent (L001)
+        v  2. Parser  : builds AST (imm, mut, task, impl, cond -&gt; action)
+        v  3. Checker : types (E001), taint (E006), exhaustive match (E013)
+        v  4. IR Opt  : constant folding &amp; dead code elimination
+        v  5. C99 Gen : emits portable C99 with zero GC and zero vtables
+        |
+        v
+  program.c  --&gt;  cc -std=c99 -O2  --&gt;  native binary</pre>
+  <figcaption>The Chant compilation pipeline from source file to standalone native binary.</figcaption>
+</figure>
+
+<div class="note-brain">
+  <strong class="callout-title">Cognitive Note &mdash; Dual Coding &amp; Mental Models (Paivio, 1986)</strong>
+  Humans retain technical ideas far better when verbal rules are paired with a spatial mental model. Picture variables as labeled boxes, <code>task</code> blocks as reusable recipes, and the compiler as a proofreader that catches mistakes before your program ever runs.
+</div>
+
+<h2 id="first-glimpse-of-chant">First Glimpse of Chant</h2>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>hello.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm name = "Raka"
+imm age = 20
+
+show "Hello {name}, welcome to Chant at age {age}."</code></pre>
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Active Recall</strong>
+  In your own words, why does Chant compile to C99 instead of running inside an interpreter or virtual machine?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <span></span>
+          <a href="02-install-and-first-program.html">Next: 02. Install &amp; First Program &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/01-getting-started.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#how-a-program-works">How a Program Works</a></li>
+<li class="toc-h2"><a href="#first-glimpse-of-chant">First Glimpse of Chant</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

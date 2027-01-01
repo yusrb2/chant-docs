@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>06. Keputusan, Guard &amp; Perulangan — Chant Documentation</title>
+  <meta name="description" content="Program menjadi cerdas ketika mampu mengambil keputusan dan mengulang pekerjaan secara otomatis. Bab ini membahas if/elif/else, ciri khas Chant yaitu Flat Guard">
+  <meta property="og:title" content="06. Keputusan, Guard &amp; Perulangan — Chant Documentation">
+  <meta property="og:description" content="Program menjadi cerdas ketika mampu mengambil keputusan dan mengulang pekerjaan secara otomatis. Bab ini membahas if/elif/else, ciri khas Chant yaitu Flat Guard">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/06-control-flow-guards-loops.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/06-control-flow-guards-loops.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/06-control-flow-guards-loops.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html" class="active" aria-current="page">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>06. Keputusan, Guard &amp; Perulangan</h1>
+<div class="step-meta"><span>Tahap 1: Pemula Mutlak</span><span>Estimasi: 12 menit</span><span>Prasyarat: Bab 05</span></div>
+<p class="lead">Program menjadi cerdas ketika mampu mengambil keputusan dan mengulang pekerjaan secara otomatis. Bab ini membahas <code>if</code>/<code>elif</code>/<code>else</code>, ciri khas Chant yaitu <strong>Flat Guard Clauses (<code>-&gt;</code>)</strong>, batas kedalaman blok 3 tingkat (<code>E005</code>), serta loop <code>for</code> dan <code>while</code>.</p>
+
+<h2 id="percabangan-if-elif-dan-else">Percabangan <code>if</code>, <code>elif</code>, dan <code>else</code></h2>
+<p>Gunakan <code>if</code> untuk memeriksa kondisi bertipe <code>FLAG</code>. Jika ada beberapa cabang, rangkai dengan <code>elif</code> secara datar:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>nilai.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm nilai = 82
+
+if nilai &gt;= 90:
+    show "Sangat Baik"
+elif nilai &gt;= 75:
+    show "Baik"
+else:
+    show "Perlu Belajar Lagi"
+
+# Ekspresi if sebaris untuk memilih nilai ringkas
+imm status = if nilai &gt;= 75 then "LULUS" else "ULANG"
+show "Status: {status}"</code></pre>
+</div>
+
+<h2 id="flat-guard-clauses-kondisi-aksi-batas-nesting-e005">Flat Guard Clauses (<code>kondisi -&gt; aksi</code>) &amp; Batas Nesting E005</h2>
+<p>Salah satu kesalahan paling umum pemula adalah menumpuk <code>if</code> di dalam <code>if</code> di dalam <code>for</code> sampai kode berbentuk panah menjorok ke kanan. Chant menolak kedalaman blok lebih dari <strong>3 tingkat</strong> dengan error <code>E005</code>.</p>
+<p>Solusi elegan Chant adalah <strong>Flat Guard Clause</strong>: tulis syarat keluar lebih awal dalam satu baris menggunakan panah <code>-&gt;</code> tanpa perlu menambah indentasi:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>guard.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">task kategori_usia(umur: NUMBER) -> TEXT:
+    umur &lt; 0 -> return "tidak valid"
+    umur &lt; 13 -> return "anak"
+    umur &lt; 20 -> return "remaja"
+    return "dewasa"
+
+show kategori_usia(16)
+show kategori_usia(25)</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Batas Memori Kerja (Miller, 1956; Cowan, 2001)</strong>
+  Setiap tingkat indentasi (<code>if</code> di dalam <code>for</code> di dalam <code>if</code>) menempati 1 slot konteks di memori kerja (<em>prefrontal cortex</em>). Penelitian Nelson Cowan (2001) menunjukkan kapasitas aktif otak manusia hanya sekitar <strong>4 &plusmn; 1 chunk</strong>. Ketika blok bersarang melebihi 3 tingkat, beban pelacakan konteks membuat peluang bug melonjak tajam. Batas <code>E005</code> dan guard <code>-&gt;</code> di Chant bukan pembatasan sewenang-wenang, melainkan pagar ergonomis bagi otak Anda.
+</div>
+
+<h2 id="perulangan-for-rentang-dan-while">Perulangan <code>for</code>, Rentang <code>..</code> / <code>..=</code>, dan <code>while</code></h2>
+<p>Gunakan <code>for</code> saat Anda tahu rentang pengulangannya (<code>0..5</code> berarti 0 sampai 4; <code>0..=5</code> berarti 0 sampai 5), dan <code>while</code> saat pengulangan bergantung pada kondisi yang berubah. Di C99, loop rentang diturunkan menjadi <code>for</code> biasa tanpa alokasi memori.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>loop.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant"># Rentang 0..5 (0, 1, 2, 3, 4) dengan guard continue &amp; break
+for i in 0..5:
+    i == 1 -> continue
+    i == 4 -> break
+    show "Langkah {i}"
+
+# Perulangan while
+mut sisa = 3
+while sisa &gt; 0:
+    show "Hitung mundur: {sisa}"
+    sisa -= 1
+
+# Operator keanggotaan `in`
+imm angka = 7
+imm di_rentang = angka in 1..=10
+show "7 ada di 1..=10: {di_rentang}"</code></pre>
+</div>
+
+<h2 id="label-loop-untuk-loop-bersarang">Label Loop untuk Loop Bersarang</h2>
+<p>Saat perlu menghentikan loop terluar dari dalam loop terdalam, beri label pada loop luar lalu panggil <code>break luar</code> atau <code>continue luar</code>:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>label.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">luar: for baris in 0..3:
+    for kolom in 0..3:
+        baris == 1 and kolom == 1 -> break luar
+        show "{baris},{kolom}"</code></pre>
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  (1) Apa perbedaan antara <code>for i in 0..5:</code> dan <code>for i in 0..=5:</code>? (2) Mengapa menulis <code>umur &lt; 0 -&gt; return "tidak valid"</code> lebih ringan bagi memori kerja dibanding menumpuk <code>if/else</code> bersarang?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="05-types-numbers-and-text.html">&larr; Sebelumnya: 05. Tipe Data, Angka &amp; Teks</a>
+          <a href="07-tasks-ufcs-and-pipes.html">Berikutnya: 07. Fungsi (task), UFCS &amp; Pipa |&gt; &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/06-control-flow-guards-loops.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#percabangan-if-elif-dan-else">Percabangan if, elif, dan else</a></li>
+<li class="toc-h2"><a href="#flat-guard-clauses-kondisi-aksi-batas-nesting-e005">Flat Guard Clauses (kondisi -&gt; aksi) &amp; Batas Nesting E005</a></li>
+<li class="toc-h2"><a href="#perulangan-for-rentang-dan-while">Perulangan for, Rentang .. / ..=, dan while</a></li>
+<li class="toc-h2"><a href="#label-loop-untuk-loop-bersarang">Label Loop untuk Loop Bersarang</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

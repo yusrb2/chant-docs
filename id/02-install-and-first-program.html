@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>02. Instalasi &amp; Program Pertama — Chant Documentation</title>
+  <meta name="description" content="Di bab ini Anda akan memasang compiler chant pada komputer Anda (Linux, macOS, atau Windows), membuat berkas .chs pertama, lalu menjalankannya dari terminal.">
+  <meta property="og:title" content="02. Instalasi &amp; Program Pertama — Chant Documentation">
+  <meta property="og:description" content="Di bab ini Anda akan memasang compiler chant pada komputer Anda (Linux, macOS, atau Windows), membuat berkas .chs pertama, lalu menjalankannya dari terminal.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/02-install-and-first-program.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/02-install-and-first-program.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/02-install-and-first-program.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html" class="active" aria-current="page">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>02. Instalasi &amp; Program Pertama</h1>
+<div class="step-meta"><span>Tahap 1: Pemula Mutlak</span><span>Estimasi: 10 menit</span><span>Prasyarat: Bab 01</span></div>
+<p class="lead">Di bab ini Anda akan memasang compiler <code>chant</code> pada komputer Anda (Linux, macOS, atau Windows), membuat berkas <code>.chs</code> pertama, lalu menjalankannya dari terminal.</p>
+
+<h2 id="memasang-chant-di-sistem-anda">Memasang Chant di Sistem Anda</h2>
+<p>Skrip installer resmi di repositori <code>chant-lang</code> secara otomatis mendeteksi dan memasang prasyarat yang belum ada (Rust via <code>rustup</code> serta compiler C seperti <code>gcc</code> atau <code>clang</code>), mengompilasi <code>chant</code>, dan menambahkannya ke <code>PATH</code> sehingga perintah <code>chant</code> langsung siap dipakai.</p>
+
+<h3 id="linux-dan-macos">Linux dan macOS</h3>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>Shell</span></span></div>
+  <pre><code class="language-bash">git clone https://github.com/yusrb2/chant-chs.git
+cd chant-chs
+./install.sh</code></pre>
+</div>
+
+<h3 id="windows-powershell">Windows (PowerShell)</h3>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>PowerShell</span></span></div>
+  <pre><code class="language-powershell">git clone https://github.com/yusrb2/chant-chs.git
+cd chant-chs
+.\install.ps1</code></pre>
+</div>
+
+<p>Setelah selesai, tutup dan buka kembali terminal, lalu pastikan <code>chant</code> sudah dikenali:</p>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>Verifikasi</span></span></div>
+  <pre><code class="language-bash">chant --version</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Lingkar Umpan Balik Cepat (Immediate Feedback Loop)</strong>
+  Dalam psikologi belajar, mengetik kode lalu segera melihat hasil eksekusinya di layar memicu penguatan dopaminergik yang mempercepat pembentukan kebiasaan belajar. Karena itu, selalu jalankan contoh kode di terminal Anda sendiri; membaca kode secara pasif tanpa menjalankannya menciptakan <em>illusion of competence</em> (ilusi merasa sudah paham padahal belum).
+</div>
+
+<h2 id="membuat-menjalankan-program-pertama">Membuat &amp; Menjalankan Program Pertama</h2>
+<p>Buat berkas baru bernama <code>halo.chs</code> menggunakan perintah <code>chant new</code> atau editor teks apa saja:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>halo.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant"># Program Chant pertama Anda
+imm pembuat = "Budi"
+imm tahun = 2027
+
+show "Halo dunia dari {pembuat} pada tahun {tahun}!"</code></pre>
+</div>
+
+<p>Sekarang jalankan perintah berikut di terminal:</p>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>Terminal</span></span></div>
+  <pre><code class="language-bash">$ chant run halo.chs
+Halo dunia dari Budi pada tahun 2027!</code></pre>
+</div>
+
+<h2 id="lima-perintah-cli-harian-yang-perlu-anda-kenal">Lima Perintah CLI Harian yang Perlu Anda Kenal</h2>
+<p>Anda tidak perlu menghafal semua perintah CLI hari ini. Lima perintah berikut sudah cukup untuk 90% aktivitas belajar sehari-hari:</p>
+
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Perintah</th><th>Fungsi</th><th>Kapan Dipakai</th></tr></thead>
+    <tbody>
+      <tr><td><code>chant run file.chs</code></td><td>Kompilasi &amp; langsung jalankan</td><td>Saat mencoba kode selama belajar</td></tr>
+      <tr><td><code>chant check file.chs</code></td><td>Periksa error tanpa menjalankan</td><td>Cek cepat sebelum menjalankan</td></tr>
+      <tr><td><code>chant fmt file.chs</code></td><td>Rapikan indentasi 4 spasi otomatis</td><td>Setiap selesai mengedit berkas</td></tr>
+      <tr><td><code>chant build file.chs --release -o app</code></td><td>Buat biner asli siap distribusi</td><td>Saat program siap dibagikan</td></tr>
+      <tr><td><code>chant explain E001</code></td><td>Jelaskan arti kode error compiler</td><td>Saat menemui pesan error baru</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<p>Jika Anda ingin berlatih langsung dengan 10 latihan interaktif bawaan di dalam terminal, jalankan <code>chant learn status</code>.</p>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  Ubah <code>halo.chs</code> agar mencetak nama Anda sendiri dan dua baris teks berbeda menggunakan dua pernyataan <code>show</code>. Lalu jalankan <code>chant check halo.chs</code> diikuti <code>chant run halo.chs</code>.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="01-getting-started.html">&larr; Sebelumnya: 01. Mengenal Pemrograman &amp; Chant</a>
+          <a href="03-syntax-and-visual-roles.html">Berikutnya: 03. Aturan Tulis &amp; Identitas Visual &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/02-install-and-first-program.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#memasang-chant-di-sistem-anda">Memasang Chant di Sistem Anda</a></li>
+<li class="toc-h3"><a href="#linux-dan-macos">Linux dan macOS</a></li>
+<li class="toc-h3"><a href="#windows-powershell">Windows (PowerShell)</a></li>
+<li class="toc-h2"><a href="#membuat-menjalankan-program-pertama">Membuat &amp; Menjalankan Program Pertama</a></li>
+<li class="toc-h2"><a href="#lima-perintah-cli-harian-yang-perlu-anda-kenal">Lima Perintah CLI Harian yang Perlu Anda Kenal</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

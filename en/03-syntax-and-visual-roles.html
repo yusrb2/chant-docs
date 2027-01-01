@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>03. Syntax &amp; Visual Role Encoding — Chant Documentation</title>
+  <meta name="description" content="Chant relies on strict 4-space indentation (L001) and Visual Role Encoding (W015/W016) so the role of every identifier is recognizable at a glance.">
+  <meta property="og:title" content="03. Syntax &amp; Visual Role Encoding — Chant Documentation">
+  <meta property="og:description" content="Chant relies on strict 4-space indentation (L001) and Visual Role Encoding (W015/W016) so the role of every identifier is recognizable at a glance.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/03-syntax-and-visual-roles.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/03-syntax-and-visual-roles.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/03-syntax-and-visual-roles.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html" class="active" aria-current="page">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Chant Language Manual</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>03. Syntax &amp; Visual Role Encoding</h1>
+<div class="step-meta"><span>Stage 1: Absolute Beginner</span><span>Reading time: 6 min</span><span>Prerequisites: Chapter 02</span></div>
+<p class="lead">Chant relies on strict 4-space indentation (<code>L001</code>) and Visual Role Encoding (<code>W015</code>/<code>W016</code>) so the role of every identifier is recognizable at a glance.</p>
+
+<h2 id="strict-4-space-indentation-l001">Strict 4-Space Indentation (L001)</h2>
+<p>Blocks start with <code>:</code> and indent by exactly 4 spaces. Tabs and non-multiples of 4 spaces are rejected with <code>L001</code>. Use <code>chant fmt</code> to normalize files automatically.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>indent.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm score = 85
+
+if score &gt;= 75:
+    show "Passed"
+    show "Score: {score}"</code></pre>
+</div>
+
+<h2 id="visual-role-encoding-w015-w016">Visual Role Encoding (W015 &amp; W016)</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Case Style</th><th>Role</th><th>Example</th></tr></thead>
+    <tbody>
+      <tr><td><code>snake_case</code></td><td>Variables, parameters, fields, tasks</td><td><code>total_cost</code>, <code>compute_tax</code></td></tr>
+      <tr><td><code>SCREAMING_SNAKE_CASE</code></td><td><code>const</code> values</td><td><code>MAX_RETRY</code>, <code>PAGE_SIZE</code></td></tr>
+      <tr><td><code>PascalCase</code></td><td><code>record</code>, <code>enum</code>, enum variants, and <code>contract</code> names</td><td><code>UserProfile</code>, <code>Status.Active</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Cognitive Note &mdash; Pre-attentive Processing (Treisman, 1985)</strong>
+  The visual cortex recognizes letter-case silhouettes in under 200 ms before conscious reading. Assigning one case pattern per semantic role lets you distinguish types, constants, and values instantaneously without extra mental effort.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Active Recall</strong>
+  What diagnostic code is triggered if a file mixes tabs with spaces, and which CLI command fixes formatting automatically?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="02-install-and-first-program.html">&larr; Prev: 02. Install &amp; First Program</a>
+          <a href="04-variables-imm-mut-const.html">Next: 04. Variables: imm, mut &amp; const &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/03-syntax-and-visual-roles.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#strict-4-space-indentation-l001">Strict 4-Space Indentation (L001)</a></li>
+<li class="toc-h2"><a href="#visual-role-encoding-w015-w016">Visual Role Encoding (W015 &amp; W016)</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01. Mengenal Pemrograman &amp; Chant — Chant Documentation</title>
+  <meta name="description" content="Memprogram komputer pada dasarnya adalah menulis resep langkah demi langkah yang sangat tepat. Bab ini menjelaskan cara komputer membaca perintah Anda, bagaiman">
+  <meta property="og:title" content="01. Mengenal Pemrograman &amp; Chant — Chant Documentation">
+  <meta property="og:description" content="Memprogram komputer pada dasarnya adalah menulis resep langkah demi langkah yang sangat tepat. Bab ini menjelaskan cara komputer membaca perintah Anda, bagaiman">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/01-getting-started.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/01-getting-started.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/01-getting-started.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html" class="active" aria-current="page">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>01. Mengenal Pemrograman &amp; Chant</h1>
+<div class="step-meta"><span>Tahap 1: Pemula Mutlak</span><span>Estimasi: 8 menit</span><span>Prasyarat: Tidak ada</span></div>
+<p class="lead">Memprogram komputer pada dasarnya adalah menulis resep langkah demi langkah yang sangat tepat. Bab ini menjelaskan cara komputer membaca perintah Anda, bagaimana Chant menerjemahkan kode menjadi program asli, dan mengapa aturan Chant dirancang mengikuti cara kerja otak manusia.</p>
+
+<h2 id="apa-itu-program-komputer">Apa Itu Program Komputer?</h2>
+<p>Komputer tidak memiliki intuisi. Jika Anda berkata kepada manusia "ambil air hangat", manusia langsung mengerti bahwa air harus dimasukkan ke gelas dan tidak mendidih. Komputer tidak bisa menebak hal seperti itu; ia hanya menjalankan daftar instruksi yang tertulis secara eksplisit dari atas ke bawah.</p>
+<p>Sebuah <strong>program</strong> adalah berkas teks biasa berisi instruksi terurut. Di Chant, berkas ini berekstensi <code>.chs</code>. Karena manusia mudah membaca kata-kata terstruktur sedangkan prosesor (CPU) hanya memahami kode mesin biner (0 dan 1), kita membutuhkan penerjemah bernama <strong>compiler</strong>.</p>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Dual Coding &amp; Mental Model (Paivio, 1986)</strong>
+  Otak manusia memproses informasi melalui dua jalur yang saling menguatkan: jalur verbal (kata dan aturan) dan jalur spasial-visual (gambar dan alur). Saat belajar pemrograman, jangan hanya menghafal teks sintaks. Bayangkan komputer sebagai <em>dapur yang sangat patuh</em>: variabel adalah wadah berlabel, <code>task</code> adalah resep sub-bagian, dan compiler adalah kepala koki yang memeriksa resep sebelum api dinyalakan.
+</div>
+
+<h2 id="bagaimana-chant-bekerja-di-balik-layar">Bagaimana Chant Bekerja di Balik Layar</h2>
+<p>Banyak bahasa pemula (seperti Python) menjalankan kode baris demi baris melalui program perantara bernama <em>interpreter</em>. Cara itu mudah, tetapi membuat program lebih lambat dan memakan RAM lebih besar. Chant mengambil jalan lain: kode <code>.chs</code> yang bersih diterjemahkan oleh compiler <code>chant</code> (ditulis dalam Rust) menjadi kode bahasa <strong>C99</strong>, lalu dikompilasi menjadi biner asli (<em>native binary</em>) menggunakan GCC atau Clang.</p>
+
+<figure class="diagram">
+<pre>  program.chs (kode yang Anda tulis)
+        |
+        v  1. Lexer   : memecah teks jadi token, cek indentasi 4 spasi (L001)
+        v  2. Parser  : menyusun struktur kalimat (imm, mut, task, impl)
+        v  3. Checker : cek tipe (E001), keamanan taint (E006), match (E013)
+        v  4. IR Opt  : melipat konstanta &amp; membuang kode mati
+        v  5. C99 Gen : menghasilkan kode C99 standar tanpa Garbage Collector
+        |
+        v
+  program.c  --&gt;  gcc / clang -std=c99 -O2  --&gt;  program (biner cepat)</pre>
+  <figcaption>Alur kompilasi Chant dari sumber .chs hingga berkas eksekusi asli.</figcaption>
+</figure>
+
+<h2 id="mengapa-chant-terasa-berbeda">Mengapa Chant Terasa Berbeda?</h2>
+<p>Chant dibangun di atas empat prinsip sederhana agar pemula tidak terjebak kebiasaan buruk dan insinyur sistem tetap mendapat performa maksimal:</p>
+<ul>
+  <li><strong>Eksplisit, bukan ajaib:</strong> Tidak ada pengubahan tipe diam-diam (angka tidak tiba-tiba berubah menjadi teks) dan tidak ada <em>Garbage Collector</em> yang tiba-tiba menjeda program.</li>
+  <li><strong>Aman secara bawaan:</strong> Nilai bersifat tetap (<code>imm</code>) secara default. Jika ingin mengubah nilai, Anda harus menulis <code>mut</code>. Input dari luar otomatis ditandai <code>TAINTED</code> (<code>E006</code>) agar tidak bisa menyusup ke perintah shell.</li>
+  <li><strong>Ramah batas otak manusia:</strong> Chant membatasi kedalaman blok bersarang (<code>if</code> di dalam <code>for</code> di dalam <code>if</code>) maksimal 3 tingkat (<code>E005</code>), mendorong kode tetap datar dan mudah dibaca.</li>
+  <li><strong>Siap untuk program kecil hingga sistem berat:</strong> Mulai dari skrip 5 baris hingga aplikasi multithread, FFI ke pustaka C (<code>extern "C"</code>), dan struktur data di stack (<code>[T; N]</code>).</li>
+</ul>
+
+<h2 id="melihat-contoh-kode-chant-pertama">Melihat Contoh Kode Chant Pertama</h2>
+<p>Jangan khawatir jika belum paham setiap simbol di bawah ini. Cukup perhatikan betapa miripnya alur pembacaan dari atas ke bawah dengan bahasa sehari-hari:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>sapa.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm nama = "Raka"
+imm umur = 20
+
+show "Halo {nama}, selamat belajar Chant di usia {umur} tahun."</code></pre>
+</div>
+
+<p>Baris pertama membuat wadah tetap bernama <code>nama</code> berisi teks <code>"Raka"</code>. Baris kedua menyimpan angka <code>20</code>. Baris ketiga menampilkan kalimat ke layar sambil menyisipkan isi <code>nama</code> dan <code>umur</code> melalui tanda <code>{...}</code>.</p>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  Tanpa melihat diagram di atas, coba jelaskan dengan kalimat Anda sendiri: (1) Apa perbedaan antara <code>program.chs</code> dan berkas biner hasil kompilasi? (2) Mengapa Chant menerjemahkan kode ke C99 terlebih dahulu?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <span></span>
+          <a href="02-install-and-first-program.html">Berikutnya: 02. Instalasi &amp; Program Pertama &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/01-getting-started.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#apa-itu-program-komputer">Apa Itu Program Komputer?</a></li>
+<li class="toc-h2"><a href="#bagaimana-chant-bekerja-di-balik-layar">Bagaimana Chant Bekerja di Balik Layar</a></li>
+<li class="toc-h2"><a href="#mengapa-chant-terasa-berbeda">Mengapa Chant Terasa Berbeda?</a></li>
+<li class="toc-h2"><a href="#melihat-contoh-kode-chant-pertama">Melihat Contoh Kode Chant Pertama</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

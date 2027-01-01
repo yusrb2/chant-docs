@@ -1,65 +1,33 @@
 <!DOCTYPE html>
-<html lang="en" data-root="./">
-
+<html lang="id" data-root="./">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page Not Found — Chant Documentation</title>
-  <meta name="description" content="The requested Chant documentation page could not be found.">
-  <meta property="og:title" content="Page Not Found — Chant Documentation">
-  <meta property="og:description" content="Search Chant documentation or browse the curriculum.">
-  <meta property="og:type" content="website">
+  <title>404 — Halaman Tidak Ditemukan | Chant Documentation</title>
   <link rel="icon" type="image/svg+xml" href="./assets/chs-icon.svg">
-  <script>(function () { try { var t = localStorage.getItem("chant-docs-theme"); if (t === "dark" || (!t && window.matchMedia && window.matchMedia("(prefers-color-scheme:dark)").matches)) document.documentElement.setAttribute("data-theme", "dark"); } catch (_) { } })();</script>
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
   <link rel="stylesheet" href="./assets/chant.css">
 </head>
-
 <body>
   <header class="site-header">
     <div class="header-left">
-      <a class="brand-link" href="./index.html">
-        <span class="brand-dot">.chs</span>
-        <span>Chant</span>
-      </a>
+      <a class="brand-link" href="./index.html"><span class="brand-dot">.chs</span><span>Chant</span></a>
       <span class="ver-note">v1.1.0</span>
     </div>
     <div class="header-right">
-      <nav class="top-nav" aria-label="Primary">
-        <a href="./en/index.html">English</a>
-        <a href="./id/index.html">Bahasa Indonesia</a>
-      </nav>
       <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
     </div>
   </header>
-
   <main class="landing-main">
-    <h1>404 &mdash; Page Not Found</h1>
-    <p class="lead">The URL you requested does not match any page in this documentation release.</p>
-
-    <div class="search-wrap" style="margin:1.25rem 0;">
-      <input id="search-404" class="search-input" style="width:100%;padding:0.55rem 0.75rem;" type="search"
-        placeholder="Search chapters, stdlib symbols, or error codes (E001, mut, dyn)..."
-        aria-label="Search documentation">
-      <div id="results-404" class="search-results" style="position:static;width:100%;margin-top:0.4rem;" role="listbox">
-      </div>
+    <div class="breadcrumb">404 &middot; Tidak Ditemukan</div>
+    <h1>Halaman Tidak Ditemukan</h1>
+    <p class="lead">Tautan yang Anda buka mungkin berasal dari struktur lama sebelum pembaruan 16 bab. Gunakan pencarian di bawah atau kembali ke <a href="./index.html">Halaman Utama</a>.</p>
+    <div class="search-wrap" style="max-width:460px;margin:18px 0">
+      <input id="search-404" class="search-input" style="width:100%" type="search" placeholder="Cari topik (mis. imm, impl, array, E006)..." aria-label="Cari topik">
+      <div id="results-404" class="search-results" role="listbox" style="position:static;width:100%;margin-top:8px"></div>
     </div>
-
-    <h2>Quick Links</h2>
-    <ul>
-      <li><a href="./en/index.html">English Reference Manual</a></li>
-      <li><a href="./id/index.html">Bahasa Indonesia &mdash; Manual Referensi</a></li>
-      <li><a href="./en/part-1-getting-started/01-overview-and-philosophy.html">01. Overview &amp; Philosophy</a></li>
-      <li><a href="./en/part-5-ecosystem-and-reference/18-standard-library-reference.html">18. Standard Library</a></li>
-      <li><a href="./en/part-5-ecosystem-and-reference/20-diagnostics-and-lints.html">20. Diagnostics &amp; Lints</a>
-      </li>
-      <li><a href="./en/part-5-ecosystem-and-reference/22-cheat-sheet.html">22. 1-Page Cheat Sheet</a></li>
-    </ul>
-
-    <footer class="site-footer">
-      <span>Chant Documentation &middot; <a href="https://github.com/yusrb2/chant-docs">Repository</a></span>
-    </footer>
+    <p><a href="./id/index.html">Peta Belajar Bahasa Indonesia</a> &middot; <a href="./en/index.html">English Curriculum Index</a></p>
   </main>
   <script src="./assets/chant.js" defer></script>
 </body>
-
 </html>

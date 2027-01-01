@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>08. Koleksi, Slice &amp; Array Stack — Chant Documentation</title>
+  <meta name="description" content="Program nyata jarang hanya mengolah satu angka. Chant memberi empat alat koleksi dengan karakteristik memori yang sangat jujur: LIST (daftar dinamis), MAP (kamu">
+  <meta property="og:title" content="08. Koleksi, Slice &amp; Array Stack — Chant Documentation">
+  <meta property="og:description" content="Program nyata jarang hanya mengolah satu angka. Chant memberi empat alat koleksi dengan karakteristik memori yang sangat jujur: LIST (daftar dinamis), MAP (kamu">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/08-collections-slices-arrays.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/08-collections-slices-arrays.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/08-collections-slices-arrays.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html" class="active" aria-current="page">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>08. Koleksi, Slice &amp; Array Stack</h1>
+<div class="step-meta"><span>Tahap 2: Struktur Data</span><span>Estimasi: 12 menit</span><span>Prasyarat: Bab 07</span></div>
+<p class="lead">Program nyata jarang hanya mengolah satu angka. Chant memberi empat alat koleksi dengan karakteristik memori yang sangat jujur: <code>LIST</code> (daftar dinamis), <code>MAP</code> (kamus kunci-nilai), <code>SLICE</code> (jendela baca tanpa salin), dan <strong>Array Stack <code>[T; N]</code></strong> (ukuran tetap, nol alokasi heap).</p>
+
+<h2 id="1-daftar-dinamis-list">1. Daftar Dinamis (<code>LIST&lt;T&gt;</code>)</h2>
+<p>Gunakan <code>LIST</code> saat jumlah elemen bisa bertambah atau berkurang saat program berjalan. Semua elemen dalam satu <code>LIST</code> wajib bertipe sama (<code>TEXT</code>, <code>NUMBER</code>, atau <code>FLAG</code>):</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>list.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">mut buah = ["apel", "jeruk"]
+add "mangga" to buah
+
+for item in buah:
+    show "Buah: {item}"
+
+imm jumlah = count of buah
+show "Total: {jumlah}"</code></pre>
+</div>
+
+<h2 id="2-kamus-kunci-nilai-map">2. Kamus Kunci-Nilai (<code>MAP&lt;TEXT, V&gt;</code>)</h2>
+<p>Gunakan <code>MAP</code> ketika Anda ingin mencari data berdasarkan nama kunci (seperti mencari harga berdasarkan nama barang):</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>map.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">mut stok = map of NUMBER
+set stok["buku"] = 12
+set stok["pena"] = 30
+
+imm jumlah_buku = get stok["buku"] or 0
+show "Stok buku: {jumlah_buku}"</code></pre>
+</div>
+
+<h2 id="3-jendela-tanpa-salin-slice">3. Jendela Tanpa Salin (<code>SLICE</code>)</h2>
+<p>Memotong teks dengan <code>teks[0..5]</code> menghasilkan <code>SLICE</code>&mdash;sebuah jendela <em>read-only</em> (pointer + panjang di C99: <code>ChantSlice</code>) yang menunjuk langsung ke memori asli tanpa menyalin byte baru. Sangat hemat RAM untuk parser dan pemroses log.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>slice.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm kalimat = "belajar chant"
+imm potongan: SLICE = kalimat[0..7]
+imm panjang = count of potongan
+show "Panjang potongan: {panjang}"</code></pre>
+</div>
+
+<h2 id="4-array-stack-berukuran-tetap-t-n">4. Array Stack Berukuran Tetap (<code>[T; N]</code>)</h2>
+<p>Jika Anda sudah tahu persis berapa kapasitas yang dibutuhkan (misalnya buffer 4 angka <code>INT</code>, atau 64 byte paket jaringan), gunakan <strong>Fixed-Size Stack Array <code>[T; N]</code></strong>. Array ini hidup 100% di <em>stack</em> CPU (nol alokasi heap, nol fragmentasi), memiliki pengecekan batas indeks otomatis (<em>bounds check</em>) di C99, dan dapat diiterasi langsung dengan <code>for</code>:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>array_stack.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant"># Inisialisasi 4 elemen INT bernilai 0 di stack
+mut suhu_jam: [INT; 4] = [0; 4]
+suhu_jam[0] = 24
+suhu_jam[1] = 26
+suhu_jam[1] += 2
+
+# Literal array tetap bertipe BYTE
+imm header: [BYTE; 3] = [1, 2, 255]
+imm ukuran = count of header
+
+mut total: INT = 0
+for s in suhu_jam:
+    total += s
+
+imm jam1: INT = suhu_jam[1]
+show "Total={total}, Jam ke-1={jam1}, Header={ukuran}"</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Memori Spasial &amp; Lokalitas (Spatial Mental Model)</strong>
+  Bayangkan <code>[T; N]</code> seperti <em>rak buku kayu dengan 4 kotak tetap di meja kerja Anda</em> (stack): langsung bisa dijangkau dalam satu gerakan tanpa berjalan ke gudang. Sebaliknya, <code>LIST</code> seperti <em>kotak kardus di gudang</em> (heap/arena) yang bisa diperbesar kapan saja. Memahami analogi spasial ini membuat Anda tahu persis kapan memilih <code>[T; N]</code> demi kecepatan dan kapan memilih <code>LIST</code> demi fleksibilitas.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  (1) Apa yang terjadi jika Anda menulis <code>imm a: [INT; 2] = [1, 2]</code> lalu mencoba <code>a[0] = 9</code>? (2) Mengapa <code>kalimat[0..7]</code> tidak menyalin karakter baru ke memori?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="07-tasks-ufcs-and-pipes.html">&larr; Sebelumnya: 07. Fungsi (task), UFCS &amp; Pipa |&gt;</a>
+          <a href="09-tuples-records-and-enums.html">Berikutnya: 09. Tuple, Record &amp; Enum &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/08-collections-slices-arrays.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#1-daftar-dinamis-list">1. Daftar Dinamis (LIST)</a></li>
+<li class="toc-h2"><a href="#2-kamus-kunci-nilai-map">2. Kamus Kunci-Nilai (MAP)</a></li>
+<li class="toc-h2"><a href="#3-jendela-tanpa-salin-slice">3. Jendela Tanpa Salin (SLICE)</a></li>
+<li class="toc-h2"><a href="#4-array-stack-berukuran-tetap-t-n">4. Array Stack Berukuran Tetap ([T; N])</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

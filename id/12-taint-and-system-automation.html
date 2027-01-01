@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12. Keamanan Taint &amp; Otomasi Sistem — Chant Documentation</title>
+  <meta name="description" content="Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki">
+  <meta property="og:title" content="12. Keamanan Taint &amp; Otomasi Sistem — Chant Documentation">
+  <meta property="og:description" content="Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/12-taint-and-system-automation.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/12-taint-and-system-automation.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/12-taint-and-system-automation.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html" class="active" aria-current="page">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>12. Keamanan Taint &amp; Otomasi Sistem</h1>
+<div class="step-meta"><span>Tahap 3: Otomasi &amp; Keamanan</span><span>Estimasi: 11 menit</span><span>Prasyarat: Bab 11</span></div>
+<p class="lead">Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas <strong>Static Taint Tracking (<code>E006</code>)</strong>, eksekusi proses aman tanpa shell injection, serta operasi berkas dan sinyal OS.</p>
+
+<h2 id="mengapa-skrip-shell-tradisional-berbahaya">Mengapa Skrip Shell Tradisional Berbahaya?</h2>
+<p>Ketika program mengambil input dari pengguna (<code>arg</code>, <code>env</code>, atau <code>read</code>) lalu memasukkannya ke perintah shell biasa, input jahat seperti <code>"; rm -rf /"</code> dapat dieksekusi oleh sistem operasi. Di banyak bahasa, programmer harus selalu ingat melakukan <em>escaping</em> manual.</p>
+<p>Di Chant, compiler melacak asal data secara otomatis: semua nilai dari <code>arg</code>, <code>env</code>, <code>read</code>, dan <code>capture</code> diberi stempel <strong><code>TAINTED</code></strong>. Jika data bertanda <code>TAINTED</code> masuk ke perintah shell <code>run "..."</code>, compiler langsung menolak kompilasi dengan kode <strong><code>E006</code></strong>.</p>
+
+<h2 id="eksekusi-proses-aman-run-exec-capture-exec">Eksekusi Proses Aman: <code>run exec [...]</code> &amp; <code>capture exec [...]</code></h2>
+<p>Untuk menjalankan perintah OS dengan argumen dinamis secara 100% aman, gunakan bentuk array argumen <code>exec [...]</code>. Di balik layar, Chant memanggil <code>execvp</code> (POSIX) / proses langsung tanpa melewati <code>/bin/sh -c</code>, sehingga karakter khusus tidak pernah ditafsirkan sebagai perintah shell:</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>safe_exec.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">arg 1 or "README.md" = target
+capture exec ["echo", target] = hasil or stop "Gagal menjalankan echo"
+show "Output aman: {hasil}"</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Model Mental Defensif (Separation of Data &amp; Code)</strong>
+  Secara psikologis, manusia cenderung mencampuradukkan "teks yang saya tulis" dan "teks yang datang dari luar" karena keduanya sama-sama bertipe string. Stempel <code>TAINTED</code> (<code>E006</code>) melatih model mental defensif sejak hari pertama: data eksternal adalah <em>data murni</em>, bukan instruksi yang boleh dieksekusi.
+</div>
+
+<h2 id="operasi-berkas-path-lingkungan-dan-sinyal">Operasi Berkas, Path, Lingkungan, dan Sinyal</h2>
+<p>Chant menyediakan fungsi sistem bawaan untuk kebutuhan otomasi lintas platform (Linux, macOS, Windows):</p>
+<ul>
+  <li><strong>Path &amp; Berkas:</strong> <code>path_join(a, b)</code>, <code>path_parent(p)</code>, <code>path_filename(p)</code>, <code>path_ext(p)</code>, <code>fs_mkdir_all(p)</code>, <code>fs_remove(p)</code>, <code>fs_rename(a, b)</code>, <code>fs_glob(pattern)</code>.</li>
+  <li><strong>Subproses terstruktur:</strong> <code>cmd_run(argv, cwd, timeout_ms)</code> dan <code>cmd_stream(argv, cwd)</code> yang mengembalikan <code>Result</code>.</li>
+  <li><strong>Sinyal OS:</strong> <code>signal_trap()</code> dan <code>signal_interrupted()</code> untuk menangani <code>Ctrl+C</code> (<code>SIGINT</code>) secara bersih bersama <code>defer:</code>.</li>
+</ul>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>path_info.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm berkas = path_join("logs", "server.log")
+imm induk = path_parent(berkas)
+imm nama = path_filename(berkas)
+show "Path={berkas}, Folder={induk}, File={nama}"</code></pre>
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  (1) Sebutkan sumber input yang otomatis ditandai <code>TAINTED</code> oleh compiler Chant. (2) Mengapa <code>capture exec ["ls", folder]</code> kebal terhadap shell injection?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="11-errors-option-result-defer.html">&larr; Sebelumnya: 11. Error, Option, Result &amp; defer</a>
+          <a href="13-modules-testing-and-tooling.html">Berikutnya: 13. Modul, Pengujian &amp; Verifikasi &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/12-taint-and-system-automation.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#mengapa-skrip-shell-tradisional-berbahaya">Mengapa Skrip Shell Tradisional Berbahaya?</a></li>
+<li class="toc-h2"><a href="#eksekusi-proses-aman-run-exec-capture-exec">Eksekusi Proses Aman: run exec [...] &amp; capture exec [...]</a></li>
+<li class="toc-h2"><a href="#operasi-berkas-path-lingkungan-dan-sinyal">Operasi Berkas, Path, Lingkungan, dan Sinyal</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

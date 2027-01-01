@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>15. Memory, C99 &amp; Performance — Chant Documentation</title>
+  <meta name="description" content="Chant lowers transparently to standard C99 with stack-allocated values, demand-paged Arena memory, stack-buffered BufWriter I/O, and dead-code stripping.">
+  <meta property="og:title" content="15. Memory, C99 &amp; Performance — Chant Documentation">
+  <meta property="og:description" content="Chant lowers transparently to standard C99 with stack-allocated values, demand-paged Arena memory, stack-buffered BufWriter I/O, and dead-code stripping.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/15-memory-c99-and-performance.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/15-memory-c99-and-performance.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/15-memory-c99-and-performance.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html" class="active" aria-current="page">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Chant Language Manual</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>15. Memory, C99 &amp; Performance</h1>
+<div class="step-meta"><span>Stage 3: Internals &amp; Performance</span><span>Reading time: 8 min</span><span>Prerequisites: Chapter 14</span></div>
+<p class="lead">Chant lowers transparently to standard C99 with stack-allocated values, demand-paged Arena memory, stack-buffered <code>BufWriter</code> I/O, and dead-code stripping.</p>
+
+<h2 id="arena-demand-paging-bufwriter">Arena Demand Paging &amp; <code>BufWriter</code></h2>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>perf_io.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm w = buf_writer_new(1)
+imm msg = "Fast stack-buffered output\n"
+imm ok = buf_writer_write(w, msg[0..27])
+imm flushed = buf_writer_flush(w)
+arena_trim()
+show "{ok}:{flushed}"</code></pre>
+</div>
+
+<h2 id="build-flags">Build Flags</h2>
+<ul>
+  <li><code>--dev</code> &mdash; fast local iteration (uses <code>tcc</code> when available).</li>
+  <li><code>--release</code> &mdash; <code>-O2 -ffunction-sections -fdata-sections -Wl,--gc-sections</code>.</li>
+  <li><code>--musl</code> / <code>--static</code> &mdash; static linking via <code>musl-gcc</code>.</li>
+  <li><code>--strip</code> / <code>--split-debuginfo</code> &mdash; separate <code>.debug</code> symbols for production stack traces.</li>
+  <li><code>--sanitize</code> &mdash; ASan + UBSan + Arena poisoning/redzones (0 overhead in release).</li>
+</ul>
+
+<div class="note-brain">
+  <strong class="callout-title">Cognitive Note &mdash; Transfer of Learning (Perkins &amp; Salomon, 1992)</strong>
+  Inspecting generated C99 with <code>chant inspect --c</code> connects high-level syntax directly to hardware reality, transferring naturally to C, Rust, and Zig.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Active Recall</strong>
+  What does <code>arena_trim()</code> ask the operating system to do with unused Arena pages?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="14-ffi-pointers-and-concurrency.html">&larr; Prev: 14. C FFI, Pointers &amp; Threads</a>
+          <a href="16-reference-diagnostics-cli.html">Next: 16. Quick Reference, CLI &amp; Errors &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/15-memory-c99-and-performance.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#arena-demand-paging-bufwriter">Arena Demand Paging &amp; BufWriter</a></li>
+<li class="toc-h2"><a href="#build-flags">Build Flags</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

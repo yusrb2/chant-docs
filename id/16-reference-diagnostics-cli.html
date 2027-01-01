@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>16. Referensi Cepat, CLI &amp; Diagnostik — Chant Documentation</title>
+  <meta name="description" content="Lembar contekan satu halaman berisi seluruh sintaks kanonis Chant v1.1.0, daftar modul stdlib/std/, perintah CLI, dan tabel kode diagnostik compiler.">
+  <meta property="og:title" content="16. Referensi Cepat, CLI &amp; Diagnostik — Chant Documentation">
+  <meta property="og:description" content="Lembar contekan satu halaman berisi seluruh sintaks kanonis Chant v1.1.0, daftar modul stdlib/std/, perintah CLI, dan tabel kode diagnostik compiler.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/16-reference-diagnostics-cli.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/16-reference-diagnostics-cli.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/16-reference-diagnostics-cli.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html" class="active" aria-current="page">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>16. Referensi Cepat, CLI &amp; Diagnostik</h1>
+<div class="step-meta"><span>Tahap 3: Referensi Harian</span><span>Estimasi: 8 menit</span><span>Cocok untuk Dicetak</span></div>
+<p class="lead">Lembar contekan satu halaman berisi seluruh sintaks kanonis Chant v1.1.0, daftar modul <code>stdlib/std/</code>, perintah CLI, dan tabel kode diagnostik compiler.</p>
+
+<h2 id="1-contekan-sintaks-kanonis">1. Contekan Sintaks Kanonis</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kategori</th><th>Sintaks Kanonis</th></tr></thead>
+    <tbody>
+      <tr><td>Binding &amp; Konstanta</td><td><code>imm x = 1</code>, <code>mut y = 2</code>, <code>const MAX: NUMBER = 100</code>, <code>static_assert cond, "msg"</code></td></tr>
+      <tr><td>Tipe Primitif &amp; Koleksi</td><td><code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>TEXT</code>, <code>SLICE</code>, <code>PTR</code>, <code>LIST&lt;T&gt;</code>, <code>MAP&lt;TEXT, V&gt;</code>, <code>[T; N]</code></td></tr>
+      <tr><td>Alur Kontrol</td><td><code>if</code>/<code>elif</code>/<code>else</code>, <code>if c then a else b</code>, <code>cond -&gt; action</code>, <code>for i in 0..n:</code>, <code>while c:</code>, <code>match x:</code></td></tr>
+      <tr><td>Fungsi &amp; Pipa</td><td><code>task f(x: T) -&gt; R:</code>, <code>a.f(b)</code> (UFCS), <code>x |&gt; f |&gt; g(y)</code>, <code>#[inline]</code>, <code>#[cold]</code></td></tr>
+      <tr><td>OOP Berbasis Nilai</td><td><code>record R:</code> (dengan <code>priv field: T</code>), <code>impl R:</code> (<code>Self</code>, <code>self</code>, <code>mut self</code>, <code>pub task</code>), <code>contract C:</code></td></tr>
+      <tr><td>Error &amp; Resource</td><td><code>Option&lt;T&gt;</code>, <code>Result&lt;T, E&gt;</code>, <code>?</code>, <code>or val</code>, <code>or return</code>, <code>or err -&gt;:</code>, <code>defer:</code>, <code>errdefer:</code>, <code>#[must_close]</code></td></tr>
+      <tr><td>FFI &amp; Konkurensi</td><td><code>#[link("m")] extern "C" task ...</code>, <code>ptr_null()</code>, <code>c_str(s)</code>, <code>atomic_*</code>, <code>mutex_*</code>, <code>thread_spawn/join</code></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="2-modul-pustaka-standar-stdlib-std">2. Modul Pustaka Standar (<code>stdlib/std/</code>)</h2>
+<ul>
+  <li><code>std/io.chs</code> &mdash; pembacaan/penulisan berkas dan helper I/O aman.</li>
+  <li><code>std/net.chs</code> &mdash; utilitas soket lintas OS (POSIX &amp; Winsock2).</li>
+  <li><code>std/os.chs</code> &mdash; argumen CLI, environment, path, dan deteksi OS/arsitektur.</li>
+  <li><code>std/time.chs</code> &mdash; timestamp, durasi, dan pengukuran waktu.</li>
+  <li><code>std/utf8.chs</code> &mdash; validasi UTF-8, iterasi codepoint, dan slicing aman batas karakter.</li>
+</ul>
+
+<h2 id="3-kode-diagnostik-compiler-utama">3. Kode Diagnostik Compiler Utama</h2>
+<p>Jalankan <code>chant explain &lt;KODE&gt;</code> di terminal untuk penjelasan rinci beserta contoh salah dan benar.</p>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Kode</th><th>Arti</th><th>Penyebab Umum</th></tr></thead>
+    <tbody>
+      <tr><td><code>L001</code></td><td>Indentation Error</td><td>Memakai <code>Tab</code> atau indentasi bukan kelipatan 4 spasi</td></tr>
+      <tr><td><code>E001</code></td><td>Strict Type Lock</td><td>Mencampur tipe berbeda (mis. <code>INT</code> + <code>NUMBER</code>), panjang array salah, atau kontrak tidak terpenuhi</td></tr>
+      <tr><td><code>E002</code></td><td>Immutability Violation</td><td>Mengubah variabel <code>imm</code> atau memanggil <code>mut self</code> pada receiver <code>imm</code></td></tr>
+      <tr><td><code>E005</code></td><td>Nesting Depth Limit</td><td>Blok bersarang melebihi 3 tingkat (gunakan flat guard <code>-&gt;</code> atau pecah ke <code>task</code>)</td></tr>
+      <tr><td><code>E006</code></td><td>Taint / Injection Shield</td><td>Data <code>TAINTED</code> masuk ke shell <code>run</code> (pakai <code>run exec [...]</code>)</td></tr>
+      <tr><td><code>E007</code></td><td>Undefined Symbol</td><td>Variabel, task, record, field, atau method belum dideklarasikan</td></tr>
+      <tr><td><code>E011</code></td><td>Private Access</td><td>Mengakses simbol non-<code>pub</code> lintas modul atau field <code>priv</code> di luar <code>impl Type:</code></td></tr>
+      <tr><td><code>E013</code></td><td>Non-Exhaustive Match</td><td>Ada varian <code>enum</code> yang belum ditangani di dalam <code>match</code></td></tr>
+      <tr><td><code>E014</code></td><td>Impure Pipe Call</td><td>Memakai task ber-efek samping di dalam pipa <code>|&gt;</code></td></tr>
+      <tr><td><code>W015/W016</code></td><td>Visual Role Encoding</td><td>Pelanggaran konvensi penamaan (<code>snake_case</code>, <code>PascalCase</code>, <code>SCREAMING_SNAKE_CASE</code>)</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h2 id="4-perintah-cli-lengkap">4. Perintah CLI Lengkap</h2>
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>CLI</span></span></div>
+  <pre><code class="language-bash">chant new app.chs [--full]
+chant check [--strict] [--audit] [--json] app.chs
+chant build app.chs [--release|--size|--dev|--musl|--static|--emit-c] -o app
+chant run app.chs [--sanitize] [--trace-mem]
+chant test [--sanitize] app.chs
+chant bench app.chs
+chant fmt [--check] app.chs
+chant fix [--dry-run] app.chs
+chant inspect [--map|--c] app.chs
+chant peek app.chs --to ir|rust
+chant explain E006
+chant doc app.chs [--out doc.md]
+chant watch app.chs [--check-only]
+chant lsp
+chant learn [status|verify|hint]</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Retrieval Cue Sheet</strong>
+  Jangan menghafal tabel ini sekaligus. Gunakan halaman ini sebagai <em>retrieval cue</em> saat Anda menulis program nyata: semakin sering Anda merujuk lalu mempraktikkannya langsung, semakin cepat pola tersebut berpindah ke memori prosedural otomatis.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="15-memory-c99-and-performance.html">&larr; Sebelumnya: 15. Memori, Lowering C99 &amp; Performa</a>
+          <span></span>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/16-reference-diagnostics-cli.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#1-contekan-sintaks-kanonis">1. Contekan Sintaks Kanonis</a></li>
+<li class="toc-h2"><a href="#2-modul-pustaka-standar-stdlib-std">2. Modul Pustaka Standar (stdlib/std/)</a></li>
+<li class="toc-h2"><a href="#3-kode-diagnostik-compiler-utama">3. Kode Diagnostik Compiler Utama</a></li>
+<li class="toc-h2"><a href="#4-perintah-cli-lengkap">4. Perintah CLI Lengkap</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

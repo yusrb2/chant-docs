@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>10. OOP Berbasis Nilai (impl &amp; priv) — Chant Documentation</title>
+  <meta name="description" content="Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r">
+  <meta property="og:title" content="10. OOP Berbasis Nilai (impl &amp; priv) — Chant Documentation">
+  <meta property="og:description" content="Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/10-value-oop-impl-and-priv.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/10-value-oop-impl-and-priv.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/10-value-oop-impl-and-priv.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html" class="active" aria-current="page">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>10. OOP Berbasis Nilai (impl &amp; priv)</h1>
+<div class="step-meta"><span>Tahap 2: Arsitektur Kode</span><span>Estimasi: 14 menit</span><span>Prasyarat: Bab 09</span></div>
+<p class="lead">Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan <code>class</code> yang rumit dan lambat. Chant menerapkan <strong>Value-Oriented OOP</strong>: data (<code>record</code>), perilaku (<code>impl</code>), enkapsulasi (<code>priv</code>), dan polimorfisme statis (<code>contract</code>)&mdash;tanpa pewarisan kelas, tanpa Garbage Collector, dan tanpa vtable tersembunyi.</p>
+
+<h2 id="menempelkan-method-pada-tipe-dengan-impl-type">Menempelkan Method pada Tipe dengan <code>impl Type:</code></h2>
+<p>Gunakan blok <code>impl NamaTipe:</code> untuk mengelompokkan constructor dan method milik sebuah <code>record</code> atau <code>enum</code>. Di dalam blok <code>impl</code>:</p>
+<ul>
+  <li><code>Self</code> adalah alias otomatis untuk tipe target (memudahkan refactor).</li>
+  <li>Parameter pertama <code>self</code> berarti method hanya <strong>membaca</strong> nilai penerima.</li>
+  <li>Parameter pertama <code>mut self</code> berarti method <strong>mengubah</strong> nilai penerima (dan hanya boleh dipanggil pada variabel <code>mut</code>; jika dipanggil pada <code>imm</code>, compiler menolak dengan <code>E002</code>).</li>
+  <li>Fungsi tanpa <code>self</code> menjadi <em>associated function</em> / constructor yang dipanggil melalui nama tipe, misalnya <code>Rekening.buka(1, 500)</code>.</li>
+  <li>Setiap method mengatur visibilitasnya sendiri: <code>pub task</code> (publik lintas modul) atau <code>task</code> (privat di dalam modul asal).</li>
+</ul>
+
+<h2 id="enkapsulasi-field-dengan-priv-aturan-e011">Enkapsulasi Field dengan <code>priv</code> (Aturan E011)</h2>
+<p>Bayangkan sebuah <code>record Rekening</code> memiliki field <code>saldo</code>. Jika sembarang kode luar boleh mengubah <code>akun.saldo = -999999</code>, aturan bisnis bank langsung rusak. Tandai field tersebut dengan <code>priv</code> agar hanya kode di dalam <code>impl Rekening:</code> yang boleh membuat, membaca, mengubah, atau men-destructure <code>saldo</code>. Akses dari luar langsung ditolak compiler dengan <strong><code>E011</code></strong>.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>rekening.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">record Rekening:
+    nomor: NUMBER
+    priv saldo: NUMBER
+
+impl Rekening:
+    pub task buka(nomor: NUMBER, setoran_awal: NUMBER) -> Self:
+        return Self(nomor: nomor, saldo: setoran_awal)
+
+    pub task setor(mut self, jumlah: NUMBER):
+        jumlah &lt;= 0 -> return
+        self.saldo += jumlah
+
+    pub task cek_saldo(self) -> NUMBER:
+        return self.saldo
+
+mut akun = Rekening.buka(101, 50000)
+akun.setor(25000)
+imm saldo_kini = akun.cek_saldo()
+show "Rekening {akun.nomor} bersaldo {saldo_kini}"</code></pre>
+</div>
+
+<div class="callout callout-warn">
+  <strong class="callout-title">Perlindungan Enkapsulasi [E011] &amp; [E002]</strong>
+  Di luar <code>impl Rekening:</code>, baris seperti <code>akun.saldo</code>, <code>akun.saldo = 0</code>, <code>Rekening(nomor: 1, saldo: 0)</code>, atau <code>imm { saldo } = akun</code> semuanya gagal dikompilasi dengan <code>E011</code>. Dan jika <code>akun</code> dideklarasikan dengan <code>imm</code>, memanggil <code>akun.setor(10)</code> gagal dengan <code>E002</code>.
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Information Hiding (Parnas, 1972)</strong>
+  David Parnas menunjukkan bahwa manusia mengelola sistem kompleks bukan dengan memahami seluruh detail sekaligus, melainkan dengan menyembunyikan keputusan internal di balik batas kontrak yang kecil. Kata kunci <code>priv</code> dan <code>impl</code> melindungi perhatian Anda: saat memakai <code>Rekening</code>, Anda cukup tahu tiga operasi publiknya (<code>buka</code>, <code>setor</code>, <code>cek_saldo</code>) tanpa perlu khawatir melanggar aturan internal saldo.
+</div>
+
+<h2 id="polimorfisme-statis-dengan-contract">Polimorfisme Statis dengan <code>contract</code></h2>
+<p>Bagaimana jika Anda ingin satu fungsi generik bekerja untuk banyak tipe berbeda yang sama-sama memiliki method <code>describe</code>? Definisikan sebuah <code>contract</code> lalu pasang sebagai batasan generic <code>&lt;T: Describable&gt;</code>. Compiler Chant melakukan <em>monomorphization</em> (membuat versi C99 khusus untuk tiap tipe konkret)&mdash;secepat fungsi C biasa tanpa vtable!</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>contract_oop.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">contract Describable:
+    describe
+
+record Sensor:
+    kode: TEXT
+    priv nilai: NUMBER
+
+impl Sensor:
+    pub task new(kode: TEXT, nilai: NUMBER) -> Self:
+        return Self(kode: kode, nilai: nilai)
+
+    pub task describe(self) -> TEXT:
+        return "sensor:{self.kode}={self.nilai}"
+
+task cetak_ringkasan&lt;T: Describable&gt;(obj: T) -> TEXT:
+    return obj.describe()
+
+imm s = Sensor.new("TMP-1", 28)
+show cetak_ringkasan(s)</code></pre>
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  (1) Mengapa di Chant <code>impl</code> tidak memakai vtable seperti OOP dinamis? (2) Sebutkan 4 operasi yang akan ditolak dengan <code>E011</code> jika sebuah field ditandai <code>priv</code> dan diakses di luar <code>impl Type:</code>.
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="09-tuples-records-and-enums.html">&larr; Sebelumnya: 09. Tuple, Record &amp; Enum</a>
+          <a href="11-errors-option-result-defer.html">Berikutnya: 11. Error, Option, Result &amp; defer &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/10-value-oop-impl-and-priv.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#menempelkan-method-pada-tipe-dengan-impl-type">Menempelkan Method pada Tipe dengan impl Type:</a></li>
+<li class="toc-h2"><a href="#enkapsulasi-field-dengan-priv-aturan-e011">Enkapsulasi Field dengan priv (Aturan E011)</a></li>
+<li class="toc-h2"><a href="#polimorfisme-statis-dengan-contract">Polimorfisme Statis dengan contract</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

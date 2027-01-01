@@ -21,31 +21,22 @@ THEME_INIT_JS = (
 )
 
 DOCS = [
-    ("part-1-getting-started/01-overview-and-philosophy.html", "01. Overview & Philosophy", "01. Ikhtisar & Filosofi"),
-    ("part-1-getting-started/02-installation-and-setup.html", "02. Installation & Toolchain", "02. Instalasi & Toolchain"),
-    ("part-1-getting-started/03-first-program-and-cli.html", "03. Getting Started & CLI", "03. Memulai & CLI"),
-    ("part-2-fundamentals/04-lexical-structure-and-style.html", "04. Syntax & Style", "04. Sintaks & Gaya"),
-    ("part-2-fundamentals/05-variables-mutability-constants.html", "05. Variables, mut & const", "05. Variabel, mut & const"),
-    ("part-2-fundamentals/06-primitives-strings-conversions.html", "06. Primitives & Strings", "06. Primitif & String"),
-    ("part-2-fundamentals/07-control-flow-and-loops.html", "07. Control Flow & Loops", "07. Alur Kontrol & Loop"),
-    ("part-2-fundamentals/08-functions-and-explicit-calls.html", "08. Tasks & call", "08. Task & call"),
-    ("part-3-data-modeling/09-collections-and-slices.html", "09. Collections, Slices & Set", "09. Koleksi, Slice & Set"),
-    ("part-3-data-modeling/10-tuples-and-records.html", "10. Tuples & Records", "10. Tuple & Record"),
-    ("part-3-data-modeling/11-value-vs-mut-semantics.html", "11. Mutability & Memory", "11. Mutabilitas & Memori"),
-    ("part-3-data-modeling/12-error-handling-and-optionality.html", "12. Errors, Option & defer", "12. Error, Option & defer"),
-    ("part-3-data-modeling/13-tagged-unions-and-match.html", "13. Enums & match", "13. Enum & match"),
-    ("part-4-architecture-and-oop/14-modules-and-visibility.html", "14. Modules & Visibility", "14. Modul & Visibilitas"),
-    ("part-4-architecture-and-oop/15-closures-and-first-class-fn.html", "15. Functions as Values", "15. Fungsi sebagai Nilai"),
-    ("part-4-architecture-and-oop/16-hybrid-oop.html", "16. Hybrid OOP", "16. OOP Hibrida"),
-    ("part-5-ecosystem-and-reference/17-testing-and-verification.html", "17. Testing & Verification", "17. Pengujian & Verifikasi"),
-    ("part-5-ecosystem-and-reference/18-standard-library-reference.html", "18. Standard Library", "18. Pustaka Standar"),
-    ("part-5-ecosystem-and-reference/19-web-development-chs-fwww.html", "19. Web (chs-fwww)", "19. Web (chs-fwww)"),
-    ("part-5-ecosystem-and-reference/20-diagnostics-and-lints.html", "20. Diagnostics & Lints", "20. Diagnostik & Lint"),
-    ("part-5-ecosystem-and-reference/21-c99-lowering-and-performance.html", "21. C99 Lowering & Internals", "21. Lowering C99 & Internal"),
-    ("part-5-ecosystem-and-reference/22-cheat-sheet.html", "22. 1-Page Cheat Sheet", "22. Lembar Contekan"),
-    ("part-5-ecosystem-and-reference/23-rosetta-stone.html", "23. Rosetta Stone", "23. Batu Rosetta"),
-    ("part-5-ecosystem-and-reference/24-formal-grammar-ebnf.html", "24. Formal Grammar (EBNF)", "24. Tata Bahasa EBNF"),
-    ("part-5-ecosystem-and-reference/25-style-guide-migration-changelog.html", "25. Migration & Changelog", "25. Migrasi & Riwayat"),
+    ("01-getting-started.html", "01. What Is Programming & Chant", "01. Mengenal Pemrograman & Chant"),
+    ("02-install-and-first-program.html", "02. Install & First Program", "02. Instalasi & Program Pertama"),
+    ("03-syntax-and-visual-roles.html", "03. Syntax & Visual Role Encoding", "03. Aturan Tulis & Identitas Visual"),
+    ("04-variables-imm-mut-const.html", "04. Variables: imm, mut & const", "04. Variabel: imm, mut & const"),
+    ("05-types-numbers-and-text.html", "05. Data Types, Numbers & Text", "05. Tipe Data, Angka & Teks"),
+    ("06-control-flow-guards-loops.html", "06. Decisions, Guards & Loops", "06. Keputusan, Guard & Perulangan"),
+    ("07-tasks-ufcs-and-pipes.html", "07. Tasks, UFCS & Pipelines", "07. Fungsi (task), UFCS & Pipa |>"),
+    ("08-collections-slices-arrays.html", "08. Lists, Maps, Slices & Arrays", "08. Koleksi, Slice & Array Stack"),
+    ("09-tuples-records-and-enums.html", "09. Tuples, Records & Enums", "09. Tuple, Record & Enum"),
+    ("10-value-oop-impl-and-priv.html", "10. Value-Oriented OOP (impl & priv)", "10. OOP Berbasis Nilai (impl & priv)"),
+    ("11-errors-option-result-defer.html", "11. Errors, Option, Result & defer", "11. Error, Option, Result & defer"),
+    ("12-taint-and-system-automation.html", "12. Taint Safety & Automation", "12. Keamanan Taint & Otomasi Sistem"),
+    ("13-modules-testing-and-tooling.html", "13. Modules, Testing & Tooling", "13. Modul, Pengujian & Verifikasi"),
+    ("14-ffi-pointers-and-concurrency.html", "14. C FFI, Pointers & Threads", "14. FFI C, Pointer & Konkurensi"),
+    ("15-memory-c99-and-performance.html", "15. Memory, C99 & Performance", "15. Memori, Lowering C99 & Performa"),
+    ("16-reference-diagnostics-cli.html", "16. Quick Reference, CLI & Errors", "16. Referensi Cepat, CLI & Diagnostik"),
 ]
 
 
@@ -125,8 +116,7 @@ def render_page(
     next_item: tuple[str, str] | None,
 ) -> str:
     article_html, headings = ensure_heading_ids(article_html)
-    root_pfx = "../" if rel == "index.html" else "../../"
-    cur_pfx = "" if rel == "index.html" else "../"
+    root_pfx = "../"
     other_lang = "id" if lang == "en" else "en"
     other_label = "ID" if lang == "en" else "EN"
     cur_label = "EN" if lang == "en" else "ID"
@@ -136,18 +126,17 @@ def render_page(
     desc_esc = escape(description, quote=True)
     title_esc = escape(page_title, quote=True)
 
-    # Flat, uncluttered sidebar navigation (no Part I-V groupings)
-    overview_lbl = "00. Manual Index" if lang == "en" else "00. Indeks Manual"
+    overview_lbl = "00. Curriculum Index" if lang == "en" else "00. Peta Belajar"
     ov_cls = ' class="active" aria-current="page"' if rel == "index.html" else ""
     sb_lines = [
         '<aside class="sidebar" aria-label="Documentation index">',
         '<ul class="nav-list">',
-        f'<li><a href="{cur_pfx}index.html"{ov_cls}>{escape(overview_lbl)}</a></li>',
+        f'<li><a href="index.html"{ov_cls}>{escape(overview_lbl)}</a></li>',
     ]
     for item_rel, t_en, t_id in DOCS:
         t_lbl = t_en if lang == "en" else t_id
         cls = ' class="active" aria-current="page"' if item_rel == rel else ""
-        sb_lines.append(f'<li><a href="{cur_pfx}{item_rel}"{cls}>{escape(t_lbl)}</a></li>')
+        sb_lines.append(f'<li><a href="{item_rel}"{cls}>{escape(t_lbl)}</a></li>')
     sb_lines.append("</ul></aside>")
     sidebar_html = "\n".join(sb_lines)
 
@@ -163,15 +152,15 @@ def render_page(
 
     prev_lbl = "Prev" if lang == "en" else "Sebelumnya"
     next_lbl = "Next" if lang == "en" else "Berikutnya"
-    prev_html = f'<a href="{cur_pfx}{prev_item[0]}">&larr; {prev_lbl}: {escape(prev_item[1])}</a>' if prev_item else "<span></span>"
-    next_html = f'<a href="{cur_pfx}{next_item[0]}">{next_lbl}: {escape(next_item[1])} &rarr;</a>' if next_item else "<span></span>"
+    prev_html = f'<a href="{prev_item[0]}">&larr; {prev_lbl}: {escape(prev_item[1])}</a>' if prev_item else "<span></span>"
+    next_html = f'<a href="{next_item[0]}">{next_lbl}: {escape(next_item[1])} &rarr;</a>' if next_item else "<span></span>"
 
-    guide_lbl = "Manual" if lang == "en" else "Manual"
-    stdlib_lbl = "Stdlib" if lang == "en" else "Pustaka"
-    ref_lbl = "Cheat Sheet" if lang == "en" else "Contekan"
+    guide_lbl = "Start" if lang == "en" else "Mulai"
+    oop_lbl = "OOP" if lang == "en" else "OOP"
+    ref_lbl = "Reference" if lang == "en" else "Referensi"
     search_ph = "Search ( / )" if lang == "en" else "Cari ( / )"
     edit_lbl = "Edit on GitHub" if lang == "en" else "Sunting di GitHub"
-    crumb = "Chant Reference Manual" if lang == "en" else "Manual Referensi Chant"
+    crumb = "Chant Language Manual" if lang == "en" else "Buku Panduan Bahasa Chant"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-root="{root_pfx}">
@@ -190,10 +179,11 @@ def render_page(
   <link rel="stylesheet" href="{root_pfx}assets/chant.css">
 </head>
 <body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
   <header class="site-header">
     <div class="header-left">
       <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
-      <a class="brand-link" href="{cur_pfx}index.html">
+      <a class="brand-link" href="index.html">
         <span class="brand-dot">.chs</span>
         <span>Chant</span>
       </a>
@@ -201,9 +191,9 @@ def render_page(
     </div>
     <div class="header-right">
       <nav class="top-nav" aria-label="Primary">
-        <a href="{cur_pfx}part-1-getting-started/01-overview-and-philosophy.html">{guide_lbl}</a>
-        <a href="{cur_pfx}part-5-ecosystem-and-reference/18-standard-library-reference.html">{stdlib_lbl}</a>
-        <a href="{cur_pfx}part-5-ecosystem-and-reference/22-cheat-sheet.html">{ref_lbl}</a>
+        <a href="01-getting-started.html">{guide_lbl}</a>
+        <a href="10-value-oop-impl-and-priv.html">{oop_lbl}</a>
+        <a href="16-reference-diagnostics-cli.html">{ref_lbl}</a>
       </nav>
       <div class="search-wrap">
         <input id="doc-search" class="search-input" type="search" placeholder="{search_ph}" aria-label="Search documentation">
@@ -227,7 +217,7 @@ def render_page(
           {next_html}
         </nav>
         <footer class="site-footer">
-          <span>Chant {VERSION} &middot; <a href="https://github.com/yusrb2/chant-lang/blob/main/LICENSE">GPL-3.0</a></span>
+          <span>Chant {VERSION} &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
           <span><a href="{edit_url}">{edit_lbl}</a></span>
         </footer>
       </article>
@@ -255,11 +245,11 @@ def rebuild_all() -> None:
             m = re.search(r"<!-- CHANT_ARTICLE_START -->(.*?)<!-- CHANT_ARTICLE_END -->", raw, re.DOTALL)
             if m:
                 art = m.group(1).strip()
-                t = "Chant Reference Manual" if lang == "en" else "Manual Referensi Chant"
+                t = "Chant Language Manual" if lang == "en" else "Buku Panduan Bahasa Chant"
                 d = (
-                    "Complete reference manual for the Chant (.chs) programming language."
+                    "Step-by-step programming handbook for Chant (.chs), grounded in cognitive science."
                     if lang == "en"
-                    else "Manual referensi lengkap untuk bahasa pemrograman Chant (.chs)."
+                    else "Panduan belajar pemrograman Chant (.chs) bertahap dari dasar hingga sistem, berbasis psikologi kognitif."
                 )
                 first_ch = (DOCS[0][0], DOCS[0][1] if lang == "en" else DOCS[0][2])
                 idx_p.write_text(render_page(lang, "index.html", t, d, art, None, first_ch), encoding="utf-8")
@@ -291,7 +281,7 @@ def rebuild_all() -> None:
                 "lang": lang,
                 "url": f"{lang}/{rel}",
                 "title": title,
-                "part": "Chant Manual" if lang == "en" else "Manual Chant",
+                "part": "Chant Manual" if lang == "en" else "Panduan Chant",
                 "headings": headings_str,
                 "summary": desc,
             })

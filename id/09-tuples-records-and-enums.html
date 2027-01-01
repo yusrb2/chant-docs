@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>09. Tuple, Record &amp; Enum — Chant Documentation</title>
+  <meta name="description" content="Saat membangun aplikasi nyata, Anda perlu mengelompokkan beberapa data yang saling berkaitan menjadi satu kesatuan yang bermakna. Bab ini membahas tiga struktur">
+  <meta property="og:title" content="09. Tuple, Record &amp; Enum — Chant Documentation">
+  <meta property="og:description" content="Saat membangun aplikasi nyata, Anda perlu mengelompokkan beberapa data yang saling berkaitan menjadi satu kesatuan yang bermakna. Bab ini membahas tiga struktur">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/09-tuples-records-and-enums.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/09-tuples-records-and-enums.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/09-tuples-records-and-enums.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html" class="active" aria-current="page">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>09. Tuple, Record &amp; Enum</h1>
+<div class="step-meta"><span>Tahap 2: Pemodelan Data</span><span>Estimasi: 12 menit</span><span>Prasyarat: Bab 08</span></div>
+<p class="lead">Saat membangun aplikasi nyata, Anda perlu mengelompokkan beberapa data yang saling berkaitan menjadi satu kesatuan yang bermakna. Bab ini membahas tiga struktur data inti Chant: <code>tuple</code>, <code>record</code>, dan <code>enum</code> dengan <code>match</code> yang wajib lengkap (<code>E013</code>).</p>
+
+<h2 id="1-tuple-mengembalikan-lebih-dari-satu-nilai">1. Tuple: Mengembalikan Lebih dari Satu Nilai</h2>
+<p>Gunakan tuple saat sebuah fungsi perlu mengembalikan pasangan nilai singkat tanpa perlu mendefinisikan tipe baru. Tuple disimpan sepenuhnya di stack sebagai <code>struct</code> C99 biasa.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>tuple.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">task bagi_sisa(a: NUMBER, b: NUMBER) -> (NUMBER, NUMBER):
+    imm hasil = (a - (a % b)) / b
+    imm sisa = a % b
+    return (hasil, sisa)
+
+imm (q, r) = bagi_sisa(17, 5)
+show "Hasil={q}, Sisa={r}"</code></pre>
+</div>
+
+<h2 id="2-record-kumpulan-field-bernama">2. Record: Kumpulan Field Bernama</h2>
+<p>Jika sebuah entitas memiliki beberapa sifat bernama (seperti <code>Titik</code> atau <code>Buku</code>), deklarasikan dengan <code>record</code> (nama <code>PascalCase</code>). Anda bisa mengakses field dengan tanda titik (<code>p.x</code>) atau membongkarnya lewat <em>destructuring</em> (<code>imm { x, y } = p</code>).</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>record.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">record Titik:
+    x: NUMBER
+    y: NUMBER
+
+mut p = Titik(x: 3, y: 4)
+p.x += 2
+
+imm { x, y } = p
+show "Koordinat: ({x}, {y})"</code></pre>
+</div>
+
+<h2 id="3-enum-exhaustive-match-aturan-e013">3. Enum &amp; Exhaustive <code>match</code> (Aturan E013)</h2>
+<p>Sering kali sebuah data hanya boleh bernilai satu dari beberapa pilihan tetap (misalnya status pesanan: <code>Pending</code>, <code>Paid</code>, <code>Cancelled</code>). Jangan memakai teks bebas seperti <code>"paid"</code> yang rawan salah ketik&mdash;gunakan <code>enum</code>.</p>
+<p>Saat Anda mencocokkan <code>enum</code> dengan <code>match</code>, compiler Chant mewajibkan <strong>semua varian ditangani</strong> (atau memiliki cabang penutup <code>_</code>). Jika ada satu varian yang terlupa, kompilasi ditolak dengan <code>E013</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>enum_match.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">#[derive(Debug, Eq, Clone)]
+enum StatusPesanan:
+    Pending
+    Paid
+    Cancelled
+
+task label_status(s: StatusPesanan) -> TEXT:
+    match s:
+        StatusPesanan.Pending -> return "Menunggu pembayaran"
+        StatusPesanan.Paid -> return "Sudah dibayar"
+        StatusPesanan.Cancelled -> return "Dibatalkan"
+
+imm st = StatusPesanan.Paid
+show label_status(st)</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Menutup Bias Kelalaian (Omission Bias)</strong>
+  Dalam psikologi pengambilan keputusan, manusia sangat rentan terhadap <em>omission bias</em>: ketika kita menambah satu status baru (misalnya <code>REFUNDED</code>) enam bulan kemudian, otak gagal mengingat semua tempat di kode yang dulu menangani status lama. Dengan aturan <code>E013</code> pada <code>match</code>, compiler secara otomatis menunjuk setiap blok <code>match</code> yang belum menangani varian baru. Beban mengingat dipindahkan dari otak manusia ke compiler.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  Jika Anda menambahkan varian <code>SHIPPED</code> ke <code>enum StatusPesanan</code> tetapi lupa memperbarui <code>task label_status</code>, kode error apa yang muncul dan mengapa itu menguntungkan?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="08-collections-slices-arrays.html">&larr; Sebelumnya: 08. Koleksi, Slice &amp; Array Stack</a>
+          <a href="10-value-oop-impl-and-priv.html">Berikutnya: 10. OOP Berbasis Nilai (impl &amp; priv) &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/09-tuples-records-and-enums.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#1-tuple-mengembalikan-lebih-dari-satu-nilai">1. Tuple: Mengembalikan Lebih dari Satu Nilai</a></li>
+<li class="toc-h2"><a href="#2-record-kumpulan-field-bernama">2. Record: Kumpulan Field Bernama</a></li>
+<li class="toc-h2"><a href="#3-enum-exhaustive-match-aturan-e013">3. Enum &amp; Exhaustive match (Aturan E013)</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

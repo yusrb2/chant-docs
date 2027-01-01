@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>05. Data Types, Numbers &amp; Text — Chant Documentation</title>
+  <meta name="description" content="Chant enforces a strict type lock (E001): no silent coercions between numbers, integers, bytes, booleans, and text.">
+  <meta property="og:title" content="05. Data Types, Numbers &amp; Text — Chant Documentation">
+  <meta property="og:description" content="Chant enforces a strict type lock (E001): no silent coercions between numbers, integers, bytes, booleans, and text.">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/en/05-types-numbers-and-text.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/en/05-types-numbers-and-text.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Start</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Reference</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Search ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>EN</strong> | <a href="../id/05-types-numbers-and-text.html">ID</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Curriculum Index</a></li>
+<li><a href="01-getting-started.html">01. What Is Programming &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Install &amp; First Program</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Syntax &amp; Visual Role Encoding</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variables: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html" class="active" aria-current="page">05. Data Types, Numbers &amp; Text</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Decisions, Guards &amp; Loops</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Tasks, UFCS &amp; Pipelines</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Lists, Maps, Slices &amp; Arrays</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuples, Records &amp; Enums</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. Value-Oriented OOP (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Errors, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Taint Safety &amp; Automation</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modules, Testing &amp; Tooling</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html">14. C FFI, Pointers &amp; Threads</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memory, C99 &amp; Performance</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Quick Reference, CLI &amp; Errors</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Chant Language Manual</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>05. Data Types, Numbers &amp; Text</h1>
+<div class="step-meta"><span>Stage 1: Absolute Beginner</span><span>Reading time: 7 min</span><span>Prerequisites: Chapter 04</span></div>
+<p class="lead">Chant enforces a strict type lock (<code>E001</code>): no silent coercions between numbers, integers, bytes, booleans, and text.</p>
+
+<h2 id="five-core-primitive-types">Five Core Primitive Types</h2>
+<div class="table-wrap">
+  <table>
+    <thead><tr><th>Chant Type</th><th>C99 Type</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>NUMBER</code></td><td><code>double</code></td><td>Default numeric literal type</td></tr>
+      <tr><td><code>INT</code></td><td><code>int64_t</code></td><td>Exact 64-bit signed integer and bitwise math</td></tr>
+      <tr><td><code>BYTE</code></td><td><code>uint8_t</code></td><td>Unsigned 8-bit byte (0..255)</td></tr>
+      <tr><td><code>FLAG</code></td><td><code>bool</code></td><td>Boolean logic (<code>true</code> / <code>false</code>)</td></tr>
+      <tr><td><code>TEXT</code></td><td><code>const char *</code></td><td>UTF-8 string with <code>{var}</code> interpolation</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>primitives.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">imm price: NUMBER = 19.5
+mut count: INT = 100
+count += 28
+imm shifted: INT = count &lt;&lt; 2
+mut b: BYTE = 200
+b -= 1
+
+imm city = "Bandung"
+imm raw_sql = r"""SELECT name FROM users WHERE city = '{city}'"""
+show "{city}:{price}:{shifted}:{b}:{raw_sql}"</code></pre>
+</div>
+
+<div class="note-brain">
+  <strong class="callout-title">Cognitive Note &mdash; Schema Theory (Rumelhart, 1980)</strong>
+  Clear type boundaries keep mental schemas uncontaminated. Rejecting mixed <code>INT</code> + <code>NUMBER</code> or out-of-range <code>BYTE</code> values at compile time prevents silent truncation bugs before the binary exists.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Active Recall</strong>
+  Why does Chant reject mixing <code>INT</code> and <code>NUMBER</code> in the same arithmetic expression without an explicit conversion?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="04-variables-imm-mut-const.html">&larr; Prev: 04. Variables: imm, mut &amp; const</a>
+          <a href="06-control-flow-guards-loops.html">Next: 06. Decisions, Guards &amp; Loops &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/en/05-types-numbers-and-text.html">Edit on GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="On This Page"><div class="toc-title">On This Page</div><ul>
+<li class="toc-h2"><a href="#five-core-primitive-types">Five Core Primitive Types</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>

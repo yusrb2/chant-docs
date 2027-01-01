@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id" data-root="../">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>14. FFI C, Pointer &amp; Konkurensi — Chant Documentation</title>
+  <meta name="description" content="Saat Anda ingin membangun aplikasi berat—seperti memanggil pustaka C sistem (SQLite, OpenSSL, libm) atau memproses pekerjaan secara paralel di banyak core CPU—C">
+  <meta property="og:title" content="14. FFI C, Pointer &amp; Konkurensi — Chant Documentation">
+  <meta property="og:description" content="Saat Anda ingin membangun aplikasi berat—seperti memanggil pustaka C sistem (SQLite, OpenSSL, libm) atau memproses pekerjaan secara paralel di banyak core CPU—C">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://yusrb2.github.io/chant-docs/id/14-ffi-pointers-and-concurrency.html">
+  <link rel="canonical" href="https://yusrb2.github.io/chant-docs/id/14-ffi-pointers-and-concurrency.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/chs-icon.svg">
+  <script>(function(){try{var t=localStorage.getItem("chant-docs-theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme:dark)").matches))document.documentElement.setAttribute("data-theme","dark");}catch(_){}})();</script>
+  <link rel="stylesheet" href="../assets/chant.css">
+</head>
+<body>
+  <div id="reading-bar" class="reading-bar" aria-hidden="true"></div>
+  <header class="site-header">
+    <div class="header-left">
+      <button id="menu-toggle" class="btn-ctrl menu-toggle" type="button" aria-expanded="false">Menu</button>
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot">.chs</span>
+        <span>Chant</span>
+      </a>
+      <span class="ver-note">v1.1.0</span>
+    </div>
+    <div class="header-right">
+      <nav class="top-nav" aria-label="Primary">
+        <a href="01-getting-started.html">Mulai</a>
+        <a href="10-value-oop-impl-and-priv.html">OOP</a>
+        <a href="16-reference-diagnostics-cli.html">Referensi</a>
+      </nav>
+      <div class="search-wrap">
+        <input id="doc-search" class="search-input" type="search" placeholder="Cari ( / )" aria-label="Search documentation">
+        <div id="search-results" class="search-results" role="listbox"></div>
+      </div>
+      <div class="lang-switch"><strong>ID</strong> | <a href="../en/14-ffi-pointers-and-concurrency.html">EN</a></div>
+      <button id="theme-toggle" class="btn-ctrl" type="button" aria-pressed="false">Dark</button>
+    </div>
+  </header>
+  <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+  <div class="shell">
+    <aside class="sidebar" aria-label="Documentation index">
+<ul class="nav-list">
+<li><a href="index.html">00. Peta Belajar</a></li>
+<li><a href="01-getting-started.html">01. Mengenal Pemrograman &amp; Chant</a></li>
+<li><a href="02-install-and-first-program.html">02. Instalasi &amp; Program Pertama</a></li>
+<li><a href="03-syntax-and-visual-roles.html">03. Aturan Tulis &amp; Identitas Visual</a></li>
+<li><a href="04-variables-imm-mut-const.html">04. Variabel: imm, mut &amp; const</a></li>
+<li><a href="05-types-numbers-and-text.html">05. Tipe Data, Angka &amp; Teks</a></li>
+<li><a href="06-control-flow-guards-loops.html">06. Keputusan, Guard &amp; Perulangan</a></li>
+<li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
+<li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
+<li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
+<li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
+<li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
+<li><a href="14-ffi-pointers-and-concurrency.html" class="active" aria-current="page">14. FFI C, Pointer &amp; Konkurensi</a></li>
+<li><a href="15-memory-c99-and-performance.html">15. Memori, Lowering C99 &amp; Performa</a></li>
+<li><a href="16-reference-diagnostics-cli.html">16. Referensi Cepat, CLI &amp; Diagnostik</a></li>
+</ul></aside>
+    <main class="main-col">
+      <article class="article">
+        <div class="breadcrumb">Buku Panduan Bahasa Chant</div>
+        <!-- CHANT_ARTICLE_START -->
+        <h1>14. FFI C, Pointer &amp; Konkurensi</h1>
+<div class="step-meta"><span>Tahap 3: Pemrograman Sistem</span><span>Estimasi: 14 menit</span><span>Prasyarat: Bab 13</span></div>
+<p class="lead">Saat Anda ingin membangun aplikasi berat&mdash;seperti memanggil pustaka C sistem (SQLite, OpenSSL, <code>libm</code>) atau memproses pekerjaan secara paralel di banyak core CPU&mdash;Chant menyediakan <strong>FFI <code>extern "C"</code></strong>, tipe <strong><code>PTR</code></strong>, serta primitif <strong>OS Thread, <code>Mutex</code>, dan <code>AtomicInt</code></strong> lintas platform (POSIX &amp; Windows).</p>
+
+<h2 id="1-memanggil-pustaka-c-langsung-extern-c-link">1. Memanggil Pustaka C Langsung (<code>extern "C"</code> &amp; <code>#[link]</code>)</h2>
+<p>Anda dapat mendeklarasikan fungsi C eksternal tanpa wrapper perantara. Jika fungsi tersebut berada di pustaka tambahan (misalnya <code>libm</code> untuk matematika), tambahkan atribut <code>#[link("m")]</code> dan compiler otomatis meneruskan <code>-lm</code> ke linker. Untuk pointer mentah C (<code>void *</code>), Chant menyediakan tipe <code>PTR</code> beserta tiga fungsi bawaan: <code>ptr_null()</code>, <code>ptr_is_null(p)</code>, dan <code>c_str(s)</code>.</p>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>ffi_c.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">#[link("m")]
+extern "C" task cos(x: NUMBER) -> NUMBER
+
+imm p: PTR = c_str("chant")
+imm p_kosong: FLAG = ptr_is_null(p)
+imm nol: PTR = ptr_null()
+imm nol_kosong: FLAG = ptr_is_null(nol)
+imm nilai_cos: NUMBER = cos(0)
+
+show "cos(0)={nilai_cos}, p_kosong={p_kosong}, nol_kosong={nol_kosong}"</code></pre>
+</div>
+
+<h2 id="2-konkurensi-os-thread-mutex-atomicint">2. Konkurensi OS Thread, <code>Mutex</code>, &amp; <code>AtomicInt</code></h2>
+<p>Ketika beberapa thread OS berjalan bersamaan di banyak core CPU, dua thread yang mengubah variabel biasa secara serentak akan menimbulkan <em>data race</em> (hasil acak dan korup). Chant menyediakan tiga alat sinkronisasi ringan yang di-emit ke C99 portabel (<code>pthread</code> + <code>__atomic_*</code> di Linux/macOS; <code>CreateThread</code> + <code>CRITICAL_SECTION</code> + <code>Interlocked*64</code> di Windows):</p>
+<ul>
+  <li><strong><code>AtomicInt</code>:</strong> <code>atomic_new(init)</code> (<code>#[must_close]</code>), <code>atomic_load(a)</code>, <code>atomic_store(a, v)</code>, <code>atomic_add(a, delta)</code>, dan <code>atomic_free(a)</code>.</li>
+  <li><strong><code>Mutex</code>:</strong> <code>mutex_new()</code> (<code>#[must_close]</code>), <code>mutex_lock(m)</code>, <code>mutex_unlock(m)</code>, dan <code>mutex_free(m)</code>.</li>
+  <li><strong><code>Thread</code>:</strong> <code>thread_spawn(worker_task, arg_ptr)</code> (<code>#[must_close]</code>) dan <code>thread_join(t)</code>.</li>
+</ul>
+
+<div class="code-wrap">
+  <div class="code-bar"><span class="code-meta"><span>thread_atomic.chs</span><span class="spec-tag">Chant</span></span></div>
+  <pre><code class="language-chant">task pekerja(arg: PTR):
+    imm sebelum: INT = atomic_add(arg, 7)
+    if sebelum &lt; 0:
+        show "negatif"
+
+imm penghitung: PTR = atomic_new(35)
+defer:
+    atomic_free(penghitung)
+
+imm kunci: PTR = mutex_new()
+defer:
+    mutex_free(kunci)
+
+mutex_lock(kunci)
+imm th: PTR = thread_spawn(pekerja, penghitung)
+mutex_unlock(kunci)
+thread_join(th)
+
+imm total: INT = atomic_load(penghitung)
+show "Total aman lintas thread: {total}"</code></pre>
+</div>
+
+<p>Perhatikan bahwa <code>atomic_new</code>, <code>mutex_new</code>, dan <code>thread_spawn</code> semuanya berstatus <code>#[must_close]</code>: compiler memperingatkan jika Anda lupa memanggil <code>atomic_free</code>, <code>mutex_free</code>, atau <code>thread_join</code>, dan linker otomatis menambahkan <code>-lpthread</code> di POSIX hanya ketika program benar-benar memakai konkurensi.</p>
+
+<div class="note-brain">
+  <strong class="callout-title">Catatan Kognitif &mdash; Model Mental Konkurensi</strong>
+  Otak manusia secara alami berpikir secara sekuensial (satu langkah demi satu langkah). Saat dua thread berbagi memori, intuisi sekuensial kita sering gagal membayangkan urutan eksekusi yang saling menyela (<em>interleaving</em>). Bayangkan <code>Mutex</code> sebagai <em>kunci satu-satunya kamar mandi</em> dan <code>AtomicInt</code> sebagai <em>mesin nomor antrean mekanis</em> yang tidak bisa terbelah di tengah jalan.
+</div>
+
+<div class="note-try">
+  <strong class="callout-title">Latihan Mental (Active Recall)</strong>
+  (1) Mengapa <code>atomic_free</code> dan <code>mutex_free</code> sebaiknya diletakkan di dalam blok <code>defer:</code>? (2) Apa signature parameter yang wajib dimiliki oleh <code>task</code> yang dikirim ke <code>thread_spawn</code>?
+</div>
+        <!-- CHANT_ARTICLE_END -->
+        <nav class="pager" aria-label="Section navigation">
+          <a href="13-modules-testing-and-tooling.html">&larr; Sebelumnya: 13. Modul, Pengujian &amp; Verifikasi</a>
+          <a href="15-memory-c99-and-performance.html">Berikutnya: 15. Memori, Lowering C99 &amp; Performa &rarr;</a>
+        </nav>
+        <footer class="site-footer">
+          <span>Chant v1.1.0 &middot; <a href="https://github.com/yusrb2/chant-chs/blob/main/LICENSE">GPL-3.0</a></span>
+          <span><a href="https://github.com/yusrb2/chant-docs/edit/main/id/14-ffi-pointers-and-concurrency.html">Sunting di GitHub</a></span>
+        </footer>
+      </article>
+    </main>
+    <aside class="toc" aria-label="Di Halaman Ini"><div class="toc-title">Di Halaman Ini</div><ul>
+<li class="toc-h2"><a href="#1-memanggil-pustaka-c-langsung-extern-c-link">1. Memanggil Pustaka C Langsung (extern &quot;C&quot; &amp; #[link])</a></li>
+<li class="toc-h2"><a href="#2-konkurensi-os-thread-mutex-atomicint">2. Konkurensi OS Thread, Mutex, &amp; AtomicInt</a></li>
+</ul></aside>
+  </div>
+  <script src="../assets/chant.js" defer></script>
+</body>
+</html>
