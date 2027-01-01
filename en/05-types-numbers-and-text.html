@@ -109,6 +109,7 @@ show "{city}:{price}:{shifted}:{b}:{raw_sql}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Active Recall</strong>
   Why does Chant reject mixing <code>INT</code> and <code>NUMBER</code> in the same arithmetic expression without an explicit conversion?
+  <details><summary>Show answer</summary><p><code>INT</code> is a 64-bit integer (<code>int64_t</code>) while <code>NUMBER</code> is floating-point (<code>double</code>). Requiring explicit conversions prevents silent precision loss or rounding surprises (<code>E001</code>).</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

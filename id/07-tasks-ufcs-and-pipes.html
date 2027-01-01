@@ -135,6 +135,7 @@ show "Poin terbaru: {poin}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   Ubah ekspresi bersarang <code>beri_awalan(lower(trim(input)), "usr")</code> menjadi bentuk pipa <code>|&gt;</code> multi-baris. Mengapa Chant mewajibkan kata kunci <code>mut</code> muncul di sisi pemanggil (<code>tambah_bonus(mut poin, 15)</code>)?
+  <details><summary>Lihat jawaban</summary><p>Dalam pipa: <code>input |&gt; trim() |&gt; lower() |&gt; beri_awalan("usr")</code>. Kata kunci <code>mut</code> wajib di sisi pemanggil agar pembaca langsung tahu variabel <code>poin</code> bisa berubah tanpa perlu membuka definisi fungsi.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

@@ -117,6 +117,7 @@ show "{total}:{v1}:{hdr_len}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Active Recall</strong>
   What happens at runtime if an index passed to <code>buf[i]</code> is negative or greater than or equal to <code>N</code>?
+  <details><summary>Show answer</summary><p>Fixed-size stack arrays perform bounds checking at runtime and stop cleanly instead of reading or corrupting adjacent stack memory.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

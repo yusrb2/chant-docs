@@ -111,6 +111,7 @@ show "Path={berkas}, Folder={induk}, File={nama}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   (1) Sebutkan sumber input yang otomatis ditandai <code>TAINTED</code> oleh compiler Chant. (2) Mengapa <code>capture exec ["ls", folder]</code> kebal terhadap shell injection?
+  <details><summary>Lihat jawaban</summary><p>(1) Input dari <code>arg</code>, <code>env</code>, <code>read</code>, dan <code>capture</code>. (2) Array argumen dikirim langsung ke proses OS tanpa melewati <code>/bin/sh -c</code>, sehingga karakter khusus seperti <code>;</code> atau <code>|</code> selalu diperlakukan sebagai teks biasa.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

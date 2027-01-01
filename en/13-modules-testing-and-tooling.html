@@ -102,6 +102,7 @@ $ chant inspect math_test.chs</code></pre>
 <div class="note-try">
   <strong class="callout-title">Active Recall</strong>
   What visibility modifier is required to export a symbol from a module imported via <code>import "./mod.chs" as m</code>?
+  <details><summary>Show answer</summary><p><code>pub</code> (for example <code>pub task</code>, <code>pub record</code>, <code>pub enum</code>, or <code>pub const</code>). Accessing non-<code>pub</code> symbols from another module triggers <code>E011</code>.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

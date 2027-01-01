@@ -131,6 +131,7 @@ show "ok={ok}, flushed={flushed}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   Jalankan <code>chant run --trace-mem</code> pada salah satu berkas <code>.chs</code> Anda, lalu jelaskan perbedaan peran <code>--release</code>, <code>--musl</code>, dan <code>--sanitize</code>.
+  <details><summary>Lihat jawaban</summary><p><code>--release</code> mengoptimalkan kecepatan dan ukuran biner (<code>-O2</code> + dead-code stripping); <code>--musl</code> menautkan biner secara statis agar portabel lintas Linux; <code>--sanitize</code> mengaktifkan ASan, UBSan, dan penjaga Arena untuk mendeteksi bug memori saat pengembangan.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

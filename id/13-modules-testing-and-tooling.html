@@ -118,6 +118,7 @@ $ chant inspect matematika.chs</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   Mengapa blok <code>test "..."</code> di dalam berkas <code>.chs</code> tidak memperbesar ukuran biner hasil <code>chant build --release</code>?
+  <details><summary>Lihat jawaban</summary><p>Karena blok <code>test</code> hanya dikompilasi saat Anda menjalankan <code>chant test</code>. Pada <code>chant build</code>, seluruh kode pengujian dilewati sehingga biner produksi tetap ramping.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

@@ -106,7 +106,8 @@ show "{pts}"</code></pre>
 
 <div class="note-try">
   <strong class="callout-title">Active Recall</strong>
-  What error code does Chant emit if you place a task with side effects inside a <code>|&gt;</code> pipeline?
+  Why does Chant require <code>mut</code> at both the parameter declaration (<code>task add_bonus(mut score: NUMBER, ...)</code>) and the call site (<code>add_bonus(mut pts, 15)</code>)?
+  <details><summary>Show answer</summary><p>Showing <code>mut</code> at the call site makes side effects obvious when reading code—you can tell immediately that <code>pts</code> may be modified without jumping to the function definition.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

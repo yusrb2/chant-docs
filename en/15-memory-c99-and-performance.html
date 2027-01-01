@@ -110,6 +110,7 @@ show "{ok}:{flushed}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Active Recall</strong>
   What does <code>arena_trim()</code> ask the operating system to do with unused Arena pages?
+  <details><summary>Show answer</summary><p>It returns unused trailing Arena memory pages back to the OS so long-running programs keep their resident memory footprint small without losing fast bump allocation.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

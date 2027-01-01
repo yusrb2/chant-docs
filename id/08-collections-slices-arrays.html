@@ -143,6 +143,7 @@ show "Total={total}, Jam ke-1={jam1}, Header={ukuran}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   (1) Apa yang terjadi jika Anda menulis <code>imm a: [INT; 2] = [1, 2]</code> lalu mencoba <code>a[0] = 9</code>? (2) Mengapa <code>kalimat[0..7]</code> tidak menyalin karakter baru ke memori?
+  <details><summary>Lihat jawaban</summary><p>(1) Compiler menolak dengan <code>E002</code> karena <code>a</code> bersifat <code>imm</code>; ubah menjadi <code>mut a</code> jika elemennya perlu diubah. (2) <code>SLICE</code> hanya menyimpan pointer awal dan panjang (<code>ptr + len</code>), sehingga tidak ada salinan baru yang dialokasikan.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

@@ -137,6 +137,7 @@ show "Boleh mengemudi: {boleh_mengemudi}"</code></pre>
 <div class="note-try">
   <strong class="callout-title">Latihan Mental (Active Recall)</strong>
   (1) Apa yang terjadi jika Anda menulis <code>imm b: BYTE = 300</code>? (2) Kapan Anda memilih <code>r"..."</code> alih-alih string biasa <code>"..."</code>?
+  <details><summary>Lihat jawaban</summary><p>(1) Compiler menolak dengan <code>E001</code> karena rentang <code>BYTE</code> (<code>uint8_t</code>) hanya <code>0</code> sampai <code>255</code>. (2) Gunakan <code>r"..."</code> saat ingin menyimpan teks apa adanya tanpa memproses escape <code>\n</code> atau interpolasi <code>{var}</code>, misalnya untuk kueri SQL atau pola regex.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
