@@ -119,8 +119,9 @@ show "total={total}"</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Active Recall</strong>
-  What parameter signature must a <code>task</code> have to be passed as the first argument to <code>thread_spawn</code>?
+  <strong class="callout-title">Practice</strong>
+  <p>(1) Why place <code>atomic_free</code> and <code>mutex_free</code> inside <code>defer:</code>? (2) What parameter signature must a worker <code>task</code> have for <code>thread_spawn</code>?</p>
+  <details><summary>Show answer</summary><p>(1) Both handles are <code>#[must_close]</code>, and <code>defer:</code> ensures cleanup on every exit path. (2) Exactly one <code>PTR</code> parameter, e.g. <code>task worker(arg: PTR):</code>.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

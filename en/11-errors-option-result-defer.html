@@ -117,8 +117,9 @@ run_job()</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Active Recall</strong>
-  In what order do multiple <code>defer:</code> blocks execute when leaving a scope?
+  <strong class="callout-title">Practice</strong>
+  <p>What is the execution order of multiple <code>defer:</code> blocks, and how does <code>errdefer:</code> differ?</p>
+  <details><summary>Show answer</summary><p><code>defer:</code> always runs in LIFO (last-in, first-out) order on every exit path. <code>errdefer:</code> runs only when leaving a function through an error path.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

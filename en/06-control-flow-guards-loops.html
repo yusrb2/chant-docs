@@ -108,8 +108,9 @@ show "inside={inside}, n={n}"</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Active Recall</strong>
-  What is the difference between <code>0..5</code> and <code>0..=5</code>, and why does Chant limit block nesting to 3 levels?
+  <strong class="callout-title">Practice</strong>
+  <p>What is the difference between <code>0..5</code> and <code>0..=5</code>, and how do flat guard clauses (<code>-&gt;</code>) prevent <code>E005</code>?</p>
+  <details><summary>Show answer</summary><p><code>0..5</code> iterates 0, 1, 2, 3, 4 (exclusive upper bound), while <code>0..=5</code> includes 5 (inclusive). Flat guards return or break early at the same indentation level instead of nesting <code>if</code> blocks.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

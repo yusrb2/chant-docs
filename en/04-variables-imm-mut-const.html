@@ -105,8 +105,9 @@ show "Verified buffer: {TOTAL_BYTES} bytes"</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Active Recall</strong>
-  What error code does the compiler emit if you attempt to reassign a variable declared with <code>imm</code>?
+  <strong class="callout-title">Practice</strong>
+  <p>What error code does the compiler emit if you attempt to reassign a variable declared with <code>imm</code>, and when should you pick <code>const</code> over <code>imm</code>?</p>
+  <details><summary>Show answer</summary><p><code>E002</code> (Immutable Variable Mutation). Use <code>const</code> for compile-time constants that can also be checked by <code>static_assert</code>, and <code>imm</code> for runtime values that do not change after initialization.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">

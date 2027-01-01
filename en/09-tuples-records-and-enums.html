@@ -114,8 +114,9 @@ show describe_state(OrderState.Paid)</code></pre>
 </div>
 
 <div class="note-try">
-  <strong class="callout-title">Active Recall</strong>
-  When should you pick a <code>record</code> over a tuple?
+  <strong class="callout-title">Practice</strong>
+  <p>When should you pick a <code>record</code> over a tuple, and what happens if a new <code>enum</code> variant is missing from a <code>match</code>?</p>
+  <details><summary>Show answer</summary><p>Use a <code>record</code> when fields benefit from explicit names and methods via <code>impl</code>; use a tuple for short anonymous pairs. A missing enum variant in <code>match</code> triggers compile-time error <code>E013</code>.</p></details>
 </div>
         <!-- CHANT_ARTICLE_END -->
         <nav class="pager" aria-label="Section navigation">
