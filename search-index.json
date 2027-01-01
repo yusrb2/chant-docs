@@ -4,7 +4,7 @@
     "url": "en/01-getting-started.html",
     "title": "01. What Is Programming & Chant",
     "part": "Chant Manual",
-    "headings": "How a Program Works First Glimpse of Chant",
+    "headings": "How a Program Works First Glimpse of Chant E001 E006 E013 L001",
     "summary": "Programming is writing exact, step-by-step instructions for a machine that cannot guess. This chapter explains how Chant turns readable .chs source code into st"
   },
   {
@@ -12,7 +12,7 @@
     "url": "en/02-install-and-first-program.html",
     "title": "02. Install & First Program",
     "part": "Chant Manual",
-    "headings": "Installation Your First Program Five Everyday CLI Commands",
+    "headings": "Installation Your First Program Five Everyday CLI Commands E001",
     "summary": "Install the chant compiler on Linux, macOS, or Windows, write your first .chs file, and run it from your terminal."
   },
   {
@@ -20,7 +20,7 @@
     "url": "en/03-syntax-and-visual-roles.html",
     "title": "03. Syntax & Visual Role Encoding",
     "part": "Chant Manual",
-    "headings": "Strict 4-Space Indentation (L001) Visual Role Encoding (W015 & W016)",
+    "headings": "Strict 4-Space Indentation (L001) Visual Role Encoding (W015 & W016) L001 W015 W016",
     "summary": "Chant relies on strict 4-space indentation (L001) and Visual Role Encoding (W015/W016) so the role of every identifier is recognizable at a glance."
   },
   {
@@ -28,7 +28,7 @@
     "url": "en/04-variables-imm-mut-const.html",
     "title": "04. Variables: imm, mut & const",
     "part": "Chant Manual",
-    "headings": "imm vs mut Compile-Time Constants & static_assert",
+    "headings": "imm vs mut Compile-Time Constants & static_assert E002",
     "summary": "Chant makes mutability explicit from the first keyword: imm for immutable bindings, mut for mutable state, and const with static_assert for compile-time invaria"
   },
   {
@@ -36,7 +36,7 @@
     "url": "en/05-types-numbers-and-text.html",
     "title": "05. Data Types, Numbers & Text",
     "part": "Chant Manual",
-    "headings": "Five Core Primitive Types",
+    "headings": "Five Core Primitive Types E001",
     "summary": "Chant enforces a strict type lock (E001): no silent coercions between numbers, integers, bytes, booleans, and text."
   },
   {
@@ -44,7 +44,7 @@
     "url": "en/06-control-flow-guards-loops.html",
     "title": "06. Decisions, Guards & Loops",
     "part": "Chant Manual",
-    "headings": "Branching & Flat Guard Clauses Range Loops, while, and Labeled Control",
+    "headings": "Branching & Flat Guard Clauses Range Loops, while, and Labeled Control E005",
     "summary": "Chant keeps control flow flat and readable with if/elif/else, inline if ... then ... else ..., flat guard clauses (cond -> action), a 3-level nesting cap (E005)"
   },
   {
@@ -68,7 +68,7 @@
     "url": "en/09-tuples-records-and-enums.html",
     "title": "09. Tuples, Records & Enums",
     "part": "Chant Manual",
-    "headings": "Tuples & Records Enums & Exhaustive match (E013)",
+    "headings": "Tuples & Records Enums & Exhaustive match (E013) E013",
     "summary": "Model domain data cleanly with stack-allocated tuples, named record types, and enum types checked by exhaustive match (E013)."
   },
   {
@@ -76,7 +76,7 @@
     "url": "en/10-value-oop-impl-and-priv.html",
     "title": "10. Value-Oriented OOP (impl & priv)",
     "part": "Chant Manual",
-    "headings": "Methods, Constructors & Encapsulation (priv)",
+    "headings": "Methods, Constructors & Encapsulation (priv) E002 E011",
     "summary": "Chant delivers encapsulation, methods, constructors, and static polymorphism through record + priv, impl Type: with Self/mut self, and monomorphized contract bo"
   },
   {
@@ -92,7 +92,7 @@
     "url": "en/12-taint-and-system-automation.html",
     "title": "12. Taint Safety & Automation",
     "part": "Chant Manual",
-    "headings": "Static Taint Tracking (E006) & Safe Subprocesses",
+    "headings": "Static Taint Tracking (E006) & Safe Subprocesses E006",
     "summary": "Chant tracks untrusted external input at compile time (E006) and executes OS subprocesses via argument arrays (execvp) with zero shell-injection surface."
   },
   {
@@ -124,7 +124,7 @@
     "url": "en/16-reference-diagnostics-cli.html",
     "title": "16. Quick Reference, CLI & Errors",
     "part": "Chant Manual",
-    "headings": "Canonical Syntax Summary Core Diagnostics (chant explain <CODE>) Standard Library (stdlib/std/)",
+    "headings": "Canonical Syntax Summary Core Diagnostics (chant explain <CODE>) Standard Library (stdlib/std/) E001 E002 E005 E006 E011 E013 L001 W015 W016",
     "summary": "One-page retrieval cue sheet covering Chant v1.1.0 canonical syntax, stdlib/std/ modules, CLI commands, and core compiler diagnostics."
   },
   {
@@ -132,7 +132,7 @@
     "url": "en/17-error-guide.html",
     "title": "17. Error Guide (Wrong vs Right)",
     "part": "Chant Manual",
-    "headings": "L001 — Invalid Indentation E001 — Strict Type Lock E002 — Immutable Mutation E005 — Nesting Depth Limit (Max 3) E006 — Taint Shield (Command Injection) E011 — Private Field Access E013 — Non-Exhaustive Match & W015 Naming",
+    "headings": "L001 — Invalid Indentation E001 — Strict Type Lock E002 — Immutable Mutation E005 — Nesting Depth Limit (Max 3) E006 — Taint Shield (Command Injection) E011 — Private Field Access E013 — Non-Exhaustive Match & W015 Naming E001 E002 E005 E006 E011 E013 L001 W015",
     "summary": "Compiler diagnostics stop specific bug classes at compile time. This page pairs common rejected patterns with their valid fixes."
   },
   {
@@ -140,7 +140,7 @@
     "url": "en/18-stdlib-reference.html",
     "title": "18. Standard Library Reference",
     "part": "Chant Manual",
-    "headings": "std/io.chs std/net.chs std/os.chs std/time.chs std/utf8.chs",
+    "headings": "std/io.chs std/net.chs std/os.chs std/time.chs std/utf8.chs std/io.chs std/net.chs std/os.chs std/time.chs",
     "summary": "The five standard modules under chant-lang/stdlib/std/ cover buffered fd I/O without stdio, TCP endpoint validation, cross-OS paths and env vars, time utilities"
   },
   {
@@ -156,7 +156,7 @@
     "url": "en/20-glossary.html",
     "title": "20. Technical Glossary",
     "part": "Chant Manual",
-    "headings": "",
+    "headings": "E006",
     "summary": "Concise definitions for programming, memory, and compiler terms used across this manual."
   },
   {
@@ -164,7 +164,7 @@
     "url": "en/21-changelog-and-stability.html",
     "title": "21. Release Status & Changelog",
     "part": "Chant Manual",
-    "headings": "Stability Matrix (v1.1.0) Heterogeneous Dispatch (No Vtables) Changelog Highlights",
+    "headings": "Stability Matrix (v1.1.0) Heterogeneous Dispatch (No Vtables) Changelog Highlights E001 E011 L001 W015 W016",
     "summary": "Feature stability matrix for Chant v1.1.0, known boundaries, and the closed-enum heterogeneous dispatch pattern."
   },
   {
@@ -172,7 +172,7 @@
     "url": "id/01-getting-started.html",
     "title": "01. Mengenal Pemrograman & Chant",
     "part": "Panduan Chant",
-    "headings": "Apa Itu Program Komputer? Bagaimana Chant Bekerja di Balik Layar Mengapa Chant Terasa Berbeda? Melihat Contoh Kode Chant Pertama",
+    "headings": "Apa Itu Program Komputer? Bagaimana Chant Bekerja di Balik Layar Mengapa Chant Terasa Berbeda? Melihat Contoh Kode Chant Pertama E001 E005 E006 E013 L001",
     "summary": "Memprogram komputer pada dasarnya adalah menulis resep langkah demi langkah yang sangat tepat. Bab ini menjelaskan cara komputer membaca perintah Anda, bagaiman"
   },
   {
@@ -180,7 +180,7 @@
     "url": "id/02-install-and-first-program.html",
     "title": "02. Instalasi & Program Pertama",
     "part": "Panduan Chant",
-    "headings": "Memasang Chant di Sistem Anda Linux dan macOS Windows (PowerShell) Membuat & Menjalankan Program Pertama Lima Perintah CLI Harian yang Perlu Anda Kenal",
+    "headings": "Memasang Chant di Sistem Anda Linux dan macOS Windows (PowerShell) Membuat & Menjalankan Program Pertama Lima Perintah CLI Harian yang Perlu Anda Kenal E001",
     "summary": "Di bab ini Anda akan memasang compiler chant pada komputer Anda (Linux, macOS, atau Windows), membuat berkas .chs pertama, lalu menjalankannya dari terminal."
   },
   {
@@ -188,7 +188,7 @@
     "url": "id/03-syntax-and-visual-roles.html",
     "title": "03. Aturan Tulis & Identitas Visual",
     "part": "Panduan Chant",
-    "headings": "Indentasi Tepat 4 Spasi (Aturan L001) Komentar Biasa & Komentar Dokumentasi Visual Role Encoding (W015 & W016)",
+    "headings": "Indentasi Tepat 4 Spasi (Aturan L001) Komentar Biasa & Komentar Dokumentasi Visual Role Encoding (W015 & W016) L001 W015 W016",
     "summary": "Sebelum menulis logika yang panjang, Anda perlu memahami dua aturan tampilan paling khas di Chant: indentasi tepat 4 spasi (L001) dan Visual Role Encoding (W015"
   },
   {
@@ -196,7 +196,7 @@
     "url": "id/04-variables-imm-mut-const.html",
     "title": "04. Variabel: imm, mut & const",
     "part": "Panduan Chant",
-    "headings": "imm vs mut: Sama-Sama Tiga Huruf, Beda Makna Operator Penugasan Gabungan const & static_assert (Evaluasi Saat Kompilasi) Variabel Anonim (_)",
+    "headings": "imm vs mut: Sama-Sama Tiga Huruf, Beda Makna Operator Penugasan Gabungan const & static_assert (Evaluasi Saat Kompilasi) Variabel Anonim (_) E002",
     "summary": "Variabel adalah wadah berlabel untuk menyimpan data di memori komputer. Chant memaksa Anda memilih sejak awal: apakah wadah ini tetap (imm), boleh berubah (mut)"
   },
   {
@@ -204,7 +204,7 @@
     "url": "id/05-types-numbers-and-text.html",
     "title": "05. Tipe Data, Angka & Teks",
     "part": "Panduan Chant",
-    "headings": "Lima Tipe Primitif Inti di Chant Bekerja dengan NUMBER, INT, dan BYTE Teks, Interpolasi {var}, dan Raw String Logika Boolean (FLAG)",
+    "headings": "Lima Tipe Primitif Inti di Chant Bekerja dengan NUMBER, INT, dan BYTE Teks, Interpolasi {var}, dan Raw String Logika Boolean (FLAG) E001",
     "summary": "Komputer menyimpan huruf, angka bulat, angka desimal, dan nilai benar/salah dengan pola bit yang berbeda. Chant menggunakan Strict Type Lock (E001): setiap vari"
   },
   {
@@ -212,7 +212,7 @@
     "url": "id/06-control-flow-guards-loops.html",
     "title": "06. Keputusan, Guard & Perulangan",
     "part": "Panduan Chant",
-    "headings": "Percabangan if, elif, dan else Flat Guard Clauses (kondisi -> aksi) & Batas Nesting E005 Perulangan for, Rentang .. / ..=, dan while Label Loop untuk Loop Bersarang",
+    "headings": "Percabangan if, elif, dan else Flat Guard Clauses (kondisi -> aksi) & Batas Nesting E005 Perulangan for, Rentang .. / ..=, dan while Label Loop untuk Loop Bersarang E005",
     "summary": "Program menjadi cerdas ketika mampu mengambil keputusan dan mengulang pekerjaan secara otomatis. Bab ini membahas if/elif/else, ciri khas Chant yaitu Flat Guard"
   },
   {
@@ -220,7 +220,7 @@
     "url": "id/07-tasks-ufcs-and-pipes.html",
     "title": "07. Fungsi (task), UFCS & Pipa |>",
     "part": "Panduan Chant",
-    "headings": "Mendefinisikan dan Memanggil task UFCS: Memanggil Fungsi Seperti Method Pipeline Multi-Baris (|>) Parameter mut (Pass-by-Reference Eksplisit) Atribut Optimizer: #[inline] & #[cold]",
+    "headings": "Mendefinisikan dan Memanggil task UFCS: Memanggil Fungsi Seperti Method Pipeline Multi-Baris (|>) Parameter mut (Pass-by-Reference Eksplisit) Atribut Optimizer: #[inline] & #[cold] E014",
     "summary": "Saat program tumbuh lebih dari 20 baris, menyatukan semua langkah di satu tempat membuat kode sulit dipahami. Di Chant, kita membungkus satu tanggung jawab yang"
   },
   {
@@ -236,7 +236,7 @@
     "url": "id/09-tuples-records-and-enums.html",
     "title": "09. Tuple, Record & Enum",
     "part": "Panduan Chant",
-    "headings": "1. Tuple: Mengembalikan Lebih dari Satu Nilai 2. Record: Kumpulan Field Bernama 3. Enum & Exhaustive match (Aturan E013)",
+    "headings": "1. Tuple: Mengembalikan Lebih dari Satu Nilai 2. Record: Kumpulan Field Bernama 3. Enum & Exhaustive match (Aturan E013) E013",
     "summary": "Saat membangun aplikasi nyata, Anda perlu mengelompokkan beberapa data yang saling berkaitan menjadi satu kesatuan yang bermakna. Bab ini membahas tiga struktur"
   },
   {
@@ -244,7 +244,7 @@
     "url": "id/10-value-oop-impl-and-priv.html",
     "title": "10. OOP di Chant (impl & priv)",
     "part": "Panduan Chant",
-    "headings": "Menempelkan Method pada Tipe dengan impl Type: Enkapsulasi Field dengan priv (Aturan E011) Polimorfisme Statis dengan contract",
+    "headings": "Menempelkan Method pada Tipe dengan impl Type: Enkapsulasi Field dengan priv (Aturan E011) Polimorfisme Statis dengan contract E002 E011",
     "summary": "Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r"
   },
   {
@@ -260,7 +260,7 @@
     "url": "id/12-taint-and-system-automation.html",
     "title": "12. Keamanan Taint & Otomasi Sistem",
     "part": "Panduan Chant",
-    "headings": "Mengapa Skrip Shell Tradisional Berbahaya? Eksekusi Proses Aman: run exec [...] & capture exec [...] Operasi Berkas, Path, Lingkungan, dan Sinyal",
+    "headings": "Mengapa Skrip Shell Tradisional Berbahaya? Eksekusi Proses Aman: run exec [...] & capture exec [...] Operasi Berkas, Path, Lingkungan, dan Sinyal E006",
     "summary": "Salah satu kekuatan paling khas Chant adalah kemampuannya menggantikan skrip Bash yang rapuh dengan program asli yang aman. Bab ini membahas Static Taint Tracki"
   },
   {
@@ -268,7 +268,7 @@
     "url": "id/13-modules-testing-and-tooling.html",
     "title": "13. Modul, Pengujian & Verifikasi",
     "part": "Panduan Chant",
-    "headings": "1. Modul Bernama & Visibilitas pub 2. Pengujian Tersemat: test \"...\" & bench \"...\"",
+    "headings": "1. Modul Bernama & Visibilitas pub 2. Pengujian Tersemat: test \"...\" & bench \"...\" E011",
     "summary": "Program yang besar tidak ditulis dalam satu berkas raksasa dan tidak diandalkan pada tebakan \"kayaknya sudah benar\". Bab ini menjelaskan cara memecah kode menja"
   },
   {
@@ -292,7 +292,7 @@
     "url": "id/16-reference-diagnostics-cli.html",
     "title": "16. Referensi Cepat, CLI & Diagnostik",
     "part": "Panduan Chant",
-    "headings": "1. Contekan Sintaks Kanonis 2. Modul Pustaka Standar (stdlib/std/) 3. Kode Diagnostik Compiler Utama 4. Perintah CLI Lengkap",
+    "headings": "1. Contekan Sintaks Kanonis 2. Modul Pustaka Standar (stdlib/std/) 3. Kode Diagnostik Compiler Utama 4. Perintah CLI Lengkap E001 E002 E005 E006 E007 E011 E013 E014 L001 W015 W016 std/io.chs std/net.chs std/os.chs std/time.chs",
     "summary": "Lembar contekan satu halaman berisi seluruh sintaks kanonis Chant v1.1.0, daftar modul stdlib/std/, perintah CLI, dan tabel kode diagnostik compiler."
   },
   {
@@ -300,7 +300,7 @@
     "url": "id/17-error-guide.html",
     "title": "17. Panduan Error (Salah vs Benar)",
     "part": "Panduan Chant",
-    "headings": "L001 — Indentasi Tidak Valid E001 — Strict Type Lock E002 — Mutasi pada Nilai imm E005 — Batas Kedalaman Blok (Maksimal 3) E006 — Taint Shield (Command Injection) E011 — Akses Simbol atau Field priv E013 — match Belum Lengkap W015 & W016 — Konvensi Penamaan",
+    "headings": "L001 — Indentasi Tidak Valid E001 — Strict Type Lock E002 — Mutasi pada Nilai imm E005 — Batas Kedalaman Blok (Maksimal 3) E006 — Taint Shield (Command Injection) E011 — Akses Simbol atau Field priv E013 — match Belum Lengkap W015 & W016 — Konvensi Penamaan E001 E002 E005 E006 E011 E013 L001 W015 W016",
     "summary": "Diagnostik compiler dirancang untuk menangkap kelas bug tertentu sebelum program dijalankan. Bagian ini menampilkan kode yang ditolak compiler beserta perbaikan"
   },
   {
@@ -308,7 +308,7 @@
     "url": "id/18-stdlib-reference.html",
     "title": "18. Referensi Pustaka Standar",
     "part": "Panduan Chant",
-    "headings": "std/io.chs — Buffered I/O (Tanpa stdio) std/net.chs — Endpoint TCP std/os.chs — Environment, Path & Direktori std/time.chs — Waktu & Durasi std/utf8.chs — Validasi & Slicing UTF-8 Contoh Pakai",
+    "headings": "std/io.chs — Buffered I/O (Tanpa stdio) std/net.chs — Endpoint TCP std/os.chs — Environment, Path & Direktori std/time.chs — Waktu & Durasi std/utf8.chs — Validasi & Slicing UTF-8 Contoh Pakai std/io.chs std/net.chs std/os.chs std/time.chs",
     "summary": "Lima modul standar di chant-lang/stdlib/std/ menyediakan helper I/O tanpa stdio, validasi endpoint TCP, utilitas OS lintas platform, waktu, dan validasi UTF-8 n"
   },
   {
@@ -316,7 +316,7 @@
     "url": "id/19-rosetta-and-project.html",
     "title": "19. Padanan Bahasa & Proyek CLI",
     "part": "Panduan Chant",
-    "headings": "Padanan dari Bahasa Lain ke Chant Kebiasaan Lama yang Ditolak Compiler Proyek Utuh: Pencatat Pengeluaran Sederhana",
+    "headings": "Padanan dari Bahasa Lain ke Chant Kebiasaan Lama yang Ditolak Compiler Proyek Utuh: Pencatat Pengeluaran Sederhana E006 E013 L001 P061",
     "summary": "Bagian pertama memetakan fitur Chant ke bahasa lain yang mungkin sudah Anda kenal. Bagian kedua menggabungkan seluruh konsep buku ini menjadi satu program CLI p"
   },
   {
@@ -324,7 +324,7 @@
     "url": "id/20-glossary.html",
     "title": "20. Glosarium Teknis",
     "part": "Panduan Chant",
-    "headings": "",
+    "headings": "E006",
     "summary": "Definisi singkat istilah pemrograman, memori, dan compiler yang muncul di seluruh buku ini."
   },
   {
@@ -332,7 +332,7 @@
     "url": "id/21-changelog-and-stability.html",
     "title": "21. Status Rilis & Changelog",
     "part": "Panduan Chant",
-    "headings": "Matriks Stabilitas (v1.1.0) Pola Resmi Koleksi Heterogen (Tanpa Vtable) Riwayat Perubahan Utama",
+    "headings": "Matriks Stabilitas (v1.1.0) Pola Resmi Koleksi Heterogen (Tanpa Vtable) Riwayat Perubahan Utama E001 E011 E013 L001 W015 W016",
     "summary": "Ringkasan status stabilitas fitur pada Chant v1.1.0, batasan saat ini, serta pola resmi koleksi heterogen tanpa vtable."
   }
 ]

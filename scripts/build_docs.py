@@ -280,6 +280,12 @@ def rebuild_all() -> None:
             insp = HtmlInspector()
             insp.feed(rendered)
             headings_str = " ".join(h[2] for h in insp.headings)
+            plain_art = re.sub(r"<[^>]+>", " ", unescape(article_html))
+            diag_codes = sorted(set(re.findall(r"\b(?:L\d{3}|P\d{3}|E\d{3}|W\d{3})\b", plain_art)))
+            std_refs = sorted(set(re.findall(r"\bstd/[a-z_]+(?:\.chs)?\b", plain_art)))
+            kw_extra = " ".join(diag_codes + std_refs)
+            if kw_extra:
+                headings_str = f"{headings_str} {kw_extra}".strip()
             search_entries.append({
                 "lang": lang,
                 "url": f"{lang}/{rel}",
