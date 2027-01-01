@@ -160,7 +160,6 @@ def render_page(
     ref_lbl = "Reference" if lang == "en" else "Referensi"
     search_ph = "Search ( / )" if lang == "en" else "Cari ( / )"
     edit_lbl = "Edit on GitHub" if lang == "en" else "Sunting di GitHub"
-    crumb = "Chant Language Manual" if lang == "en" else "Buku Panduan Bahasa Chant"
 
     return f"""<!DOCTYPE html>
 <html lang="{lang}" data-root="{root_pfx}">
@@ -208,7 +207,6 @@ def render_page(
     {sidebar_html}
     <main class="main-col">
       <article class="article">
-        <div class="breadcrumb">{crumb}</div>
         <!-- CHANT_ARTICLE_START -->
         {article_html.strip()}
         <!-- CHANT_ARTICLE_END -->
