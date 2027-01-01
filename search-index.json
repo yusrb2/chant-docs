@@ -202,7 +202,7 @@
   {
     "lang": "id",
     "url": "id/10-value-oop-impl-and-priv.html",
-    "title": "10. OOP Berbasis Nilai (impl & priv)",
+    "title": "10. OOP di Chant (impl & priv)",
     "part": "Panduan Chant",
     "headings": "Menempelkan Method pada Tipe dengan impl Type: Enkapsulasi Field dengan priv (Aturan E011) Polimorfisme Statis dengan contract",
     "summary": "Banyak pemula mengenal Pemrograman Berorientasi Objek (OOP) sebagai hierarki pewarisan class yang rumit dan lambat. Chant menerapkan Value-Oriented OOP: data (r"

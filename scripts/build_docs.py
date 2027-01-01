@@ -30,7 +30,7 @@ DOCS = [
     ("07-tasks-ufcs-and-pipes.html", "07. Tasks, UFCS & Pipelines", "07. Fungsi (task), UFCS & Pipa |>"),
     ("08-collections-slices-arrays.html", "08. Lists, Maps, Slices & Arrays", "08. Koleksi, Slice & Array Stack"),
     ("09-tuples-records-and-enums.html", "09. Tuples, Records & Enums", "09. Tuple, Record & Enum"),
-    ("10-value-oop-impl-and-priv.html", "10. Value-Oriented OOP (impl & priv)", "10. OOP Berbasis Nilai (impl & priv)"),
+    ("10-value-oop-impl-and-priv.html", "10. Value-Oriented OOP (impl & priv)", "10. OOP di Chant (impl & priv)"),
     ("11-errors-option-result-defer.html", "11. Errors, Option, Result & defer", "11. Error, Option, Result & defer"),
     ("12-taint-and-system-automation.html", "12. Taint Safety & Automation", "12. Keamanan Taint & Otomasi Sistem"),
     ("13-modules-testing-and-tooling.html", "13. Modules, Testing & Tooling", "13. Modul, Pengujian & Verifikasi"),
@@ -249,7 +249,7 @@ def rebuild_all() -> None:
                 d = (
                     "Step-by-step programming handbook for Chant (.chs), grounded in cognitive science."
                     if lang == "en"
-                    else "Panduan belajar pemrograman Chant (.chs) bertahap dari dasar hingga sistem, berbasis psikologi kognitif."
+                    else "Panduan belajar pemrograman Chant (.chs) bertahap dari dasar hingga pemrograman sistem."
                 )
                 first_ch = (DOCS[0][0], DOCS[0][1] if lang == "en" else DOCS[0][2])
                 idx_p.write_text(render_page(lang, "index.html", t, d, art, None, first_ch), encoding="utf-8")

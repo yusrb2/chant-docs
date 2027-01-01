@@ -53,7 +53,7 @@
 <li><a href="07-tasks-ufcs-and-pipes.html">07. Fungsi (task), UFCS &amp; Pipa |&gt;</a></li>
 <li><a href="08-collections-slices-arrays.html">08. Koleksi, Slice &amp; Array Stack</a></li>
 <li><a href="09-tuples-records-and-enums.html">09. Tuple, Record &amp; Enum</a></li>
-<li><a href="10-value-oop-impl-and-priv.html">10. OOP Berbasis Nilai (impl &amp; priv)</a></li>
+<li><a href="10-value-oop-impl-and-priv.html">10. OOP di Chant (impl &amp; priv)</a></li>
 <li><a href="11-errors-option-result-defer.html">11. Error, Option, Result &amp; defer</a></li>
 <li><a href="12-taint-and-system-automation.html">12. Keamanan Taint &amp; Otomasi Sistem</a></li>
 <li><a href="13-modules-testing-and-tooling.html">13. Modul, Pengujian &amp; Verifikasi</a></li>
@@ -70,7 +70,7 @@
 <p class="lead">Chant tidak menyembunyikan cara kerjanya di balik kotak hitam. Anda bisa memeriksa langsung kode C99 yang dihasilkan, mengukur penggunaan memori dengan <code>--trace-mem</code>, dan mengontrol ukuran biner maupun konsumsi RAM idle secara presisi.</p>
 
 <h2 id="1-model-memori-stack-arena-demand-paging">1. Model Memori: Stack + Arena Demand Paging</h2>
-<p>Sebagian besar nilai Chant (<code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>SLICE</code>, <code>[T; N]</code>, tuple, dan <code>record</code>) hidup langsung di <strong>stack</strong>&mdash;biaya alokasinya nol. Untuk teks dinamis atau daftar sementara di dalam loop, Chant menggunakan <strong>Arena Allocator</strong> berbasis <code>mmap</code> (POSIX) / <code>VirtualAlloc</code> (Windows):</p>
+<p>Sebagian besar nilai Chant (<code>NUMBER</code>, <code>INT</code>, <code>BYTE</code>, <code>FLAG</code>, <code>SLICE</code>, <code>[T; N]</code>, tuple, dan <code>record</code>) hidup langsung di <strong>stack</strong>&mdash;biaya alokasinya nol. Untuk teks dinamis atau daftar sementara di dalam loop, Chant menggunakan <strong>Arena Allocator</strong> lewat <code>mmap</code> (POSIX) / <code>VirtualAlloc</code> (Windows):</p>
 <ul>
   <li><strong>Demand Paging:</strong> Halaman RAM 4 KB baru benar-benar dialokasikan oleh OS saat disentuh, menjaga RSS (RAM idle) sangat rendah.</li>
   <li><strong>Reset per Loop O(1):</strong> Di akhir iterasi loop, arena bisa di-reset seketika tanpa <code>free()</code> satu per satu.</li>
